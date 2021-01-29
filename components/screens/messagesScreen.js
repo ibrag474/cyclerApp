@@ -1,15 +1,15 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList } from 'react-native';
-import Header from '../header';
+import Header from '../headers/smallHeader';
 
 const DATA = [
-    { id: '1', title: "Filtras 1" },
-    { id: '2', title: "Filtras 2" },
-    { id: '3', title: "Filtras 3" },
-    { id: '4', title: "Filtras 4" },
-    { id: '5', title: "Filtras 5" },
-    { id: '6', title: "Filtras 6" },
-    { id: '7', title: "Filtras 7" },
+    { id: '1', title: "Justinas Robikas" },
+    { id: '2', title: "Jolanta Danieliene" },
+    { id: '3', title: "Evaldas Januškis" },
+    { id: '4', title: "Justinas Robikas" },
+    { id: '5', title: "Sep 28 - Bezdonių ratas" },
+    { id: '6', title: "Sep 29 - Bezdonių ratas" },
+    { id: '7', title: "Aug 28 - Bezdonių ratas" },
 ]
 
 const Item = ({ title }) => (
@@ -22,7 +22,7 @@ const renderItem = ({ item }) => (
     <Item title={item.title} />
 );
 
-export default class Filters extends React.Component {
+export default class Messages extends React.Component {
     constructor(props) {
         super(props)
     }
@@ -30,7 +30,7 @@ export default class Filters extends React.Component {
     render() {
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={"Filters"} navigation={this.props.navigation} />}
+                ListHeaderComponent={<Header title={"Messages"} navigation={this.props.navigation} />}
                 style={styles.flatList}
                 data={DATA}
                 renderItem={renderItem}

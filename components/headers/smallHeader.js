@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View, Button } from 'react-native';
-import BackBtn from './buttons/backButton'
+import BackBtn from '../buttons/backButton'
 import Svg, { Circle } from 'react-native-svg';
 
-const Header = ({ navigation, title, icon }) => {
+const Header = ({ navigation, title }) => {
     return <View>
         <View style={styles.container}>
             <BackBtn onPress={() => navigation.goBack()} />
@@ -23,8 +23,6 @@ const styles = StyleSheet.create({
         height: 150,
         width: '100%',
         flexDirection: 'row',
-        /*paddingStart: 20,
-        paddingTop: 42*/
     },
 
     title: {

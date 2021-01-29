@@ -4,8 +4,11 @@ import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import MenuBtn from './components/buttons/menuButton';
-import MessagesScreen from './components/screens/messages';
-import FiltersScreen from './components/screens/filters';
+import MessagesScreen from './components/screens/messagesScreen';
+import FiltersScreen from './components/screens/filtersScreen';
+import NewRideScreen from './components/screens/newRideScreen';
+import MyRidesScreen from './components/screens/myRidesScreen';
+import SettingsScreen from './components/screens/settingsScreen';
 
 const Stack = createStackNavigator();
 
@@ -25,6 +28,9 @@ export default function App() {
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="Messages" component={MessagesScreen} />
         <Stack.Screen name="Filters" component={FiltersScreen} />
+        <Stack.Screen name="NewRide" component={NewRideScreen} />
+        <Stack.Screen name="MyRides" component={MyRidesScreen} />
+        <Stack.Screen name="Settings" component={SettingsScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -37,7 +43,7 @@ const HomeScreen = ({ navigation }) => {
         <MenuBtn
           title="New Ride"
           onPress={() =>
-            navigation.navigate('Profile', { name: 'Jane' })
+            navigation.navigate('NewRide', { name: 'Jane' })
           }
         />
         <MenuBtn
@@ -49,13 +55,13 @@ const HomeScreen = ({ navigation }) => {
         <MenuBtn
           title="My Rides"
           onPress={() =>
-            navigation.navigate('Profile', { name: 'Jane' })
+            navigation.navigate('MyRides', { name: 'Jane' })
           }
         />
         <MenuBtn
           title="Settings"
           onPress={() =>
-            navigation.navigate('Profile', { name: 'Jane' })
+            navigation.navigate('Settings', { name: 'Jane' })
           }
         />
         <MenuBtn
