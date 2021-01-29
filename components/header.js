@@ -1,0 +1,62 @@
+import React from 'react';
+import { StyleSheet, Text, View, Button } from 'react-native';
+import BackBtn from './buttons/backButton'
+import Svg, { Circle } from 'react-native-svg';
+
+const Header = ({ navigation, title, icon }) => {
+    return <View>
+        <View style={styles.container}>
+            <BackBtn onPress={() => navigation.goBack()} />
+            <Text style={styles.title}>{title}</Text>
+            <Svg style={styles.circle}>
+                <Circle cx="50" cy="100" r="300" stroke="#6C9F87" strokeWidth="2px" fill="#94C1AC" />
+            </Svg>
+            <View style={styles.radiusMaker}></View>
+        </View>
+    </View>
+
+}
+
+const styles = StyleSheet.create({
+    container: {
+        backgroundColor: '#589F6F',
+        height: 150,
+        width: '100%',
+        flexDirection: 'row',
+        /*paddingStart: 20,
+        paddingTop: 42*/
+    },
+
+    title: {
+        position: 'absolute',
+        top: 48,
+        left: 0,
+        right: 0,
+        color: '#fff',
+        fontWeight: 'bold',
+        fontSize: 34,
+        textAlign: 'center',
+        textShadowColor: '#000',
+        textShadowOffset: {width: 0, height: 1},
+        textShadowRadius: 10
+    },
+
+    radiusMaker: {
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: 21,
+        backgroundColor: '#fff',
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+    },
+
+    circle: {
+        position: 'absolute',
+        right: '5%',
+        zIndex: -1,
+    },
+});
+
+export default Header
