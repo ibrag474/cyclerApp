@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, View, FlatList } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import BottomNav from '../bottomNav';
-import RideList from '../rides/rideList';
+import { RideList } from '../rides/rideList';
 
 export default class HomeScreen extends React.Component {
     constructor(props) {

@@ -1,6 +1,8 @@
 import React from 'react';
 import { StyleSheet, View, FlatList, Text, Image } from 'react-native';
 import JoinRideBtn from '../buttons/joinRideButton';
+import Header from '../headers/headerWIcon';
+import filterIcon from '../../icons/filter'
 
 const DATA = [
     { id: '1', startPoint: "10 km", date: "Sep 28", startTime: "14:00", distance: "50 km", avgSpeed: "30 km/h", time: "2 h", participants: 3 },
@@ -14,7 +16,7 @@ const DATA = [
 
 const rideItem = ({ item }) => (
     <View style={styles.item}>
-         <Image
+        <Image
             style={styles.rideRoutePic}
             source={require('../../icons/mapas.png')}
         />
@@ -37,7 +39,7 @@ const rideItem = ({ item }) => (
     </View>
 );
 
-export default class RideList extends React.Component {
+export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
@@ -47,6 +49,23 @@ export default class RideList extends React.Component {
         return (
             <View style={styles.container}>
                 <FlatList
+                    style={styles.flatList}
+                    data={DATA}
+                    renderItem={rideItem}
+                    keyExtractor={item => item.id}
+                />
+            </View>
+        );
+    }
+}
+
+export class RideListWHeader extends RideList {
+    render() {
+        return (
+            <View style={styles.container}>
+                <FlatList
+                    ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
+                        icon={filterIcon} />}
                     style={styles.flatList}
                     data={DATA}
                     renderItem={rideItem}

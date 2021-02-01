@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
         height: 265,
         width: '100%',
         flexDirection: 'row',
+        marginBottom: -26
     },
 
     title: {
