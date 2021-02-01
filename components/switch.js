@@ -1,0 +1,58 @@
+import React from 'react';
+import { StyleSheet, Text, View, Switch } from 'react-native';
+
+export default class ToggleSwitch extends React.Component {
+    constructor(props) {
+        super(props)
+        this.toggleSwitch = this.toggleSwitch.bind(this)
+        this.state = {isEnabled: false}
+    }
+
+    componentDidMount() {
+        this.setState({isEnabled: this.props.isEnabled})
+    }
+
+    toggleSwitch() {
+        this.props.changeState()
+        this.setState({isEnabled: !this.state.isEnabled})
+    }
+
+    render() {
+        return <View style={styles.container}>
+            <Text style={styles.title}>{this.props.title}</Text>
+            <Switch 
+                style={styles.switch}
+                trackColor={{ false: "#707070", true: "#707070" }}
+                thumbColor={this.state.isEnabled ? "#fff" : "#fff"}
+                ios_backgroundColor="#3e3e3e"
+                onValueChange={this.toggleSwitch}
+                value={this.state.isEnabled}
+            />
+        </View>
+    }
+}
+
+const styles = StyleSheet.create({
+    container: {
+        width: '100%',
+        height: 50,
+        flexDirection: 'row',
+    },
+
+    switch: {
+        position: 'absolute',
+        top: 12,
+        right: 20,
+        transform: [{ scaleX: 1.5 }, { scaleY: 1.4 }],
+        alignSelf: 'flex-end',
+        opacity: 0.5,
+    },
+
+    title: {
+        position: 'absolute',
+        fontSize: 20,
+        top: 12,
+        left: 20,
+        alignSelf: 'flex-start',
+    },
+});

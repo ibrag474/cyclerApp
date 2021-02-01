@@ -62,7 +62,7 @@ export class RideList extends React.Component {
 export class RideListWHeader extends RideList {
     render() {
         return (
-            <View style={styles.container}>
+            <View style={styles.container} style={{paddingTop: 0}}>
                 <FlatList
                     ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
                         icon={filterIcon} />}
