@@ -21,6 +21,7 @@ export default class SelectionList extends React.Component {
             <Picker
                 selectedValue={this.state.selectedValue}
                 style={styles.picker}
+                textStyle={{fontSize: 20}}
                 onValueChange={(itemValue, itemIndex) => {
                     this.props.updateSelection(itemValue);
                     this.setState({ selectedValue: itemValue });
@@ -46,15 +47,19 @@ const styles = StyleSheet.create({
         position: 'absolute',
         height: 50,
         width: 105,
-        top: 3,
-        right: 0,
+        top: 0,
+        right: 6,
         opacity: 0.5,
+        transform: [
+            { scaleX: 1.2 }, 
+            { scaleY: 1.2 },
+        ]
     },
 
     title: {
         position: 'absolute',
         fontSize: 20,
-        top: 12,
+        top: 10,
         left: 20,
         alignSelf: 'flex-start',
     },

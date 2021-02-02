@@ -1,0 +1,94 @@
+import React from 'react';
+import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
+
+export default class TextInputModal extends React.Component {
+    constructor(props) {
+        super(props)
+        /*
+        this.props.visible
+        this.props.defaultValue
+        this.props.onSubmit
+        this.prop.onClose
+        this.prop.title
+        */
+        this.state = { value: '' }
+    }
+
+    componentDidMount() {
+        this.setState({ value: this.props.defaultValue })
+    }
+
+    render() {
+        return <View>
+            {
+                <Modal animationType="slide"
+                    transparent visible={this.props.visible}
+                    presentationStyle="overFullScreen"
+                    onDismiss={() => { () => { this.props.onClose() } }}>
+                    <View style={styles.viewWrapper}>
+                        <View style={styles.modalView}>
+                            <Text style={styles.title}>{this.props.title}</Text>
+                            <TextInput placeholder="Enter distance..."
+                                keyboardType="numeric"
+                                value={this.state.value} style={styles.textInput}
+                                onChangeText={(value) => this.setState({ value: value })} />
+
+                            {/** This button is responsible to close the modal */}
+                            <View style={styles.buttonView}>
+                                <Button title="Submit" onPress={() => { this.props.onSubmit(this.state.value) }} />
+                                <View style={styles.space}></View>
+                                <Button title="Cancel" onPress={() => { this.props.onClose() }} />
+                            </View>
+                        </View>
+                    </View>
+                </Modal>
+            }
+
+        </View>
+    }
+}
+
+const styles = StyleSheet.create({
+    viewWrapper: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.2)",
+    },
+
+    modalView: {
+        alignItems: "center",
+        justifyContent: "center",
+        position: "absolute",
+        top: "35%",
+        left: "10%",
+        right: "10%",
+        elevation: 5,
+        height: 180,
+        width: '80%',
+        backgroundColor: "#fff",
+        borderRadius: 7,
+    },
+
+    textInput: {
+        width: "80%",
+        borderRadius: 5,
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderColor: "rgba(0, 0, 0, 0.2)",
+        borderWidth: 1,
+        marginBottom: 8,
+    },
+
+    buttonView: {
+        flexDirection: 'row'
+    },
+
+    space: {
+        width: 10,
+    },
+
+    title: {
+        fontSize: 16,
+    },
+});

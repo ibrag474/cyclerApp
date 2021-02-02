@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
 
     switch: {
         position: 'absolute',
-        top: 12,
+        top: 10,
         right: 20,
         transform: [{ scaleX: 1.5 }, { scaleY: 1.4 }],
         alignSelf: 'flex-end',
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     title: {
         position: 'absolute',
         fontSize: 20,
-        top: 12,
+        top: 10,
         left: 20,
         alignSelf: 'flex-start',
     },

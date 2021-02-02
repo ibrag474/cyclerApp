@@ -1,9 +1,10 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Modal, TextInput, Button } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
 import Header from '../headers/headerWIcon';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
 import SelectionList from '../picker';
+import TextInputModal from '../modals/textInputModal';
 
 export default class Filters extends React.Component {
     constructor(props) {
@@ -18,10 +19,10 @@ export default class Filters extends React.Component {
             ],
             groupType: '',
             groupTypes: [
-                {label: "Man", value: "man"},
-                {label: "Woman", value: "woman"},
+                { label: "Man", value: "man" },
+                { label: "Woman", value: "woman" },
             ],
-            maxStartDist: 10,
+            maxStartDist: '10',
             //UI states
             isModalVisible: false
         }
@@ -53,8 +54,19 @@ export default class Filters extends React.Component {
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
             },
+
             {
-                id: '4', component: <Button title="Show Modal" onPress={() => {this.setState({isModalVisible: true})}} /> 
+                id: '4', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isModalVisible: true })}}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>Max start distance</Text>
+                        <Text style={styles.optionValue}>{this.state.maxStartDist}km</Text>
+                    </View>
+                </TouchableNativeFeedback>
+
             },
         ]
         return <View style={styles.container}>
@@ -64,31 +76,25 @@ export default class Filters extends React.Component {
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={{borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'}}>
+                    return index == 0 ? <View style={{
+                        borderTopLeftRadius: 20,
+                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
+                    }}>
                         {item.component}
                     </View> :
-                    <View style={index % 2 ? {backgroundColor: '#fff'} : {backgroundColor: '#f1f1f1'}}>
-                        {item.component}
-                    </View>
+                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                            {item.component}
+                        </View>
                 }}
                 keyExtractor={item => item.id}
             />
-            <Modal animationType="slide" 
-                   transparent visible={this.state.isModalVisible}  
-                   presentationStyle="overFullScreen" 
-                   onDismiss={() => {this.setState({isModalVisible: false})}}> 
-                <View style={styles.viewWrapper}> 
-                    <View style={styles.modalView}> 
-                        <TextInput placeholder="Enter something..." 
-                                   value={this.state.maxStartDist} style={styles.textInput}  
-                                   onChangeText={(value) => this.setState({maxStartDist: value})} /> 
-  
-                        {/** This button is responsible to close the modal */} 
-                        <Button title="Close" onPress={() => {this.setState({isModalVisible: false})}} /> 
-                    </View> 
-                </View> 
-            </Modal> 
+            <TextInputModal
+                visible={this.state.isModalVisible}
+                defaultValue={this.state.maxStartDist}
+                onSubmit={(value) => { this.setState({ maxStartDist: value, isModalVisible: false }) }}
+                onClose={() => { this.setState({ isModalVisible: false }) }}
+                title="Max start distance"
+            />
         </View>
     }
 } // transfer modal to separeate file
@@ -106,38 +112,18 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 20
     },
 
-    title: {
-        fontSize: 32,
+    optionTitle: {
+        fontSize: 20,
+        top: 10,
+        left: 20
     },
 
-    viewWrapper: { 
-        flex: 1, 
-        alignItems: "center", 
-        justifyContent: "center",
-        backgroundColor: "rgba(0, 0, 0, 0.2)", 
-    }, 
-
-    modalView: { 
-        alignItems: "center", 
-        justifyContent: "center", 
-        position: "absolute", 
-        top: "35%", 
-        left: "10%",
-        right: "10%", 
-        elevation: 5, 
-        height: 180, 
-        width: '80%', 
-        backgroundColor: "#fff", 
-        borderRadius: 7, 
-    },
-
-    textInput: { 
-        width: "80%", 
-        borderRadius: 5, 
-        paddingVertical: 8, 
-        paddingHorizontal: 16, 
-        borderColor: "rgba(0, 0, 0, 0.2)", 
-        borderWidth: 1, 
-        marginBottom: 8, 
-    }, 
+    optionValue: {
+        position: 'absolute',
+        top: 10,
+        right: 20,
+        fontSize: 20,
+        fontWeight: '200',
+        opacity: 0.5
+    }
 });
