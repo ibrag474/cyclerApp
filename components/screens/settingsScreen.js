@@ -6,6 +6,7 @@ import RangeSlider from '../rangeSlider';
 import TextInputModal from '../modals/textInputModal';
 import SelectionList from '../picker';
 import ToggleSwitch from '../switch';
+import i18n from "../../i18n";
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -18,13 +19,13 @@ export default class Settings extends React.Component {
             avgSpd: 30,
             groupType: '',
             groupTypes: [
-                { label: "Man", value: "man" },
-                { label: "Woman", value: "woman" },
+                { label: i18n.t("man"), value: "man" },
+                { label: i18n.t("woman"), value: "woman" },
             ],
             bikeType: '',
             bikeTypes: [
-                { label: "Road", value: "road" },
-                { label: "MTB", value: "mtb" },
+                { label: i18n.t("road"), value: "road" },
+                { label: i18n.t("mtb"), value: "mtb" },
             ],
             showMyDistForFriends: false,
             showEmergencyPhone: false,
@@ -46,7 +47,7 @@ export default class Settings extends React.Component {
             {
                 id: '1', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Prefered distance</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
                     <Text style={styles.optionValue}>{this.state.preferedDistLow} - {this.state.preferedDistHigh}km</Text>
                 </View>
             },
@@ -67,27 +68,27 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Average speed</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                         <Text style={styles.optionValue}>{this.state.avgSpd} km/h</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '4', component: <SelectionList
-                    title="Prefered group type"
+                    title={i18n.t("groupType")}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
             },
             {
                 id: '5', component: <SelectionList
-                    title="Prefered bike type"
+                    title={i18n.t("prefBikeType")}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
             },
             {
                 id: '6', component: <ToggleSwitch isEnabled={this.state.showMyDistForFriends}
                     changeState={this.handleShowMyDistToFriendsToggle}
-                    title="Show my distance to my friends" />
+                    title={i18n.t("showMyDistToFriends")} />
             },
             {
                 id: '7', component: <TouchableNativeFeedback
@@ -96,7 +97,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Notifications</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("notifications")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -108,7 +109,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Account</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -120,7 +121,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Statistics</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("statistics")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -133,14 +134,14 @@ export default class Settings extends React.Component {
                     <View>
                         <View
                             style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>Upgrade to Gold</Text>
+                            <Text style={styles.optionTitle}>{i18n.t("upgradeToGold")}</Text>
                             <Text style={styles.optionValue}>{'>'}</Text>
                         </View>
                         <View
                             style={{ flexDirection: 'column', width: '100%', height: 120 }}
                         >
-                            <Text style={styles.goldTitle}>Gold benefits:</Text>
-                            <Text style={styles.goldBenefs}>{'< Start a ride anywhere in the world >'}</Text>
+                            <Text style={styles.goldTitle}>{i18n.t("goldBenefs")}</Text>
+                            <Text style={styles.goldBenefs}>{i18n.t("goldBenefs1")}</Text>
                         </View>
                     </View>
                 </TouchableNativeFeedback>
@@ -152,7 +153,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Restore Purchase</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("restorePurchase")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -164,7 +165,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Privacy policy</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("privacyPolicy")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -176,7 +177,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Terms of Service</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("terms")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -188,7 +189,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Contact us</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("contactUs")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -200,7 +201,7 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Language</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("language")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -208,12 +209,12 @@ export default class Settings extends React.Component {
             {
                 id: '16', component: <ToggleSwitch isEnabled={this.state.showEmergencyPhone}
                     changeState={this.handleShowEmergencyPhoneToggle}
-                    title="Share emergency phone number" />
+                    title={i18n.t("shareMyEmergNumber")} />
             },
         ]
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={"Settings"} navigation={this.props.navigation}
+                ListHeaderComponent={<Header title={i18n.t("settingsTitle")} navigation={this.props.navigation}
                     icon={filterIcon} />}
                 style={styles.flatList}
                 data={optionsList}
@@ -236,7 +237,7 @@ export default class Settings extends React.Component {
                 defaultValue={this.state.maxStartDist}
                 onSubmit={(value) => { this.setState({ avgSpd: value, isModalVisible: false }) }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
-                title="Average speed"
+                title={i18n.t("avgSpeed")}
             />
         </View>
     }

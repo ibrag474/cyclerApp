@@ -6,6 +6,8 @@ import ToggleSwitch from '../switch';
 import SelectionList from '../picker';
 import TextInputModal from '../modals/textInputModal';
 import DatePicker from '../datePicker';
+import i18n from "../../i18n";
+import I18n from '../../i18n';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -89,7 +91,7 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '1', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Import a map from Strava...</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -100,7 +102,7 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Average speed</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                         <Text style={styles.optionValue}>{`${this.state.avgSpd} km/h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -112,7 +114,7 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Distance</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
                         <Text style={styles.optionValue}>{`${this.state.distance} km/h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -124,20 +126,20 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Duration</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
                         <Text style={styles.optionValue}>{`${(this.state.duration / 60).toFixed(1)} h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '5', component: <SelectionList
-                    title="Group type"
+                    title={i18n.t("groupType")}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
             },
             {
                 id: '6', component: <SelectionList
-                    title="Prefered bike type"
+                    title={i18n.t("prefBikeType")}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
             },
@@ -148,7 +150,7 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Date</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
                         <Text style={styles.optionValue}>{`${months[rideDate.getMonth()]} ${rideDate.getDate()}`}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -160,7 +162,7 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Time</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
                         <Text style={styles.optionValue}>{`${rideTime[0]}:${rideTime[1]}`}</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -168,21 +170,21 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '9', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Picture</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("picture")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Picture</Text>
-                    <Text style={styles.optionValue}>Select from map...</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("selPoint")}</Text>
+                    <Text style={styles.optionValue}>{i18n.t("selPointFromMap")}</Text>
                 </View>
             },
             {
                 id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Ride name</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -194,32 +196,32 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>
-                            {this.state.rideTitle ? this.state.rideTitle : 'Add name...'}</Text>
+                            {this.state.rideTitle ? this.state.rideTitle : i18n.t("addName")}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '13', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Visibility</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("visibility")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
                 id: '14', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
-                    title="Friend Rides Only" />
+                    title={I18n.t("friendRidesOnly")} />
             },
             {
                 id: '15', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Comments</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
                 id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Add comments</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("addComments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -227,7 +229,7 @@ export default class NewRideScreen extends React.Component {
         ]
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={"New Ride"} navigation={this.navigation}
+                ListHeaderComponent={<Header title={i18n.t("newRideTitle")} navigation={this.navigation}
                     icon={filterIcon} />}
                 style={styles.flatList}
                 data={optionsList}
@@ -248,25 +250,25 @@ export default class NewRideScreen extends React.Component {
                 type={"numeric"}
                 visible={this.state.isAvgSpdModalVisible}
                 defaultValue={this.state.avgSpd}
-                onSubmit={(value) => { this.setState({ avgSpd: value, isAvgSpdModalVisible: false }) }}
+                onSubmit={(value) => { this.setState({ avgSpd: value.toString(), isAvgSpdModalVisible: false }) }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
-                title="Average speed"
+                title={i18n.t("avgSpeed")}
             />
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isDistModalVisible}
                 defaultValue={this.state.distance}
-                onSubmit={(value) => { this.setState({ distance: value, isDistModalVisible: false }) }}
+                onSubmit={(value) => { this.setState({ distance: value.toString(), isDistModalVisible: false }) }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
-                title="Distance"
+                title={i18n.t("distance")}
             />
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isDurModalVisible}
                 defaultValue={this.state.duration}
-                onSubmit={(value) => { this.setState({ duration: (value * 60), isDurModalVisible: false }) }}
+                onSubmit={(value) => { this.setState({ duration: (value * 60).toString(), isDurModalVisible: false }) }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
-                title="Duration"
+                title={i18n.t("duration")}
             />
             <TextInputModal
                 placeholder={"Name your ride..."}
@@ -275,7 +277,7 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={this.state.rideTitle}
                 onSubmit={(value) => { this.setState({ rideTitle: value, isRideTitleModalVisible: false }) }}
                 onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
-                title="Ride name"
+                title={i18n.t("rideName")}
             />
             <DatePicker
                 visible={this.state.isRideDatePickerVisible}

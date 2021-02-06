@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList } from 'react-native';
 import Header from '../headers/smallHeader';
+import i18n from "../../i18n";
 
 const DATA = [
     { id: '1', title: "Justinas Robikas" },
@@ -30,7 +31,7 @@ export default class Messages extends React.Component {
     render() {
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={"Messages"} navigation={this.props.navigation} />}
+                ListHeaderComponent={<Header title={i18n.t("messagesTitle")} navigation={this.props.navigation} />}
                 style={styles.flatList}
                 data={DATA}
                 renderItem={renderItem}

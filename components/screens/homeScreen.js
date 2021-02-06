@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import BottomNav from '../bottomNav';
 import { RideList } from '../rides/rideList';
+import i18n from "../../i18n";
 
 export default class HomeScreen extends React.Component {
     constructor(props) {

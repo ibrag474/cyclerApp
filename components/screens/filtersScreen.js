@@ -7,6 +7,7 @@ import SelectionList from '../picker';
 import RangeSlider from '../rangeSlider';
 import TextInputModal from '../modals/textInputModal';
 import DatePicker from '../datePicker';
+import i18n from "../../i18n";
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -23,13 +24,13 @@ export default class Filters extends React.Component {
             onlyFriendRides: false,
             bikeType: '',
             bikeTypes: [
-                { label: "Road", value: "road" },
-                { label: "MTB", value: "mtb" },
+                { label: i18n.t("road"), value: "road" },
+                { label: i18n.t("mtb"), value: "mtb" },
             ],
             groupType: '',
             groupTypes: [
-                { label: "Man", value: "man" },
-                { label: "Woman", value: "woman" },
+                { label: i18n.t("man"), value: "man" },
+                { label: i18n.t("woman"), value: "woman" },
             ],
             maxStartDist: '10',
             avgSpdLow: 30,
@@ -95,21 +96,21 @@ export default class Filters extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Max start distance</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
                         <Text style={styles.optionValue}>{this.state.maxStartDist}km</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '2', component: <SelectionList
-                    title="Prefered group type"
+                    title={i18n.t("groupType")}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
             },
             {
                 id: '3', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Average speed</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                     <Text style={styles.optionValue}>{this.state.avgSpdLow} - {this.state.avgSpdHigh} km/h</Text>
                 </View>
             },
@@ -126,7 +127,7 @@ export default class Filters extends React.Component {
             {
                 id: '5', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Prefered distance</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
                     <Text style={styles.optionValue}>{this.state.preferedDistLow} - {this.state.preferedDistHigh}km</Text>
                 </View>
             },
@@ -142,13 +143,13 @@ export default class Filters extends React.Component {
             },
             {
                 id: '7', component: <SelectionList
-                    title="Prefered bike type"
+                    title={i18n.t("prefBikeType")}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
             },
             {
                 id: '8', component: <ToggleSwitch isEnabled={this.state.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
-                    title="All Rides / My Rides" />
+                    title={i18n.t("allMyRides")} />
             },
             {
                 id: '9', component: <TouchableNativeFeedback
@@ -157,7 +158,7 @@ export default class Filters extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Ride date</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
                         <Text style={styles.optionValue}>{`${months[rideDateLow.getMonth()]} ${rideDateLow.getDate()}`} - {
                             `${months[rideDateHigh.getMonth()]} ${rideDateHigh.getDate()}`}</Text>
                     </View>
@@ -166,7 +167,7 @@ export default class Filters extends React.Component {
             {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>Ride Time</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.rideTimeLow}:00 - ${this.state.rideTimeHigh}:00`}</Text>
                 </View>
             },
@@ -182,12 +183,12 @@ export default class Filters extends React.Component {
             },
             {
                 id: '12', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
-                    title="Friend Rides Only" />
+                    title={i18n.t("friendRidesOnly")} />
             },
         ]
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={"Filters"} navigation={this.navigation}
+                ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
                     icon={filterIcon} />}
                 style={styles.flatList}
                 data={optionsList}
@@ -210,7 +211,7 @@ export default class Filters extends React.Component {
                 defaultValue={this.state.maxStartDist}
                 onSubmit={(value) => { this.setState({ maxStartDist: value, isModalVisible: false }) }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
-                title="Max start distance"
+                title={i18n.t("maxStartDist")}
             />
             <DatePicker
                 visible={this.state.isRideDateLowPickerVisible}

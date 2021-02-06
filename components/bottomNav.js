@@ -1,36 +1,37 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import MenuBtn from './buttons/menuButton';
+import i18n from "../i18n";
 
 const BottomNav = ({ navigation }) => {
     return (
         <View style={styles.bottomNav}>
             <MenuBtn
-                title="New Ride"
+                title={i18n.t("newRideTitle")}
                 onPress={() =>
                     navigation.navigate('NewRide', {})
                 }
             />
             <MenuBtn
-                title="Filters"
+                title={i18n.t("filterTitle")}
                 onPress={() =>
                     navigation.navigate('Filters', {})
                 }
             />
             <MenuBtn
-                title="My Rides"
+                title={i18n.t('myRidesTitle')}
                 onPress={() =>
                     navigation.navigate('MyRides', {})
                 }
             />
             <MenuBtn
-                title="Settings"
+                title={i18n.t('settingsTitleShort')}
                 onPress={() =>
                     navigation.navigate('Settings', {})
                 }
             />
             <MenuBtn
-                title="Messages"
+                title={i18n.t('messagesTitle')}
                 onPress={() =>
                     navigation.navigate('Messages', {})
                 }

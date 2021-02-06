@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
+import i18n from "../../i18n";
 
 export default class TextInputModal extends React.Component {
     constructor(props) {
@@ -37,9 +38,9 @@ export default class TextInputModal extends React.Component {
 
                             {/** This button is responsible to close the modal */}
                             <View style={styles.buttonView}>
-                                <Button title="Submit" onPress={() => { this.props.onSubmit(this.state.value) }} />
+                                <Button title={i18n.t("submit")} onPress={() => { this.props.onSubmit(this.state.value) }} />
                                 <View style={styles.space}></View>
-                                <Button title="Cancel" onPress={() => { this.props.onClose() }} />
+                                <Button title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
                             </View>
                         </View>
                     </View>
