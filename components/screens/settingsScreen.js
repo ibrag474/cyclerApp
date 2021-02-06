@@ -231,6 +231,7 @@ export default class Settings extends React.Component {
                 keyExtractor={item => item.id}
             />
             <TextInputModal
+                type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={this.state.maxStartDist}
                 onSubmit={(value) => { this.setState({ avgSpd: value, isModalVisible: false }) }}

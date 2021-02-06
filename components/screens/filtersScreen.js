@@ -205,6 +205,7 @@ export default class Filters extends React.Component {
                 keyExtractor={item => item.id}
             />
             <TextInputModal
+                type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={this.state.maxStartDist}
                 onSubmit={(value) => { this.setState({ maxStartDist: value, isModalVisible: false }) }}

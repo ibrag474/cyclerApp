@@ -8,8 +8,10 @@ export default class TextInputModal extends React.Component {
         this.props.visible
         this.props.defaultValue
         this.props.onSubmit
-        this.prop.onClose
-        this.prop.title
+        this.props.onClose
+        this.props.title
+        this.props.type
+        this.props.placeholder
         */
         this.state = { value: '' }
     }
@@ -28,8 +30,8 @@ export default class TextInputModal extends React.Component {
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
                             <Text style={styles.title}>{this.props.title}</Text>
-                            <TextInput placeholder="Enter distance..."
-                                keyboardType="numeric"
+                            <TextInput placeholder={this.props.placeholder}
+                                keyboardType={this.props.type}
                                 value={this.state.value} style={styles.textInput}
                                 onChangeText={(value) => this.setState({ value: value })} />
 

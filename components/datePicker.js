@@ -17,7 +17,7 @@ export default class DatePicker extends React.Component {
                 <DateTimePicker
                     testID="dateTimePicker"
                     value={new Date()}
-                    mode={this.props.date}
+                    mode={this.props.mode}
                     is24Hour={true}
                     display="default"
                     onChange={(event, date) => {
