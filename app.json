@@ -29,6 +29,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "facebookScheme": "fb3337751372997808",
+    "facebookAppId": "3337751372997808",
+    "facebookDisplayName": "Cycler"
   }
 }

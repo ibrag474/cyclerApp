@@ -16,6 +16,4 @@ I18n.translations = {
   lt
 };
 
-console.log(I18n.locale)
-
 export default I18n;

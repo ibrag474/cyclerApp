@@ -40,6 +40,10 @@ export default {
     language: "Language",
     shareMyEmergNumber: "Share my emergency phone",
 
+    getStarted: "Get Started",
+    loginFB: "Login with Facebook",
+    loginGOO: "Login with Google",
+
     man: "Man",
     woman: "Woman",
     road: "Road",

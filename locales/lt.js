@@ -40,6 +40,10 @@ export default {
     language: "Kalba",
     shareMyEmergNumber: "Share my emergency phone",
 
+    getStarted: "Pradėkite",
+    loginFB: "Prisijungti su Facebook",
+    loginGOO: "Prisijungti su Google",
+
 
     man: "Vyrai",
     woman: "Moterys",
