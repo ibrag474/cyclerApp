@@ -2,15 +2,14 @@ import React from 'react';
 import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react-native';
 import i18n from "../../i18n";
 import * as Facebook from 'expo-facebook';
+import { loginWithFacebook } from '../../api/authApi';
+import * as SecureStore from 'expo-secure-store';
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation;
         this.loginFb = this.loginFb.bind(this);
-    }
-
-    componentDidMount() {
     }
 
     async loginFb() {
@@ -25,16 +24,22 @@ export default class LoginScreen extends React.Component {
                 permissions,
                 declinedPermissions,
             } = await Facebook.logInWithReadPermissionsAsync({
-                permissions: [],
+                permissions: ['public_profile', 'email'],
             });
             if (type === 'success') {
                 // Get the user's name using Facebook's Graph API
-                const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}&fields=email,first_name,last_name`)).json();
-                console.log(response);
-                alert(`Logged in! Hi ${response.first_name}, ${response.email}!`);
+                //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
+                loginWithFacebook(token)
+                .then(res => {
+                    SecureStore.setItemAsync("loginToken", res.token)
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+                alert('Logged in!');
             } else {
                 // type === 'cancel'
-                console.log('canceled');
+                Alert('canceled');
             }
         } catch (err) {
             console.log(err)
