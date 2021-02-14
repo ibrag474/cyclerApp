@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react-native';
 import i18n from "../../i18n";
 import * as Facebook from 'expo-facebook';
+import * as Google from 'expo-google-app-auth';
 import { loginWithFacebook } from '../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 
@@ -10,6 +11,25 @@ export default class LoginScreen extends React.Component {
         super(props)
         this.navigation = this.props.navigation;
         this.loginFb = this.loginFb.bind(this);
+        this.loginGoogle = this.loginGoogle.bind(this);
+        this.state = { user: null }
+    }
+    //clientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com',
+
+    async loginGoogle() {
+        const config = {
+            scopes: ['profile', 'email'],
+            androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+            androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
+        }
+        const {type, idToken} = await Google.logInAsync(config);
+        if (type === 'success') {
+            console.log(idToken)
+            alert('Logged in')
+        } else {
+            alert('Login failed.')
+        }
     }
 
     async loginFb() {
@@ -30,12 +50,12 @@ export default class LoginScreen extends React.Component {
                 // Get the user's name using Facebook's Graph API
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
-                .then(res => {
-                    SecureStore.setItemAsync("loginToken", res.token)
-                })
-                .catch(err => {
-                    console.log(err)
-                })
+                    .then(res => {
+                        SecureStore.setItemAsync("loginToken", res.token)
+                    })
+                    .catch(err => {
+                        console.log(err)
+                    })
                 alert('Logged in!');
             } else {
                 // type === 'cancel'
@@ -60,7 +80,7 @@ export default class LoginScreen extends React.Component {
             },
             {
                 id: '2', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isModalVisible: true }) }}
+                    onPress={() => { this.loginGoogle() }}
                 >
                     <View style={styles.button}>
                         <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
