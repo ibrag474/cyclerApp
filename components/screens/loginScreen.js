@@ -3,7 +3,7 @@ import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react
 import i18n from "../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-import { loginWithFacebook } from '../../api/authApi';
+import { loginWithFacebook, loginWithGoogle } from '../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 
 export default class LoginScreen extends React.Component {
@@ -14,7 +14,6 @@ export default class LoginScreen extends React.Component {
         this.loginGoogle = this.loginGoogle.bind(this);
         this.state = { user: null }
     }
-    //clientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com',
 
     async loginGoogle() {
         const config = {
@@ -25,8 +24,14 @@ export default class LoginScreen extends React.Component {
         }
         const {type, idToken} = await Google.logInAsync(config);
         if (type === 'success') {
-            console.log(idToken)
-            alert('Logged in')
+            loginWithGoogle(idToken)
+            .then(res => {
+                SecureStore.setItemAsync("loginToken", res.token)
+                alert('Logged in');
+            })
+            .catch(err => {
+                console.log(err)
+            })
         } else {
             alert('Login failed.')
         }
