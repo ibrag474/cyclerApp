@@ -5,6 +5,7 @@ import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 import { loginWithFacebook, loginWithGoogle } from '../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
+import Svg, { Circle } from 'react-native-svg';
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -22,16 +23,16 @@ export default class LoginScreen extends React.Component {
             androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
             clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
         }
-        const {type, idToken} = await Google.logInAsync(config);
+        const { type, idToken } = await Google.logInAsync(config);
         if (type === 'success') {
             loginWithGoogle(idToken)
-            .then(res => {
-                SecureStore.setItemAsync("loginToken", res.token)
-                alert('Logged in');
-            })
-            .catch(err => {
-                console.log(err)
-            })
+                .then(res => {
+                    SecureStore.setItemAsync("loginToken", res.token)
+                    alert('Logged in');
+                })
+                .catch(err => {
+                    console.log(err)
+                })
         } else {
             alert('Login failed.')
         }
@@ -107,7 +108,16 @@ export default class LoginScreen extends React.Component {
                 <FlatList
                     ListHeaderComponent={
                         <View style={styles.header}>
+                            <Svg style={styles.circle}>
+                                <Circle cx="50" cy="100" r="300" stroke="#6C9F87" strokeWidth="2px" fill="#94C1AC" />
+                            </Svg>
+                            <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
                             <View style={styles.radiusMaker}></View>
+                        </View>
+                    }
+                    ListFooterComponent={
+                        <View>
+                            <Text style={styles.footerText}>{i18n.t("footerText")}</Text>
                         </View>
                     }
                     style={styles.flatList}
@@ -136,6 +146,28 @@ const styles = StyleSheet.create({
         width: '100%',
         height: 400,
         backgroundColor: '#589F6F'
+    },
+
+    headerText: {
+        position: 'absolute',
+        width: '100%',
+        textAlign: 'center',
+        fontSize: 34,
+        fontWeight: 'bold',
+        color: '#fff',
+        bottom: 50,
+        textShadowColor: '#000',
+        textShadowOffset: { width: 0, height: 1 },
+        textShadowRadius: 10
+    },
+
+    footerText: {
+        width: '100%',
+        opacity: 0.5,
+        textAlign: 'center',
+        marginTop: 10,
+        paddingStart: 20,
+        paddingEnd: 20,
     },
 
     radiusMaker: {
@@ -171,5 +203,11 @@ const styles = StyleSheet.create({
         width: '100%',
         justifyContent: 'center',
         alignItems: 'center'
-    }
+    },
+
+    circle: {
+        position: 'absolute',
+        right: '5%',
+        zIndex: -1,
+    },
 });
