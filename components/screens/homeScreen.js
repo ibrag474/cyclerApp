@@ -2,18 +2,29 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import BottomNav from '../bottomNav';
 import { RideList } from '../rides/rideList';
-import i18n from "../../i18n";
+import { nearbyRides } from '../../api/ridesApi';
 
 export default class HomeScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
+        this.state = {rides: []}
+    }
+
+    componentDidMount() {
+        nearbyRides()
+        .then(res => {
+            this.setState({rides: res})
+        })
+        .catch(err => {
+            console.log(err)
+        })
     }
 
     render() {
         return (
             <View style={styles.container}>
-                <RideList />
+                <RideList rides={this.state.rides} />
                 <BottomNav navigation={this.navigation} />
             </View>
         );

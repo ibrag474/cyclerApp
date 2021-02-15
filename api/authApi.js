@@ -1,4 +1,3 @@
-import { acc } from 'react-native-reanimated';
 import API from '../api/api';
 
 export function loginWithFacebook(accessToken) {
