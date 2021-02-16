@@ -17,13 +17,15 @@ export default class Settings extends React.Component {
             preferedDistLow: 30,
             preferedDistHigh: 100,
             avgSpd: 30,
-            groupType: '',
+            groupType: null,
             groupTypes: [
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("man"), value: "man" },
                 { label: i18n.t("woman"), value: "woman" },
             ],
-            bikeType: '',
+            bikeType: null,
             bikeTypes: [
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
             ],

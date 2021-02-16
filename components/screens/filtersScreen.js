@@ -1,17 +1,19 @@
-import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
-import Header from '../headers/headerWIcon';
-import filterIcon from '../../icons/filter';
-import ToggleSwitch from '../switch';
-import SelectionList from '../picker';
-import RangeSlider from '../rangeSlider';
-import TextInputModal from '../modals/textInputModal';
-import DatePicker from '../datePicker';
-import i18n from "../../i18n";
+import React from 'react'
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native'
+import { useFocusEffect } from '@react-navigation/native'
+import Header from '../headers/headerWIcon'
+import filterIcon from '../../icons/filter'
+import ToggleSwitch from '../switch'
+import SelectionList from '../picker'
+import RangeSlider from '../rangeSlider'
+import TextInputModal from '../modals/textInputModal'
+import DatePicker from '../datePicker'
+import i18n from "../../i18n"
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
-    i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
-    i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
 export default class Filters extends React.Component {
     constructor(props) {
@@ -20,29 +22,36 @@ export default class Filters extends React.Component {
         this.flipOnlyFriendRidesToggle = this.flipOnlyFriendRidesToggle.bind(this)
         this.handleRideDateLow = this.handleRideDateLow.bind(this)
         this.handleRideDateHigh = this.handleRideDateHigh.bind(this)
+        this.updatePrefs = this.updatePrefs.bind(this)
+        this.onBackPress = this.onBackPress.bind(this)
         this.navigation = this.props.navigation
         this.state = {
-            onlyMyRides: false,
-            onlyFriendRides: false,
-            bikeType: '',
+            prefs: {
+                onlyMyRides: false,
+                onlyFriendRides: false,
+                bikeType: null,
+                groupType: null,
+                maxStartDist: 0,
+                avgSpdLow: null,
+                avgSpdHigh: null,
+                preferedDistLow: null,
+                preferedDistHigh: null,
+                rideTimeLow: null,
+                rideTimeHigh: null,
+                rideDateLow: null,
+                rideDateHigh: null,
+            },
             bikeTypes: [
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
             ],
-            groupType: '',
             groupTypes: [
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("man"), value: "man" },
                 { label: i18n.t("woman"), value: "woman" },
             ],
-            maxStartDist: '10',
-            avgSpdLow: 30,
-            avgSpdHigh: 80,
-            preferedDistLow: 30,
-            preferedDistHigh: 100,
-            rideTimeLow: 0,
-            rideTimeHigh: 24,
-            rideDateLow: '',
-            rideDateHigh: '',
+            filtersChanged: false,
             //UI states
             isModalVisible: false,
             isRideDateLowPickerVisible: false,
@@ -50,46 +59,64 @@ export default class Filters extends React.Component {
         }
     }
 
-    componentDidMount() {
-        const dateLow = new Date(), dateHigh = new Date()
-        dateHigh.setDate(dateLow.getDate() + 7)
-        this.setState({rideDateLow: dateLow, rideDateHigh: dateHigh})
+    async componentDidMount() {
+        let prefs = await AsyncStorage.getItem('rides_filter')
+        this.setState({ prefs: JSON.parse(prefs) })
+        BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
+    }
+
+    onBackPress() {
+        this.navigation.navigate('Home', {refresh: this.state.filtersChanged})
+        return true
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.onBackPress);
     }
 
     flipOnlyMyRidesToggle() {
-        this.setState({ onlyMyRides: !this.state.onlyMyRides });
+        this.updatePrefs({ onlyMyRides: !this.state.onlyMyRides });
     }
 
     flipOnlyFriendRidesToggle() {
-        this.setState({ onlyFriendRides: !this.state.onlyFriendRides });
+        this.updatePrefs({ onlyFriendRides: !this.state.onlyFriendRides })
     }
 
     handleRideDateLow(date) {
         if (date) {
             this.setState({
-                rideDateLow: date,
                 isRideDateLowPickerVisible: false,
                 isRideDateHighPickerVisible: true
-            });
+            })
+            this.updatePrefs({rideDateLow: date})
         } else {
-            this.setState({ isRideDateLowPickerVisible: false });
+            this.setState({ isRideDateLowPickerVisible: false })
         }
     }
 
     handleRideDateHigh(date) {
         if (date) {
             this.setState({
-                rideDateHigh: date,
                 isRideDateHighPickerVisible: false
             });
+            this.updatePrefs({rideDateHigh: date})
         } else {
             this.setState({ isRideDateHighPickerVisible: false });
         }
     }
 
+    updatePrefs(items) {
+        let newState = this.state.prefs
+        for(let key in items) {
+            newState[key] = items[key]
+        } 
+        AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
+        this.setState({prefs: newState, filtersChanged: true})
+    }
+
     render() {
-        const rideDateLow = new Date(this.state.rideDateLow);
-        const rideDateHigh = new Date(this.state.rideDateHigh);
+        const rideDateLow = new Date(this.state.prefs.rideDateLow);
+        const rideDateHigh = new Date(this.state.prefs.rideDateHigh);
         let optionsList = [
             {
                 id: '1', component: <TouchableNativeFeedback
@@ -99,21 +126,22 @@ export default class Filters extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
-                        <Text style={styles.optionValue}>{this.state.maxStartDist}km</Text>
+                        <Text style={styles.optionValue}>{this.state.prefs.maxStartDist}km</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '2', component: <SelectionList
                     title={i18n.t("groupType")}
+                    defaultValue={this.state.prefs.groupType}
                     items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
+                    updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
             },
             {
                 id: '3', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                    <Text style={styles.optionValue}>{this.state.avgSpdLow} - {this.state.avgSpdHigh} km/h</Text>
+                    <Text style={styles.optionValue}>{this.state.prefs.avgSpdLow} - {this.state.prefs.avgSpdHigh} km/h</Text>
                 </View>
             },
             {
@@ -121,16 +149,17 @@ export default class Filters extends React.Component {
                     min={0}
                     max={100}
                     step={1}
-                    low={this.state.avgSpdLow}
-                    high={this.state.avgSpdHigh}
-                    onValueChanged={(low, high) => this.setState({ avgSpdLow: low, avgSpdHigh: high })}
+                    low={this.state.prefs.avgSpdLow}
+                    high={this.state.prefs.avgSpdHigh}
+                    onValueChanged={(low, high) => this.updatePrefs({ avgSpdLow: low, avgSpdHigh: high })}
                 />
             },
             {
                 id: '5', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                    <Text style={styles.optionValue}>{this.state.preferedDistLow} - {this.state.preferedDistHigh}km</Text>
+                    <Text style={styles.optionValue}>{this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}
+                        km</Text>
                 </View>
             },
             {
@@ -138,19 +167,20 @@ export default class Filters extends React.Component {
                     min={0}
                     max={150}
                     step={1}
-                    low={this.state.preferedDistLow}
-                    high={this.state.preferedDistHigh}
-                    onValueChanged={(low, high) => this.setState({ preferedDistLow: low, preferedDistHigh: high })}
+                    low={this.state.prefs.preferedDistLow}
+                    high={this.state.prefs.preferedDistHigh}
+                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high})}
                 />
             },
             {
                 id: '7', component: <SelectionList
                     title={i18n.t("prefBikeType")}
+                    defaultValue={this.state.prefs.bikeType}
                     items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
+                    updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
             },
             {
-                id: '8', component: <ToggleSwitch isEnabled={this.state.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
+                id: '8', component: <ToggleSwitch isEnabled={this.state.prefs.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
                     title={i18n.t("allMyRides")} />
             },
             {
@@ -170,7 +200,7 @@ export default class Filters extends React.Component {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.rideTimeLow}:00 - ${this.state.rideTimeHigh}:00`}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
                 </View>
             },
             {
@@ -180,7 +210,7 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.rideTimeLow}
                     high={this.state.rideTimeHigh}
-                    onValueChanged={(low, high) => { this.setState({ rideTimeLow: low, rideTimeHigh: high }) }}
+                    onValueChanged={(low, high) => { this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high }) }}
                 />
             },
             {
@@ -191,7 +221,7 @@ export default class Filters extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
-                    icon={filterIcon} />}
+                    passToPrevious={{refresh: this.state.filtersChanged}} icon={filterIcon} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -210,8 +240,8 @@ export default class Filters extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isModalVisible}
-                defaultValue={this.state.maxStartDist}
-                onSubmit={(value) => { this.setState({ maxStartDist: value, isModalVisible: false }) }}
+                defaultValue={(this.state.prefs.maxStartDist).toString()}
+                onSubmit={(value) => { this.updatePrefs({ maxStartDist: parseInt(value) }); this.setState({isModalVisible: false}) }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("maxStartDist")}
             />

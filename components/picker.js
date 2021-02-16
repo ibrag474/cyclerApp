@@ -7,24 +7,29 @@ export default class SelectionList extends React.Component {
         super(props)
         this.state = {
             selectedValue: '',
-            items: []
+            items: [],
+            updates: 0,
         }
     }
 
     componentDidMount() {
-        this.setState({items: this.props.items})
+        this.setState({ items: this.props.items })
     }
 
     render() {
         return <View style={styles.container}>
             <Text style={styles.title}>{this.props.title}</Text>
             <Picker
-                selectedValue={this.state.selectedValue}
+                selectedValue={this.props.defaultValue}
                 style={styles.picker}
-                textStyle={{fontSize: 20}}
+                textStyle={{ fontSize: 20 }}
                 onValueChange={(itemValue, itemIndex) => {
-                    this.props.updateSelection(itemValue);
-                    this.setState({ selectedValue: itemValue });
+                    if (this.state.updates > 0) {
+                        this.props.updateSelection(itemValue);
+                        this.setState({ selectedValue: itemValue });
+                    } else {
+                        this.setState({updates: 1})
+                    }
                 }}>
                 {
                     this.state.items.map((item, index) => {
@@ -43,7 +48,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
 
-    picker: { 
+    picker: {
         position: 'absolute',
         height: 50,
         width: 105,
@@ -51,7 +56,7 @@ const styles = StyleSheet.create({
         right: 6,
         opacity: 0.5,
         transform: [
-            { scaleX: 1.2 }, 
+            { scaleX: 1.2 },
             { scaleY: 1.2 },
         ]
     },

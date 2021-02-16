@@ -48,6 +48,7 @@ export default {
 
     man: "Man",
     woman: "Woman",
+    all: "All",
     road: "Road",
     mtb: "MTB",
 
@@ -65,5 +66,7 @@ export default {
     dec: "Dec",
 
     submit: "Submit",
-    cancel: "Cancel"
+    cancel: "Cancel",
+
+    getLocationErr: "Failed to get your location."
 };

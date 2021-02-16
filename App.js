@@ -1,10 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View, Button } from 'react-native';
 import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as SecureStore from 'expo-secure-store';
-
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -13,6 +12,8 @@ import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/loginScreen';
+import * as Location from 'expo-location';
+import i18n from './i18n'
 
 const Stack = createStackNavigator();
 
@@ -23,15 +24,17 @@ export default class App extends React.Component {
   }
 
   componentDidMount() {
+    locationPermission()
+    setDefaultPreferences()
     SecureStore.getItemAsync("loginToken").then(value => {
       if (!value) this.setState({
         appIsReady: true,
         initialRouteName: "Login"
-      });
+      })
       else this.setState({
         appIsReady: true,
         initialRouteName: "Home"
-      });
+      })
     })
   }
 
@@ -61,5 +64,53 @@ export default class App extends React.Component {
         </Stack.Navigator>
       </NavigationContainer>
     )
+  }
+}
+
+const locationPermission = async () => {
+  let permission = await Location.getPermissionsAsync()
+  if (permission.status !== 'granted') {
+    let { status } = await Location.requestPermissionsAsync()
+    if (status !== 'granted') {
+      //locationPermission()
+    }
+  }
+}
+
+const setDefaultPreferences = async () => {
+  const ridesFilter = await AsyncStorage.getItem('rides_filter')
+  if (ridesFilter == null) {
+    AsyncStorage.setItem('rides_filter', JSON.stringify({
+      onlyMyRides: false,
+      onlyFriendRides: false,
+      bikeType: null,
+      bikeTypes: [
+        { label: i18n.t("all"), value: null },
+        { label: i18n.t("road"), value: "road" },
+        { label: i18n.t("mtb"), value: "mtb" },
+      ],
+      groupType: null,
+      groupTypes: [
+        { label: i18n.t("all"), value: null },
+        { label: i18n.t("man"), value: "man" },
+        { label: i18n.t("woman"), value: "woman" },
+      ],
+      maxStartDist: 10,
+      avgSpdLow: null,
+      avgSpdHigh: null,
+      preferedDistLow: null,
+      preferedDistHigh: null,
+      rideTimeLow: 0,
+      rideTimeHigh: 24,
+      rideDateLow: null,
+      rideDateHigh: null,
+    }))
+  } else {
+    const dateLow = new Date(), dateHigh = new Date()
+    dateHigh.setDate(dateLow.getDate() + 7)
+    let parsed = JSON.parse(ridesFilter)
+    parsed.rideDateLow = dateLow
+    parsed.rideDateHigh = dateHigh
+    AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }
 }

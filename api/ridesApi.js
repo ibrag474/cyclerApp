@@ -1,13 +1,24 @@
 import API from '../api/api';
 
-export function nearbyRides() {
+export function nearbyRides({coords, filter}) {
     let promise = new Promise((resolve, reject) => {
+        let params =  {lat: coords.latitude, lon: coords.longitude}
+        filter.maxStartDist ? params.from_me = filter.maxStartDist*1000 : null
+        filter.avgSpdLow ? params.avg_spd_min = filter.avgSpdLow : null
+        filter.avgSpdHigh ? params.avg_spd_max = filter.avgSpdHigh : null
+        filter.preferedDistLow ? params.dist_min = filter.preferedDistLow*1000 : null
+        filter.preferedDistHigh ? params.dist_max = filter.preferedDistHigh*1000 : null
+        filter.bikeType ? params.bike_type = filter.bikeType : null
+        filter.rideDateLow ? params.date_min = filter.rideDateLow : null
+        filter.rideDateHigh ? params.date_max = filter.rideDateHigh : null
+        if (filter.rideTimeLow != 0 && filter.rideTimeHigh != 24) {
+            params.time_min = filter.rideTimeLow
+            params.time_max = filter.rideTimeHigh
+        }
+        filter.onlyMyRides ? params.myRideOnly = filter.onlyMyRides : null
+        filter.onlyFriendRides ? params.friendRide = filter.onlyFriendRides : null
         API.get('rides/nearby', {
-            params: {
-                lat: 54.5616,
-                lon: 25.17,
-                from_me: 20000
-            }
+            params: params
         })
             .then(res => {
                 resolve(res.data.rides);

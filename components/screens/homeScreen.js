@@ -1,26 +1,49 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import BottomNav from '../bottomNav';
-import { RideList } from '../rides/rideList';
-import { nearbyRides } from '../../api/ridesApi';
+import React from 'react'
+import { StyleSheet, View } from 'react-native'
+import BottomNav from '../bottomNav'
+import { RideList } from '../rides/rideList'
+import { nearbyRides } from '../../api/ridesApi'
+import * as Location from 'expo-location'
+import i18n from '../../i18n'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default class HomeScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
-        this.state = {rides: []}
+        this.loadNearbyRides = this.loadNearbyRides.bind(this)
+        this.state = { rides: [] }
     }
 
-    componentDidMount() {
-        nearbyRides()
-        .then(res => {
-            this.setState({rides: res})
-        })
+    async componentDidMount() {
+        this.loadNearbyRides()
+    }
+
+    componentDidUpdate() {
+        if (this.props.route.params.refresh != undefined) {
+            if (this.props.route.params.refresh) {
+                this.loadNearbyRides()
+            }
+        }
+    }
+
+    async loadNearbyRides() {
+        let { coords } = await Location.getCurrentPositionAsync()
         .catch(err => {
             console.log(err)
+            alert(i18n.t("getLocationErr"))
         })
+        let rideFilters = await AsyncStorage.getItem('rides_filter')
+        nearbyRides({coords: coords, filter: JSON.parse(rideFilters)})
+            .then(res => {
+                this.setState({ rides: res })
+            })
+            .catch(err => {
+                console.log(err)
+            })
     }
 
+    //sukurt join ride screena.
     render() {
         return (
             <View style={styles.container}>

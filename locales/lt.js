@@ -48,6 +48,7 @@ export default {
 
     man: "Vyrai",
     woman: "Moterys",
+    all: "Visi",
     road: "Plentinis",
     mtb: "MTB",
 
@@ -65,5 +66,7 @@ export default {
     dec: "Gruo",
 
     submit: "Pateikti",
-    cancel: "Atšaukti"
+    cancel: "Atšaukti",
+
+    getLocationErr: "Nepavyko nustatyti jūsų vietos."
 };

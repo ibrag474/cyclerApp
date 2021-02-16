@@ -3,9 +3,12 @@ import { StyleSheet, Text, View, Button } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import Svg, { Path, Circle } from 'react-native-svg';
 
-const Header = ({ navigation, title, icon }) => {
+const Header = ({ navigation, title, icon, passToPrevious }) => {
     return <View style={styles.container}>
-        <BackBtn onPress={() => navigation.goBack()} />
+        <BackBtn onPress={() => {
+            passToPrevious == undefined ? navigation.goBack() :
+            navigation.navigate('Home', passToPrevious);
+        }} />
         <View style={styles.iconView}>
             <Svg style={styles.icon}
                 viewBox="0 0 477.875 477.875"

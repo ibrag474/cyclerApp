@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import MenuBtn from './buttons/menuButton';
 import i18n from "../i18n";
 
-const BottomNav = ({ navigation }) => {
+const BottomNav = ({ navigation, onGoBack }) => {
     return (
         <View style={styles.bottomNav}>
             <MenuBtn
