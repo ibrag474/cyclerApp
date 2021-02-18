@@ -7,6 +7,8 @@ export default {
     settingsTitleShort: "Nustatyti",
 
     importFromStrava: "Įkelti žemėlapį iš Strava...",
+    previewMap: 'Parodyti žemėlapyje',
+    startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",
     distance: "Atstūmas",
     duration: "Trukmė",
@@ -25,6 +27,8 @@ export default {
     addComments: "Pridėti komentarą",
     maxStartDist: "Maksimalus atstūmas iki starto",
     allMyRides: "Visi / Mano važiavimai",
+    participants: 'Dalyviai',
+    joinRide: 'Dalyvauti',
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",

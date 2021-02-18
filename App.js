@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
 import NewRideScreen from './components/screens/newRideScreen';
+import RideScreen from './components/screens/rideScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
@@ -58,6 +59,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
+          <Stack.Screen name="Ride" component={RideScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />

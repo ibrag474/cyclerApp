@@ -7,6 +7,8 @@ export default {
     settingsTitleShort: "Settings",
 
     importFromStrava: "Import a map from Strava...",
+    previewMap: 'Preview map',
+    startPoint: 'Start point',
     avgSpeed: "Average speed",
     distance: "Distance",
     duration: "Duration",
@@ -25,6 +27,8 @@ export default {
     addComments: "Add comments",
     maxStartDist: "Max start distance",
     allMyRides: "All Rides / My Rides",
+    participants: 'Participants',
+    joinRide: 'Join ride',
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",

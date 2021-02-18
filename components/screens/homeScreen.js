@@ -20,17 +20,19 @@ export default class HomeScreen extends React.Component {
     }
 
     componentDidUpdate() {
-        if (this.props.route.params.refresh != undefined) {
+        try {
             if (this.props.route.params.refresh) {
                 this.loadNearbyRides()
+                this.props.route.params.refresh = false
             }
+        } catch (e) {
+
         }
     }
 
     async loadNearbyRides() {
         let { coords } = await Location.getCurrentPositionAsync()
         .catch(err => {
-            console.log(err)
             alert(i18n.t("getLocationErr"))
         })
         let rideFilters = await AsyncStorage.getItem('rides_filter')
@@ -47,7 +49,7 @@ export default class HomeScreen extends React.Component {
     render() {
         return (
             <View style={styles.container}>
-                <RideList rides={this.state.rides} />
+                <RideList navigation={this.navigation} rides={this.state.rides} />
                 <BottomNav navigation={this.navigation} />
             </View>
         );

@@ -1,53 +1,28 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, Image } from 'react-native'
+import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
 import i18n from '../../i18n'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
-    i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
-    i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
-
-const rideItem = ({ item }) => (
-    <View style={styles.item}>
-        <Image
-            style={styles.rideRoutePic}
-            source={require('../../icons/mapas.png')}
-        />
-        <View style={styles.itemLeft}>
-            <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
-            <Text style={styles.text}>{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}</Text>
-            <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
-        </View>
-        <View style={styles.itemMiddle}>
-            <Text style={styles.participantsText}>15</Text>
-        </View>
-        <View style={styles.itemRight}>
-            <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
-            <Text style={styles.text}>{item.avg_speed} km/h</Text>
-            <Text style={styles.text}>{(item.duration / 60).toFixed(1)} h</Text>
-        </View>
-        <View style={styles.joinBtnView}>
-            <JoinRideBtn />
-        </View>
-    </View>
-);
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
 export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
-        this.state = {rides: []}
+        this.state = { rides: [] }
     }
 
     componentDidMount() {
-        this.setState({rides: this.props.rides})
+        this.setState({ rides: this.props.rides })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
-            this.setState({rides: this.props.rides})
+            this.setState({ rides: this.props.rides })
         }
     }
 
@@ -57,7 +32,34 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
-                    renderItem={rideItem}
+                    renderItem={({ item }) => {
+                        return <TouchableNativeFeedback
+                            onPress={() => { this.props.navigation.navigate('Ride', {rideId: item.id}) }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}>
+                            <View style={styles.item}>
+                                <Image
+                                    style={styles.rideRoutePic}
+                                    source={require('../../icons/mapas.png')}
+                                />
+                                <View style={styles.itemLeft}>
+                                    <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
+                                    <Text style={styles.text}>{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}</Text>
+                                    <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
+                                </View>
+                                <View style={styles.itemMiddle}>
+                                    <Text style={styles.participantsText}>15</Text>
+                                </View>
+                                <View style={styles.itemRight}>
+                                    <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
+                                    <Text style={styles.text}>{item.avg_speed} km/h</Text>
+                                    <Text style={styles.text}>{(item.duration / 60).toFixed(1)} h</Text>
+                                </View>
+                                <View style={styles.joinBtnView}>
+                                    <JoinRideBtn />
+                                </View>
+                            </View>
+                        </TouchableNativeFeedback>
+                    }}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -68,7 +70,7 @@ export class RideList extends React.Component {
 export class RideListWHeader extends RideList {
     render() {
         return (
-            <View style={styles.container} style={{paddingTop: 0}}>
+            <View style={styles.container} style={{ paddingTop: 0 }}>
                 <FlatList
                     ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
                         icon={filterIcon} />}
