@@ -9,6 +9,35 @@ const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
+const renderItem = ({ item }, navigation) => (
+    <TouchableNativeFeedback
+        onPress={() => { navigation.navigate('Ride', { rideId: item.id }) }}
+        background={TouchableNativeFeedback.Ripple('#707070', true)}>
+        <View style={styles.item}>
+            <Image
+                style={styles.rideRoutePic}
+                source={require('../../icons/mapas.png')}
+            />
+            <View style={styles.itemLeft}>
+                <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
+                <Text style={styles.text}>{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}</Text>
+                <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
+            </View>
+            <View style={styles.itemMiddle}>
+                <Text style={styles.participantsText}>15</Text>
+            </View>
+            <View style={styles.itemRight}>
+                <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
+                <Text style={styles.text}>{item.avg_speed} km/h</Text>
+                <Text style={styles.text}>{(item.duration / 60).toFixed(1)} h</Text>
+            </View>
+            <View style={styles.joinBtnView}>
+                <JoinRideBtn />
+            </View>
+        </View>
+    </TouchableNativeFeedback>
+)
+
 export class RideList extends React.Component {
     constructor(props) {
         super(props)
@@ -32,34 +61,7 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
-                    renderItem={({ item }) => {
-                        return <TouchableNativeFeedback
-                            onPress={() => { this.props.navigation.navigate('Ride', {rideId: item.id}) }}
-                            background={TouchableNativeFeedback.Ripple('#707070', true)}>
-                            <View style={styles.item}>
-                                <Image
-                                    style={styles.rideRoutePic}
-                                    source={require('../../icons/mapas.png')}
-                                />
-                                <View style={styles.itemLeft}>
-                                    <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
-                                    <Text style={styles.text}>{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}</Text>
-                                    <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
-                                </View>
-                                <View style={styles.itemMiddle}>
-                                    <Text style={styles.participantsText}>15</Text>
-                                </View>
-                                <View style={styles.itemRight}>
-                                    <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
-                                    <Text style={styles.text}>{item.avg_speed} km/h</Text>
-                                    <Text style={styles.text}>{(item.duration / 60).toFixed(1)} h</Text>
-                                </View>
-                                <View style={styles.joinBtnView}>
-                                    <JoinRideBtn />
-                                </View>
-                            </View>
-                        </TouchableNativeFeedback>
-                    }}
+                    renderItem={(item) => renderItem(item, this.navigation)}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -75,8 +77,8 @@ export class RideListWHeader extends RideList {
                     ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
                         icon={filterIcon} />}
                     style={styles.flatList}
-                    data={DATA}
-                    renderItem={rideItem}
+                    data={this.state.rides}
+                    renderItem={(item) => renderItem(item, this.navigation)}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -95,6 +97,8 @@ const styles = StyleSheet.create({
 
     flatList: {
         backgroundColor: '#E6E6E6',
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20
     },
 
     item: {
@@ -108,7 +112,6 @@ const styles = StyleSheet.create({
     rideRoutePic: {
         height: '62%',
         width: '100%',
-        opacity: 0.8,
         borderTopLeftRadius: 25,
         borderTopRightRadius: 25,
     },

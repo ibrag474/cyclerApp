@@ -1,16 +1,22 @@
 import axios from 'axios'
+import * as SecureStore from 'expo-secure-store';
 
 const axiosInstance = axios.create({
   baseURL: "http://192.168.1.15:8080"
 });
 
-axiosInstance.interceptors.request.use(function (config) {
+axiosInstance.interceptors.request.use(async function (config) {
+  let token = await SecureStore.getItemAsync('loginToken')
+  config.headers.token = token 
   return config;
 });
 
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  if (error.response.status == 401) {
+    SecureStore.deleteItemAsync('loginToken')
+  }
   
   return Promise.reject(error);
 });

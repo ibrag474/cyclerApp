@@ -12,11 +12,19 @@ export default class HomeScreen extends React.Component {
         super(props)
         this.navigation = this.props.navigation
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
-        this.state = { rides: [] }
+        this.state = { rides: [], coords: {} }
     }
 
-    async componentDidMount() {
-        this.loadNearbyRides()
+    componentDidMount() {
+        Location.getCurrentPositionAsync()
+        .then(({coords}) => {
+            this.setState({coords: coords})
+            this.loadNearbyRides()
+        })
+        .catch(err => {
+            console.log(err)
+            alert(i18n.t("getLocationErr"))
+        })
     }
 
     componentDidUpdate() {
@@ -31,12 +39,8 @@ export default class HomeScreen extends React.Component {
     }
 
     async loadNearbyRides() {
-        let { coords } = await Location.getCurrentPositionAsync()
-        .catch(err => {
-            alert(i18n.t("getLocationErr"))
-        })
         let rideFilters = await AsyncStorage.getItem('rides_filter')
-        nearbyRides({coords: coords, filter: JSON.parse(rideFilters)})
+        nearbyRides({coords: this.state.coords, filter: JSON.parse(rideFilters)})
             .then(res => {
                 this.setState({ rides: res })
             })

@@ -30,3 +30,42 @@ export function nearbyRides({coords, filter}) {
     });
     return promise
 }
+
+export function getRide({coords, id}) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/ride', {
+            params: {
+                lat: coords.latitude,
+                lon: coords.longitude,
+                id: id
+            }
+        })
+            .then(res => {
+                resolve(res.data.ride);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
+export function getMyRides(coords) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/my', {
+            params: {
+                lat: coords.latitude,
+                lon: coords.longitude
+            }
+        })
+            .then(res => {
+                resolve(res.data.rides);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}

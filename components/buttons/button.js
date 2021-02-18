@@ -1,0 +1,27 @@
+import React from 'react';
+import { StyleSheet, TouchableOpacity, Text } from "react-native";
+
+const Button = ({ onPress, title }) => {
+    return <TouchableOpacity onPress={onPress} style={styles.appButtonContainer}>
+        <Text style={styles.appButtonText}>{title}</Text>
+    </TouchableOpacity >
+}
+
+const styles = StyleSheet.create({
+    // ...
+    appButtonContainer: {
+        width: 150,
+        height: 50,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#589D6F',
+        borderRadius: 25
+    },
+    appButtonText: {
+        fontSize: 20,
+        color: "#fff",
+        fontWeight: "normal",
+    }
+});
+
+export default Button

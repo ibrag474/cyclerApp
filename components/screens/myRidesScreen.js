@@ -1,17 +1,33 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { RideListWHeader } from '../rides/rideList';
-import i18n from "../../i18n";
+import React from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { RideListWHeader } from '../rides/rideList'
+import { getMyRides } from '../../api/ridesApi'
+import * as Location from 'expo-location'
+import i18n from "../../i18n"
 
 export default class MyRides extends React.Component {
     constructor(props) {
         super(props)
+        this.state = { rides: [] }
+    }
+
+    async componentDidMount() {
+        let { coords } = await Location.getLastKnownPositionAsync()
+        .catch(err => {
+            alert(i18n.t("getLocationErr"))
+        })
+        getMyRides(coords)
+        .then(res => {
+            this.setState({ rides: res })
+        })
+        .catch(err => {
+            console.log(err)
+            alert(err.message)
+        })
     }
 
     render() {
-        return <View style={styles.container}>
-            <RideListWHeader header={true} title={i18n.t("myRidesTitle")} navigation={this.props.navigation}/>
-        </View>
+        return <RideListWHeader header={true} rides={this.state.rides} title={i18n.t("myRidesTitle")} navigation={this.props.navigation}/> 
     }
 }
 

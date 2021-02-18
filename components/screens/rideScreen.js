@@ -2,8 +2,13 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, ImageBackground } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import i18n from "../../i18n";
+import { getRide } from "../../api/ridesApi"
+import * as Location from 'expo-location'
+import Button from '../buttons/button'
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
 export default class NewRideScreen extends React.Component {
     constructor(props) {
@@ -11,28 +16,33 @@ export default class NewRideScreen extends React.Component {
         this.navigation = this.props.navigation;
         this.defDate = new Date();
         this.state = {
-            onlyFriends: false,
-            bikeType: '',
-            bikeTypes: [
-                { label: "Road", value: "road" },
-                { label: "MTB", value: "mtb" },
-            ],
-            groupType: '',
-            groupTypes: [
-                { label: "Man", value: "man" },
-                { label: "Woman", value: "woman" },
-            ],
-            avgSpd: 32,
-            distance: 30,
-            duration: 90,
-            date: this.defDate,
-            time: this.defDate,
-            rideTitle: '',
+            ride: {
+                bike_type: '',
+                group_type: '',
+                avg_speed: '',
+                distance: '',
+                duration: '',
+                date: '',
+                time: '',
+                title: '',
+                comment: ''
+            }
         }
     }
 
-    componentDidMount() {
-        console.log(this.props.route.params)
+    async componentDidMount() {
+        let { coords } = await Location.getLastKnownPositionAsync()
+            .catch(err => {
+                alert(i18n.t("getLocationErr"))
+            })
+        getRide({ coords: coords, id: this.props.route.params.rideId })
+            .then(res => {
+                this.setState({ ride: res })
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err)
+            })
     }
 
     render() {
@@ -53,49 +63,55 @@ export default class NewRideScreen extends React.Component {
                 id: '2', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.avgSpd} km/h`}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.ride.avg_speed} km/h`}</Text>
                 </View>
             },
             {
                 id: '3', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.distance} km/h`}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.ride.distance / 1000).toFixed(1)} km`}</Text>
                 </View>
             },
             {
                 id: '4', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
-                    <Text style={styles.optionValue}>{`${(this.state.duration / 60).toFixed(1)} h`}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.ride.duration / 60).toFixed(1)} h`}</Text>
                 </View>
             },
             {
                 id: '5', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
-                    <Text style={styles.optionValue}>{this.state.groupType}</Text>
+                    <Text style={styles.optionValue}>
+                        {this.state.ride.group_type == 'm' ? i18n.t("man") : i18n.t("woman")}
+                    </Text>
                 </View>
             },
             {
                 id: '6', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-                    <Text style={styles.optionValue}>{this.state.bikeType}</Text>
+                    <Text style={styles.optionValue}>{this.state.ride.bike_type}</Text>
                 </View>
             },
             {
                 id: '7', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-                    <Text style={styles.optionValue}>{ }</Text>
+                    <Text style={styles.optionValue}>
+                        {`${months[new Date(this.state.ride.date).getMonth()]} ${new Date(this.state.ride.date).getDate()}`}
+                    </Text>
                 </View>
             },
             {
                 id: '8', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
-                    <Text style={styles.optionValue}>{ }</Text>
+                    <Text style={styles.optionValue}>
+                        {`${new Date(this.state.ride.date).getHours()}:${new Date(this.state.ride.date).getMinutes()}`}
+                    </Text>
                 </View>
             },
             {
@@ -108,7 +124,7 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>'bzd'</Text>
+                    <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -116,7 +132,7 @@ export default class NewRideScreen extends React.Component {
                 id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
-                    <Text style={styles.optionValue}>{'dist'}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.ride.from_me / 1000).toFixed(1)} km`}</Text>
                 </View>
             },
             {
@@ -128,9 +144,8 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '13', component: <View
-                    style={{ flexDirection: 'row', width: '100%' }}>
-                    <Text style={styles.optionTitle}>{'ieifj iejfijwsei s skdsf ssdf sdfwefe fs\
-                    dsfds sddsf sfs'}</Text>
+                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                    <Text style={styles.optionTitle}>{this.state.ride.comment}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -148,9 +163,11 @@ export default class NewRideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={require('../../icons/mapas.png') }
-                        style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center' }}/>
-                    <Text style={styles.title}>{i18n.t("joinRide")}</Text>
+                    <ImageBackground source={require('../../icons/mapas.png')}
+                        style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center',
+                        alignItems: 'center', paddingTop: 100 }}>
+                    <Button title={i18n.t("joinRide")} />
+                    </ImageBackground>
                     <View style={styles.radiusMaker}></View>
                 </View>
                 }
