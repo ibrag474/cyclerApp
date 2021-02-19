@@ -1,43 +1,52 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback } from 'react-native';
-import Header from '../headers/headerWIcon';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
+import Header from '../headers/headerWBtn';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
 import SelectionList from '../picker';
 import TextInputModal from '../modals/textInputModal';
 import DatePicker from '../datePicker';
 import i18n from "../../i18n";
-import I18n from '../../i18n';
+import { postRide } from '../../api/ridesApi'
+import * as Location from 'expo-location'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
-        this.flipOnlyMyRidesToggle = this.flipOnlyMyRidesToggle.bind(this);
-        this.flipOnlyFriendRidesToggle = this.flipOnlyFriendRidesToggle.bind(this);
-        this.handleRideDate = this.handleRideDate.bind(this);
-        this.handleRideTime = this.handleRideTime.bind(this);
+        this.flipOnlyFriendRidesToggle = this.flipOnlyFriendRidesToggle.bind(this)
+        this.handleRideDate = this.handleRideDate.bind(this)
+        this.handleRideTime = this.handleRideTime.bind(this)
+        this.updatePrefs = this.updatePrefs.bind(this)
+        this.handlePostRide = this.handlePostRide.bind(this)
         this.navigation = this.props.navigation;
         this.defDate = new Date();
         this.state = {
-            onlyFriends: false,
-            bikeType: '',
+            ride: {
+                bike_type: 'all',
+                group_type: 'a',
+                avg_speed: 0,
+                distance: 0,
+                duration: 0,
+                date: this.defDate,
+                time: this.defDate,
+                title: '',
+                comment: '',
+                start_lat: 0,
+                start_lon: 0,
+                trackpoints: [],
+            },
             bikeTypes: [
+                { label: i18n.t("all"), value: "all" },
                 { label: "Road", value: "road" },
                 { label: "MTB", value: "mtb" },
             ],
-            groupType: '',
             groupTypes: [
-                { label: "Man", value: "man" },
-                { label: "Woman", value: "woman" },
+                { label: i18n.t("all"), value: "a" },
+                { label: "Man", value: "m" },
+                { label: "Woman", value: "w" },
             ],
-            avgSpd: 32,
-            distance: 30,
-            duration: 90,
-            date: this.defDate,
-            time: this.defDate,
-            rideTitle: '',
             //UI states
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
@@ -49,44 +58,61 @@ export default class NewRideScreen extends React.Component {
     }
 
     componentDidMount() {
-        const dateLow = new Date(), dateHigh = new Date()
-        dateHigh.setDate(dateLow.getDate() + 7)
-        this.setState({ rideDateLow: dateLow, rideDateHigh: dateHigh })
     }
 
-    flipOnlyMyRidesToggle() {
-        this.setState({ onlyMyRides: !this.state.onlyMyRides });
+    updatePrefs(items) {
+        let newState = this.state.ride
+        for (let key in items) {
+            newState[key] = items[key]
+        }
+        this.setState({ ride: newState })
+    }
+
+    async handlePostRide() {
+        console.log('ride')
+        let { coords } = await Location.getLastKnownPositionAsync()
+            .catch(err => {
+                alert(i18n.t("getLocationErr"))
+            })
+        let state = this.state.ride
+        state.lat = coords.latitude
+        state.lon = coords.longitude
+        postRide(state)
+            .then(res => {
+                alert("Success")
+                //this.setState({ rides: res })
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
     }
 
     flipOnlyFriendRidesToggle() {
-        this.setState({ onlyFriendRides: !this.state.onlyFriendRides });
+        this.updatePrefs({ onlyFriendRide: !this.state.onlyFriendRides })
     }
 
     handleRideDate(date) {
         if (date) {
-            this.setState({
-                date: date,
-                isRideDatePickerVisible: false,
-            });
+            this.updatePrefs({date: date})
+            this.setState({ isRideDatePickerVisible: false, })
         } else {
-            this.setState({ isRideDatePickerVisible: false });
+            this.setState({ isRideDatePickerVisible: false })
         }
     }
 
     handleRideTime(time) {
         if (time) {
-            this.setState({
-                time: time,
-                isRideTimePickerVisible: false,
-            });
+            this.updatePrefs({ time: time })
+            this.setState({ isRideTimePickerVisible: false })
         } else {
-            this.setState({ isRideTimePickerVisible: false });
+            this.setState({ isRideTimePickerVisible: false })
         }
     }
 
     render() {
-        const rideDate = new Date(this.state.date);
-        const rideTime = new Date(this.state.time).toLocaleTimeString().split(':');
+        const rideDate = new Date(this.state.ride.date);
+        const rideTime = new Date(this.state.ride.time).toLocaleTimeString().split(':');
         let optionsList = [
             {
                 id: '1', component: <View
@@ -103,7 +129,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                        <Text style={styles.optionValue}>{`${this.state.avgSpd} km/h`}</Text>
+                        <Text style={styles.optionValue}>{`${this.state.ride.avg_speed} km/h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -115,7 +141,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                        <Text style={styles.optionValue}>{`${this.state.distance} km/h`}</Text>
+                        <Text style={styles.optionValue}>{`${this.state.ride.distance} km/h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -127,7 +153,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
-                        <Text style={styles.optionValue}>{`${(this.state.duration / 60).toFixed(1)} h`}</Text>
+                        <Text style={styles.optionValue}>{`${(this.state.ride.duration / 60).toFixed(1)} h`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -135,13 +161,13 @@ export default class NewRideScreen extends React.Component {
                 id: '5', component: <SelectionList
                     title={i18n.t("groupType")}
                     items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
+                    updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
             },
             {
                 id: '6', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
+                    updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
             },
             {
                 id: '7', component: <TouchableNativeFeedback
@@ -196,7 +222,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>
-                            {this.state.rideTitle ? this.state.rideTitle : i18n.t("addName")}</Text>
+                            {this.state.ride.title ? this.state.ride.title : i18n.t("addName")}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -208,8 +234,8 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '14', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
-                    title={I18n.t("friendRidesOnly")} />
+                id: '14', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
+                    title={i18n.t("friendRidesOnly")} />
             },
             {
                 id: '15', component: <View
@@ -230,7 +256,7 @@ export default class NewRideScreen extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("newRideTitle")} navigation={this.navigation}
-                    icon={filterIcon} />}
+                    icon={filterIcon} onPress={this.handlePostRide} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -249,24 +275,27 @@ export default class NewRideScreen extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isAvgSpdModalVisible}
-                defaultValue={this.state.avgSpd}
-                onSubmit={(value) => { this.setState({ avgSpd: value.toString(), isAvgSpdModalVisible: false }) }}
+                defaultValue={this.state.ride.avg_speed}
+                onSubmit={(value) => { this.updatePrefs({ avg_speed: value.toString() });
+                    this.setState({isAvgSpdModalVisible: false }) }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
             />
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isDistModalVisible}
-                defaultValue={this.state.distance}
-                onSubmit={(value) => { this.setState({ distance: value.toString(), isDistModalVisible: false }) }}
+                defaultValue={this.state.ride.distance}
+                onSubmit={(value) => { this.updatePrefs({ distance: value.toString() });
+                    this.setState({isDistModalVisible: false }) }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
                 title={i18n.t("distance")}
             />
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isDurModalVisible}
-                defaultValue={this.state.duration}
-                onSubmit={(value) => { this.setState({ duration: (value * 60).toString(), isDurModalVisible: false }) }}
+                defaultValue={(this.state.ride.duration / 60).toString()}
+                onSubmit={(value) => { this.updatePrefs({ duration: (value * 60) }); 
+                    this.setState({isDurModalVisible: false }) }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}
             />
@@ -274,8 +303,9 @@ export default class NewRideScreen extends React.Component {
                 placeholder={"Name your ride..."}
                 type={"default"}
                 visible={this.state.isRideTitleModalVisible}
-                defaultValue={this.state.rideTitle}
-                onSubmit={(value) => { this.setState({ rideTitle: value, isRideTitleModalVisible: false }) }}
+                defaultValue={this.state.ride.title}
+                onSubmit={(value) => { this.updatePrefs({ title: value });
+                    this.setState({ isRideTitleModalVisible: false }) }}
                 onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
                 title={i18n.t("rideName")}
             />

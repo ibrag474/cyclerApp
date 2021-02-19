@@ -42,12 +42,12 @@ export default class Filters extends React.Component {
                 rideDateHigh: null,
             },
             bikeTypes: [
-                { label: i18n.t("all"), value: null },
+                { label: i18n.t("all"), value: "all" },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
             ],
             groupTypes: [
-                { label: i18n.t("all"), value: null },
+                { label: i18n.t("all"), value: "all" },
                 { label: i18n.t("man"), value: "man" },
                 { label: i18n.t("woman"), value: "woman" },
             ],

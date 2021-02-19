@@ -69,3 +69,18 @@ export function getMyRides(coords) {
     });
     return promise
 }
+
+export function postRide(data) {
+    let promise = new Promise((resolve, reject) => {
+        console.log(data)
+        API.post('rides/ride', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}

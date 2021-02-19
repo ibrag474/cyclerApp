@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, Button } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import Svg, { Path, Circle } from 'react-native-svg';
 

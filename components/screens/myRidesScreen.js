@@ -1,5 +1,5 @@
 import React from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { RideListWHeader } from '../rides/rideList'
 import { getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
