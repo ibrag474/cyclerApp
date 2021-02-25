@@ -47,9 +47,9 @@ export default class Filters extends React.Component {
                 { label: i18n.t("mtb"), value: "mtb" },
             ],
             groupTypes: [
-                { label: i18n.t("all"), value: "all" },
-                { label: i18n.t("man"), value: "man" },
-                { label: i18n.t("woman"), value: "woman" },
+                { label: i18n.t("all"), value: "A" },
+                { label: i18n.t("man"), value: "M" },
+                { label: i18n.t("woman"), value: "W" },
             ],
             filtersChanged: false,
             //UI states

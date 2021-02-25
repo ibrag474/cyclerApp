@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
 import Header from '../headers/headerWBtn';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
@@ -9,6 +9,9 @@ import DatePicker from '../datePicker';
 import i18n from "../../i18n";
 import { postRide } from '../../api/ridesApi'
 import * as Location from 'expo-location'
+import * as DocumentPicker from 'expo-document-picker'
+import * as FileSystem from 'expo-file-system'
+import XMLParser from 'react-xml-parser'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -20,6 +23,7 @@ export default class NewRideScreen extends React.Component {
         this.handleRideTime = this.handleRideTime.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
         this.handlePostRide = this.handlePostRide.bind(this)
+        this.handleSelectGpxFile = this.handleSelectGpxFile.bind(this)
         this.navigation = this.props.navigation;
         this.defDate = new Date();
         this.state = {
@@ -39,13 +43,13 @@ export default class NewRideScreen extends React.Component {
             },
             bikeTypes: [
                 { label: i18n.t("all"), value: "all" },
-                { label: "Road", value: "road" },
-                { label: "MTB", value: "mtb" },
+                { label: i18n.t("road"), value: "road" },
+                { label: i18n.t("mtb"), value: "mtb" },
             ],
             groupTypes: [
-                { label: i18n.t("all"), value: "a" },
-                { label: "Man", value: "m" },
-                { label: "Woman", value: "w" },
+                { label: i18n.t("all"), value: "A" },
+                { label: i18n.t("man"), value: "M" },
+                { label: i18n.t("woman"), value: "W" },
             ],
             //UI states
             isAvgSpdModalVisible: false,
@@ -54,6 +58,7 @@ export default class NewRideScreen extends React.Component {
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
+            isTrackPointsAdded: false,
         }
     }
 
@@ -69,7 +74,6 @@ export default class NewRideScreen extends React.Component {
     }
 
     async handlePostRide() {
-        console.log('ride')
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
@@ -79,13 +83,36 @@ export default class NewRideScreen extends React.Component {
         state.lon = coords.longitude
         postRide(state)
             .then(res => {
-                alert("Success")
-                //this.setState({ rides: res })
+                alert("Success") //add comment form
             })
             .catch(err => {
                 console.log(err)
                 alert(err.message)
             })
+    }
+
+    handleSelectGpxFile() {
+        DocumentPicker.getDocumentAsync()
+        .then(({type, uri}) => {
+            if (type === "success") {
+                FileSystem.readAsStringAsync(uri)
+                .then(file => {
+                    const xml = new XMLParser().parseFromString(file, "text/xml")
+                    let trackpoints = []
+                    xml.getElementsByTagName("trkpt").forEach(({attributes}) => {
+                        trackpoints.push(attributes.lat.toFixed(5), attributes.lon.toFixed(5))
+                    })
+                    this.updatePrefs({trackpoints: trackpoints})
+                    this.setState({ isTrackPointsAdded: true })
+                })
+                .catch(err => {
+                    console.error(err)
+                })
+            }
+        })
+        .catch(err => {
+            console.error(err)
+        })
     }
 
     flipOnlyFriendRidesToggle() {
@@ -94,8 +121,8 @@ export default class NewRideScreen extends React.Component {
 
     handleRideDate(date) {
         if (date) {
-            this.updatePrefs({date: date})
-            this.setState({ isRideDatePickerVisible: false, })
+            this.setState({ isRideDatePickerVisible: false })
+            this.updatePrefs({ date: date })
         } else {
             this.setState({ isRideDatePickerVisible: false })
         }
@@ -103,8 +130,8 @@ export default class NewRideScreen extends React.Component {
 
     handleRideTime(time) {
         if (time) {
-            this.updatePrefs({ time: time })
             this.setState({ isRideTimePickerVisible: false })
+            this.updatePrefs({ time: time })
         } else {
             this.setState({ isRideTimePickerVisible: false })
         }
@@ -115,11 +142,18 @@ export default class NewRideScreen extends React.Component {
         const rideTime = new Date(this.state.ride.time).toLocaleTimeString().split(':');
         let optionsList = [
             {
-                id: '1', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
+                id: '1', component: <TouchableNativeFeedback
+                    onPress={() => { this.handleSelectGpxFile() }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.isTrackPointsAdded ? 'V' : ''
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             {
                 id: '2', component: <TouchableNativeFeedback
@@ -160,12 +194,14 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '5', component: <SelectionList
                     title={i18n.t("groupType")}
+                    defaultValue={this.state.ride.group_type}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
             },
             {
                 id: '6', component: <SelectionList
                     title={i18n.t("prefBikeType")}
+                    defaultValue={this.state.ride.bike_type}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
             },
@@ -276,8 +312,10 @@ export default class NewRideScreen extends React.Component {
                 type={"numeric"}
                 visible={this.state.isAvgSpdModalVisible}
                 defaultValue={this.state.ride.avg_speed}
-                onSubmit={(value) => { this.updatePrefs({ avg_speed: value.toString() });
-                    this.setState({isAvgSpdModalVisible: false }) }}
+                onSubmit={(value) => {
+                    this.updatePrefs({ avg_speed: value.toString() });
+                    this.setState({ isAvgSpdModalVisible: false })
+                }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
             />
@@ -285,8 +323,10 @@ export default class NewRideScreen extends React.Component {
                 type={"numeric"}
                 visible={this.state.isDistModalVisible}
                 defaultValue={this.state.ride.distance}
-                onSubmit={(value) => { this.updatePrefs({ distance: value.toString() });
-                    this.setState({isDistModalVisible: false }) }}
+                onSubmit={(value) => {
+                    this.updatePrefs({ distance: value.toString() });
+                    this.setState({ isDistModalVisible: false })
+                }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
                 title={i18n.t("distance")}
             />
@@ -294,8 +334,10 @@ export default class NewRideScreen extends React.Component {
                 type={"numeric"}
                 visible={this.state.isDurModalVisible}
                 defaultValue={(this.state.ride.duration / 60).toString()}
-                onSubmit={(value) => { this.updatePrefs({ duration: (value * 60) }); 
-                    this.setState({isDurModalVisible: false }) }}
+                onSubmit={(value) => {
+                    this.updatePrefs({ duration: (value * 60) });
+                    this.setState({ isDurModalVisible: false })
+                }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}
             />
@@ -304,8 +346,10 @@ export default class NewRideScreen extends React.Component {
                 type={"default"}
                 visible={this.state.isRideTitleModalVisible}
                 defaultValue={this.state.ride.title}
-                onSubmit={(value) => { this.updatePrefs({ title: value });
-                    this.setState({ isRideTitleModalVisible: false }) }}
+                onSubmit={(value) => {
+                    this.updatePrefs({ title: value });
+                    this.setState({ isRideTitleModalVisible: false })
+                }}
                 onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
                 title={i18n.t("rideName")}
             />

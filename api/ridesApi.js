@@ -9,6 +9,7 @@ export function nearbyRides({coords, filter}) {
         filter.preferedDistLow ? params.dist_min = filter.preferedDistLow*1000 : null
         filter.preferedDistHigh ? params.dist_max = filter.preferedDistHigh*1000 : null
         filter.bikeType ? params.bike_type = filter.bikeType : null
+        filter.groupType ? params.group_type = filter.groupType : null
         filter.rideDateLow ? params.date_min = filter.rideDateLow : null
         filter.rideDateHigh ? params.date_max = filter.rideDateHigh : null
         if (filter.rideTimeLow != 0 && filter.rideTimeHigh != 24) {
@@ -72,7 +73,6 @@ export function getMyRides(coords) {
 
 export function postRide(data) {
     let promise = new Promise((resolve, reject) => {
-        console.log(data)
         API.post('rides/ride', data)
             .then(res => {
                 resolve(res.data.success)
