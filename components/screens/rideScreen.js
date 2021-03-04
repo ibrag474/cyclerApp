@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, ImageBackground } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import i18n from "../../i18n";
-import { getRide } from "../../api/ridesApi"
+import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
 import * as Location from 'expo-location'
 import Button from '../buttons/button'
 
@@ -13,10 +13,13 @@ i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
-        this.navigation = this.props.navigation;
-        this.defDate = new Date();
+        this.navigation = this.props.navigation
+        this.defDate = new Date()
+        this.handleJLButton = this.handleJLButton.bind(this)
+        this.updatePrefs = this.updatePrefs.bind(this)
         this.state = {
             ride: {
+                id: '',
                 bike_type: '',
                 group_type: '',
                 avg_speed: '',
@@ -25,9 +28,19 @@ export default class NewRideScreen extends React.Component {
                 date: '',
                 time: '',
                 title: '',
-                comment: ''
-            }
+                comment: '',
+                status: ''
+            },
+            jLBtnTitle: ''
         }
+    }
+
+    updatePrefs(items) {
+        let newState = this.state.ride
+        for (let key in items) {
+            newState[key] = items[key]
+        }
+        this.setState({ ride: newState })
     }
 
     async componentDidMount() {
@@ -37,12 +50,38 @@ export default class NewRideScreen extends React.Component {
             })
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
-                this.setState({ ride: res })
+                this.setState({ 
+                    ride: res,
+                    jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
+                })
             })
             .catch(err => {
                 console.log(err)
-                alert(err)
+                alert(err.message)
             })
+    }
+
+    handleJLButton() {
+        if (this.state.ride.status !== 'p') {
+            joinRide(this.state.ride.id)
+            .then(() => {
+                this.setState({jLBtnTitle: i18n.t("leaveRide")})
+                this.updatePrefs({status: 'p'})
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+        } else {
+            leaveRide(this.state.ride.id)
+            .then(() => {
+                this.navigation.goBack()
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+        }
     }
 
     render() {
@@ -166,7 +205,7 @@ export default class NewRideScreen extends React.Component {
                     <ImageBackground source={require('../../icons/mapas.png')}
                         style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center',
                         alignItems: 'center', paddingTop: 100 }}>
-                    <Button title={i18n.t("joinRide")} />
+                    <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
                     </ImageBackground>
                     <View style={styles.radiusMaker}></View>
                 </View>

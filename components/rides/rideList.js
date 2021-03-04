@@ -9,9 +9,9 @@ const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
-const renderItem = ({ item }, navigation) => (
+const renderItem = (item, onPress) => (
     <TouchableNativeFeedback
-        onPress={() => { navigation.navigate('Ride', { rideId: item.id }) }}
+        onPress={() => { onPress() }}
         background={TouchableNativeFeedback.Ripple('#707070', true)}>
         <View style={styles.item}>
             <Image
@@ -61,7 +61,9 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
-                    renderItem={(item) => renderItem(item, this.navigation)}
+                    renderItem={({ item }) => renderItem(item, () => {
+                        this.navigation.navigate('Ride', { rideId: item.id })
+                    })}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -78,7 +80,10 @@ export class RideListWHeader extends RideList {
                         icon={filterIcon} />}
                     style={styles.flatList}
                     data={this.state.rides}
-                    renderItem={(item) => renderItem(item, this.navigation)}
+                    renderItem={({ item }) => renderItem(item, () => {
+                        this.navigation.navigate('EditRide', { rideId: item.id })
+                    }
+                    )}
                     keyExtractor={item => item.id}
                 />
             </View>

@@ -84,3 +84,53 @@ export function postRide(data) {
     });
     return promise
 }
+
+export function editRide(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.put('rides/ride', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function joinRide(id) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/join', {
+            params: {
+                id: id
+            }
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function leaveRide(id) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/leave', {
+            params: {
+                id: id
+            }
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}

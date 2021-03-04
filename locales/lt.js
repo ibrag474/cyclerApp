@@ -1,5 +1,6 @@
 export default {
     newRideTitle: "Sukurti",
+    editRideTitle: "Redaguoti",
     filterTitle: "Filtras",
     myRidesTitle: "Mano",
     settingsTitle: "Nustatymai",
@@ -29,6 +30,7 @@ export default {
     allMyRides: "Visi / Mano važiavimai",
     participants: 'Dalyviai',
     joinRide: 'Dalyvauti',
+    leaveRide: 'Nedalyvauti',
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",

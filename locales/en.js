@@ -1,5 +1,6 @@
 export default {
     newRideTitle: "New Ride",
+    editRideTitle: "Edit Ride",
     filterTitle: "Filters",
     myRidesTitle: "My Rides",
     settingsTitle: "Settings",
@@ -29,6 +30,7 @@ export default {
     allMyRides: "All Rides / My Rides",
     participants: 'Participants',
     joinRide: 'Join ride',
+    leaveRide: 'Leave ride',
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",

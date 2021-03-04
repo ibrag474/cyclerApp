@@ -13,7 +13,9 @@ import * as DocumentPicker from 'expo-document-picker'
 import * as FileSystem from 'expo-file-system'
 import XMLParser from 'react-xml-parser'
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 
 export default class NewRideScreen extends React.Component {
     constructor(props) {
@@ -30,15 +32,15 @@ export default class NewRideScreen extends React.Component {
             ride: {
                 bike_type: 'all',
                 group_type: 'a',
-                avg_speed: 0,
-                distance: 0,
-                duration: 0,
+                avg_speed: '0',
+                distance: '0',
+                duration: '0',
                 date: this.defDate,
                 time: this.defDate,
                 title: '',
                 comment: '',
-                start_lat: 0,
-                start_lon: 0,
+                start_lat: null,
+                start_lon: null,
                 trackpoints: [],
             },
             bikeTypes: [
@@ -58,7 +60,10 @@ export default class NewRideScreen extends React.Component {
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
+            isRideCommentModalVisible: false,
             isTrackPointsAdded: false,
+
+            submitBtnTitle: i18n.t("newRideTitle")
         }
     }
 
@@ -93,26 +98,29 @@ export default class NewRideScreen extends React.Component {
 
     handleSelectGpxFile() {
         DocumentPicker.getDocumentAsync()
-        .then(({type, uri}) => {
-            if (type === "success") {
-                FileSystem.readAsStringAsync(uri)
-                .then(file => {
-                    const xml = new XMLParser().parseFromString(file, "text/xml")
-                    let trackpoints = []
-                    xml.getElementsByTagName("trkpt").forEach(({attributes}) => {
-                        trackpoints.push(attributes.lat.toFixed(5), attributes.lon.toFixed(5))
-                    })
-                    this.updatePrefs({trackpoints: trackpoints})
-                    this.setState({ isTrackPointsAdded: true })
-                })
-                .catch(err => {
-                    console.error(err)
-                })
-            }
-        })
-        .catch(err => {
-            console.error(err)
-        })
+            .then(({ type, uri }) => {
+                if (type === "success") {
+                    FileSystem.readAsStringAsync(uri)
+                        .then(file => {
+                            const xml = new XMLParser().parseFromString(file, "text/xml")
+                            let trackpoints = []
+                            xml.getElementsByTagName("trkpt").forEach(({ attributes }) => {
+                                trackpoints.push(
+                                    Number.parseFloat(attributes.lat).toFixed(5),
+                                    Number.parseFloat(attributes.lon).toFixed(5)
+                                )
+                            })
+                            this.updatePrefs({ trackpoints: trackpoints })
+                            this.setState({ isTrackPointsAdded: true })
+                        })
+                        .catch(err => {
+                            console.error(err)
+                        })
+                }
+            })
+            .catch(err => {
+                console.error(err)
+            })
     }
 
     flipOnlyFriendRidesToggle() {
@@ -175,7 +183,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                        <Text style={styles.optionValue}>{`${this.state.ride.distance} km/h`}</Text>
+                        <Text style={styles.optionValue}>{`${this.state.ride.distance / 1000} km`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -281,17 +289,22 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '16', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("addComments")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
+                id: '16', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                        <Text style={styles.optionTitle}>
+                            {this.state.ride.comment ? this.state.ride.comment : i18n.t("addComments")}</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
 
         ]
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={i18n.t("newRideTitle")} navigation={this.navigation}
+                ListHeaderComponent={<Header title={this.state.submitBtnTitle} navigation={this.navigation}
                     icon={filterIcon} onPress={this.handlePostRide} />}
                 style={styles.flatList}
                 data={optionsList}
@@ -311,7 +324,7 @@ export default class NewRideScreen extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isAvgSpdModalVisible}
-                defaultValue={this.state.ride.avg_speed}
+                defaultValue={this.state.ride.avg_speed.toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ avg_speed: value.toString() });
                     this.setState({ isAvgSpdModalVisible: false })
@@ -322,9 +335,9 @@ export default class NewRideScreen extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isDistModalVisible}
-                defaultValue={this.state.ride.distance}
+                defaultValue={(this.state.ride.distance / 1000).toString()}
                 onSubmit={(value) => {
-                    this.updatePrefs({ distance: value.toString() });
+                    this.updatePrefs({ distance: (value * 1000).toString() });
                     this.setState({ isDistModalVisible: false })
                 }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
@@ -352,6 +365,18 @@ export default class NewRideScreen extends React.Component {
                 }}
                 onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
                 title={i18n.t("rideName")}
+            />
+            <TextInputModal
+                placeholder={"Comment your ride..."}
+                type={"default"}
+                visible={this.state.isRideCommentModalVisible}
+                defaultValue={this.state.ride.comment}
+                onSubmit={(value) => {
+                    this.updatePrefs({ comment: value });
+                    this.setState({ isRideCommentModalVisible: false })
+                }}
+                onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
+                title={i18n.t("comments")}
             />
             <DatePicker
                 visible={this.state.isRideDatePickerVisible}

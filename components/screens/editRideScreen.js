@@ -1,0 +1,48 @@
+import React from 'react'
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
+import Header from '../headers/headerWBtn'
+import filterIcon from '../../icons/filter'
+import NewRideScreen from './newRideScreen'
+import i18n from "../../i18n";
+import { getRide, editRide } from '../../api/ridesApi'
+import * as Location from 'expo-location'
+
+export default class EditRideScreen extends NewRideScreen {
+    async componentDidMount() {
+        this.setState({submitBtnTitle: i18n.t("editRideTitle")})
+        let { coords } = await Location.getLastKnownPositionAsync()
+            .catch(err => {
+                alert(i18n.t("getLocationErr"))
+            })
+            
+
+        getRide({ coords: coords, id: this.props.route.params.rideId })
+            .then(res => {
+                res.date = new Date(res.date)
+                res.time = new Date(res.date)
+                this.setState({ ride: res })
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+    }
+
+    async handlePostRide() {
+        let { coords } = await Location.getLastKnownPositionAsync()
+            .catch(err => {
+                alert(i18n.t("getLocationErr"))
+            })
+        let state = this.state.ride
+        state.lat = coords.latitude
+        state.lon = coords.longitude
+        editRide(state)
+            .then(res => {
+                alert("Success") //add comment form
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+    }
+}
