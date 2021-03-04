@@ -31,6 +31,8 @@ export default {
     participants: 'Dalyviai',
     joinRide: 'Dalyvauti',
     leaveRide: 'Nedalyvauti',
+    qDelRideModalTitle: 'Ištrinti važiavimą',
+    qDelRide: 'Ištrinti važiavimą?',
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
@@ -72,6 +74,7 @@ export default {
     dec: "Gruo",
 
     submit: "Pateikti",
+    confirm: "Patvirtinti",
     cancel: "Atšaukti",
 
     getLocationErr: "Nepavyko nustatyti jūsų vietos."

@@ -1,0 +1,82 @@
+import React from 'react';
+import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
+import i18n from "../../i18n";
+
+export default class TextInputModal extends React.Component {
+    constructor(props) {
+        super(props)
+        /*
+        this.props.visible
+        this.props.onSubmit
+        this.props.onClose
+        this.props.title
+        this.props.message
+        */
+    }
+
+    render() {
+        return <View>
+            {
+                <Modal animationType="slide"
+                    transparent visible={this.props.visible}
+                    presentationStyle="overFullScreen"
+                    onDismiss={() => { () => { this.props.onClose() } }}>
+                    <View style={styles.viewWrapper}>
+                        <View style={styles.modalView}>
+                            <Text style={styles.title}>{this.props.title}</Text>
+                            <Text style={styles.message}>{this.props.message}</Text>
+                            <View style={styles.buttonView}>
+                                <Button title={i18n.t("confirm")} onPress={() => { this.props.onSubmit() }} />
+                                <View style={styles.space}></View>
+                                <Button title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                            </View>
+                        </View>
+                    </View>
+                </Modal>
+            }
+
+        </View>
+    }
+}
+
+const styles = StyleSheet.create({
+    viewWrapper: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.2)",
+    },
+
+    modalView: {
+        alignItems: "center",
+        justifyContent: "center",
+        position: "absolute",
+        top: "35%",
+        left: "10%",
+        right: "10%",
+        elevation: 5,
+        height: 180,
+        width: '80%',
+        backgroundColor: "#fff",
+        borderRadius: 7,
+    },
+
+    message: {
+        width: "80%",
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        marginBottom: 8,
+    },
+
+    buttonView: {
+        flexDirection: 'row'
+    },
+
+    space: {
+        width: 10,
+    },
+
+    title: {
+        fontSize: 16,
+    },
+});

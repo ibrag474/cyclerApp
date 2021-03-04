@@ -1,13 +1,13 @@
 import API from '../api/api';
 
-export function nearbyRides({coords, filter}) {
+export function nearbyRides({ coords, filter }) {
     let promise = new Promise((resolve, reject) => {
-        let params =  {lat: coords.latitude, lon: coords.longitude}
-        filter.maxStartDist ? params.from_me = filter.maxStartDist*1000 : null
+        let params = { lat: coords.latitude, lon: coords.longitude }
+        filter.maxStartDist ? params.from_me = filter.maxStartDist * 1000 : null
         filter.avgSpdLow ? params.avg_spd_min = filter.avgSpdLow : null
         filter.avgSpdHigh ? params.avg_spd_max = filter.avgSpdHigh : null
-        filter.preferedDistLow ? params.dist_min = filter.preferedDistLow*1000 : null
-        filter.preferedDistHigh ? params.dist_max = filter.preferedDistHigh*1000 : null
+        filter.preferedDistLow ? params.dist_min = filter.preferedDistLow * 1000 : null
+        filter.preferedDistHigh ? params.dist_max = filter.preferedDistHigh * 1000 : null
         filter.bikeType ? params.bike_type = filter.bikeType : null
         filter.groupType ? params.group_type = filter.groupType : null
         filter.rideDateLow ? params.date_min = filter.rideDateLow : null
@@ -32,7 +32,7 @@ export function nearbyRides({coords, filter}) {
     return promise
 }
 
-export function getRide({coords, id}) {
+export function getRide({ coords, id }) {
     let promise = new Promise((resolve, reject) => {
         API.get('rides/ride', {
             params: {
@@ -88,6 +88,24 @@ export function postRide(data) {
 export function editRide(data) {
     let promise = new Promise((resolve, reject) => {
         API.put('rides/ride', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function deleteRide(id) {
+    let promise = new Promise((resolve, reject) => {
+        API.delete('rides/ride', {
+            params: {
+                id: id
+            }
+        })
             .then(res => {
                 resolve(res.data.success)
             })

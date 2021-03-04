@@ -31,6 +31,8 @@ export default {
     participants: 'Participants',
     joinRide: 'Join ride',
     leaveRide: 'Leave ride',
+    qDelRideModalTitle: 'Delete ride',
+    qDelRide: 'Do you want to delete ride?',
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",
@@ -72,6 +74,7 @@ export default {
     dec: "Dec",
 
     submit: "Submit",
+    confirm: "Confirm",
     cancel: "Cancel",
 
     getLocationErr: "Failed to get your location."

@@ -4,14 +4,17 @@ import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
 import i18n from '../../i18n'
+import ConfirmationModal from '../modals/confirmationModal'
+import { deleteRide } from '../../api/ridesApi'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
-const renderItem = (item, onPress) => (
+const renderItem = (item, onPress, onLongPress) => (
     <TouchableNativeFeedback
         onPress={() => { onPress() }}
+        onLongPress={() => { onLongPress() }}
         background={TouchableNativeFeedback.Ripple('#707070', true)}>
         <View style={styles.item}>
             <Image
@@ -63,7 +66,7 @@ export class RideList extends React.Component {
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
-                    })}
+                    }, null)}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -72,6 +75,29 @@ export class RideList extends React.Component {
 }
 
 export class RideListWHeader extends RideList {
+    constructor(props) {
+        super(props)
+        this.handleRideDelete = this.handleRideDelete
+        this.state = {
+            rides: [],
+            //UI states
+            rideDeleteModalVisible: false
+        }
+    }
+
+    handleRideDelete() {
+        deleteRide(this.state.rideToDelId)
+            .then(() => {
+                let newRideList = this.state.rides
+                    .filter(ride => ride.id !== this.state.rideToDelId)
+                this.props.onDelRide(newRideList)
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+    }
+
     render() {
         return (
             <View style={styles.container} style={{ paddingTop: 0 }}>
@@ -82,9 +108,22 @@ export class RideListWHeader extends RideList {
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('EditRide', { rideId: item.id })
-                    }
+                    },
+                        () => {
+                            this.setState({ rideDeleteModalVisible: true, rideToDelId: item.id })
+                        },
                     )}
                     keyExtractor={item => item.id}
+                />
+                <ConfirmationModal
+                    visible={this.state.rideDeleteModalVisible}
+                    onSubmit={() => {
+                        this.handleRideDelete()
+                        this.setState({ rideDeleteModalVisible: false })
+                    }}
+                    onClose={() => { this.setState({ rideDeleteModalVisible: false }) }}
+                    title={i18n.t("qDelRideModalTitle")}
+                    message={i18n.t("qDelRide")}
                 />
             </View>
         );

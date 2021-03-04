@@ -27,7 +27,12 @@ export default class MyRides extends React.Component {
     }
 
     render() {
-        return <RideListWHeader header={true} rides={this.state.rides} title={i18n.t("myRidesTitle")} navigation={this.props.navigation}/> 
+        return <RideListWHeader 
+            header={true} 
+            rides={this.state.rides} 
+            title={i18n.t("myRidesTitle")} 
+            navigation={this.props.navigation}
+            onDelRide={(rides) => {this.setState({rides: rides})}}/> 
     }
 }
 
