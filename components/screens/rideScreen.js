@@ -10,7 +10,13 @@ const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
-export default class NewRideScreen extends React.Component {
+const groupType = {
+    M: i18n.t("man"),
+    W: i18n.t("woman"),
+    A: i18n.t("all")
+}
+
+export default class RideScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
@@ -29,7 +35,8 @@ export default class NewRideScreen extends React.Component {
                 time: '',
                 title: '',
                 comment: '',
-                status: ''
+                status: '',
+                mapImg: ''
             },
             jLBtnTitle: ''
         }
@@ -124,7 +131,7 @@ export default class NewRideScreen extends React.Component {
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
                     <Text style={styles.optionValue}>
-                        {this.state.ride.group_type == 'm' ? i18n.t("man") : i18n.t("woman")}
+                        {groupType[this.state.ride.group_type]}
                     </Text>
                 </View>
             },
@@ -132,7 +139,7 @@ export default class NewRideScreen extends React.Component {
                 id: '6', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-                    <Text style={styles.optionValue}>{this.state.ride.bike_type}</Text>
+                    <Text style={styles.optionValue}>{i18n.t(this.state.ride.bike_type)}</Text>
                 </View>
             },
             {
@@ -202,7 +209,7 @@ export default class NewRideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={require('../../icons/mapas.png')}
+                    <ImageBackground source={{uri: `data:image/png;base64,${this.state.ride.mapImg}`}}
                         style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center',
                         alignItems: 'center', paddingTop: 100 }}>
                     <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />

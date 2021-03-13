@@ -19,7 +19,7 @@ const renderItem = (item, onPress, onLongPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={require('../../icons/mapas.png')}
+                source={{uri: `data:image/png;base64,${item.mapImg}`}}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
@@ -49,11 +49,13 @@ export class RideList extends React.Component {
     }
 
     componentDidMount() {
+        console.log(this.props.rides)
         this.setState({ rides: this.props.rides })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
+            console.log(this.props.rides)
             this.setState({ rides: this.props.rides })
         }
     }
