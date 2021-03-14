@@ -8,7 +8,7 @@ export function getPreferences() {
             })
             .catch(err => {
                 console.log(err)
-                reject(err.response.data.error)
+                reject()
             })
     });
     return promise

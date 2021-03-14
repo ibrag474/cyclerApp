@@ -49,13 +49,11 @@ export class RideList extends React.Component {
     }
 
     componentDidMount() {
-        console.log(this.props.rides)
         this.setState({ rides: this.props.rides })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
-            console.log(this.props.rides)
             this.setState({ rides: this.props.rides })
         }
     }

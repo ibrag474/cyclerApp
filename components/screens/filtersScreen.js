@@ -208,8 +208,8 @@ export default class Filters extends React.Component {
                     min={0}
                     max={24}
                     step={1}
-                    low={this.state.rideTimeLow}
-                    high={this.state.rideTimeHigh}
+                    low={this.state.prefs.rideTimeLow}
+                    high={this.state.prefs.rideTimeHigh}
                     onValueChanged={(low, high) => { this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high }) }}
                 />
             },
