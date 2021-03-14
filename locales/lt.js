@@ -87,5 +87,6 @@ export default {
     confirm: "Patvirtinti",
     cancel: "Atšaukti",
 
-    getLocationErr: "Nepavyko nustatyti jūsų vietos."
+    getLocationErr: "Nepavyko nustatyti jūsų vietos.",
+    getPrefsErr: "Nepavyko gauti jūsų nustatymų."
 };

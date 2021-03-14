@@ -87,5 +87,6 @@ export default {
     confirm: "Confirm",
     cancel: "Cancel",
 
-    getLocationErr: "Failed to get your location."
+    getLocationErr: "Failed to get your location.",
+    getPrefsErr: "Failed to get your preferences."
 };

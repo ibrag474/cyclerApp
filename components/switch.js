@@ -12,6 +12,12 @@ export default class ToggleSwitch extends React.Component {
         this.setState({isEnabled: this.props.isEnabled})
     }
 
+    componentDidUpdate() {
+        if (this.props.isEnabled != this.state.isEnabled) {
+            this.setState({isEnabled: this.props.isEnabled})
+        }
+    }
+
     toggleSwitch() {
         this.props.changeState()
         this.setState({isEnabled: !this.state.isEnabled})

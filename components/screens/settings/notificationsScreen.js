@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, FlatList} from 'react-native';
 import Header from '../../headers/headerWIcon';
 import filterIcon from '../../../icons/filter';
-import TextInputModal from '../../modals/textInputModal';
+import {getPreferences, updatePreferences} from '../../../api/userApi';
 import ToggleSwitch from '../../switch';
 import i18n from "../../../i18n";
 
@@ -26,13 +26,23 @@ export default class Settings extends React.Component {
                 emailNewUserInRide: false,
                 team: true,
                 teamPromotions: false
-            }
+            },
+            prefsChanged: false
         }
     }
 
-    async componentDidMount() {
-        //let prefs = await AsyncStorage.getItem('rides_filter')
-        //this.setState({ prefs: JSON.parse(prefs) })
+    componentDidMount() {
+        getPreferences()
+        .then(res => {
+            if (Object.keys(res).length > 0) {
+                this.updatePrefs(res)
+                this.setState({prefsChanged: false})
+            }
+        })
+        .catch(() => {
+            alert(i18n.t("getPrefsErr"))
+            this.props.navigation.goBack()
+        })
     }
 
     updatePrefs(items) {
@@ -41,7 +51,16 @@ export default class Settings extends React.Component {
             newState[key] = items[key]
         } 
         //AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
-        this.setState({prefs: newState, filtersChanged: true})
+        this.setState({prefs: newState, prefsChanged: true})
+    }
+
+    componentWillUnmount() {
+        if (this.state.prefsChanged) {
+            updatePreferences({ prefs:this.state.prefs })
+            .catch(err => {
+                alert(err.message)
+            })
+        }
     }
 
     render() {
