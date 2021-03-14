@@ -48,6 +48,16 @@ export default {
     language: "Language",
     shareMyEmergNumber: "Share my emergency phone",
 
+    push: "Push",
+    newRides: "New rides",
+    friendRides: "Friend rides",
+    messages: "Messages",
+    events: "Events",
+    newUserInRide: "New user joined the ride",
+    email: "Email",
+    team: "Team",
+    promotions: "Promotions",
+
     getStarted: "Get Started",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",

@@ -48,6 +48,16 @@ export default {
     language: "Kalba",
     shareMyEmergNumber: "Share my emergency phone",
 
+    push: "Push",
+    newRides: "New rides",
+    friendRides: "Friend rides",
+    messages: "Messages",
+    events: "Events",
+    newUserInRide: "New user joined the ride",
+    email: "Email",
+    team: "Team",
+    promotions: "Promotions",
+
     getStarted: "Pradėkite",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",

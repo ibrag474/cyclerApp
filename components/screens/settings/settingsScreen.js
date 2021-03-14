@@ -1,18 +1,19 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
-import Header from '../headers/headerWIcon';
-import filterIcon from '../../icons/filter';
-import RangeSlider from '../rangeSlider';
-import TextInputModal from '../modals/textInputModal';
-import SelectionList from '../picker';
-import ToggleSwitch from '../switch';
-import i18n from "../../i18n";
+import Header from '../../headers/headerWIcon';
+import filterIcon from '../../../icons/filter';
+import RangeSlider from '../../rangeSlider';
+import TextInputModal from '../../modals/textInputModal';
+import SelectionList from '../../picker';
+import ToggleSwitch from '../../switch';
+import i18n from "../../../i18n";
 
 export default class Settings extends React.Component {
     constructor(props) {
         super(props);
         this.handleShowMyDistToFriendsToggle = this.handleShowMyDistToFriendsToggle.bind(this);
         this.handleShowEmergencyPhoneToggle = this.handleShowEmergencyPhoneToggle.bind(this);
+        this.navigation = this.props.navigation
         this.state = {
             preferedDistLow: 30,
             preferedDistHigh: 100,
@@ -94,7 +95,7 @@ export default class Settings extends React.Component {
             },
             {
                 id: '7', component: <TouchableNativeFeedback
-                    onPress={() => { }}
+                    onPress={() => { this.navigation.navigate('NotificationSettings', {}) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
