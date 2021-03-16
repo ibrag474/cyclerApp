@@ -19,7 +19,7 @@ const renderItem = (item, onPress, onLongPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={{uri: `data:image/png;base64,${item.mapImg}`}}
+                source={{uri: item.mapImg}}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>

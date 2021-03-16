@@ -209,7 +209,7 @@ export default class RideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={{uri: `data:image/png;base64,${this.state.ride.mapImg}`}}
+                    <ImageBackground source={{uri: this.state.ride.mapImg}}
                         style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center',
                         alignItems: 'center', paddingTop: 100 }}>
                     <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
