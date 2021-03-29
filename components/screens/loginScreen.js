@@ -3,9 +3,10 @@ import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react
 import i18n from "../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-import { loginWithFacebook, loginWithGoogle } from '../../api/authApi';
+import { loginWithFacebook, loginWithGoogle, registerPushToken } from '../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
+import * as Notifications from 'expo-notifications';
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -14,6 +15,13 @@ export default class LoginScreen extends React.Component {
         this.loginFb = this.loginFb.bind(this);
         this.loginGoogle = this.loginGoogle.bind(this);
         this.state = { user: null }
+    }
+
+    async registerPushToken(userToken) {
+        let token = await Notifications.getExpoPushTokenAsync()
+        token.userToken = userToken
+        registerPushToken(token)
+        .catch((err) => console.error(err))
     }
 
     async loginGoogle() {
@@ -28,6 +36,7 @@ export default class LoginScreen extends React.Component {
             loginWithGoogle(idToken)
                 .then(res => {
                     SecureStore.setItemAsync("loginToken", res.token)
+                    this.registerPushToken(res.token)
                     alert('Logged in');
                 })
                 .catch(err => {
@@ -58,6 +67,7 @@ export default class LoginScreen extends React.Component {
                 loginWithFacebook(token)
                     .then(res => {
                         SecureStore.setItemAsync("loginToken", res.token)
+                        this.registerPushToken(res.token)
                     })
                     .catch(err => {
                         console.log(err)

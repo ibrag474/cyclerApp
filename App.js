@@ -3,7 +3,7 @@ import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as SecureStore from 'expo-secure-store';
-import AsyncStorage from '@react-native-async-storage/async-storage'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -26,7 +26,7 @@ export default class App extends React.Component {
     initialRouteName: ''
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     locationPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("loginToken").then(value => {

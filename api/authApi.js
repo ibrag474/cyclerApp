@@ -33,4 +33,23 @@ export function loginWithGoogle(idToken) {
     });
     return promise;
 }
- 
+
+export function registerPushToken(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('notifications/token', {
+            pushToken: data.data
+        }, {
+            headers: {
+                token: data.userToken
+            }
+        })
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
