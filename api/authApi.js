@@ -28,7 +28,7 @@ export function loginWithGoogle(idToken) {
             })
             .catch(err => {
                 console.log(err)
-                reject(err.response.data.error);;
+                reject(err.response.data.error);
             })
     });
     return promise;

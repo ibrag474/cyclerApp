@@ -2,7 +2,7 @@ import axios from 'axios'
 import * as SecureStore from 'expo-secure-store';
 
 const axiosInstance = axios.create({
-  baseURL: "http://192.168.1.15:8080"
+  baseURL: "http://45.9.191.73/api"
 });
 
 axiosInstance.interceptors.request.use(async function (config) {

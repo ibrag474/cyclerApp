@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -16,7 +17,7 @@ import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/loginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import * as Location from 'expo-location';
-import i18n from './i18n'
+import i18n from './i18n';
 
 const Stack = createStackNavigator();
 
@@ -27,6 +28,16 @@ export default class App extends React.Component {
   }
 
   async componentDidMount() {
+    // notification click handling
+    const subscription = Notifications.addNotificationResponseReceivedListener(response => {
+      const data = response.notification.request.content.data;
+      console.log(data)
+      this.setState({
+        appIsReady: true,
+        initialRouteName: "MyRides"
+      })
+      subscription.remove()
+    });
     locationPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("loginToken").then(value => {
