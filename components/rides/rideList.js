@@ -27,7 +27,7 @@ const renderItem = (item, onPress, onLongPress) => (
                 <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
             </View>
             <View style={styles.itemMiddle}>
-                <Text style={styles.participantsText}>15</Text>
+                <Text style={styles.participantsText}>{item.participants}</Text>
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
@@ -45,16 +45,18 @@ export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
-        this.state = { rides: [] }
+        this.state = { rides: [], refreshing: true }
     }
 
     componentDidMount() {
-        this.setState({ rides: this.props.rides })
+        this.setState({ rides: this.props.rides, refreshing: false })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
-            this.setState({ rides: this.props.rides })
+            this.setState({ rides: this.props.rides, refreshing: false })
+        } else if (this.props.refreshing != this.state.refreshing) {
+            this.setState({ refreshing: this.props.refreshing })
         }
     }
 
@@ -64,6 +66,11 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
+                    onRefresh={() => {
+                        this.setState({refreshing: true})
+                        this.props.onRefresh()
+                    }}
+                    refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
                     }, null)}
