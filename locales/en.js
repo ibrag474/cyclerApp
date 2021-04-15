@@ -20,6 +20,7 @@ export default {
     picture: "Picture",
     selPoint: "Select point",
     selPointFromMap: "Select from map...",
+    author: "Author",
     rideName: "Ride name",
     addName: "Add name...",
     visibility: "Visibility",
@@ -31,8 +32,8 @@ export default {
     participants: 'Participants',
     joinRide: 'Join ride',
     leaveRide: 'Leave ride',
-    qDelRideModalTitle: 'Delete ride',
-    qDelRide: 'Do you want to delete ride?',
+    rideManageModalTitle: 'Ride Management',
+    qRideManage: 'What do you want to do?',
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",
@@ -85,6 +86,8 @@ export default {
 
     submit: "Submit",
     confirm: "Confirm",
+    edit: "Edit",
+    delete: "Delete",
     cancel: "Cancel",
 
     getLocationErr: "Failed to get your location.",

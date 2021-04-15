@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
 import i18n from "../../i18n";
 
-export default class TextInputModal extends React.Component {
+export default class ConfirmationModal extends React.Component {
     constructor(props) {
         super(props)
         /*

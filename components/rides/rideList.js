@@ -4,7 +4,7 @@ import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
 import i18n from '../../i18n'
-import ConfirmationModal from '../modals/confirmationModal'
+import ManageRideModal from '../modals/manageRideModal'
 import { deleteRide } from '../../api/ridesApi'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
@@ -88,15 +88,15 @@ export class RideListWHeader extends RideList {
         this.state = {
             rides: [],
             //UI states
-            rideDeleteModalVisible: false
+            rideManageModalVisible: false
         }
     }
 
     handleRideDelete() {
-        deleteRide(this.state.rideToDelId)
+        deleteRide(this.state.rideToManageId)
             .then(() => {
                 let newRideList = this.state.rides
-                    .filter(ride => ride.id !== this.state.rideToDelId)
+                    .filter(ride => ride.id !== this.state.rideToManageId)
                 this.props.onDelRide(newRideList)
             })
             .catch(err => {
@@ -114,23 +114,27 @@ export class RideListWHeader extends RideList {
                     style={styles.flatList}
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('EditRide', { rideId: item.id })
+                        this.navigation.navigate('Ride', { rideId: item.id })
                     },
                         () => {
-                            this.setState({ rideDeleteModalVisible: true, rideToDelId: item.id })
+                            this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
                         },
                     )}
                     keyExtractor={item => item.id}
                 />
-                <ConfirmationModal
-                    visible={this.state.rideDeleteModalVisible}
-                    onSubmit={() => {
-                        this.handleRideDelete()
-                        this.setState({ rideDeleteModalVisible: false })
+                <ManageRideModal
+                    visible={this.state.rideManageModalVisible}
+                    onEdit={() => {
+                        this.navigation.navigate('EditRide', { rideId: this.state.rideToManageId })
+                        this.setState({ rideManageModalVisible: false })
                     }}
-                    onClose={() => { this.setState({ rideDeleteModalVisible: false }) }}
-                    title={i18n.t("qDelRideModalTitle")}
-                    message={i18n.t("qDelRide")}
+                    onDelete={() => {
+                        this.handleRideDelete()
+                        this.setState({ rideManageModalVisible: false })
+                    }}
+                    onClose={() => { this.setState({ rideManageModalVisible: false }) }}
+                    title={i18n.t("rideManageModalTitle")}
+                    message={i18n.t("qRideManage")}
                 />
             </View>
         );

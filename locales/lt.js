@@ -20,6 +20,7 @@ export default {
     picture: "Paveikslėlis",
     selPoint: "Pasirinkti tašką",
     selPointFromMap: "Pasirinkti iš žėmėlapio...",
+    author: "Autorius",
     rideName: "Pavadinimas",
     addName: "Pridėti pavadinimą...",
     visibility: "Matomumas",
@@ -31,8 +32,8 @@ export default {
     participants: 'Dalyviai',
     joinRide: 'Dalyvauti',
     leaveRide: 'Nedalyvauti',
-    qDelRideModalTitle: 'Ištrinti važiavimą',
-    qDelRide: 'Ištrinti važiavimą?',
+    rideManageModalTitle: 'Važiavimo valdymas',
+    qRideManage: 'Ką norėtumėtę padaryti?',
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
@@ -85,6 +86,8 @@ export default {
 
     submit: "Pateikti",
     confirm: "Patvirtinti",
+    edit: "Redaguoti",
+    delete: "Ištrinti",
     cancel: "Atšaukti",
 
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
