@@ -64,11 +64,7 @@ export default class App extends React.Component {
             headerShown: false
           }}
         >
-          <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{ title: 'Welcome' }}
-          />
+          <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />

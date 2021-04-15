@@ -5,6 +5,7 @@ import i18n from "../../i18n";
 import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
 import * as Location from 'expo-location'
 import Button from '../buttons/button'
+import ParticipantListItem from '../rides/rideParticipantList'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -33,10 +34,12 @@ export default class RideScreen extends React.Component {
                 duration: '',
                 date: '',
                 time: '',
+                author: '',
                 title: '',
                 comment: '',
                 status: '',
-                mapImg: ''
+                mapImg: '',
+                participants: []
             },
             jLBtnTitle: ''
         }
@@ -57,7 +60,7 @@ export default class RideScreen extends React.Component {
             })
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
-                this.setState({ 
+                this.setState({
                     ride: res,
                     jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
                 })
@@ -71,23 +74,23 @@ export default class RideScreen extends React.Component {
     handleJLButton() {
         if (this.state.ride.status !== 'p') {
             joinRide(this.state.ride.id)
-            .then(() => {
-                this.setState({jLBtnTitle: i18n.t("leaveRide")})
-                this.updatePrefs({status: 'p'})
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+                .then(() => {
+                    this.setState({ jLBtnTitle: i18n.t("leaveRide") })
+                    this.updatePrefs({ status: 'p' })
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
         } else {
             leaveRide(this.state.ride.id)
-            .then(() => {
-                this.navigation.goBack()
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+                .then(() => {
+                    this.navigation.goBack()
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
         }
     }
 
@@ -163,43 +166,67 @@ export default class RideScreen extends React.Component {
             {
                 id: '9', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
+                    <Text style={styles.optionTitle}>{this.state.ride.author}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
                 id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '12', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '13', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                     <Text style={styles.optionValue}>{`${(this.state.ride.from_me / 1000).toFixed(1)} km`}</Text>
                 </View>
             },
             {
-                id: '12', component: <View
+                id: '14', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '13', component: <View
+                id: '15', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.comment}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '14', component: <View
+                id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{'participants'}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
                     <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '17', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
+                    <FlatList
+                        data={this.state.ride.participants}
+                        renderItem={({item}) => ParticipantListItem(item)}
+                        keyExtractor={item => item.id}
+                    />
                 </View>
             },
         ]
@@ -209,10 +236,12 @@ export default class RideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={{uri: this.state.ride.mapImg}}
-                        style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center',
-                        alignItems: 'center', paddingTop: 100 }}>
-                    <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                    <ImageBackground source={{ uri: this.state.ride.mapImg }}
+                        style={{
+                            flex: 1, resizeMode: 'cover', justifyContent: 'center',
+                            alignItems: 'center', paddingTop: 100
+                        }}>
+                        <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
                     </ImageBackground>
                     <View style={styles.radiusMaker}></View>
                 </View>

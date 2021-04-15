@@ -37,7 +37,7 @@ export default class LoginScreen extends React.Component {
                 .then(res => {
                     SecureStore.setItemAsync("loginToken", res.token)
                     this.registerPushToken(res.token)
-                    alert('Logged in');
+                    this.navigation.replace('Home')
                 })
                 .catch(err => {
                     console.log(err)
@@ -68,11 +68,11 @@ export default class LoginScreen extends React.Component {
                     .then(res => {
                         SecureStore.setItemAsync("loginToken", res.token)
                         this.registerPushToken(res.token)
+                        this.navigation.replace('Home')
                     })
                     .catch(err => {
                         console.log(err)
                     })
-                alert('Logged in!');
             } else {
                 // type === 'cancel'
                 Alert('canceled');

@@ -38,7 +38,7 @@ export default class EditRideScreen extends NewRideScreen {
         state.lon = coords.longitude
         editRide(state)
             .then(res => {
-                alert("Success") //add comment form
+                this.navigation.goBack()
             })
             .catch(err => {
                 console.log(err)

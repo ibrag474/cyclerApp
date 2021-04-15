@@ -88,7 +88,7 @@ export default class NewRideScreen extends React.Component {
         state.lon = coords.longitude
         postRide(state)
             .then(res => {
-                alert("Success") //add comment form
+                this.navigation.goBack()
             })
             .catch(err => {
                 console.log(err)
