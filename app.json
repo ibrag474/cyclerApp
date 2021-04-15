@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Cycler",
-    "slug": "cycler",
+    "name": "Cyqler",
+    "slug": "cyqler",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -24,7 +24,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.nonamefornow.cycler",
+      "package": "com.nonamefornow.cyqler",
       "versionCode": 1
     },
     "web": {
@@ -32,6 +32,6 @@
     },
     "facebookScheme": "fb3337751372997808",
     "facebookAppId": "3337751372997808",
-    "facebookDisplayName": "Cycler"
+    "facebookDisplayName": "Cyqler"
   }
 }
