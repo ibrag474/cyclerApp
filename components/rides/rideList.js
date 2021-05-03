@@ -41,6 +41,12 @@ const renderItem = (item, onPress, onLongPress) => (
     </TouchableNativeFeedback>
 )
 
+const ListEmptyComponent = () => (
+    <View style={{ marginVertical: "70%" }}>
+        <Text style={{textAlign: 'center', textAlignVertical: "center", opacity: 0.5}}>{i18n.t("noRidesFound")}</Text>
+    </View>
+)
+
 export class RideList extends React.Component {
     constructor(props) {
         super(props)
@@ -74,6 +80,7 @@ export class RideList extends React.Component {
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
                     }, null)}
+                    ListEmptyComponent={ <ListEmptyComponent/> }
                     keyExtractor={item => item.id}
                 />
             </View>

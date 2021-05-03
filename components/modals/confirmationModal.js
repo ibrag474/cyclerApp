@@ -20,6 +20,7 @@ export default class ConfirmationModal extends React.Component {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
                     presentationStyle="overFullScreen"
+                    onRequestClose={ () => { this.props.onClose() } }
                     onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>

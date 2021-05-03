@@ -97,6 +97,20 @@ export default class RideScreen extends React.Component {
     render() {
         let list = [
             {
+                id: '11', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '12', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
                 id: '1', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -174,20 +188,6 @@ export default class RideScreen extends React.Component {
                 id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.author}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '11', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '12', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
+import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback } from 'react-native'
 import Header from '../headers/headerWBtn';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
@@ -54,6 +54,7 @@ export default class NewRideScreen extends React.Component {
                 { label: i18n.t("woman"), value: "W" },
             ],
             //UI states
+            tempTxtStore: "",
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
@@ -62,7 +63,6 @@ export default class NewRideScreen extends React.Component {
             isRideTitleModalVisible: false,
             isRideCommentModalVisible: false,
             isTrackPointsAdded: false,
-
             submitBtnTitle: i18n.t("newRideTitle")
         }
     }
@@ -115,6 +115,8 @@ export default class NewRideScreen extends React.Component {
                         })
                         .catch(err => {
                             console.error(err)
+                            alert("Failed to import gpx.")
+                            this.setState({ isTrackPointsAdded: false })
                         })
                 }
             })
@@ -258,7 +260,7 @@ export default class NewRideScreen extends React.Component {
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
-            {
+            /*{
                 id: '12', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideTitleModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -269,6 +271,17 @@ export default class NewRideScreen extends React.Component {
                             {this.state.ride.title ? this.state.ride.title : i18n.t("addName")}</Text>
                     </View>
                 </TouchableNativeFeedback>
+            },*/
+            {
+                id: '12', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <TextInput
+                        style={styles.textInput}
+                        onChangeText={ (text) => { this.updatePrefs({ title: text }) } }
+                        placeholder={i18n.t("addName")}
+                        value={this.state.ride.title}
+                    />
+                </View>
             },
             {
                 id: '13', component: <View
@@ -308,6 +321,7 @@ export default class NewRideScreen extends React.Component {
                     icon={filterIcon} onPress={this.handlePostRide} />}
                 style={styles.flatList}
                 data={optionsList}
+                removeClippedSubviews={false}
                 renderItem={({ item, index }) => {
                     return index == 0 ? <View style={{
                         borderTopLeftRadius: 20,
@@ -355,18 +369,6 @@ export default class NewRideScreen extends React.Component {
                 title={i18n.t("duration")}
             />
             <TextInputModal
-                placeholder={"Name your ride..."}
-                type={"default"}
-                visible={this.state.isRideTitleModalVisible}
-                defaultValue={this.state.ride.title}
-                onSubmit={(value) => {
-                    this.updatePrefs({ title: value });
-                    this.setState({ isRideTitleModalVisible: false })
-                }}
-                onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
-                title={i18n.t("rideName")}
-            />
-            <TextInputModal
                 placeholder={"Comment your ride..."}
                 type={"default"}
                 visible={this.state.isRideCommentModalVisible}
@@ -375,7 +377,7 @@ export default class NewRideScreen extends React.Component {
                     this.updatePrefs({ comment: value });
                     this.setState({ isRideCommentModalVisible: false })
                 }}
-                onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
+                onClose={() => { this.setState({ isRideCommentModalVisible: false }) }}
                 title={i18n.t("comments")}
             />
             <DatePicker

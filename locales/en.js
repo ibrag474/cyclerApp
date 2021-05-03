@@ -91,5 +91,7 @@ export default {
     cancel: "Cancel",
 
     getLocationErr: "Failed to get your location.",
-    getPrefsErr: "Failed to get your preferences."
+    getPrefsErr: "Failed to get your preferences.",
+
+    noRidesFound: "No rides found, try changing filter settings"
 };

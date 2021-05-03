@@ -91,5 +91,7 @@ export default {
     cancel: "Atšaukti",
 
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
-    getPrefsErr: "Nepavyko gauti Jūsų nustatymų."
+    getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
+
+    noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus"
 };

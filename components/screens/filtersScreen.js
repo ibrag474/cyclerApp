@@ -1,6 +1,5 @@
 import React from 'react'
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
 import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
 import ToggleSwitch from '../switch'

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "1.0.0",
+    "version": "2021.04.15",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
@@ -30,6 +30,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "userInterfaceStyle": "light",
     "facebookScheme": "fb3337751372997808",
     "facebookAppId": "3337751372997808",
     "facebookDisplayName": "Cyqler"

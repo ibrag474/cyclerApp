@@ -108,7 +108,7 @@ const setDefaultPreferences = async () => {
         { label: i18n.t("man"), value: "man" },
         { label: i18n.t("woman"), value: "woman" },
       ],
-      maxStartDist: 10,
+      maxStartDist: 100,
       avgSpdLow: null,
       avgSpdHigh: null,
       preferedDistLow: null,

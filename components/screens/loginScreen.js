@@ -103,7 +103,7 @@ export default class LoginScreen extends React.Component {
                     </View>
                 </TouchableNativeFeedback>
             },
-            {
+            /*{
                 id: '3', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isModalVisible: true }) }}
                 >
@@ -111,7 +111,7 @@ export default class LoginScreen extends React.Component {
                         <Text style={styles.buttonTitle}>{ }</Text>
                     </View>
                 </TouchableNativeFeedback>
-            }
+            }*/
         ]
         return (
             <View style={styles.container}>
