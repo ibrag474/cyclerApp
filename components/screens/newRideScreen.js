@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback } from 'react-native'
+import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native'
 import Header from '../headers/headerWBtn';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
@@ -12,6 +12,7 @@ import * as Location from 'expo-location'
 import * as DocumentPicker from 'expo-document-picker'
 import * as FileSystem from 'expo-file-system'
 import XMLParser from 'react-xml-parser'
+import FlashMessage, { showMessage } from "react-native-flash-message";
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -166,6 +167,26 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
+                id: '10', component: <TouchableNativeFeedback
+                    onPress={() => { 
+                        this.state.ride.trackpoints.length > 1 ? 
+                        [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
+                        showMessage({message: i18n.t("cpToClipboard"), type: "info"})]
+                        : ''    
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}` : ''}
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+
+            },
+            {
                 id: '2', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -247,37 +268,18 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '10', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("selPoint")}</Text>
-                    <Text style={styles.optionValue}>{i18n.t("selPointFromMap")}</Text>
-                </View>
-            },
-            {
                 id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
-            /*{
-                id: '12', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideTitleModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>
-                            {this.state.ride.title ? this.state.ride.title : i18n.t("addName")}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },*/
             {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
-                        onChangeText={ (text) => { this.updatePrefs({ title: text }) } }
+                        onChangeText={(text) => { this.updatePrefs({ title: text }) }}
                         placeholder={i18n.t("addName")}
                         value={this.state.ride.title}
                     />
@@ -390,6 +392,7 @@ export default class NewRideScreen extends React.Component {
                 mode={"time"}
                 onChange={(time) => { this.handleRideTime(time) }}
             />
+            <FlashMessage style={styles.flashMessage}/>
         </View>
     }
 }
@@ -428,4 +431,8 @@ const styles = StyleSheet.create({
         paddingVertical: 0,
         paddingHorizontal: 20,
     },
+
+    flashMessage: {
+        backgroundColor: "#333333"
+    }
 });

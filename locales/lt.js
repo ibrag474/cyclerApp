@@ -18,8 +18,7 @@ export default {
     date: "Data",
     time: "Laikas",
     picture: "Paveikslėlis",
-    selPoint: "Pasirinkti tašką",
-    selPointFromMap: "Pasirinkti iš žėmėlapio...",
+    startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
     addName: "Pridėti pavadinimą...",
@@ -93,5 +92,6 @@ export default {
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
 
-    noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus"
+    noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
+    cpToClipboard: "Nukopijuota į iškarpinę"
 };
