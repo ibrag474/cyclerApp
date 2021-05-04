@@ -5,7 +5,7 @@ import { styles, renderThumb, renderRailSelected, renderRail } from './sliderCom
 
 export default class SliderComponent extends React.Component {
     constructor(props) {
-        super(props) //min, max, low, high, step, onValueChanged
+        super(props) //min, max, defaultValue, step, onValueChanged
     }
 
     render() {
@@ -14,6 +14,7 @@ export default class SliderComponent extends React.Component {
                 style={styles.slider}
                 min={this.props.min}
                 max={this.props.max}
+                low={this.props.defaultValue}
                 step={this.props.step}
                 renderThumb={renderThumb}
                 renderRail={renderRail}

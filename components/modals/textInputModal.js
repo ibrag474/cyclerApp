@@ -21,6 +21,11 @@ export default class TextInputModal extends React.Component {
         this.setState({ value: this.props.defaultValue })
     }
 
+    componentDidUpdate() {
+        if (this.state.value != this.props.defaultValue)
+            this.setState({ value: this.props.defaultValue })
+    }
+
     render() {
         return <View>
             {

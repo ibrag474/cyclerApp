@@ -59,7 +59,6 @@ export default class NewRideScreen extends React.Component {
                 { label: i18n.t("woman"), value: "W" },
             ],
             //UI states
-            tempTxtStore: "",
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
@@ -83,10 +82,9 @@ export default class NewRideScreen extends React.Component {
         this.setState({ ride: newState })
     }
 
-    autoDurationOrSpeedSet(param, value) {
+    autoDurationOrSpeedSet(param, value) { // doesnt work with sliders
         switch(param) {
             case 'spd':
-                console.log(((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000)
                 if (this.state.ride.duration == '0')
                     this.updatePrefs({ duration: ((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000 })
                 break;
@@ -226,6 +224,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={50}
                     step={1}
+                    defaultValue={this.state.ride.avg_speed}
                     onValueChanged={(value) => { this.updatePrefs({ avg_speed: value }); this.autoDurationOrSpeedSet('spd', value) }}
                 />
             },
@@ -246,6 +245,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={500000}
                     step={5000}
+                    defaultValue={this.state.ride.distance}
                     onValueChanged={(value) => { this.updatePrefs({ distance: value }) }}
                 />
             },
@@ -266,6 +266,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={1440}
                     step={30}
+                    defaultValue={this.state.ride.duration}
                     onValueChanged={(value) => { this.updatePrefs({ duration: value }) }}
                 />
             },
