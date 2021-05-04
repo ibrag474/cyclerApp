@@ -34,7 +34,7 @@ export default class TextInputModal extends React.Component {
                             <Text style={styles.title}>{this.props.title}</Text>
                             <TextInput placeholder={this.props.placeholder}
                                 keyboardType={this.props.type}
-                                value={this.state.value} style={styles.textInput}
+                                defaultValue={this.state.value} style={styles.textInput}
                                 onChangeText={(value) => this.setState({ value: value.toString() })} />
 
                             {/** This button is responsible to close the modal */}

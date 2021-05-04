@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import filterIcon from '../../../icons/filter';
-import RangeSlider from '../../rangeSlider';
+import RangeSlider from '../../sliders/rangeSlider';
 import TextInputModal from '../../modals/textInputModal';
 import SelectionList from '../../picker';
 import ToggleSwitch from '../../switch';

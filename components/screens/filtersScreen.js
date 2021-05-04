@@ -4,7 +4,7 @@ import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
 import ToggleSwitch from '../switch'
 import SelectionList from '../picker'
-import RangeSlider from '../rangeSlider'
+import RangeSlider from '../sliders/rangeSlider'
 import TextInputModal from '../modals/textInputModal'
 import DatePicker from '../datePicker'
 import i18n from "../../i18n"
