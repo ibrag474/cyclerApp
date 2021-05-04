@@ -14,6 +14,8 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import FlashMessage, { showMessage } from "react-native-flash-message";
+import Haversine from '../../utils/haversine';
+import haversine from '../../utils/haversine';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -28,6 +30,7 @@ export default class NewRideScreen extends React.Component {
         this.updatePrefs = this.updatePrefs.bind(this)
         this.handlePostRide = this.handlePostRide.bind(this)
         this.handleSelectGpxFile = this.handleSelectGpxFile.bind(this)
+        this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
         this.navigation = this.props.navigation;
         this.defDate = new Date();
         this.state = {
@@ -80,6 +83,20 @@ export default class NewRideScreen extends React.Component {
         this.setState({ ride: newState })
     }
 
+    autoDurationOrSpeedSet(param, value) {
+        switch(param) {
+            case 'spd':
+                console.log(((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000)
+                if (this.state.ride.duration == '0')
+                    this.updatePrefs({ duration: ((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000 })
+                break;
+            case 'dur':
+                if (this.state.ride.avg_speed == '0')
+                this.updatePrefs({ avg_speed: (((this.state.ride.distance/value) - (this.state.ride.distance/value)*0.2)/1000).toFixed(1) })
+                break;
+        }
+    }
+
     async handlePostRide() {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
@@ -105,14 +122,19 @@ export default class NewRideScreen extends React.Component {
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
                             const xml = new XMLParser().parseFromString(file, "text/xml")
-                            let trackpoints = []
+                            let trackpoints = [], distance = 0
                             xml.getElementsByTagName("trkpt").forEach(({ attributes }) => {
                                 trackpoints.push(
-                                    Number.parseFloat(attributes.lat).toFixed(5),
-                                    Number.parseFloat(attributes.lon).toFixed(5)
+                                    Number.parseFloat(attributes.lat)/*.toFixed(5)*/,
+                                    Number.parseFloat(attributes.lon)/*.toFixed(5)*/
                                 )
                             })
-                            this.updatePrefs({ trackpoints: trackpoints })
+                            let i = 0;
+                            while (i < trackpoints.length - 4) {
+                                distance += haversine(trackpoints[i], trackpoints[i+1], trackpoints[i+2], trackpoints[i+3])
+                                i += 4
+                            }
+                            this.updatePrefs({ trackpoints: trackpoints, distance: distance })
                             this.setState({ isTrackPointsAdded: true })
                         })
                         .catch(err => {
@@ -204,7 +226,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={50}
                     step={1}
-                    onValueChanged={(value) => { this.updatePrefs({ avg_speed: value }) }}
+                    onValueChanged={(value) => { this.updatePrefs({ avg_speed: value }); this.autoDurationOrSpeedSet('spd', value) }}
                 />
             },
             {
@@ -215,7 +237,7 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                        <Text style={styles.optionValue}>{`${this.state.ride.distance / 1000} km`}</Text>
+                        <Text style={styles.optionValue}>{`${(this.state.ride.distance / 1000).toFixed(2)} km`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -367,7 +389,8 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={this.state.ride.avg_speed.toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ avg_speed: value.toString() });
-                    this.setState({ isAvgSpdModalVisible: false })
+                    this.autoDurationOrSpeedSet('spd', value);
+                    this.setState({ isAvgSpdModalVisible: false });
                 }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
@@ -389,7 +412,8 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={(this.state.ride.duration / 60).toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ duration: (value * 60) });
-                    this.setState({ isDurModalVisible: false })
+                    this.autoDurationOrSpeedSet('dur', value);
+                    this.setState({ isDurModalVisible: false });
                 }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}
