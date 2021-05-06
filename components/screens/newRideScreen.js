@@ -14,7 +14,6 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import FlashMessage, { showMessage } from "react-native-flash-message";
-import Haversine from '../../utils/haversine';
 import haversine from '../../utils/haversine';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),

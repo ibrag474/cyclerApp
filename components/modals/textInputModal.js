@@ -21,10 +21,10 @@ export default class TextInputModal extends React.Component {
         this.setState({ value: this.props.defaultValue })
     }
 
-    componentDidUpdate() {
+    /*componentDidUpdate() {
         if (this.state.value != this.props.defaultValue)
             this.setState({ value: this.props.defaultValue })
-    }
+    }*/
 
     render() {
         return <View>
@@ -39,9 +39,9 @@ export default class TextInputModal extends React.Component {
                             <Text style={styles.title}>{this.props.title}</Text>
                             <TextInput placeholder={this.props.placeholder}
                                 keyboardType={this.props.type}
-                                defaultValue={this.state.value} style={styles.textInput}
-                                onChangeText={(value) => this.setState({ value: value.toString() })} />
-
+                                defaultValue={this.props.defaultValue} style={styles.textInput}
+                                onChangeText={(value) => this.setState({ value: value.toString() })}
+                            />
                             {/** This button is responsible to close the modal */}
                             <View style={styles.buttonView}>
                                 <Button color="#589D6F" title={i18n.t("submit")} onPress={() => { this.props.onSubmit(this.state.value) }} />

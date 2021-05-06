@@ -1,14 +1,15 @@
-import React from 'react'
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native'
-import Header from '../headers/headerWIcon'
-import filterIcon from '../../icons/filter'
-import ToggleSwitch from '../switch'
-import SelectionList from '../picker'
-import RangeSlider from '../sliders/rangeSlider'
-import TextInputModal from '../modals/textInputModal'
-import DatePicker from '../datePicker'
-import i18n from "../../i18n"
-import AsyncStorage from '@react-native-async-storage/async-storage'
+import React from 'react';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native';
+import Header from '../headers/headerWIcon';
+import filterIcon from '../../icons/filter';
+import ToggleSwitch from '../switch';
+import SelectionList from '../picker';
+import RangeSlider from '../sliders/rangeSlider';
+import TextInputModal from '../modals/textInputModal';
+import DatePicker from '../datePicker';
+import i18n from "../../i18n";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Slider from '../sliders/slider';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -130,16 +131,15 @@ export default class Filters extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
-                        <Text style={styles.optionValue}>{this.state.prefs.maxStartDist}km</Text>
-                    </View>
-                </TouchableNativeFeedback>
+                id: '114', component: <Slider
+                    min={0}
+                    max={100}
+                    step={5}
+                    defaultValue={this.state.prefs.maxStartDist}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ maxStartDist: value });
+                    }}
+                />
             },
             {
                 id: '2', component: <SelectionList
