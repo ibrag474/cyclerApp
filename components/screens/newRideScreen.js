@@ -67,6 +67,8 @@ export default class NewRideScreen extends React.Component {
             isRideTitleModalVisible: false,
             isRideCommentModalVisible: false,
             isTrackPointsAdded: false,
+            isDurationSetManually: false,
+            isSpeedSetManually: false,
             submitBtnTitle: i18n.t("newRideTitle")
         }
     }
@@ -82,15 +84,16 @@ export default class NewRideScreen extends React.Component {
         this.setState({ ride: newState })
     }
 
-    autoDurationOrSpeedSet(param, value) { // doesnt work with sliders
+    autoDurationOrSpeedSet(param, value) {
         switch(param) {
             case 'spd':
-                if (this.state.ride.duration == '0')
+                if (!this.state.isDurationSetManually)
                     this.updatePrefs({ duration: ((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000 })
                 break;
             case 'dur':
-                if (this.state.ride.avg_speed == '0')
-                this.updatePrefs({ avg_speed: (((this.state.ride.distance/value) - (this.state.ride.distance/value)*0.2)/1000).toFixed(1) })
+                console.log(value)
+                if (!this.state.isSpeedSetManually)
+                    this.updatePrefs({ avg_speed: (((this.state.ride.distance/(value/60)) - (this.state.ride.distance/value)*0.2)/1000).toFixed(1) })
                 break;
         }
     }
@@ -225,7 +228,11 @@ export default class NewRideScreen extends React.Component {
                     max={50}
                     step={1}
                     defaultValue={this.state.ride.avg_speed}
-                    onValueChanged={(value) => { this.updatePrefs({ avg_speed: value }); this.autoDurationOrSpeedSet('spd', value) }}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ avg_speed: value });
+                        this.autoDurationOrSpeedSet('spd', value);
+                        this.setState({ isSpeedSetManually: true });
+                    }}
                 />
             },
             {
@@ -246,7 +253,9 @@ export default class NewRideScreen extends React.Component {
                     max={500000}
                     step={5000}
                     defaultValue={this.state.ride.distance}
-                    onValueChanged={(value) => { this.updatePrefs({ distance: value }) }}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ distance: value })
+                    }}
                 />
             },
             {
@@ -267,7 +276,11 @@ export default class NewRideScreen extends React.Component {
                     max={1440}
                     step={30}
                     defaultValue={this.state.ride.duration}
-                    onValueChanged={(value) => { this.updatePrefs({ duration: value }) }}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ duration: value });
+                        this.autoDurationOrSpeedSet('dur', value);
+                        this.setState({ isDurationSetManually: true });
+                    }}
                 />
             },
             {
@@ -391,7 +404,7 @@ export default class NewRideScreen extends React.Component {
                 onSubmit={(value) => {
                     this.updatePrefs({ avg_speed: value.toString() });
                     this.autoDurationOrSpeedSet('spd', value);
-                    this.setState({ isAvgSpdModalVisible: false });
+                    this.setState({ isAvgSpdModalVisible: false, isSpeedSetManually: true });
                 }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
@@ -402,7 +415,7 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={(this.state.ride.distance / 1000).toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ distance: (value * 1000).toString() });
-                    this.setState({ isDistModalVisible: false })
+                    this.setState({ isDistModalVisible: false });
                 }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
                 title={i18n.t("distance")}
@@ -414,7 +427,7 @@ export default class NewRideScreen extends React.Component {
                 onSubmit={(value) => {
                     this.updatePrefs({ duration: (value * 60) });
                     this.autoDurationOrSpeedSet('dur', value);
-                    this.setState({ isDurModalVisible: false });
+                    this.setState({ isDurModalVisible: false, isDurationSetManually: true });
                 }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}

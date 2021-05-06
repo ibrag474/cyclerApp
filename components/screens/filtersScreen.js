@@ -130,6 +130,18 @@ export default class Filters extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
+                id: '1', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
+                        <Text style={styles.optionValue}>{this.state.prefs.maxStartDist}km</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
                 id: '2', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.prefs.groupType}
