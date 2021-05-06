@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
+import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native';
+import Slider from '../sliders/slider';
 import Header from '../headers/headerWBtn';
 import filterIcon from '../../icons/filter';
 import ToggleSwitch from '../switch';
@@ -7,11 +8,13 @@ import SelectionList from '../picker';
 import TextInputModal from '../modals/textInputModal';
 import DatePicker from '../datePicker';
 import i18n from "../../i18n";
-import { postRide } from '../../api/ridesApi'
-import * as Location from 'expo-location'
-import * as DocumentPicker from 'expo-document-picker'
-import * as FileSystem from 'expo-file-system'
-import XMLParser from 'react-xml-parser'
+import { postRide } from '../../api/ridesApi';
+import * as Location from 'expo-location';
+import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system';
+import XMLParser from 'react-xml-parser';
+import FlashMessage, { showMessage } from "react-native-flash-message";
+import haversine from '../../utils/haversine';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -26,6 +29,7 @@ export default class NewRideScreen extends React.Component {
         this.updatePrefs = this.updatePrefs.bind(this)
         this.handlePostRide = this.handlePostRide.bind(this)
         this.handleSelectGpxFile = this.handleSelectGpxFile.bind(this)
+        this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
         this.navigation = this.props.navigation;
         this.defDate = new Date();
         this.state = {
@@ -62,7 +66,8 @@ export default class NewRideScreen extends React.Component {
             isRideTitleModalVisible: false,
             isRideCommentModalVisible: false,
             isTrackPointsAdded: false,
-
+            isDurationSetManually: false,
+            isSpeedSetManually: false,
             submitBtnTitle: i18n.t("newRideTitle")
         }
     }
@@ -73,9 +78,24 @@ export default class NewRideScreen extends React.Component {
     updatePrefs(items) {
         let newState = this.state.ride
         for (let key in items) {
-            newState[key] = items[key]
+            if (items[key] !== "" && items[key] != NaN)
+                newState[key] = items[key]
         }
         this.setState({ ride: newState })
+    }
+
+    autoDurationOrSpeedSet(param, value) {
+        switch(param) {
+            case 'spd':
+                if (!this.state.isDurationSetManually)
+                    this.updatePrefs({ duration: ((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000 })
+                break;
+            case 'dur':
+                console.log(value)
+                if (!this.state.isSpeedSetManually)
+                    this.updatePrefs({ avg_speed: (((this.state.ride.distance/(value/60)) - (this.state.ride.distance/value)*0.2)/1000).toFixed(1) })
+                break;
+        }
     }
 
     async handlePostRide() {
@@ -103,18 +123,25 @@ export default class NewRideScreen extends React.Component {
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
                             const xml = new XMLParser().parseFromString(file, "text/xml")
-                            let trackpoints = []
+                            let trackpoints = [], distance = 0
                             xml.getElementsByTagName("trkpt").forEach(({ attributes }) => {
                                 trackpoints.push(
-                                    Number.parseFloat(attributes.lat).toFixed(5),
-                                    Number.parseFloat(attributes.lon).toFixed(5)
+                                    Number.parseFloat(attributes.lat)/*.toFixed(5)*/,
+                                    Number.parseFloat(attributes.lon)/*.toFixed(5)*/
                                 )
                             })
-                            this.updatePrefs({ trackpoints: trackpoints })
+                            let i = 0;
+                            while (i < trackpoints.length - 4) {
+                                distance += haversine(trackpoints[i], trackpoints[i+1], trackpoints[i+2], trackpoints[i+3])
+                                i += 4
+                            }
+                            this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance) })
                             this.setState({ isTrackPointsAdded: true })
                         })
                         .catch(err => {
                             console.error(err)
+                            alert("Failed to import gpx.")
+                            this.setState({ isTrackPointsAdded: false })
                         })
                 }
             })
@@ -165,6 +192,26 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '2', component: <TouchableNativeFeedback
+                    onPress={() => { 
+                        this.state.ride.trackpoints.length > 1 ? 
+                        [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
+                        showMessage({message: i18n.t("cpToClipboard"), type: "info"})]
+                        : ''    
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}` : ''}
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+
+            },
+            {
+                id: '3', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -176,19 +223,43 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '3', component: <TouchableNativeFeedback
+                id: '4', component: <Slider
+                    min={0}
+                    max={50}
+                    step={1}
+                    defaultValue={this.state.ride.avg_speed}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ avg_speed: value });
+                        this.autoDurationOrSpeedSet('spd', value);
+                        this.setState({ isSpeedSetManually: true });
+                    }}
+                />
+            },
+            {
+                id: '5', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isDistModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                        <Text style={styles.optionValue}>{`${this.state.ride.distance / 1000} km`}</Text>
+                        <Text style={styles.optionValue}>{`${(this.state.ride.distance / 1000).toFixed(2)} km`}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
-                id: '4', component: <TouchableNativeFeedback
+                id: '6', component: <Slider
+                    min={0}
+                    max={500000}
+                    step={5000}
+                    defaultValue={this.state.ride.distance}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ distance: value })
+                    }}
+                />
+            },
+            {
+                id: '7', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isDurModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -200,21 +271,34 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '5', component: <SelectionList
+                id: '8', component: <Slider
+                    min={0}
+                    max={1440}
+                    step={30}
+                    defaultValue={this.state.ride.duration}
+                    onValueChanged={(value) => { 
+                        this.updatePrefs({ duration: value });
+                        this.autoDurationOrSpeedSet('dur', value);
+                        this.setState({ isDurationSetManually: true });
+                    }}
+                />
+            },
+            {
+                id: '9', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.ride.group_type}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
             },
             {
-                id: '6', component: <SelectionList
+                id: '10', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.ride.bike_type}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
             },
             {
-                id: '7', component: <TouchableNativeFeedback
+                id: '11', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDatePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -226,7 +310,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '8', component: <TouchableNativeFeedback
+                id: '12', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideTimePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -238,58 +322,50 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '9', component: <View
+                id: '13', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("picture")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '10', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("selPoint")}</Text>
-                    <Text style={styles.optionValue}>{i18n.t("selPointFromMap")}</Text>
-                </View>
-            },
-            {
-                id: '11', component: <View
+                id: '14', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '12', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideTitleModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>
-                            {this.state.ride.title ? this.state.ride.title : i18n.t("addName")}</Text>
-                    </View>
-                </TouchableNativeFeedback>
+                id: '15', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <TextInput
+                        style={styles.textInput}
+                        onChangeText={(text) => { this.updatePrefs({ title: text }) }}
+                        placeholder={i18n.t("addName")}
+                        value={this.state.ride.title}
+                    />
+                </View>
             },
             {
-                id: '13', component: <View
+                id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("visibility")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '14', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
+                id: '17', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
                     title={i18n.t("friendRidesOnly")} />
             },
             {
-                id: '15', component: <View
+                id: '18', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '16', component: <TouchableNativeFeedback
+                id: '19', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -299,8 +375,7 @@ export default class NewRideScreen extends React.Component {
                             {this.state.ride.comment ? this.state.ride.comment : i18n.t("addComments")}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            },
-
+            }
         ]
         return <View style={styles.container}>
             <FlatList
@@ -308,6 +383,7 @@ export default class NewRideScreen extends React.Component {
                     icon={filterIcon} onPress={this.handlePostRide} />}
                 style={styles.flatList}
                 data={optionsList}
+                removeClippedSubviews={false}
                 renderItem={({ item, index }) => {
                     return index == 0 ? <View style={{
                         borderTopLeftRadius: 20,
@@ -327,7 +403,8 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={this.state.ride.avg_speed.toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ avg_speed: value.toString() });
-                    this.setState({ isAvgSpdModalVisible: false })
+                    this.autoDurationOrSpeedSet('spd', value);
+                    this.setState({ isAvgSpdModalVisible: false, isSpeedSetManually: true });
                 }}
                 onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
@@ -338,7 +415,7 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={(this.state.ride.distance / 1000).toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ distance: (value * 1000).toString() });
-                    this.setState({ isDistModalVisible: false })
+                    this.setState({ isDistModalVisible: false });
                 }}
                 onClose={() => { this.setState({ isDistModalVisible: false }) }}
                 title={i18n.t("distance")}
@@ -349,22 +426,11 @@ export default class NewRideScreen extends React.Component {
                 defaultValue={(this.state.ride.duration / 60).toString()}
                 onSubmit={(value) => {
                     this.updatePrefs({ duration: (value * 60) });
-                    this.setState({ isDurModalVisible: false })
+                    this.autoDurationOrSpeedSet('dur', value);
+                    this.setState({ isDurModalVisible: false, isDurationSetManually: true });
                 }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}
-            />
-            <TextInputModal
-                placeholder={"Name your ride..."}
-                type={"default"}
-                visible={this.state.isRideTitleModalVisible}
-                defaultValue={this.state.ride.title}
-                onSubmit={(value) => {
-                    this.updatePrefs({ title: value });
-                    this.setState({ isRideTitleModalVisible: false })
-                }}
-                onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
-                title={i18n.t("rideName")}
             />
             <TextInputModal
                 placeholder={"Comment your ride..."}
@@ -375,19 +441,23 @@ export default class NewRideScreen extends React.Component {
                     this.updatePrefs({ comment: value });
                     this.setState({ isRideCommentModalVisible: false })
                 }}
-                onClose={() => { this.setState({ isRideTitleModalVisible: false }) }}
+                onClose={() => { this.setState({ isRideCommentModalVisible: false }) }}
                 title={i18n.t("comments")}
             />
             <DatePicker
                 visible={this.state.isRideDatePickerVisible}
                 mode={"date"}
+                value={rideDate}
+                minimumDate={this.defDate}
                 onChange={(date) => { this.handleRideDate(date) }}
             />
             <DatePicker
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
+                value={new Date()}
                 onChange={(time) => { this.handleRideTime(time) }}
             />
+            <FlashMessage style={styles.flashMessage}/>
         </View>
     }
 }
@@ -426,4 +496,8 @@ const styles = StyleSheet.create({
         paddingVertical: 0,
         paddingHorizontal: 20,
     },
+
+    flashMessage: {
+        backgroundColor: "#333333"
+    }
 });

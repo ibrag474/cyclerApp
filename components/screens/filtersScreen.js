@@ -1,15 +1,15 @@
-import React from 'react'
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
-import Header from '../headers/headerWIcon'
-import filterIcon from '../../icons/filter'
-import ToggleSwitch from '../switch'
-import SelectionList from '../picker'
-import RangeSlider from '../rangeSlider'
-import TextInputModal from '../modals/textInputModal'
-import DatePicker from '../datePicker'
-import i18n from "../../i18n"
-import AsyncStorage from '@react-native-async-storage/async-storage'
+import React from 'react';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native';
+import Header from '../headers/headerWIcon';
+import filterIcon from '../../icons/filter';
+import ToggleSwitch from '../switch';
+import SelectionList from '../picker';
+import RangeSlider from '../sliders/rangeSlider';
+import TextInputModal from '../modals/textInputModal';
+import DatePicker from '../datePicker';
+import i18n from "../../i18n";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Slider from '../sliders/slider';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -24,6 +24,7 @@ export default class Filters extends React.Component {
         this.handleRideDateHigh = this.handleRideDateHigh.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
         this.onBackPress = this.onBackPress.bind(this)
+        this.resetFilter = this.resetFilter.bind(this)
         this.navigation = this.props.navigation
         this.state = {
             prefs: {
@@ -65,8 +66,26 @@ export default class Filters extends React.Component {
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
     }
 
+    async resetFilter() {
+        this.updatePrefs({
+            onlyMyRides: false,
+            onlyFriendRides: false,
+            bikeType: null,
+            groupType: null,
+            maxStartDist: 100,
+            avgSpdLow: null,
+            avgSpdHigh: null,
+            preferedDistLow: null,
+            preferedDistHigh: null,
+            rideTimeLow: 0,
+            rideTimeHigh: 24,
+            rideDateLow: null,
+            rideDateHigh: null,
+        })
+    }
+
     onBackPress() {
-        this.navigation.navigate('Home', {refresh: this.state.filtersChanged})
+        this.navigation.navigate('Home', { refresh: this.state.filtersChanged })
         return true
     }
 
@@ -84,11 +103,9 @@ export default class Filters extends React.Component {
 
     handleRideDateLow(date) {
         if (date) {
-            this.setState({
-                isRideDateLowPickerVisible: false,
-                isRideDateHighPickerVisible: true
-            })
-            this.updatePrefs({rideDateLow: date})
+            this.setState({ isRideDateLowPickerVisible: false })
+            this.updatePrefs({ rideDateLow: date })
+            this.setState({ isRideDateHighPickerVisible: true })
         } else {
             this.setState({ isRideDateLowPickerVisible: false })
         }
@@ -99,7 +116,7 @@ export default class Filters extends React.Component {
             this.setState({
                 isRideDateHighPickerVisible: false
             });
-            this.updatePrefs({rideDateHigh: date})
+            this.updatePrefs({ rideDateHigh: date })
         } else {
             this.setState({ isRideDateHighPickerVisible: false });
         }
@@ -107,11 +124,12 @@ export default class Filters extends React.Component {
 
     updatePrefs(items) {
         let newState = this.state.prefs
-        for(let key in items) {
-            newState[key] = items[key]
-        } 
+        for (let key in items) {
+            if (items[key] !== "" && items[key] != NaN)
+                newState[key] = items[key]
+        }
         AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
-        this.setState({prefs: newState, filtersChanged: true})
+        this.setState({ prefs: newState, filtersChanged: true })
     }
 
     render() {
@@ -131,21 +149,32 @@ export default class Filters extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '2', component: <SelectionList
+                id: '2', component: <Slider
+                    min={0}
+                    max={100}
+                    step={5}
+                    defaultValue={this.state.prefs.maxStartDist}
+                    onValueChanged={(value) => {
+                        this.updatePrefs({ maxStartDist: value });
+                    }}
+                />
+            },
+            {
+                id: '3', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.prefs.groupType}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
             },
             {
-                id: '3', component: <View
+                id: '4', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                     <Text style={styles.optionValue}>{this.state.prefs.avgSpdLow} - {this.state.prefs.avgSpdHigh} km/h</Text>
                 </View>
             },
             {
-                id: '4', component: <RangeSlider
+                id: '5', component: <RangeSlider
                     min={0}
                     max={100}
                     step={1}
@@ -155,7 +184,7 @@ export default class Filters extends React.Component {
                 />
             },
             {
-                id: '5', component: <View
+                id: '6', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
                     <Text style={styles.optionValue}>{this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}
@@ -163,28 +192,28 @@ export default class Filters extends React.Component {
                 </View>
             },
             {
-                id: '6', component: <RangeSlider
+                id: '7', component: <RangeSlider
                     min={0}
                     max={150}
                     step={1}
                     low={this.state.prefs.preferedDistLow}
                     high={this.state.prefs.preferedDistHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high})}
+                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                 />
             },
             {
-                id: '7', component: <SelectionList
+                id: '8', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.prefs.bikeType}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
             },
             {
-                id: '8', component: <ToggleSwitch isEnabled={this.state.prefs.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
+                id: '9', component: <ToggleSwitch isEnabled={this.state.prefs.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
                     title={i18n.t("allMyRides")} />
             },
             {
-                id: '9', component: <TouchableNativeFeedback
+                id: '10', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -197,14 +226,14 @@ export default class Filters extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '10', component: <View
+                id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
                 </View>
             },
             {
-                id: '11', component: <RangeSlider
+                id: '12', component: <RangeSlider
                     min={0}
                     max={24}
                     step={1}
@@ -214,14 +243,26 @@ export default class Filters extends React.Component {
                 />
             },
             {
-                id: '12', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
+                id: '13', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
                     title={i18n.t("friendRidesOnly")} />
+            },
+            {
+                id: '14', component: <TouchableNativeFeedback
+                    onPress={() => { this.resetFilter() }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("resetFilter")}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
         ]
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
-                    passToPrevious={{refresh: this.state.filtersChanged}} icon={filterIcon} />}
+                    passToPrevious={{ refresh: this.state.filtersChanged }} icon={filterIcon} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -241,20 +282,21 @@ export default class Filters extends React.Component {
                 type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={(this.state.prefs.maxStartDist).toString()}
-                onSubmit={(value) => { this.updatePrefs({ maxStartDist: parseInt(value) }); this.setState({isModalVisible: false}) }}
+                onSubmit={(value) => { this.updatePrefs({ maxStartDist: parseInt(value) }); this.setState({ isModalVisible: false }) }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("maxStartDist")}
             />
             <DatePicker
                 visible={this.state.isRideDateLowPickerVisible}
                 mode={"date"}
+                minimumDate={new Date()}
                 onChange={(date) => { this.handleRideDateLow(date) }}
             />
             <DatePicker
                 visible={this.state.isRideDateHighPickerVisible}
                 mode={"date"}
-                onChange={(date) => { this.handleRideDateHigh(date) }}
-            />
+                minimumDate={new Date(this.state.prefs.rideDateLow)}
+                onChange={(date) => { this.handleRideDateHigh(date) }} />
         </View>
     }
 }

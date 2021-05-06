@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
 import i18n from "../../i18n";
 
-export default class ConfirmationModal extends React.Component {
+export default class ManageRideModal extends React.Component {
     constructor(props) {
         super(props)
         /*
@@ -20,17 +20,18 @@ export default class ConfirmationModal extends React.Component {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
                     presentationStyle="overFullScreen"
+                    onRequestClose={ () => { this.props.onClose() } }
                     onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
                             <Text style={styles.title}>{this.props.title}</Text>
                             <Text style={styles.message}>{this.props.message}</Text>
                             <View style={styles.buttonView}>
-                                <Button title={i18n.t("edit")} onPress={() => { this.props.onEdit() }} />
+                                <Button color="#589D6F" title={i18n.t("edit")} onPress={() => { this.props.onEdit() }} />
                                 <View style={styles.space}></View>
-                                <Button title={i18n.t("delete")} onPress={() => { this.props.onDelete() }} />
+                                <Button color="#589D6F" title={i18n.t("delete")} onPress={() => { this.props.onDelete() }} />
                                 <View style={styles.space}></View>
-                                <Button title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                                <Button color="#589D6F" title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
                             </View>
                         </View>
                     </View>

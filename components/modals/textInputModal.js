@@ -27,20 +27,21 @@ export default class TextInputModal extends React.Component {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
                     presentationStyle="overFullScreen"
+                    onRequestClose={ () => { this.props.onClose() } }
                     onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
                             <Text style={styles.title}>{this.props.title}</Text>
                             <TextInput placeholder={this.props.placeholder}
                                 keyboardType={this.props.type}
-                                value={this.state.value} style={styles.textInput}
-                                onChangeText={(value) => this.setState({ value: value.toString() })} />
-
+                                defaultValue={this.props.defaultValue} style={styles.textInput}
+                                onChangeText={(value) => this.setState({ value: value.toString() })}
+                            />
                             {/** This button is responsible to close the modal */}
                             <View style={styles.buttonView}>
-                                <Button title={i18n.t("submit")} onPress={() => { this.props.onSubmit(this.state.value) }} />
+                                <Button color="#589D6F" title={i18n.t("submit")} onPress={() => { this.props.onSubmit(this.state.value) }} />
                                 <View style={styles.space}></View>
-                                <Button title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                                <Button color="#589D6F" title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
                             </View>
                         </View>
                     </View>

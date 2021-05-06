@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import filterIcon from '../../../icons/filter';
-import RangeSlider from '../../rangeSlider';
+import RangeSlider from '../../sliders/rangeSlider';
 import TextInputModal from '../../modals/textInputModal';
 import SelectionList from '../../picker';
 import ToggleSwitch from '../../switch';
@@ -105,7 +105,7 @@ export default class Settings extends React.Component {
                     </View>
                 </TouchableNativeFeedback>
             },
-            {
+            /*{
                 id: '8', component: <TouchableNativeFeedback
                     onPress={() => { }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -213,7 +213,7 @@ export default class Settings extends React.Component {
                 id: '16', component: <ToggleSwitch isEnabled={this.state.showEmergencyPhone}
                     changeState={this.handleShowEmergencyPhoneToggle}
                     title={i18n.t("shareMyEmergNumber")} />
-            },
+            },*/
         ]
         return <View style={styles.container}>
             <FlatList

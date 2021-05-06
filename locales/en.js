@@ -18,8 +18,7 @@ export default {
     date: "Date",
     time: "Time",
     picture: "Picture",
-    selPoint: "Select point",
-    selPointFromMap: "Select from map...",
+    startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
     addName: "Add name...",
@@ -91,5 +90,9 @@ export default {
     cancel: "Cancel",
 
     getLocationErr: "Failed to get your location.",
-    getPrefsErr: "Failed to get your preferences."
+    getPrefsErr: "Failed to get your preferences.",
+
+    noRidesFound: "No rides found, try changing filter settings",
+    cpToClipboard: "Copied to clipboard",
+    resetFilter: "Reset filter"
 };
