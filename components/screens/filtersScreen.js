@@ -108,7 +108,8 @@ export default class Filters extends React.Component {
     updatePrefs(items) {
         let newState = this.state.prefs
         for(let key in items) {
-            newState[key] = items[key]
+            if (items[key] !== "" && items[key] != NaN)
+                newState[key] = items[key]
         } 
         AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
         this.setState({prefs: newState, filtersChanged: true})

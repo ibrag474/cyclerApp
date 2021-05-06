@@ -78,7 +78,8 @@ export default class NewRideScreen extends React.Component {
     updatePrefs(items) {
         let newState = this.state.ride
         for (let key in items) {
-            newState[key] = items[key]
+            if (items[key] !== "" && items[key] != NaN)
+                newState[key] = items[key]
         }
         this.setState({ ride: newState })
     }
