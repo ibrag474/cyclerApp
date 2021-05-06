@@ -2,3 +2,14 @@
 2. Deep linking.
 3. Add icons.
 4. Make windows switch when needed. V
+
+Iš meet'o
+
+17. Blokuoti datos pasirinkimą į praeitį ir pasirinkus pirmą datą, antros ankstesnės pasirinkt neleist; V //tik app
+18. My rides on delete atnaujinti sąrašą; V - jau buvo //tik app
+21. Reset filters mygtuką padaryt; V //tik app
+
+8. Pridėti naują punktą Watai prie new ride ir filters;
+10. New ride: Vietoj friends only padaryt dropdowną su public, friends ir invited only variantais;
+19. Padaryt Stravą prisijungimą;
+23. New ride pildyt duomenis iš praeito sukurto ride'o.

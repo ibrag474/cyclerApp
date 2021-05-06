@@ -135,7 +135,7 @@ export default class NewRideScreen extends React.Component {
                                 distance += haversine(trackpoints[i], trackpoints[i+1], trackpoints[i+2], trackpoints[i+3])
                                 i += 4
                             }
-                            this.updatePrefs({ trackpoints: trackpoints, distance: distance })
+                            this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance) })
                             this.setState({ isTrackPointsAdded: true })
                         })
                         .catch(err => {
@@ -447,11 +447,14 @@ export default class NewRideScreen extends React.Component {
             <DatePicker
                 visible={this.state.isRideDatePickerVisible}
                 mode={"date"}
+                value={rideDate}
+                minimumDate={this.defDate}
                 onChange={(date) => { this.handleRideDate(date) }}
             />
             <DatePicker
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
+                value={new Date()}
                 onChange={(time) => { this.handleRideTime(time) }}
             />
             <FlashMessage style={styles.flashMessage}/>

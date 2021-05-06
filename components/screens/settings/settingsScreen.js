@@ -105,7 +105,7 @@ export default class Settings extends React.Component {
                     </View>
                 </TouchableNativeFeedback>
             },
-            {
+            /*{
                 id: '8', component: <TouchableNativeFeedback
                     onPress={() => { }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -213,7 +213,7 @@ export default class Settings extends React.Component {
                 id: '16', component: <ToggleSwitch isEnabled={this.state.showEmergencyPhone}
                     changeState={this.handleShowEmergencyPhoneToggle}
                     title={i18n.t("shareMyEmergNumber")} />
-            },
+            },*/
         ]
         return <View style={styles.container}>
             <FlatList

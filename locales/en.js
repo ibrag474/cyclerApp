@@ -93,5 +93,6 @@ export default {
     getPrefsErr: "Failed to get your preferences.",
 
     noRidesFound: "No rides found, try changing filter settings",
-    cpToClipboard: "Copied to clipboard"
+    cpToClipboard: "Copied to clipboard",
+    resetFilter: "Reset filter"
 };

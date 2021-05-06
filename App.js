@@ -97,17 +97,7 @@ const setDefaultPreferences = async () => {
       onlyMyRides: false,
       onlyFriendRides: false,
       bikeType: null,
-      bikeTypes: [
-        { label: i18n.t("all"), value: null },
-        { label: i18n.t("road"), value: "road" },
-        { label: i18n.t("mtb"), value: "mtb" },
-      ],
       groupType: null,
-      groupTypes: [
-        { label: i18n.t("all"), value: null },
-        { label: i18n.t("man"), value: "man" },
-        { label: i18n.t("woman"), value: "woman" },
-      ],
       maxStartDist: 100,
       avgSpdLow: null,
       avgSpdHigh: null,

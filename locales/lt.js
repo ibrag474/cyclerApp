@@ -93,5 +93,6 @@ export default {
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
-    cpToClipboard: "Nukopijuota į iškarpinę"
+    cpToClipboard: "Nukopijuota į iškarpinę",
+    resetFilter: "Ištrinti filtrą"
 };
