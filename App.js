@@ -14,7 +14,8 @@ import RideScreen from './components/screens/rideScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
-import LoginScreen from './components/screens/loginScreen';
+import LoginScreen from './components/screens/login/loginScreen';
+import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import * as Location from 'expo-location';
 import i18n from './i18n';
@@ -74,6 +75,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="StravaLogin" component={StravaLoginScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )

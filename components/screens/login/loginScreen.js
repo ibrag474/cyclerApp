@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react-native';
-import i18n from "../../i18n";
+import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-import { loginWithFacebook, loginWithGoogle, registerPushToken } from '../../api/authApi';
+import { loginWithFacebook, loginWithGoogle, registerPushToken } from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
 import * as Notifications from 'expo-notifications';
