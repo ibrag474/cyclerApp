@@ -2,7 +2,7 @@ import React from 'react'
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
 import Header from '../headers/headerWBtn'
 import filterIcon from '../../icons/filter'
-import NewRideScreen from './newRideScreen'
+import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'
 import * as Location from 'expo-location'

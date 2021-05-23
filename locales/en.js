@@ -7,7 +7,9 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
-    importFromStrava: "Import a map from Strava...",
+    importFrom: "Import from...",
+    importFromGpx: "Import a ride from GPX",
+    stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
     startPoint: 'Start point',
     avgSpeed: "Average speed",

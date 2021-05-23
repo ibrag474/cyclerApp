@@ -12,4 +12,8 @@ Iš meet'o
 8. Pridėti naują punktą Watai prie new ride ir filters;
 10. New ride: Vietoj friends only padaryt dropdowną su public, friends ir invited only variantais;
 19. Padaryt Stravą prisijungimą; - in progress
-23. New ride pildyt duomenis iš praeito sukurto ride'o.
+
+23. Padaryt galimybę apriboti dalyvių kiekį. Default 16;
+24. siulyti prisijungti prie stravos iškart;
+25. Link į stravos maršrutą, paspaudus ant žemėlapio;
+26. Galimybę zoomint gpx maršrutų žemėlapių paveikslėlius.

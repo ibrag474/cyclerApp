@@ -8,7 +8,8 @@ import * as Notifications from 'expo-notifications';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
-import NewRideScreen from './components/screens/newRideScreen';
+import NewRideScreen from './components/screens/newRide/newRideScreen';
+import MyStravaRidesScreen from './components/screens/newRide/myStravaRidesScreen';
 import EditRideScreen from './components/screens/editRideScreen';
 import RideScreen from './components/screens/rideScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
@@ -69,6 +70,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
+          <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
           <Stack.Screen name="Ride" component={RideScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />

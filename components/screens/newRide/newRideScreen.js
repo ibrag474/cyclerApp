@@ -1,20 +1,21 @@
 import React from 'react';
 import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native';
-import Slider from '../sliders/slider';
-import Header from '../headers/headerWBtn';
-import filterIcon from '../../icons/filter';
-import ToggleSwitch from '../switch';
-import SelectionList from '../picker';
-import TextInputModal from '../modals/textInputModal';
-import DatePicker from '../datePicker';
-import i18n from "../../i18n";
-import { postRide } from '../../api/ridesApi';
+import Slider from '../../sliders/slider';
+import Header from '../../headers/headerWBtn';
+import filterIcon from '../../../icons/filter';
+import ToggleSwitch from '../../switch';
+import SelectionList from '../../picker';
+import TextInputModal from '../../modals/textInputModal';
+import DatePicker from '../../datePicker';
+import i18n from "../../../i18n";
+import { postRide } from '../../../api/ridesApi';
 import * as Location from 'expo-location';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import FlashMessage, { showMessage } from "react-native-flash-message";
-import haversine from '../../utils/haversine';
+import haversine from '../../../utils/haversine';
+import RideSourceModal from '../../modals/rideSourceModal'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -29,10 +30,13 @@ export default class NewRideScreen extends React.Component {
         this.updatePrefs = this.updatePrefs.bind(this)
         this.handlePostRide = this.handlePostRide.bind(this)
         this.handleSelectGpxFile = this.handleSelectGpxFile.bind(this)
+        this.handleImportFrom = this.handleImportFrom.bind(this)
         this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
-        this.navigation = this.props.navigation;
-        this.defDate = new Date();
+        this.navigation = this.props.navigation
+        this.defDate = new Date()
         this.state = {
+            stravaRideId: null,
+            importMethod: null,
             ride: {
                 bike_type: 'all',
                 group_type: 'a',
@@ -61,6 +65,7 @@ export default class NewRideScreen extends React.Component {
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
+            isRideSourceModalVisible: false,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
@@ -75,6 +80,17 @@ export default class NewRideScreen extends React.Component {
     componentDidMount() {
     }
 
+    componentDidUpdate() {
+        try {
+            if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
+                this.setState({ stravaRideId: this.props.route.params.stravaRideId, isTrackPointsAdded: true })
+                //load ride
+            }
+        } catch (e) {
+
+        }
+    }
+
     updatePrefs(items) {
         let newState = this.state.ride
         for (let key in items) {
@@ -85,15 +101,14 @@ export default class NewRideScreen extends React.Component {
     }
 
     autoDurationOrSpeedSet(param, value) {
-        switch(param) {
+        switch (param) {
             case 'spd':
                 if (!this.state.isDurationSetManually)
-                    this.updatePrefs({ duration: ((this.state.ride.distance/value*60) + (this.state.ride.distance/value*60)*0.2)/1000 })
+                    this.updatePrefs({ duration: ((this.state.ride.distance / value * 60) + (this.state.ride.distance / value * 60) * 0.2) / 1000 })
                 break;
             case 'dur':
-                console.log(value)
                 if (!this.state.isSpeedSetManually)
-                    this.updatePrefs({ avg_speed: (((this.state.ride.distance/(value/60)) - (this.state.ride.distance/value)*0.2)/1000).toFixed(1) })
+                    this.updatePrefs({ avg_speed: (((this.state.ride.distance / (value / 60)) - (this.state.ride.distance / value) * 0.2) / 1000).toFixed(1) })
                 break;
         }
     }
@@ -106,14 +121,20 @@ export default class NewRideScreen extends React.Component {
         let state = this.state.ride
         state.lat = coords.latitude
         state.lon = coords.longitude
-        postRide(state)
-            .then(res => {
-                this.navigation.goBack()
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+        switch (this.state.importMethod) {
+            case "strava":
+                break;
+            case "gpx":
+                postRide(state)
+                    .then(res => {
+                        this.navigation.goBack()
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        alert(err.message)
+                    })
+                break;
+        }
     }
 
     handleSelectGpxFile() {
@@ -132,7 +153,7 @@ export default class NewRideScreen extends React.Component {
                             })
                             let i = 0;
                             while (i < trackpoints.length - 4) {
-                                distance += haversine(trackpoints[i], trackpoints[i+1], trackpoints[i+2], trackpoints[i+3])
+                                distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
                                 i += 4
                             }
                             this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance) })
@@ -148,6 +169,19 @@ export default class NewRideScreen extends React.Component {
             .catch(err => {
                 console.error(err)
             })
+    }
+
+    handleImportFrom(selection) {
+        switch (selection) {
+            case 'strava':
+                this.setState({ importMethod: "strava" })
+                this.navigation.navigate('MyStravaRides', {})
+                break;
+            case 'gpx':
+                this.setState({ importMethod: "gpx" })
+                this.handleSelectGpxFile()
+                break;
+        }
     }
 
     flipOnlyFriendRidesToggle() {
@@ -178,12 +212,12 @@ export default class NewRideScreen extends React.Component {
         let optionsList = [
             {
                 id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { this.handleSelectGpxFile() }}
+                    onPress={() => { /*this.handleSelectGpxFile()*/ this.setState({ isRideSourceModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
                         <Text style={styles.optionValue}>{
                             this.state.isTrackPointsAdded ? 'V' : ''
                         }</Text>
@@ -192,11 +226,11 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '2', component: <TouchableNativeFeedback
-                    onPress={() => { 
-                        this.state.ride.trackpoints.length > 1 ? 
-                        [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
-                        showMessage({message: i18n.t("cpToClipboard"), type: "info"})]
-                        : ''    
+                    onPress={() => {
+                        this.state.ride.trackpoints.length > 1 ?
+                            [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
+                            showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
+                            : ''
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -228,7 +262,7 @@ export default class NewRideScreen extends React.Component {
                     max={50}
                     step={1}
                     defaultValue={this.state.ride.avg_speed}
-                    onValueChanged={(value) => { 
+                    onValueChanged={(value) => {
                         this.updatePrefs({ avg_speed: value });
                         this.autoDurationOrSpeedSet('spd', value);
                         this.setState({ isSpeedSetManually: true });
@@ -253,7 +287,7 @@ export default class NewRideScreen extends React.Component {
                     max={500000}
                     step={5000}
                     defaultValue={this.state.ride.distance}
-                    onValueChanged={(value) => { 
+                    onValueChanged={(value) => {
                         this.updatePrefs({ distance: value })
                     }}
                 />
@@ -276,7 +310,7 @@ export default class NewRideScreen extends React.Component {
                     max={1440}
                     step={30}
                     defaultValue={this.state.ride.duration}
-                    onValueChanged={(value) => { 
+                    onValueChanged={(value) => {
                         this.updatePrefs({ duration: value });
                         this.autoDurationOrSpeedSet('dur', value);
                         this.setState({ isDurationSetManually: true });
@@ -444,6 +478,14 @@ export default class NewRideScreen extends React.Component {
                 onClose={() => { this.setState({ isRideCommentModalVisible: false }) }}
                 title={i18n.t("comments")}
             />
+            <RideSourceModal
+                visible={this.state.isRideSourceModalVisible}
+                onSubmit={(value) => {
+                    this.handleImportFrom(value)
+                    this.setState({ isRideSourceModalVisible: false })
+                }}
+                onClose={() => { this.setState({ isRideSourceModalVisible: false }) }}
+            />
             <DatePicker
                 visible={this.state.isRideDatePickerVisible}
                 mode={"date"}
@@ -457,7 +499,7 @@ export default class NewRideScreen extends React.Component {
                 value={new Date()}
                 onChange={(time) => { this.handleRideTime(time) }}
             />
-            <FlashMessage style={styles.flashMessage}/>
+            <FlashMessage style={styles.flashMessage} />
         </View>
     }
 }

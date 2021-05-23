@@ -7,7 +7,9 @@ export default {
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
 
-    importFromStrava: "Įkelti žemėlapį iš Strava...",
+    importFrom: "Įkelti iš...",
+    importFromGpx: "Įkelti žemėlapį iš GPX",
+    stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
     startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",

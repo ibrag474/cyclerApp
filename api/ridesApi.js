@@ -71,6 +71,25 @@ export function getMyRides(coords) {
     return promise
 }
 
+export function getMyStravaRides(coords) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/strava-my', {
+            params: {
+                lat: coords.latitude,
+                lon: coords.longitude
+            }
+        })
+            .then(res => {
+                resolve(res.data.rides);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
 export function postRide(data) {
     let promise = new Promise((resolve, reject) => {
         API.post('rides/ride', data)
