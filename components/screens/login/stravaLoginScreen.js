@@ -32,12 +32,26 @@ export default class StravaLoginScreen extends React.Component {
         if (data.error == undefined) {
             connectStrava(data)
             .then(res => {
-                this.navigation.goBack()
+                if (this.props.route.params.from == undefined) {
+                    this.navigation.goBack()
+                } else {
+                    this.navigation.navigate(this.props.route.params.from, { auth: true })
+                }
             })
             .catch(err => {
+                if (this.props.route.params.from == undefined) {
+                    this.navigation.goBack()
+                } else {
+                    this.navigation.navigate(this.props.route.params.from, { auth: false })
+                }
             })
         } else {
             alert(data.error)
+            if (this.props.route.params.from == undefined) {
+                this.navigation.goBack()
+            } else {
+                this.navigation.navigate(this.props.route.params.from, { auth: false })
+            }
         }
     }
 

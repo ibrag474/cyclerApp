@@ -8,12 +8,12 @@ Iš meet'o
 17. Blokuoti datos pasirinkimą į praeitį ir pasirinkus pirmą datą, antros ankstesnės pasirinkt neleist; V //tik app
 18. My rides on delete atnaujinti sąrašą; V - jau buvo //tik app
 21. Reset filters mygtuką padaryt; V //tik app
+19. Padaryt Stravą prisijungimą; V
+25. Link į stravos maršrutą, paspaudus ant žemėlapio; V
+26. Galimybę zoomint gpx maršrutų žemėlapių paveikslėlius. V
+
 
 8. Pridėti naują punktą Watai prie new ride ir filters;
 10. New ride: Vietoj friends only padaryt dropdowną su public, friends ir invited only variantais;
-19. Padaryt Stravą prisijungimą; - in progress
 
 23. Padaryt galimybę apriboti dalyvių kiekį. Default 16;
-24. siulyti prisijungti prie stravos iškart;
-25. Link į stravos maršrutą, paspaudus ant žemėlapio;
-26. Galimybę zoomint gpx maršrutų žemėlapių paveikslėlius.

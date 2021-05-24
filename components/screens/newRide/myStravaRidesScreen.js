@@ -11,11 +11,24 @@ export default class MyStravaRideScreen extends React.Component {
         super(props)
         this.navigation = this.props.navigation
         this.state = {
-            rides: []
+            rides: [],
+            reloadedAfterStravaLogin: false
         }
     }
 
-    async componentDidMount() {
+    componentDidMount() {
+        this.load()
+    }
+
+    componentDidUpdate() {
+        console.log(this.props.route.params.auth)
+        if (this.props.route.params.auth && !this.state.reloadedAfterStravaLogin) {
+            this.load()
+            this.setState({reloadedAfterStravaLogin: true})
+        }
+    }
+
+    async load() {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
@@ -25,8 +38,12 @@ export default class MyStravaRideScreen extends React.Component {
                 this.setState({ rides: res })
             })
             .catch(err => {
-                console.log(err)
-                alert(err.message)
+                if (err.code == "strvNotConn") {
+                    this.navigation.navigate('StravaLogin', { from: "MyStravaRides" })
+                } else {
+                    console.log(err)
+                    alert(err.message)
+                }
             })
     }
 
@@ -43,7 +60,7 @@ export default class MyStravaRideScreen extends React.Component {
                         borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
                     }}>
                         <TouchableNativeFeedback
-                            onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id }) }}
+                            onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id_str }) }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
                         >
                             <View
@@ -55,7 +72,7 @@ export default class MyStravaRideScreen extends React.Component {
                     </View> :
                         <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
                             <TouchableNativeFeedback
-                                onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id }) }}
+                                onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id_str }) }}
                                 background={TouchableNativeFeedback.Ripple('#707070', true)}
                             >
                                 <View

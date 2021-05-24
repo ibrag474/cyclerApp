@@ -8,7 +8,7 @@ import SelectionList from '../../picker';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
-import { postRide } from '../../../api/ridesApi';
+import { getMyStravaRide, postRide } from '../../../api/ridesApi';
 import * as Location from 'expo-location';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
@@ -36,7 +36,6 @@ export default class NewRideScreen extends React.Component {
         this.defDate = new Date()
         this.state = {
             stravaRideId: null,
-            importMethod: null,
             ride: {
                 bike_type: 'all',
                 group_type: 'a',
@@ -50,6 +49,8 @@ export default class NewRideScreen extends React.Component {
                 start_lat: null,
                 start_lon: null,
                 trackpoints: [],
+                source: null,
+                source_url: null
             },
             bikeTypes: [
                 { label: i18n.t("all"), value: "all" },
@@ -80,11 +81,37 @@ export default class NewRideScreen extends React.Component {
     componentDidMount() {
     }
 
-    componentDidUpdate() {
+    async componentDidUpdate() {
         try {
             if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
                 this.setState({ stravaRideId: this.props.route.params.stravaRideId, isTrackPointsAdded: true })
-                //load ride
+                let { coords } = await Location.getLastKnownPositionAsync()
+                    .catch(err => {
+                        alert(i18n.t("getLocationErr"))
+                    })
+                getMyStravaRide({ coords: coords, id: this.props.route.params.stravaRideId })
+                    .then(res => {
+                        const trackpoints = res.trackpoints
+                        let distance = 0
+                        let i = 0;
+                            while (i < trackpoints.length - 4) {
+                                distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
+                                i += 4
+                            }
+                        this.updatePrefs({
+                            title: res.name,
+                            distance: parseInt(distance),
+                            start_lat: trackpoints[0],
+                            start_lon: trackpoints[1],
+                            trackpoints: trackpoints,
+                            source: "strava",
+                            source_url: res.link
+                        })
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        alert(err.message)
+                    })
             }
         } catch (e) {
 
@@ -104,11 +131,11 @@ export default class NewRideScreen extends React.Component {
         switch (param) {
             case 'spd':
                 if (!this.state.isDurationSetManually)
-                    this.updatePrefs({ duration: ((this.state.ride.distance / value * 60) + (this.state.ride.distance / value * 60) * 0.2) / 1000 })
+                    this.updatePrefs({ duration: parseInt(((this.state.ride.distance / value * 60) + (this.state.ride.distance / value * 60) * 0.2) / 1000) })
                 break;
             case 'dur':
                 if (!this.state.isSpeedSetManually)
-                    this.updatePrefs({ avg_speed: (((this.state.ride.distance / (value / 60)) - (this.state.ride.distance / value) * 0.2) / 1000).toFixed(1) })
+                    this.updatePrefs({ avg_speed: parseInt(((this.state.ride.distance / (value / 60)) - (this.state.ride.distance / value) * 0.2) / 1000) })
                 break;
         }
     }
@@ -121,20 +148,14 @@ export default class NewRideScreen extends React.Component {
         let state = this.state.ride
         state.lat = coords.latitude
         state.lon = coords.longitude
-        switch (this.state.importMethod) {
-            case "strava":
-                break;
-            case "gpx":
-                postRide(state)
-                    .then(res => {
-                        this.navigation.goBack()
-                    })
-                    .catch(err => {
-                        console.log(err)
-                        alert(err.message)
-                    })
-                break;
-        }
+        postRide(state)
+            .then(res => {
+                this.navigation.goBack()
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
     }
 
     handleSelectGpxFile() {
@@ -147,8 +168,8 @@ export default class NewRideScreen extends React.Component {
                             let trackpoints = [], distance = 0
                             xml.getElementsByTagName("trkpt").forEach(({ attributes }) => {
                                 trackpoints.push(
-                                    Number.parseFloat(attributes.lat)/*.toFixed(5)*/,
-                                    Number.parseFloat(attributes.lon)/*.toFixed(5)*/
+                                    Number.parseFloat(attributes.lat).toFixed(5),
+                                    Number.parseFloat(attributes.lon).toFixed(5)
                                 )
                             })
                             let i = 0;
@@ -156,7 +177,7 @@ export default class NewRideScreen extends React.Component {
                                 distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
                                 i += 4
                             }
-                            this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance) })
+                            this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance), source: "gpx" })
                             this.setState({ isTrackPointsAdded: true })
                         })
                         .catch(err => {
@@ -174,11 +195,9 @@ export default class NewRideScreen extends React.Component {
     handleImportFrom(selection) {
         switch (selection) {
             case 'strava':
-                this.setState({ importMethod: "strava" })
                 this.navigation.navigate('MyStravaRides', {})
                 break;
             case 'gpx':
-                this.setState({ importMethod: "gpx" })
                 this.handleSelectGpxFile()
                 break;
         }
@@ -376,7 +395,7 @@ export default class NewRideScreen extends React.Component {
                         style={styles.textInput}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
                         placeholder={i18n.t("addName")}
-                        value={this.state.ride.title}
+                        defaultValue={this.state.ride.title}
                     />
                 </View>
             },

@@ -214,7 +214,7 @@ export default class Settings extends React.Component {
                     changeState={this.handleShowEmergencyPhoneToggle}
                     title={i18n.t("shareMyEmergNumber")} />
             },*/
-            {
+            /*{
                 id: '17', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('StravaLogin', {}) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -225,7 +225,7 @@ export default class Settings extends React.Component {
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            },
+            },*/
         ]
         return <View style={styles.container}>
             <FlatList

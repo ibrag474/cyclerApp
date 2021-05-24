@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, ImageBackground } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, ImageBackground, Linking } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import i18n from "../../i18n";
 import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
@@ -39,7 +39,9 @@ export default class RideScreen extends React.Component {
                 comment: '',
                 status: '',
                 mapImg: '',
-                participants: []
+                participants: [],
+                source: "",
+                source_url: ""
             },
             jLBtnTitle: ''
         }
@@ -224,7 +226,7 @@ export default class RideScreen extends React.Component {
                     style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
                     <FlatList
                         data={this.state.ride.participants}
-                        renderItem={({item}) => ParticipantListItem(item)}
+                        renderItem={({ item }) => ParticipantListItem(item)}
                         keyExtractor={item => item.id}
                     />
                 </View>
@@ -236,13 +238,28 @@ export default class RideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={{ uri: this.state.ride.mapImg }}
-                        style={{
-                            flex: 1, resizeMode: 'cover', justifyContent: 'center',
-                            alignItems: 'center', paddingTop: 100
-                        }}>
-                        <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
-                    </ImageBackground>
+                    <TouchableNativeFeedback
+                        onPress={() => {
+                            if (this.state.ride.source == "gpx") {
+                                this.navigation.navigate('ImageViewer', {
+                                    source: {uri: this.state.ride.mapImg},
+                                    imageWidth: 428,
+                                    imageHeight: 172
+                                })
+                            } else {
+                                Linking.openURL(this.state.ride.source_url)
+                            }
+                        }}
+                    >
+                        <ImageBackground source={{ uri: this.state.ride.mapImg }}
+                            style={{
+                                flex: 1, resizeMode: 'cover', justifyContent: 'center',
+                                alignItems: 'center', paddingTop: 100
+                            }}>
+                            <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                        </ImageBackground>
+                    </TouchableNativeFeedback>
+
                     <View style={styles.radiusMaker}></View>
                 </View>
                 }
