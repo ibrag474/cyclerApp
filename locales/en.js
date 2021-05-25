@@ -73,6 +73,9 @@ export default {
     road: "Road",
     mtb: "MTB",
 
+    public: "Public",
+    hidden: "Share via link",
+
     jan: "Jan",
     feb: "Feb",
     mar: "Mar",
@@ -97,5 +100,6 @@ export default {
 
     noRidesFound: "No rides found, try changing filter settings",
     cpToClipboard: "Copied to clipboard",
+    shareLink: "Share link",
     resetFilter: "Reset filter"
 };

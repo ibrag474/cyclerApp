@@ -20,15 +20,30 @@ import ImageViewerScreen from './components/screens/imageViewerScreen';
 import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import * as Location from 'expo-location';
-import i18n from './i18n';
 
 const Stack = createStackNavigator();
+
+const config = {
+  screens: {
+    Ride: {
+      path: "ride/:rideId",
+      parse: {
+        rideId: (rideId) => `${rideId}`,
+      },
+    },
+  },
+};
 
 export default class App extends React.Component {
   state = {
     appIsReady: false,
     initialRouteName: ''
   }
+
+  linking = {
+    prefixes: ["cyqler://app"],
+    config
+  };
 
   async componentDidMount() {
     // notification click handling
@@ -60,7 +75,7 @@ export default class App extends React.Component {
       return null;
     }
     return (
-      <NavigationContainer>
+      <NavigationContainer linking={this.linking}>
         <Stack.Navigator
           initialRouteName={this.state.initialRouteName}
           screenOptions={{

@@ -73,6 +73,9 @@ export default {
     road: "Plentinis",
     mtb: "MTB",
 
+    public: "Public",
+    hidden: "Share via link",
+
     jan: "Sau",
     feb: "Vas",
     mar: "Kov",
@@ -97,5 +100,6 @@ export default {
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
     cpToClipboard: "Nukopijuota į iškarpinę",
+    shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą"
 };

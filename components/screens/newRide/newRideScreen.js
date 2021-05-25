@@ -51,7 +51,9 @@ export default class NewRideScreen extends React.Component {
                 trackpoints: [],
                 source: null,
                 source_url: null,
-                participant_limit: "16"
+                participant_limit: "16",
+                watts_kg: null,
+                visibility: 'a' // cyqler://app/ride/YYruPWO7IkT
             },
             bikeTypes: [
                 { label: i18n.t("all"), value: "all" },
@@ -62,6 +64,10 @@ export default class NewRideScreen extends React.Component {
                 { label: i18n.t("all"), value: "A" },
                 { label: i18n.t("man"), value: "M" },
                 { label: i18n.t("woman"), value: "W" },
+            ],
+            visibilityTypes: [
+                { label: i18n.t("public"), value: "a" },
+                { label: i18n.t("hidden"), value: "h" },
             ],
             //UI states
             isAvgSpdModalVisible: false,
@@ -338,21 +344,42 @@ export default class NewRideScreen extends React.Component {
                 />
             },
             {
-                id: '9', component: <SelectionList
+                id: '9', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>W/kg</Text>
+                        <Text style={styles.optionValue}>{this.state.ride.watts_kg / 10}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '10', component: <Slider
+                    min={0}
+                    max={100}
+                    step={5}
+                    defaultValue={this.state.ride.watts_kg}
+                    onValueChanged={(value) => { this.updatePrefs({ watts_kg: value }) }}
+                />
+            },
+            {
+                id: '11', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.ride.group_type}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
             },
             {
-                id: '10', component: <SelectionList
+                id: '12', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.ride.bike_type}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
             },
             {
-                id: '11', component: <TouchableNativeFeedback
+                id: '13', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDatePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -364,7 +391,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '12', component: <TouchableNativeFeedback
+                id: '14', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideTimePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -376,21 +403,21 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '13', component: <View
+                id: '15', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("picture")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '14', component: <View
+                id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '15', component: <View
+                id: '17', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -401,25 +428,25 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '16', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("visibility")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
+                id: '18', component: <SelectionList
+                    title={i18n.t("visibility")}
+                    defaultValue={this.state.ride.visibility}
+                    items={this.state.visibilityTypes}
+                    updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
             },
             {
-                id: '17', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
+                id: '19', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
                     title={i18n.t("friendRidesOnly")} />
             },
             {
-                id: '18', component: <View
+                id: '20', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '19', component: <View
+                id: '21', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -431,14 +458,14 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '20', component: <View
+                id: '22', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '21', component: <TouchableNativeFeedback
+                id: '23', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
