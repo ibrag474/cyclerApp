@@ -18,6 +18,7 @@ export default class EditRideScreen extends NewRideScreen {
 
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
+                res.participant_limit = res.participant_limit.toString() 
                 res.date = new Date(res.date)
                 res.time = new Date(res.date)
                 this.setState({ ride: res })

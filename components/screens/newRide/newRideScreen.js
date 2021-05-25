@@ -50,7 +50,8 @@ export default class NewRideScreen extends React.Component {
                 start_lon: null,
                 trackpoints: [],
                 source: null,
-                source_url: null
+                source_url: null,
+                participant_limit: "16"
             },
             bikeTypes: [
                 { label: i18n.t("all"), value: "all" },
@@ -413,12 +414,31 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '18', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '19', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <TextInput
+                        style={styles.textInput}
+                        onChangeText={(text) => { this.updatePrefs({ participant_limit: text }) }}
+                        placeholder={i18n.t("participant_limit")}
+                        keyboardType="numeric"
+                        defaultValue={this.state.ride.participant_limit}
+                    />
+                </View>
+            },
+            {
+                id: '20', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '19', component: <TouchableNativeFeedback
+                id: '21', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >

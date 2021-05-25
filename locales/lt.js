@@ -25,6 +25,7 @@ export default {
     rideName: "Pavadinimas",
     addName: "Pridėti pavadinimą...",
     visibility: "Matomumas",
+    participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
     comments: "Komentarai",
     addComments: "Pridėti komentarą",

@@ -25,6 +25,7 @@ export default {
     rideName: "Ride name",
     addName: "Add name...",
     visibility: "Visibility",
+    participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
     comments: "Comments",
     addComments: "Add comments",
