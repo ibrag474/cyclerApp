@@ -1,5 +1,5 @@
 1. Rodyti važiavimų dalyvius. V
-2. Deep linking.
+2. Deep linking. V
 3. Add icons.
 4. Make windows switch when needed. V
 
@@ -13,7 +13,7 @@ Iš meet'o
 26. Galimybę zoomint gpx maršrutų žemėlapių paveikslėlius. V
 23. Padaryt galimybę apriboti dalyvių kiekį. Default 16; V
 10. New ride: Vietoj friends only padaryt dropdowną su public, friends ir invited only variantais; V
+8. Pridėti naują punktą Watai prie new ride ir filters; V
+27. Ekrane "Mano" rodyti važiavimus, kuriame dalyvaujama V
 
-8. Pridėti naują punktą Watai prie new ride ir filters; - in progress add watts to filter and ridescreen
-
-27. Ekrane "Mano" rodyti važiavimus, kuriame dalyvaujama
+28. Padaryti polyline optimizavimą

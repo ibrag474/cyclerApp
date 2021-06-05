@@ -128,6 +128,7 @@ const setDefaultPreferences = async () => {
       rideTimeHigh: 24,
       rideDateLow: null,
       rideDateHigh: null,
+      watts_kg: null
     }))
   } else {
     const dateLow = new Date(), dateHigh = new Date()
