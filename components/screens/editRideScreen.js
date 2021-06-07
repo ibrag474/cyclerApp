@@ -2,14 +2,14 @@ import React from 'react'
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
 import Header from '../headers/headerWBtn'
 import filterIcon from '../../icons/filter'
-import NewRideScreen from './newRideScreen'
+import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
-        this.setState({submitBtnTitle: i18n.t("editRideTitle")})
+        this.setState({isImportFromBtnHidden: true, submitBtnTitle: i18n.t("editRideTitle")})
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
@@ -18,6 +18,7 @@ export default class EditRideScreen extends NewRideScreen {
 
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
+                res.participant_limit = res.participant_limit.toString() 
                 res.date = new Date(res.date)
                 res.time = new Date(res.date)
                 this.setState({ ride: res })

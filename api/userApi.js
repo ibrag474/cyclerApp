@@ -27,3 +27,17 @@ export function updatePreferences(data) {
     });
     return promise
 }
+
+export function connectStrava(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('user/connect_strava', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}

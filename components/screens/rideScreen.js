@@ -1,11 +1,13 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, ImageBackground } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
+ImageBackground, Linking, Clipboard } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import i18n from "../../i18n";
 import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
 import * as Location from 'expo-location'
 import Button from '../buttons/button'
 import ParticipantListItem from '../rides/rideParticipantList'
+import FlashMessage, { showMessage } from "react-native-flash-message";
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -32,6 +34,7 @@ export default class RideScreen extends React.Component {
                 avg_speed: '',
                 distance: '',
                 duration: '',
+                watts_kg: '',
                 date: '',
                 time: '',
                 author: '',
@@ -39,7 +42,10 @@ export default class RideScreen extends React.Component {
                 comment: '',
                 status: '',
                 mapImg: '',
-                participants: []
+                participants: [],
+                source: "",
+                source_url: "",
+                trackpoints: []
             },
             jLBtnTitle: ''
         }
@@ -97,54 +103,74 @@ export default class RideScreen extends React.Component {
     render() {
         let list = [
             {
-                id: '11', component: <View
+                id: '1', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '12', component: <View
+                id: '2', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
+                id: '3', component: <TouchableNativeFeedback
+                    onPress={() => {
+                        this.state.ride.trackpoints.length > 1 ?
+                            [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
+                            showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
+                            : ''
+                    }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("previewMap")}</Text>
-                        <Text style={styles.optionValue}></Text>
+                        <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}` : ''}
+                        </Text>
                     </View>
                 </TouchableNativeFeedback>
+
             },
             {
-                id: '2', component: <View
+                id: '4', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.ride.avg_speed} km/h`}</Text>
                 </View>
             },
             {
-                id: '3', component: <View
+                id: '5', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
                     <Text style={styles.optionValue}>{`${(this.state.ride.distance / 1000).toFixed(1)} km`}</Text>
                 </View>
             },
             {
-                id: '4', component: <View
+                id: '6', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
                     <Text style={styles.optionValue}>{`${(this.state.ride.duration / 60).toFixed(1)} h`}</Text>
                 </View>
             },
             {
-                id: '5', component: <View
+                id: '7', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>W/kg</Text>
+                        <Text style={styles.optionValue}>{this.state.ride.watts_kg / 10}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '8', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
                     <Text style={styles.optionValue}>
@@ -153,14 +179,14 @@ export default class RideScreen extends React.Component {
                 </View>
             },
             {
-                id: '6', component: <View
+                id: '9', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
                     <Text style={styles.optionValue}>{i18n.t(this.state.ride.bike_type)}</Text>
                 </View>
             },
             {
-                id: '7', component: <View
+                id: '10', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
                     <Text style={styles.optionValue}>
@@ -169,7 +195,7 @@ export default class RideScreen extends React.Component {
                 </View>
             },
             {
-                id: '8', component: <View
+                id: '11', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
                     <Text style={styles.optionValue}>
@@ -178,53 +204,69 @@ export default class RideScreen extends React.Component {
                 </View>
             },
             {
-                id: '9', component: <View
+                id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '10', component: <View
+                id: '13', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.author}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '13', component: <View
+                id: '14', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                     <Text style={styles.optionValue}>{`${(this.state.ride.from_me / 1000).toFixed(1)} km`}</Text>
                 </View>
             },
             {
-                id: '14', component: <View
+                id: '15', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '15', component: <View
+                id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.comment}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '16', component: <View
+                id: '17', component: <TouchableNativeFeedback
+                    onPress={() => {
+                            Clipboard.setString(`cyqler.com/api?page=ride&id=${this.state.ride.id}`),
+                            showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                </TouchableNativeFeedback>
+
+            },
+            {
+                id: '18', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '17', component: <View
+                id: '19', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
                     <FlatList
                         data={this.state.ride.participants}
-                        renderItem={({item}) => ParticipantListItem(item)}
+                        renderItem={({ item }) => ParticipantListItem(item)}
                         keyExtractor={item => item.id}
                     />
                 </View>
@@ -236,13 +278,28 @@ export default class RideScreen extends React.Component {
                     <BackBtn onPress={() => {
                         this.navigation.goBack()
                     }} />
-                    <ImageBackground source={{ uri: this.state.ride.mapImg }}
-                        style={{
-                            flex: 1, resizeMode: 'cover', justifyContent: 'center',
-                            alignItems: 'center', paddingTop: 100
-                        }}>
-                        <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
-                    </ImageBackground>
+                    <TouchableNativeFeedback
+                        onPress={() => {
+                            if (this.state.ride.source == "gpx") {
+                                this.navigation.navigate('ImageViewer', {
+                                    source: {uri: this.state.ride.mapImg},
+                                    imageWidth: 428,
+                                    imageHeight: 172
+                                })
+                            } else {
+                                Linking.openURL(this.state.ride.source_url)
+                            }
+                        }}
+                    >
+                        <ImageBackground source={{ uri: this.state.ride.mapImg }}
+                            style={{
+                                flex: 1, resizeMode: 'cover', justifyContent: 'center',
+                                alignItems: 'center', paddingTop: 100
+                            }}>
+                            <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                        </ImageBackground>
+                    </TouchableNativeFeedback>
+
                     <View style={styles.radiusMaker}></View>
                 </View>
                 }
@@ -261,6 +318,7 @@ export default class RideScreen extends React.Component {
                 }}
                 keyExtractor={item => item.id}
             />
+            <FlashMessage style={styles.flashMessage} />
         </View>
     }
 }
@@ -321,4 +379,8 @@ const styles = StyleSheet.create({
         paddingVertical: 0,
         paddingHorizontal: 20,
     },
+
+    flashMessage: {
+        backgroundColor: "#333333"
+    }
 });

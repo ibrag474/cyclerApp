@@ -8,24 +8,42 @@ import * as Notifications from 'expo-notifications';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
-import NewRideScreen from './components/screens/newRideScreen';
+import NewRideScreen from './components/screens/newRide/newRideScreen';
+import MyStravaRidesScreen from './components/screens/newRide/myStravaRidesScreen';
 import EditRideScreen from './components/screens/editRideScreen';
 import RideScreen from './components/screens/rideScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
-import LoginScreen from './components/screens/loginScreen';
+import LoginScreen from './components/screens/login/loginScreen';
+import ImageViewerScreen from './components/screens/imageViewerScreen';
+import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import * as Location from 'expo-location';
-import i18n from './i18n';
 
 const Stack = createStackNavigator();
+
+const config = {
+  screens: {
+    Ride: {
+      path: "ride/:rideId",
+      parse: {
+        rideId: (rideId) => `${rideId}`,
+      },
+    },
+  },
+};
 
 export default class App extends React.Component {
   state = {
     appIsReady: false,
     initialRouteName: ''
   }
+
+  linking = {
+    prefixes: ["cyqler://app"],
+    config
+  };
 
   async componentDidMount() {
     // notification click handling
@@ -57,7 +75,7 @@ export default class App extends React.Component {
       return null;
     }
     return (
-      <NavigationContainer>
+      <NavigationContainer linking={this.linking}>
         <Stack.Navigator
           initialRouteName={this.state.initialRouteName}
           screenOptions={{
@@ -68,12 +86,15 @@ export default class App extends React.Component {
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
+          <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
           <Stack.Screen name="Ride" component={RideScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="StravaLogin" component={StravaLoginScreen} />
+          <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
@@ -107,6 +128,7 @@ const setDefaultPreferences = async () => {
       rideTimeHigh: 24,
       rideDateLow: null,
       rideDateHigh: null,
+      watts_kg: null
     }))
   } else {
     const dateLow = new Date(), dateHigh = new Date()

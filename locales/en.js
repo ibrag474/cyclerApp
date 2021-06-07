@@ -7,7 +7,9 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
-    importFromStrava: "Import a map from Strava...",
+    importFrom: "Import from...",
+    importFromGpx: "Import a ride from GPX",
+    stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
     startPoint: 'Start point',
     avgSpeed: "Average speed",
@@ -23,6 +25,7 @@ export default {
     rideName: "Ride name",
     addName: "Add name...",
     visibility: "Visibility",
+    participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
     comments: "Comments",
     addComments: "Add comments",
@@ -70,6 +73,9 @@ export default {
     road: "Road",
     mtb: "MTB",
 
+    public: "Public",
+    hidden: "Share via link",
+
     jan: "Jan",
     feb: "Feb",
     mar: "Mar",
@@ -94,5 +100,6 @@ export default {
 
     noRidesFound: "No rides found, try changing filter settings",
     cpToClipboard: "Copied to clipboard",
+    shareLink: "Share link",
     resetFilter: "Reset filter"
 };

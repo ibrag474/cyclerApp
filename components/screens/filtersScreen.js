@@ -41,6 +41,7 @@ export default class Filters extends React.Component {
                 rideTimeHigh: null,
                 rideDateLow: null,
                 rideDateHigh: null,
+                watts_kg: null
             },
             bikeTypes: [
                 { label: i18n.t("all"), value: "all" },
@@ -81,6 +82,7 @@ export default class Filters extends React.Component {
             rideTimeHigh: 24,
             rideDateLow: null,
             rideDateHigh: null,
+            watts_kg: null
         })
     }
 
@@ -125,7 +127,7 @@ export default class Filters extends React.Component {
     updatePrefs(items) {
         let newState = this.state.prefs
         for (let key in items) {
-            if (items[key] !== "" && items[key] != NaN)
+            if (items[key] || items[key] == null)
                 newState[key] = items[key]
         }
         AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
@@ -150,7 +152,7 @@ export default class Filters extends React.Component {
             },
             {
                 id: '2', component: <Slider
-                    min={0}
+                    min={5}
                     max={100}
                     step={5}
                     defaultValue={this.state.prefs.maxStartDist}
@@ -202,18 +204,39 @@ export default class Filters extends React.Component {
                 />
             },
             {
-                id: '8', component: <SelectionList
+                id: '8', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>W/kg</Text>
+                        <Text style={styles.optionValue}>{this.state.prefs.watts_kg ? this.state.prefs.watts_kg / 10 : '-'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '9', component: <Slider
+                    min={0}
+                    max={100}
+                    step={5}
+                    defaultValue={this.state.prefs.watts_kg}
+                    onValueChanged={(value) => { this.updatePrefs({ watts_kg: value }) }}
+                />
+            },
+            {
+                id: '10', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.prefs.bikeType}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
             },
             {
-                id: '9', component: <ToggleSwitch isEnabled={this.state.prefs.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
+                id: '11', component: <ToggleSwitch isEnabled={this.state.prefs.onlyMyRides} changeState={this.flipOnlyMyRidesToggle}
                     title={i18n.t("allMyRides")} />
             },
             {
-                id: '10', component: <TouchableNativeFeedback
+                id: '12', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -226,14 +249,14 @@ export default class Filters extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '11', component: <View
+                id: '13', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
                 </View>
             },
             {
-                id: '12', component: <RangeSlider
+                id: '14', component: <RangeSlider
                     min={0}
                     max={24}
                     step={1}
@@ -243,11 +266,11 @@ export default class Filters extends React.Component {
                 />
             },
             {
-                id: '13', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
+                id: '15', component: <ToggleSwitch isEnabled={this.state.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
                     title={i18n.t("friendRidesOnly")} />
             },
             {
-                id: '14', component: <TouchableNativeFeedback
+                id: '16', component: <TouchableNativeFeedback
                     onPress={() => { this.resetFilter() }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >

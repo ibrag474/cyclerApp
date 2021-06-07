@@ -7,7 +7,9 @@ export default {
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
 
-    importFromStrava: "Įkelti žemėlapį iš Strava...",
+    importFrom: "Įkelti iš...",
+    importFromGpx: "Įkelti žemėlapį iš GPX",
+    stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
     startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",
@@ -23,6 +25,7 @@ export default {
     rideName: "Pavadinimas",
     addName: "Pridėti pavadinimą...",
     visibility: "Matomumas",
+    participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
     comments: "Komentarai",
     addComments: "Pridėti komentarą",
@@ -70,6 +73,9 @@ export default {
     road: "Plentinis",
     mtb: "MTB",
 
+    public: "Public",
+    hidden: "Share via link",
+
     jan: "Sau",
     feb: "Vas",
     mar: "Kov",
@@ -94,5 +100,6 @@ export default {
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
     cpToClipboard: "Nukopijuota į iškarpinę",
+    shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą"
 };

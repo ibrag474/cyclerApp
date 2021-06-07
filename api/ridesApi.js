@@ -12,6 +12,7 @@ export function nearbyRides({ coords, filter }) {
         filter.groupType ? params.group_type = filter.groupType : null
         filter.rideDateLow ? params.date_min = filter.rideDateLow : null
         filter.rideDateHigh ? params.date_max = filter.rideDateHigh : null
+        filter.watts_kg ? params.watts_kg = filter.watts_kg : null
         if (filter.rideTimeLow != 0 || filter.rideTimeHigh != 24) {
             params.time_min = filter.rideTimeLow
             params.time_max = filter.rideTimeHigh
@@ -52,9 +53,48 @@ export function getRide({ coords, id }) {
     return promise
 }
 
+export function getMyStravaRide({coords, id}) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/strava-ride', {
+            params: {
+                lat: coords.latitude,
+                lon: coords.longitude,
+                id: id
+            }
+        })
+            .then(res => {
+                resolve(res.data.ride);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
 export function getMyRides(coords) {
     let promise = new Promise((resolve, reject) => {
         API.get('rides/my', {
+            params: {
+                lat: coords.latitude,
+                lon: coords.longitude
+            }
+        })
+            .then(res => {
+                resolve(res.data.rides);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
+export function getMyStravaRides(coords) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/strava-my', {
             params: {
                 lat: coords.latitude,
                 lon: coords.longitude
