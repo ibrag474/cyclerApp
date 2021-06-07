@@ -70,6 +70,7 @@ export default class NewRideScreen extends React.Component {
                 { label: i18n.t("hidden"), value: "h" },
             ],
             //UI states
+            isImportFromBtnHidden: false,
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
@@ -101,10 +102,10 @@ export default class NewRideScreen extends React.Component {
                         const trackpoints = res.trackpoints
                         let distance = 0
                         let i = 0;
-                            while (i < trackpoints.length - 4) {
-                                distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
-                                i += 4
-                            }
+                        while (i < trackpoints.length - 4) {
+                            distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
+                            i += 4
+                        }
                         this.updatePrefs({
                             title: res.name,
                             distance: parseInt(distance),
@@ -236,20 +237,6 @@ export default class NewRideScreen extends React.Component {
         const rideDate = new Date(this.state.ride.date);
         const rideTime = new Date(this.state.ride.time).toLocaleTimeString().split(':');
         let optionsList = [
-            {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { /*this.handleSelectGpxFile()*/ this.setState({ isRideSourceModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.isTrackPointsAdded ? 'V' : ''
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
             {
                 id: '2', component: <TouchableNativeFeedback
                     onPress={() => {
@@ -477,6 +464,22 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             }
         ]
+        if (!this.state.isImportFromBtnHidden) {
+            optionsList.unshift({
+                id: '1', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideSourceModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.isTrackPointsAdded ? 'V' : ''
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            })
+        }
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={this.state.submitBtnTitle} navigation={this.navigation}
