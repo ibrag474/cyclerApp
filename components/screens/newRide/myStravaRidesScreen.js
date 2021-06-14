@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
 import Header from '../../headers/headerWIcon';
-import filterIcon from '../../../icons/filter';
 import i18n from "../../../i18n";
 import * as Location from 'expo-location';
 import { getMyStravaRides } from '../../../api/ridesApi';
+import PlusIcon from '../../../icons/plus';
 
 export default class MyStravaRideScreen extends React.Component {
     constructor(props) {
@@ -51,7 +51,7 @@ export default class MyStravaRideScreen extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("stravaRides")} navigation={this.navigation}
-                    icon={filterIcon} />}
+                    icon={<PlusIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={this.state.rides}
                 renderItem={({ item, index }) => {
@@ -115,5 +115,12 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: '200',
         opacity: 0.5
+    },
+    
+    headerIcon: {
+        height: 109,
+        width: 109,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });
