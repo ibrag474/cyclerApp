@@ -3,9 +3,16 @@ import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import filterIcon from '../../icons/filter'
+import pointIcon from '../../icons/point'
+import calendarIcon from '../../icons/calendar'
+import ClockIcon from '../../icons/clock'
+import RouteIcon from '../../icons/route'
+import SpeedIcon from '../../icons/Speed'
+import DurationIcon from '../../icons/Duration'
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { deleteRide } from '../../api/ridesApi'
+import Svg, { Path } from 'react-native-svg';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -19,20 +26,48 @@ const renderItem = (item, onPress, onLongPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={{uri: item.mapImg}}
+                source={{ uri: item.mapImg }}
             />
             <View style={styles.itemLeft}>
-                <Text style={styles.text}>{(item.from_me / 1000).toFixed(1)} km</Text>
-                <Text style={styles.text}>{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}</Text>
-                <Text style={styles.text}>{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}</Text>
+                <Text style={styles.text}>
+                    <Svg style={styles.icon}
+                        viewBox="0 0 56.068 100"
+                        fill="#fff"
+                    >
+                        <Path d={pointIcon} />
+                    </Svg>
+                    {(item.from_me / 1000).toFixed(1)} km
+                </Text>
+                <Text style={styles.text}>
+                    <Svg style={styles.icon}
+                        viewBox="0 0 325.594 368.981"
+                        fill="#fff"
+                    >
+                        <Path d={calendarIcon} />
+                    </Svg>
+                    {`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
+                </Text>
+                <Text style={styles.text}>
+                    <ClockIcon style={styles.icon} />
+                    {`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}
+                </Text>
             </View>
             <View style={styles.itemMiddle}>
                 <Text style={styles.participantsText}>{item.participants}</Text>
             </View>
             <View style={styles.itemRight}>
-                <Text style={styles.text}>{(item.distance / 1000).toFixed(1)} km</Text>
-                <Text style={styles.text}>{item.avg_speed} km/h</Text>
-                <Text style={styles.text}>{(item.duration / 60).toFixed(1)} h</Text>
+                <Text style={styles.text}>
+                    <RouteIcon style={styles.icon} />
+                    {(item.distance / 1000).toFixed(1)} km
+                </Text>
+                <Text style={styles.text}>
+                    <SpeedIcon style={styles.icon} />
+                    {item.avg_speed} km/h
+                </Text>
+                <Text style={styles.text}>
+                    <DurationIcon style={styles.icon} />
+                    {(item.duration / 60).toFixed(1)} h
+                </Text>
             </View>
             <View style={styles.joinBtnView}>
                 <JoinRideBtn />
@@ -43,7 +78,7 @@ const renderItem = (item, onPress, onLongPress) => (
 
 const ListEmptyComponent = () => (
     <View style={{ marginVertical: "70%" }}>
-        <Text style={{textAlign: 'center', textAlignVertical: "center", opacity: 0.5}}>{i18n.t("noRidesFound")}</Text>
+        <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
     </View>
 )
 
@@ -73,14 +108,14 @@ export class RideList extends React.Component {
                     style={styles.flatList}
                     data={this.state.rides}
                     onRefresh={() => {
-                        this.setState({refreshing: true})
+                        this.setState({ refreshing: true })
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
                     }, null)}
-                    ListEmptyComponent={ <ListEmptyComponent/> }
+                    ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                 />
             </View>
@@ -117,7 +152,7 @@ export class RideListWHeader extends RideList {
             <View style={styles.container} style={{ paddingTop: 0 }}>
                 <FlatList
                     ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
-                        icon={filterIcon} />}
+                        icon={this.props.icon} />}
                     style={styles.flatList}
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
@@ -182,7 +217,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         left: 30,
         bottom: 0,
-        width: 60,
+        width: 75,
         height: '32%'
     },
 
@@ -200,7 +235,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         right: 20,
         bottom: 0,
-        width: 60,
+        width: 75,
         height: '32%'
     },
 
@@ -222,5 +257,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 1
+    },
+
+    icon: {
+        height: 12,
+        width: 12,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });

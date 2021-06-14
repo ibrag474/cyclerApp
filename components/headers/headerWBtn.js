@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View} from 'react-native';
 import BackBtn from '../buttons/backButton'
-import Svg, { Path, Circle } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 import Button from '../buttons/button'
 
 const Header = ({ navigation, title, icon, onPress }) => {
@@ -10,12 +10,7 @@ const Header = ({ navigation, title, icon, onPress }) => {
             navigation.goBack()
         }} />
         <View style={styles.iconView}>
-            <Svg style={styles.icon}
-                viewBox="0 0 477.875 477.875"
-                fill="#fff"
-            >
-                <Path d={icon} />
-            </Svg>
+            {icon}
         </View>
         <View style={{width: '100%', alignItems: "center"}}>
             <Button onPress={onPress} style={styles.title} title={title} />
@@ -63,13 +58,6 @@ const styles = StyleSheet.create({
         marginTop: 40,
         alignItems: 'center',
     },
-
-    icon: {
-        height: 109,
-        width: 109,
-        alignItems: 'center',
-        justifyContent: 'center',
-    }
 });
 
 export default Header

@@ -1,21 +1,16 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import BackBtn from '../buttons/backButton'
-import Svg, { Path, Circle } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 
 const Header = ({ navigation, title, icon, passToPrevious }) => {
     return <View style={styles.container}>
         <BackBtn onPress={() => {
             passToPrevious == undefined ? navigation.goBack() :
-            navigation.navigate('Home', passToPrevious);
+                navigation.navigate('Home', passToPrevious);
         }} />
         <View style={styles.iconView}>
-            <Svg style={styles.icon}
-                viewBox="0 0 477.875 477.875"
-                fill="#fff"
-            >
-                <Path d={icon} />
-            </Svg>
+            {icon}
         </View>
         <Text style={styles.title}>{title}</Text>
         <Svg style={styles.circle}>
@@ -71,13 +66,6 @@ const styles = StyleSheet.create({
         marginTop: 40,
         alignItems: 'center',
     },
-
-    icon: {
-        height: 109,
-        width: 109,
-        alignItems: 'center',
-        justifyContent: 'center',
-    }
 });
 
 export default Header
