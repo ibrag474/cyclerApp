@@ -4,13 +4,12 @@ import { connectStrava } from '../../../api/userApi';
 
 
 const STRAVA_CLIENT_ID = 65655;
-//const REDIRECT_URI = "http://cyqler.com/api/auth/connect_strava";
-const REDIRECT_URI = "http://192.168.1.15:8080/auth/connect_strava";
+const REDIRECT_URI = "http://cyqler.com/api/auth/connect_strava";
 const RESPONSE_TYPE = "code";
 const SCOPE = "read_all";
 
 const INJECTED_JAVASCRIPT = `(function() {
-    if (window.location.hostname === "192.168.1.15") {
+    if (window.location.hostname === "cyqler.com") {
         let params = (new URL(window.location)).searchParams;
         let code = params.get('code');
         let scope = params.get('scope');
