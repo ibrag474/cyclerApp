@@ -10,6 +10,7 @@ import DatePicker from '../datePicker';
 import i18n from "../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
+import Svg, { Path, Circle } from 'react-native-svg';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -285,7 +286,14 @@ export default class Filters extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
-                    passToPrevious={{ refresh: this.state.filtersChanged }} icon={filterIcon} />}
+                    passToPrevious={{ refresh: this.state.filtersChanged }} icon={
+                        <Svg style={styles.headerIcon}
+                            viewBox="0 0 477.875 477.875"
+                            fill="#fff"
+                        >
+                            <Path d={filterIcon} />
+                        </Svg>
+                    } />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -350,5 +358,12 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: '200',
         opacity: 0.5
+    },
+
+    headerIcon: {
+        height: 109,
+        width: 109,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });

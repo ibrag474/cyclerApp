@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
 import Header from '../../headers/headerWIcon';
-import filterIcon from '../../../icons/filter';
+import SettingsIcon from '../../../icons/settings';
 import RangeSlider from '../../sliders/rangeSlider';
 import TextInputModal from '../../modals/textInputModal';
 import SelectionList from '../../picker';
@@ -230,7 +230,7 @@ export default class Settings extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("settingsTitle")} navigation={this.props.navigation}
-                    icon={filterIcon} />}
+                    icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -300,5 +300,12 @@ const styles = StyleSheet.create({
         borderRadius: 25,
         paddingTop: 13,
         alignSelf: 'center'
+    },
+
+    headerIcon: {
+        height: 109,
+        width: 109,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });

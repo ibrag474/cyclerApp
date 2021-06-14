@@ -4,6 +4,7 @@ import { RideListWHeader } from '../rides/rideList'
 import { getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 import i18n from "../../i18n"
+import MyIcon from "../../icons/my"
 
 export default class MyRides extends React.Component {
     constructor(props) {
@@ -30,7 +31,8 @@ export default class MyRides extends React.Component {
         return <RideListWHeader 
             header={true} 
             rides={this.state.rides} 
-            title={i18n.t("myRidesTitle")} 
+            title={i18n.t("myRidesTitle")}
+            icon={<MyIcon style={styles.headerIcon} fill={"#fff"} />}
             navigation={this.props.navigation}
             onDelRide={(rides) => {this.setState({rides: rides})}}/> 
     }
@@ -40,4 +42,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
+    
+    headerIcon: {
+        height: 109,
+        width: 109,
+        alignItems: 'center',
+        justifyContent: 'center',
+    }
 });
