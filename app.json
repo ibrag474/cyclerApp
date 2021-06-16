@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2021.06.14",
+    "version": "2021.06.16",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
