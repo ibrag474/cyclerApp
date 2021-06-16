@@ -102,9 +102,9 @@ export default class App extends React.Component {
 }
 
 const locationPermission = async () => {
-  let permission = await Location.getPermissionsAsync()
+  let permission = await Location.getForegroundPermissionsAsync()
   if (permission.status !== 'granted') {
-    let { status } = await Location.requestPermissionsAsync()
+    let { status } = await Location.requestForegroundPermissionsAsync()
     if (status !== 'granted') {
       //locationPermission()
     }
@@ -128,7 +128,8 @@ const setDefaultPreferences = async () => {
       rideTimeHigh: 24,
       rideDateLow: null,
       rideDateHigh: null,
-      watts_kg: null
+      wattsKgLow: null,
+      wattsKgHigh: null
     }))
   } else {
     const dateLow = new Date(), dateHigh = new Date()

@@ -25,7 +25,6 @@ i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
-        this.flipOnlyFriendRidesToggle = this.flipOnlyFriendRidesToggle.bind(this)
         this.handleRideDate = this.handleRideDate.bind(this)
         this.handleRideTime = this.handleRideTime.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
@@ -212,10 +211,6 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
-    flipOnlyFriendRidesToggle() {
-        this.updatePrefs({ onlyFriendRide: !this.state.onlyFriendRides })
-    }
-
     handleRideDate(date) {
         if (date) {
             this.setState({ isRideDatePickerVisible: false })
@@ -333,7 +328,7 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '9', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                    onPress={() => { }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
@@ -347,7 +342,7 @@ export default class NewRideScreen extends React.Component {
                 id: '10', component: <Slider
                     min={0}
                     max={100}
-                    step={5}
+                    step={1}
                     defaultValue={this.state.ride.watts_kg}
                     onValueChanged={(value) => { this.updatePrefs({ watts_kg: value }) }}
                 />
@@ -423,18 +418,14 @@ export default class NewRideScreen extends React.Component {
                     updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
             },
             {
-                id: '19', component: <ToggleSwitch isEnabled={this.state.ride.onlyFriendRides} changeState={this.flipOnlyFriendRidesToggle}
-                    title={i18n.t("friendRidesOnly")} />
-            },
-            {
-                id: '20', component: <View
+                id: '19', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '21', component: <View
+                id: '20', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -446,14 +437,14 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '22', component: <View
+                id: '21', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '23', component: <TouchableNativeFeedback
+                id: '22', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
