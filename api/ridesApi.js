@@ -12,7 +12,8 @@ export function nearbyRides({ coords, filter }) {
         filter.groupType ? params.group_type = filter.groupType : null
         filter.rideDateLow ? params.date_min = filter.rideDateLow : null
         filter.rideDateHigh ? params.date_max = filter.rideDateHigh : null
-        filter.watts_kg ? params.watts_kg = filter.watts_kg : null
+        filter.wattsKgLow ? params.watts_kg_min = filter.wattsKgLow : null
+        filter.wattsKgHigh ? params.watts_kg_max = filter.wattsKgHigh : null
         if (filter.rideTimeLow != 0 || filter.rideTimeHigh != 24) {
             params.time_min = filter.rideTimeLow
             params.time_max = filter.rideTimeHigh
