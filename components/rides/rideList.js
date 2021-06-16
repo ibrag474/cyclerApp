@@ -217,7 +217,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         left: 30,
         bottom: 0,
-        width: 75,
         height: '32%'
     },
 
@@ -235,7 +234,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         right: 20,
         bottom: 0,
-        width: 75,
         height: '32%'
     },
 
