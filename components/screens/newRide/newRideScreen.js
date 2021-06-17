@@ -104,7 +104,7 @@ export default class NewRideScreen extends React.Component {
                         let i = 0;
                         while (i < trackpoints.length - 4) {
                             distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
-                            i += 4
+                            i += 2
                         }
                         this.updatePrefs({
                             title: res.name,
@@ -183,7 +183,7 @@ export default class NewRideScreen extends React.Component {
                             let i = 0;
                             while (i < trackpoints.length - 4) {
                                 distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
-                                i += 4
+                                i += 2
                             }
                             this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance), source: "gpx" })
                             this.setState({ isTrackPointsAdded: true })
