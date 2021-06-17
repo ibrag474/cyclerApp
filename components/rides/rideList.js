@@ -36,7 +36,7 @@ const renderItem = (item, onPress, onLongPress) => (
                     >
                         <Path d={pointIcon} />
                     </Svg>
-                    {(item.from_me / 1000).toFixed(1)} km
+                    {' '}{(item.from_me / 1000).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>
                     <Svg style={styles.icon}
@@ -45,11 +45,11 @@ const renderItem = (item, onPress, onLongPress) => (
                     >
                         <Path d={calendarIcon} />
                     </Svg>
-                    {`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
+                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
                 </Text>
                 <Text style={styles.text}>
                     <ClockIcon style={styles.icon} />
-                    {`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}
+                    {' '}{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
@@ -58,15 +58,15 @@ const renderItem = (item, onPress, onLongPress) => (
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
                     <RouteIcon style={styles.icon} />
-                    {(item.distance / 1000).toFixed(1)} km
+                    {' '}{(item.distance / 1000).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>
                     <SpeedIcon style={styles.icon} />
-                    {item.avg_speed} km/h
+                    {' '}{item.avg_speed} km/h
                 </Text>
                 <Text style={styles.text}>
                     <DurationIcon style={styles.icon} />
-                    {(item.duration / 60).toFixed(1)} h
+                    {' '}{(item.duration / 60).toFixed(1)} h
                 </Text>
             </View>
             <View style={styles.joinBtnView}>

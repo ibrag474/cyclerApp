@@ -9,6 +9,7 @@ export default {
 
     importFrom: "Įkelti iš...",
     importFromGpx: "Įkelti žemėlapį iš GPX",
+    importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
     startPoint: 'Pradžios taškas',
@@ -89,6 +90,8 @@ export default {
     nov: "Lap",
     dec: "Gruo",
 
+    createRideBtn: "Sukurti",
+    editRideBtn: "Redaguoti",
     submit: "Pateikti",
     confirm: "Patvirtinti",
     edit: "Redaguoti",

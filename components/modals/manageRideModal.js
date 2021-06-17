@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
+import Button from '../buttons/button';
+import { StyleSheet, View, Text, Modal } from 'react-native';
 import i18n from "../../i18n";
 
 export default class ManageRideModal extends React.Component {
@@ -27,11 +28,23 @@ export default class ManageRideModal extends React.Component {
                             <Text style={styles.title}>{this.props.title}</Text>
                             <Text style={styles.message}>{this.props.message}</Text>
                             <View style={styles.buttonView}>
-                                <Button color="#589D6F" title={i18n.t("edit")} onPress={() => { this.props.onEdit() }} />
+                                <Button 
+                                    style={styles.button}
+                                    textStyle={{ fontSize: 14 }}
+                                    title={i18n.t("edit")}
+                                    onPress={() => { this.props.onEdit() }} />
                                 <View style={styles.space}></View>
-                                <Button color="#589D6F" title={i18n.t("delete")} onPress={() => { this.props.onDelete() }} />
+                                <Button
+                                    style={styles.button}
+                                    textStyle={{ fontSize: 14 }}
+                                    title={i18n.t("delete")} 
+                                    onPress={() => { this.props.onDelete() }} />
                                 <View style={styles.space}></View>
-                                <Button color="#589D6F" title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                                <Button
+                                    style={styles.button}
+                                    textStyle={{ fontSize: 14 }}
+                                    title={i18n.t("cancel")} 
+                                    onPress={() => { this.props.onClose() }} />
                             </View>
                         </View>
                     </View>
@@ -69,6 +82,12 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingHorizontal: 16,
         marginBottom: 8,
+        textAlign: 'center'
+    },
+
+    button: {
+        width: 80,
+        height: 40,
     },
 
     buttonView: {
