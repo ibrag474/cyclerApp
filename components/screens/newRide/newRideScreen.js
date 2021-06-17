@@ -43,7 +43,6 @@ export default class NewRideScreen extends React.Component {
                 distance: '0',
                 duration: '0',
                 date: this.defDate,
-                time: this.defDate,
                 title: '',
                 comment: '',
                 start_lat: null,
@@ -220,10 +219,10 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
-    handleRideTime(time) {
-        if (time) {
+    handleRideTime(date) {
+        if (date) {
             this.setState({ isRideTimePickerVisible: false })
-            this.updatePrefs({ time: time })
+            this.updatePrefs({ date: date })
         } else {
             this.setState({ isRideTimePickerVisible: false })
         }
@@ -231,7 +230,8 @@ export default class NewRideScreen extends React.Component {
 
     render() {
         const rideDate = new Date(this.state.ride.date);
-        const rideTime = new Date(this.state.ride.time).toLocaleTimeString().split(':');
+        const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
+        console.log(this.state.ride.date)
         let optionsList = [
             {
                 id: '2', component: <TouchableNativeFeedback
@@ -557,8 +557,8 @@ export default class NewRideScreen extends React.Component {
             <DatePicker
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
-                value={new Date()}
-                onChange={(time) => { this.handleRideTime(time) }}
+                value={rideDate}
+                onChange={(date) => { this.handleRideTime(date) }}
             />
             <FlashMessage style={styles.flashMessage} />
         </View>

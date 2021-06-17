@@ -311,12 +311,14 @@ export default class Filters extends React.Component {
             <DatePicker
                 visible={this.state.isRideDateLowPickerVisible}
                 mode={"date"}
+                value={new Date()}
                 minimumDate={new Date()}
                 onChange={(date) => { this.handleRideDateLow(date) }}
             />
             <DatePicker
                 visible={this.state.isRideDateHighPickerVisible}
                 mode={"date"}
+                value={new Date()}
                 minimumDate={new Date(this.state.prefs.rideDateLow)}
                 onChange={(date) => { this.handleRideDateHigh(date) }} />
         </View>
