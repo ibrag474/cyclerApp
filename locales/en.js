@@ -9,6 +9,7 @@ export default {
 
     importFrom: "Import from...",
     importFromGpx: "Import a ride from GPX",
+    importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
     startPoint: 'Start point',
@@ -89,6 +90,8 @@ export default {
     nov: "Nov",
     dec: "Dec",
 
+    createRide: "Create Ride",
+    editRide: "Edit Ride",
     submit: "Submit",
     confirm: "Confirm",
     edit: "Edit",

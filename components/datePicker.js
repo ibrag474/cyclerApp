@@ -5,15 +5,19 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 export default class DatePicker extends React.Component {
     constructor(props) {
         super(props) //mode, onChange
+        this.date = new Date()
+        this.timeZoneOffsetInMinutes = 
+            this.date.getTimezoneOffset() > 0 ?
+                this.date.getTimezoneOffset() * -1 : Math.abs(this.date.getTimezoneOffset())
     }
 
     render() {
         return this.props.visible ? (
                 <DateTimePicker
                     testID="dateTimePicker"
-                    value={new Date()}
+                    value={this.props.value}
                     mode={this.props.mode}
-                    timeZoneOffsetInMinutes={0}
+                    timeZoneOffsetInMinutes={this.timeZoneOffsetInMinutes}
                     is24Hour={true}
                     display="default"
                     minimumDate={this.props.minimumDate}

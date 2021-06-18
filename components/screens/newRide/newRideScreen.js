@@ -2,8 +2,6 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
-import filterIcon from '../../../icons/filter';
-import ToggleSwitch from '../../switch';
 import SelectionList from '../../picker';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
@@ -43,7 +41,6 @@ export default class NewRideScreen extends React.Component {
                 distance: '0',
                 duration: '0',
                 date: this.defDate,
-                time: this.defDate,
                 title: '',
                 comment: '',
                 start_lat: null,
@@ -82,7 +79,8 @@ export default class NewRideScreen extends React.Component {
             isTrackPointsAdded: false,
             isDurationSetManually: false,
             isSpeedSetManually: false,
-            submitBtnTitle: i18n.t("newRideTitle")
+            submitBtnTitle: i18n.t("createRideBtn"),
+            routeImportStatus: ''
         }
     }
 
@@ -90,39 +88,40 @@ export default class NewRideScreen extends React.Component {
     }
 
     async componentDidUpdate() {
-        try {
-            if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
-                this.setState({ stravaRideId: this.props.route.params.stravaRideId, isTrackPointsAdded: true })
-                let { coords } = await Location.getLastKnownPositionAsync()
-                    .catch(err => {
-                        alert(i18n.t("getLocationErr"))
+        if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
+            this.setState({
+                stravaRideId: this.props.route.params.stravaRideId,
+                isTrackPointsAdded: true,
+                routeImportStatus: i18n.t("importStatusLoading")
+            })
+            let { coords } = await Location.getLastKnownPositionAsync()
+                .catch(err => {
+                    alert(i18n.t("getLocationErr"))
+                })
+            getMyStravaRide({ coords: coords, id: this.props.route.params.stravaRideId })
+                .then(res => {
+                    const trackpoints = res.trackpoints
+                    let distance = 0
+                    let i = 0;
+                    while (i < trackpoints.length - 4) {
+                        distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
+                        i += 2
+                    }
+                    this.updatePrefs({
+                        title: res.name,
+                        distance: parseInt(distance),
+                        start_lat: trackpoints[0],
+                        start_lon: trackpoints[1],
+                        trackpoints: trackpoints,
+                        source: "strava",
+                        source_url: res.link
                     })
-                getMyStravaRide({ coords: coords, id: this.props.route.params.stravaRideId })
-                    .then(res => {
-                        const trackpoints = res.trackpoints
-                        let distance = 0
-                        let i = 0;
-                        while (i < trackpoints.length - 4) {
-                            distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
-                            i += 4
-                        }
-                        this.updatePrefs({
-                            title: res.name,
-                            distance: parseInt(distance),
-                            start_lat: trackpoints[0],
-                            start_lon: trackpoints[1],
-                            trackpoints: trackpoints,
-                            source: "strava",
-                            source_url: res.link
-                        })
-                    })
-                    .catch(err => {
-                        console.log(err)
-                        alert(err.message)
-                    })
-            }
-        } catch (e) {
-
+                    this.setState({ routeImportStatus: 'V' })
+                })
+                .catch(err => {
+                    this.setState({ routeImportStatus: 'X' })
+                    alert(err.message)
+                })
         }
     }
 
@@ -167,6 +166,7 @@ export default class NewRideScreen extends React.Component {
     }
 
     handleSelectGpxFile() {
+        this.setState({ routeImportStatus: i18n.t("importStatusLoading") })
         DocumentPicker.getDocumentAsync()
             .then(({ type, uri }) => {
                 if (type === "success") {
@@ -183,15 +183,15 @@ export default class NewRideScreen extends React.Component {
                             let i = 0;
                             while (i < trackpoints.length - 4) {
                                 distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
-                                i += 4
+                                i += 2
                             }
                             this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance), source: "gpx" })
-                            this.setState({ isTrackPointsAdded: true })
+                            this.setState({ isTrackPointsAdded: true, routeImportStatus: 'V' })
                         })
                         .catch(err => {
                             console.error(err)
                             alert("Failed to import gpx.")
-                            this.setState({ isTrackPointsAdded: false })
+                            this.setState({ isTrackPointsAdded: false, routeImportStatus: 'X' })
                         })
                 }
             })
@@ -220,10 +220,10 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
-    handleRideTime(time) {
-        if (time) {
+    handleRideTime(date) {
+        if (date) {
             this.setState({ isRideTimePickerVisible: false })
-            this.updatePrefs({ time: time })
+            this.updatePrefs({ date: date })
         } else {
             this.setState({ isRideTimePickerVisible: false })
         }
@@ -231,7 +231,7 @@ export default class NewRideScreen extends React.Component {
 
     render() {
         const rideDate = new Date(this.state.ride.date);
-        const rideTime = new Date(this.state.ride.time).toLocaleTimeString().split(':');
+        const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
         let optionsList = [
             {
                 id: '2', component: <TouchableNativeFeedback
@@ -466,7 +466,7 @@ export default class NewRideScreen extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
                         <Text style={styles.optionValue}>{
-                            this.state.isTrackPointsAdded ? 'V' : ''
+                            this.state.routeImportStatus
                         }</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -557,8 +557,8 @@ export default class NewRideScreen extends React.Component {
             <DatePicker
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
-                value={new Date()}
-                onChange={(time) => { this.handleRideTime(time) }}
+                value={rideDate}
+                onChange={(date) => { this.handleRideTime(date) }}
             />
             <FlashMessage style={styles.flashMessage} />
         </View>
