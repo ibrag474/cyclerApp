@@ -1,6 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-ImageBackground, Linking, Clipboard } from 'react-native';
+import {
+    StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
+    ImageBackground, Linking, Clipboard
+} from 'react-native';
 import BackBtn from '../buttons/backButton'
 import i18n from "../../i18n";
 import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
@@ -45,7 +47,8 @@ export default class RideScreen extends React.Component {
                 participants: [],
                 source: "",
                 source_url: "",
-                trackpoints: []
+                trackpoints: [],
+                editable: false
             },
             jLBtnTitle: ''
         }
@@ -241,7 +244,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '17', component: <TouchableNativeFeedback
                     onPress={() => {
-                            Clipboard.setString(`cyqler.com/api?page=ride&id=${this.state.ride.id}`),
+                        Clipboard.setString(`cyqler.com/api?page=ride&id=${this.state.ride.id}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -282,7 +285,7 @@ export default class RideScreen extends React.Component {
                         onPress={() => {
                             if (this.state.ride.source == "gpx") {
                                 this.navigation.navigate('ImageViewer', {
-                                    source: {uri: this.state.ride.mapImg},
+                                    source: { uri: this.state.ride.mapImg },
                                     imageWidth: 428,
                                     imageHeight: 172
                                 })
@@ -296,7 +299,17 @@ export default class RideScreen extends React.Component {
                                 flex: 1, resizeMode: 'cover', justifyContent: 'center',
                                 alignItems: 'center', paddingTop: 100
                             }}>
-                            <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                            <View style={styles.buttonContainer}>
+                                <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                                {
+                                    this.state.ride.editable ?
+                                        <Button
+                                            style={{ marginLeft: 10 }}
+                                            onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
+                                            title={i18n.t('edit')} />
+                                        : null
+                                }
+                            </View>
                         </ImageBackground>
                     </TouchableNativeFeedback>
 
@@ -337,6 +350,10 @@ const styles = StyleSheet.create({
         width: '100%',
         flexDirection: 'row',
         marginBottom: -26,
+    },
+
+    buttonContainer: {
+        flexDirection: 'row',
     },
 
     flatList: {

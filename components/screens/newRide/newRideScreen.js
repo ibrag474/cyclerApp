@@ -2,8 +2,6 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
-import filterIcon from '../../../icons/filter';
-import ToggleSwitch from '../../switch';
 import SelectionList from '../../picker';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
@@ -234,7 +232,6 @@ export default class NewRideScreen extends React.Component {
     render() {
         const rideDate = new Date(this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
-        console.log(this.state.ride.date)
         let optionsList = [
             {
                 id: '2', component: <TouchableNativeFeedback

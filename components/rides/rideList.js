@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
-import filterIcon from '../../icons/filter'
 import pointIcon from '../../icons/point'
 import calendarIcon from '../../icons/calendar'
 import ClockIcon from '../../icons/clock'
@@ -11,14 +10,14 @@ import SpeedIcon from '../../icons/Speed'
 import DurationIcon from '../../icons/Duration'
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
-import { deleteRide } from '../../api/ridesApi'
+import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import Svg, { Path } from 'react-native-svg';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
-const renderItem = (item, onPress, onLongPress) => (
+const renderItem = (item, onPress, onLongPress, onJoinPress) => (
     <TouchableNativeFeedback
         onPress={() => { onPress() }}
         onLongPress={() => { onLongPress() }}
@@ -70,7 +69,7 @@ const renderItem = (item, onPress, onLongPress) => (
                 </Text>
             </View>
             <View style={styles.joinBtnView}>
-                <JoinRideBtn />
+                <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
             </View>
         </View>
     </TouchableNativeFeedback>
@@ -86,6 +85,7 @@ export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
+        this.handleJoinRide = this.handleJoinRide.bind(this)
         this.state = { rides: [], refreshing: true }
     }
 
@@ -98,6 +98,34 @@ export class RideList extends React.Component {
             this.setState({ rides: this.props.rides, refreshing: false })
         } else if (this.props.refreshing != this.state.refreshing) {
             this.setState({ refreshing: this.props.refreshing })
+        }
+    }
+
+    handleJoinRide(rideId) {
+        let rides = this.state.rides
+        const index = rides.findIndex(r => r.id == rideId)
+        if (rides[index].member == undefined) {
+            joinRide(rides[index].id)
+                .then(() => {
+                    rides[index].member = true
+                    rides[index].participants += 1
+                    this.setState({ rides: rides })
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        } else {
+            leaveRide(rides[index].id)
+                .then(() => {
+                    delete rides[index].member
+                    rides[index].participants -= 1
+                    this.setState({ rides: rides })
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
         }
     }
 
@@ -114,7 +142,7 @@ export class RideList extends React.Component {
                     refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
-                    }, null)}
+                    }, null, (rideId) => this.handleJoinRide(rideId))}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                 />
@@ -161,6 +189,7 @@ export class RideListWHeader extends RideList {
                         () => {
                             this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
                         },
+                        (rideId) => this.handleJoinRide(rideId)
                     )}
                     keyExtractor={item => item.id}
                 />
