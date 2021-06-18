@@ -108,7 +108,7 @@ export class RideList extends React.Component {
             joinRide(rides[index].id)
                 .then(() => {
                     rides[index].member = true
-                    rides[index].participants += 1
+                    rides[index].participants = parseInt(rides[index].participants) + 1
                     this.setState({ rides: rides })
                 })
                 .catch(err => {
@@ -119,7 +119,7 @@ export class RideList extends React.Component {
             leaveRide(rides[index].id)
                 .then(() => {
                     delete rides[index].member
-                    rides[index].participants -= 1
+                    rides[index].participants = parseInt(rides[index].participants) - 1
                     this.setState({ rides: rides })
                 })
                 .catch(err => {
