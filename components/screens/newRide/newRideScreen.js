@@ -14,7 +14,7 @@ import XMLParser from 'react-xml-parser';
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/rideSourceModal'
-import PlusIcon from '../../../icons/plus';
+import BikeIcon from '../../../icons/bikeMinimalistic';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -475,7 +475,7 @@ export default class NewRideScreen extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={this.state.submitBtnTitle} navigation={this.navigation}
-                    icon={<PlusIcon style={styles.headerIcon} fill={"#fff"} />} onPress={this.handlePostRide} />}
+                    icon={<BikeIcon style={styles.headerIcon} fill={"#fff"} />} onPress={this.handlePostRide} />}
                 style={styles.flatList}
                 data={optionsList}
                 removeClippedSubviews={false}

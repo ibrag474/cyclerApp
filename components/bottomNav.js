@@ -5,7 +5,7 @@ import i18n from "../i18n";
 import Svg, { Path } from 'react-native-svg';
 import filterIcon from '../icons/filter';
 import PlusIcon from '../icons/plus';
-import MyIcon from '../icons/my';
+import MyIcon from '../icons/bikeMinimalistic';
 import SettingsIcon from '../icons/settings';
 import MessageIcon from '../icons/message';
 
@@ -34,7 +34,7 @@ const BottomNav = ({ navigation, onGoBack }) => {
                 }
             />
             <MenuBtn
-                icon={<MyIcon style={styles.icon} />}
+                icon={<MyIcon style={styles.icon} fill={"#fff"} />}
                 title={i18n.t('myRidesTitle')}
                 onPress={() =>
                     navigation.navigate('MyRides', {})
@@ -47,13 +47,13 @@ const BottomNav = ({ navigation, onGoBack }) => {
                     navigation.navigate('Settings', {})
                 }
             />
-            <MenuBtn
+            {/*<MenuBtn
                 icon={<MessageIcon style={styles.icon} />}
                 title={i18n.t('messagesTitle')}
                 onPress={() =>
                     navigation.navigate('Messages', {})
                 }
-            />
+            />*/}
         </View>
     );
 }
@@ -65,7 +65,9 @@ const styles = StyleSheet.create({
         backgroundColor: '#2A2A2A',
         width: '100%',
         height: 56,
-        bottom: 0
+        bottom: 0,
+        borderTopColor: '#fff',
+        borderTopWidth: 1
     },
 
     icon: {

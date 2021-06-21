@@ -29,7 +29,7 @@ export default class ToggleSwitch extends React.Component {
             <Switch 
                 style={styles.switch}
                 trackColor={{ false: "#707070", true: "#707070" }}
-                thumbColor={this.state.isEnabled ? "#fff" : "#fff"}
+                thumbColor={this.state.isEnabled ? "#07d900" : "#fff"}
                 ios_backgroundColor="#3e3e3e"
                 onValueChange={this.toggleSwitch}
                 value={this.state.isEnabled}
