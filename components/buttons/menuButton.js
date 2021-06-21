@@ -12,7 +12,7 @@ const MenuButton = ({ onPress, title, icon }) => {
 const styles = StyleSheet.create({
     // ...
     appButtonContainer: {
-        width: '20%',
+        width: '25%', //20
         height: 60,
         alignItems: 'center',
         justifyContent: 'center',

@@ -8,6 +8,8 @@ import ClockIcon from '../../icons/clock'
 import RouteIcon from '../../icons/route'
 import SpeedIcon from '../../icons/Speed'
 import DurationIcon from '../../icons/Duration'
+import RoadBikeIcon from '../../icons/bikeMinimalistic'
+import MTBBikeIcon from '../../icons/mtbBike'
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
@@ -16,6 +18,24 @@ import Svg, { Path } from 'react-native-svg';
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+
+const getTime = (hours, minutes) => {
+    let timeString = ''
+    if (hours < 10) timeString += '0'
+    timeString += hours + ':'
+    if (minutes < 10) timeString += '0'
+    timeString += minutes
+    return timeString
+}
+
+const getBikeTypeIcon = (type) => {
+    switch (type) {
+        case 'road':
+            return <RoadBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
+        case 'mtb' :
+            return <MTBBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
+    }
+}
 
 const renderItem = (item, onPress, onLongPress, onJoinPress) => (
     <TouchableNativeFeedback
@@ -48,11 +68,14 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                 </Text>
                 <Text style={styles.text}>
                     <ClockIcon style={styles.icon} />
-                    {' '}{`${new Date(item.date).getHours()}:${new Date(item.date).getMinutes()}`}
+                    {' '}{`${getTime(new Date(item.date).getHours(), new Date(item.date).getMinutes())}`}
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
-                <Text style={styles.participantsText}>{item.participants}</Text>
+                <Text style={styles.participantsText}>
+                    {getBikeTypeIcon(item.bike_type)}
+                    {item.participants}
+                </Text>
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
@@ -142,7 +165,7 @@ export class RideList extends React.Component {
                     refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(item, () => {
                         this.navigation.navigate('Ride', { rideId: item.id })
-                    }, null, (rideId) => this.handleJoinRide(rideId))}
+                    }, () => { }, (rideId) => this.handleJoinRide(rideId))}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                 />
@@ -289,6 +312,13 @@ const styles = StyleSheet.create({
     icon: {
         height: 12,
         width: 12,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    bikeTypeIcon: {
+        height: 35,
+        width: 35,
         alignItems: 'center',
         justifyContent: 'center',
     }

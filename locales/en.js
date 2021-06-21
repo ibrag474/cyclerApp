@@ -90,8 +90,8 @@ export default {
     nov: "Nov",
     dec: "Dec",
 
-    createRide: "Create Ride",
-    editRide: "Edit Ride",
+    createRideBtn: "Create Ride",
+    editRideBtn: "Edit Ride",
     submit: "Submit",
     confirm: "Confirm",
     edit: "Edit",

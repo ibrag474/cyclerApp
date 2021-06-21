@@ -3,9 +3,11 @@ import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import PlusIcon from '../../icons/plus';
 import CheckIcon from '../../icons/check'
 const JoinRideButton = ({ onPress, member }) => {
-    return <TouchableOpacity onPress={onPress} style={styles.appButtonContainer}>
+    return <TouchableOpacity 
+        onPress={onPress} 
+        style={[styles.appButtonContainer, {backgroundColor: member ? '#fff' : '#589D6F'}]}>
         {
-            member ? <CheckIcon style={styles.icon} fill={"#fff"} /> : <PlusIcon style={styles.icon} fill={"#fff"} />
+            member ? <CheckIcon style={styles.icon} fill={"#589D6F"} /> : <PlusIcon style={styles.icon} fill={"#fff"} />
         }
     </TouchableOpacity >
 }
