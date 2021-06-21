@@ -4,7 +4,7 @@ import { RideListWHeader } from '../rides/rideList'
 import { getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 import i18n from "../../i18n"
-import MyIcon from "../../icons/my"
+import MyIcon from "../../icons/bikeMinimalistic"
 
 export default class MyRides extends React.Component {
     constructor(props) {
