@@ -29,6 +29,7 @@ export default {
     participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
     comments: "Komentarai",
+    discussion: "Diskusija",
     addComments: "Pridėti komentarą",
     maxStartDist: "Maksimalus atstūmas iki starto",
     allMyRides: "Visi / Mano važiavimai",
@@ -100,6 +101,9 @@ export default {
 
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
+    getCommentsErr: "Nepavyko atsisiųsti komentarų.",
+    discussionNotMember: "Dalyvauti diskusijoje gali tik dalyviai.",
+    discussionRidePast: "Negalima tęsti praėjusių važiavimų diskusijos.",
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
     cpToClipboard: "Nukopijuota į iškarpinę",

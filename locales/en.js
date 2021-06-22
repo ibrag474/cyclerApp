@@ -29,6 +29,7 @@ export default {
     participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
     comments: "Comments",
+    discussion: "Discussion",
     addComments: "Add comments",
     maxStartDist: "Max start distance",
     allMyRides: "All Rides / My Rides",
@@ -100,6 +101,9 @@ export default {
 
     getLocationErr: "Failed to get your location.",
     getPrefsErr: "Failed to get your preferences.",
+    getCommentsErr: "Failed to to load comments.",
+    discussionNotMember: "Only ride participants can discuss.",
+    discussionRidePast: "Ride past, discussion is closed.",
 
     noRidesFound: "No rides found, try changing filter settings",
     cpToClipboard: "Copied to clipboard",

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "85425270951",
+    "project_id": "cycler-1613254989865",
+    "storage_bucket": "cycler-1613254989865.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:85425270951:android:0d26aa90398ee12df36b82",
+        "android_client_info": {
+          "package_name": "com.cyqler.cyqler"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "85425270951-0u0flrh1br3flnk6bubsol2oht87cjni.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJx4KpvlVsXZsnyliJvZnAi6uGX4o9Yuw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "85425270951-0u0flrh1br3flnk6bubsol2oht87cjni.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
