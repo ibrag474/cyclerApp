@@ -17,14 +17,14 @@ export default class HomeScreen extends React.Component {
 
     componentDidMount() {
         Location.getCurrentPositionAsync()
-        .then(({coords}) => {
-            this.setState({coords: coords})
-            this.loadNearbyRides()
-        })
-        .catch(err => {
-            console.log(err)
-            alert(i18n.t("getLocationErr"))
-        })
+            .then(({ coords }) => {
+                this.setState({ coords: coords })
+                this.loadNearbyRides()
+            })
+            .catch(err => {
+                console.log(err)
+                alert(i18n.t("getLocationErr"))
+            })
     }
 
     componentDidUpdate() {
@@ -41,7 +41,7 @@ export default class HomeScreen extends React.Component {
     async loadNearbyRides() {
         this.setState({ loading: true })
         let rideFilters = await AsyncStorage.getItem('rides_filter')
-        nearbyRides({coords: this.state.coords, filter: JSON.parse(rideFilters)})
+        nearbyRides({ coords: this.state.coords, filter: JSON.parse(rideFilters) })
             .then(res => {
                 this.setState({ rides: res, loading: false })
             })
@@ -50,11 +50,10 @@ export default class HomeScreen extends React.Component {
             })
     }
 
-    //sukurt join ride screena.
     render() {
         return (
             <View style={styles.container}>
-                <RideList 
+                <RideList
                     onRefresh={this.loadNearbyRides}
                     refreshing={this.state.loading}
                     navigation={this.navigation}

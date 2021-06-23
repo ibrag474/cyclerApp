@@ -3,12 +3,12 @@ import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Linking, Clipboard
 } from 'react-native';
-import BackBtn from '../buttons/backButton'
-import i18n from "../../i18n";
-import { getRide, joinRide, leaveRide } from "../../api/ridesApi"
+import BackBtn from '../../buttons/backButton'
+import i18n from "../../../i18n";
+import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import * as Location from 'expo-location'
-import Button from '../buttons/button'
-import ParticipantListItem from '../rides/rideParticipantList'
+import Button from '../../buttons/button'
+import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message";
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
@@ -237,7 +237,9 @@ export default class RideScreen extends React.Component {
             {
                 id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <Text style={styles.optionTitle}>{this.state.ride.comment}</Text>
+                    <Text style={[styles.optionTitle, { fontSize: 16, paddingBottom: 20 }]}>
+                        {this.state.ride.comment}
+                    </Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
@@ -258,14 +260,28 @@ export default class RideScreen extends React.Component {
 
             },
             {
-                id: '18', component: <View
+                id: '18', component: <TouchableNativeFeedback
+                    onPress={() => {
+                        this.navigation.navigate('RideComments', { rideId: this.state.ride.id })
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t('discussion')}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '19', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '19', component: <View
+                id: '20', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
                     <FlatList
                         data={this.state.ride.participants}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
+import Button from '../buttons/button';
+import { StyleSheet, View, Text, Modal, TextInput } from 'react-native';
 import i18n from "../../i18n";
 
 export default class TextInputModal extends React.Component {
@@ -27,7 +28,7 @@ export default class TextInputModal extends React.Component {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
                     presentationStyle="overFullScreen"
-                    onRequestClose={ () => { this.props.onClose() } }
+                    onRequestClose={() => { this.props.onClose() }}
                     onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
@@ -39,9 +40,17 @@ export default class TextInputModal extends React.Component {
                             />
                             {/** This button is responsible to close the modal */}
                             <View style={styles.buttonView}>
-                                <Button color="#589D6F" title={i18n.t("submit")} onPress={() => { this.props.onSubmit(this.state.value) }} />
+                                <Button
+                                    style={styles.button}
+                                    textStyle={{ fontSize: 14 }}
+                                    title={i18n.t("submit")}
+                                    onPress={() => { this.props.onSubmit(this.state.value) }} />
                                 <View style={styles.space}></View>
-                                <Button color="#589D6F" title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                                <Button
+                                    style={styles.button}
+                                    textStyle={{ fontSize: 14 }}
+                                    title={i18n.t("cancel")}
+                                    onPress={() => { this.props.onClose() }} />
                             </View>
                         </View>
                     </View>
@@ -82,6 +91,11 @@ const styles = StyleSheet.create({
         borderColor: "rgba(0, 0, 0, 0.2)",
         borderWidth: 1,
         marginBottom: 8,
+    },
+
+    button: {
+        width: 80,
+        height: 40,
     },
 
     buttonView: {

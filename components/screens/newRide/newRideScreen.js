@@ -15,6 +15,7 @@ import FlashMessage, { showMessage } from "react-native-flash-message";
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/rideSourceModal'
 import BikeIcon from '../../../icons/bikeMinimalistic';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -84,7 +85,14 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
-    componentDidMount() {
+    async componentDidMount() {
+        let prefs = await AsyncStorage.getItem('settings')
+        prefs = JSON.parse(prefs)
+        this.updatePrefs({
+            avg_speed: prefs.avgSpd,
+            bike_type: prefs.bikeType,
+            group_type: prefs.groupType,
+        })
     }
 
     async componentDidUpdate() {
@@ -388,19 +396,12 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '15', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("picture")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '16', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '17', component: <View
+                id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -411,21 +412,21 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '18', component: <SelectionList
+                id: '17', component: <SelectionList
                     title={i18n.t("visibility")}
                     defaultValue={this.state.ride.visibility}
                     items={this.state.visibilityTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
             },
             {
-                id: '19', component: <View
+                id: '18', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '20', component: <View
+                id: '19', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -437,23 +438,23 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '21', component: <View
+                id: '20', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '22', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideCommentModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                        <Text style={styles.optionTitle}>
-                            {this.state.ride.comment ? this.state.ride.comment : i18n.t("addComments")}</Text>
-                    </View>
-                </TouchableNativeFeedback>
+                id: '21', component: <View
+                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                    <TextInput
+                        style={styles.textInput}
+                        onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
+                        placeholder={i18n.t("addComments")}
+                        multiline={true}
+                        defaultValue={this.state.ride.comment}
+                    />
+                </View>
             }
         ]
         if (!this.state.isImportFromBtnHidden) {

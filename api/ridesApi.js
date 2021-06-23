@@ -193,3 +193,35 @@ export function leaveRide(id) {
     });
     return promise
 }
+
+export function getComments(rideId) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/comments', {
+            params: {
+                rideId: rideId
+            }
+        })
+            .then(res => {
+                resolve(res.data.comments)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function postComment(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('rides/comment', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
