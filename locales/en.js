@@ -102,6 +102,7 @@ export default {
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
+    mute: "Mute",
 
     getLocationErr: "Failed to get your location.",
     getPrefsErr: "Failed to get your preferences.",
