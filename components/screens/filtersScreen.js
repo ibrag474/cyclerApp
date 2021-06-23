@@ -9,7 +9,7 @@ import DatePicker from '../datePicker';
 import i18n from "../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
-import Svg, { Path, Circle } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -61,13 +61,6 @@ export default class Filters extends React.Component {
     async componentDidMount() {
         let prefs = await AsyncStorage.getItem('rides_filter')
         this.setState({ prefs: JSON.parse(prefs) })
-        let settings = await AsyncStorage.getItem('settings')
-        settings = JSON.parse(settings)
-        this.updatePrefs({ 
-            avg_speed: settings.avgSpd,
-            bikeType: settings.bikeType,
-            groupType: settings.groupType,
-        })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
     }
 
