@@ -3,23 +3,21 @@ import API from '../api/api';
 export function nearbyRides({ coords, filter }) {
     let promise = new Promise((resolve, reject) => {
         let params = { lat: coords.latitude, lon: coords.longitude }
-        filter.maxStartDist ? params.from_me = filter.maxStartDist * 1000 : null
-        filter.avgSpdLow ? params.avg_spd_min = filter.avgSpdLow : null
-        filter.avgSpdHigh ? params.avg_spd_max = filter.avgSpdHigh : null
-        filter.preferedDistLow ? params.dist_min = filter.preferedDistLow * 1000 : null
-        filter.preferedDistHigh ? params.dist_max = filter.preferedDistHigh * 1000 : null
-        filter.bikeType ? params.bike_type = filter.bikeType : null
-        filter.groupType ? params.group_type = filter.groupType : null
-        filter.rideDateLow ? params.date_min = filter.rideDateLow : null
-        filter.rideDateHigh ? params.date_max = filter.rideDateHigh : null
-        filter.wattsKgLow ? params.watts_kg_min = filter.wattsKgLow : null
-        filter.wattsKgHigh ? params.watts_kg_max = filter.wattsKgHigh : null
+        filter.maxStartDist !== null ? params.from_me = filter.maxStartDist * 1000 : null
+        filter.avgSpdLow !== null ? params.avg_spd_min = filter.avgSpdLow : null
+        filter.avgSpdHigh !== null ? params.avg_spd_max = filter.avgSpdHigh : null
+        filter.preferedDistLow !== null ? params.dist_min = filter.preferedDistLow * 1000 : null
+        filter.preferedDistHigh !== null ? params.dist_max = filter.preferedDistHigh * 1000 : null
+        filter.bikeType !== null ? params.bike_type = filter.bikeType : null
+        filter.groupType !== null ? params.group_type = filter.groupType : null
+        filter.rideDateLow !== null? params.date_min = filter.rideDateLow : null
+        filter.rideDateHigh !== null ? params.date_max = filter.rideDateHigh : null
+        filter.wattsKgLow !== null ? params.watts_kg_min = filter.wattsKgLow : null
+        filter.wattsKgHigh !== null ? params.watts_kg_max = filter.wattsKgHigh : null
         if (filter.rideTimeLow != 0 || filter.rideTimeHigh != 24) {
             params.time_min = filter.rideTimeLow
             params.time_max = filter.rideTimeHigh
         }
-        filter.onlyMyRides ? params.myRideOnly = filter.onlyMyRides : null
-        filter.onlyFriendRides ? params.friendRide = filter.onlyFriendRides : null
         API.get('rides/nearby', {
             params: params
         })
@@ -203,6 +201,40 @@ export function getComments(rideId) {
         })
             .then(res => {
                 resolve(res.data.comments)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function getMuteDisqusStatus(rideId) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/comments/mute', {
+            params: {
+                rideId: rideId
+            }
+        })
+            .then(res => {
+                resolve(res.data.status)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function changeMuteDisqusStatus(rideId) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('rides/comments/mute', {
+            rideId: rideId
+        })
+            .then(res => {
+                resolve(res.data.success)
             })
             .catch(err => {
                 console.log(err)

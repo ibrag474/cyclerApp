@@ -4,7 +4,13 @@ import Header from '../../headers/smallHeader.js';
 import Button from '../../buttons/button';
 import SendIcon from '../../../icons/send';
 import i18n from "../../../i18n";
-import { getComments, postComment } from "../../../api/ridesApi";
+import ToggleSwitch from '../../switch';
+import {
+    getMuteDisqusStatus,
+    getComments,
+    changeMuteDisqusStatus,
+    postComment
+} from "../../../api/ridesApi";
 
 const getTime = (date) => {
     const dateObj = new Date(date)
@@ -23,10 +29,7 @@ const getTime = (date) => {
 
 const renderItem = (item, index) => {
     return <View style={{
-        borderTopLeftRadius: index == 0 ? 20 : 0,
-        borderTopRightRadius: index == 0 ? 20 : 0,
-        backgroundColor: index == 0 ? '#f1f1f1' : (index % 2 ? '#fff' : '#f1f1f1'),
-        marginTop: index == 0 ? -26 : 0
+        backgroundColor: index == 0 ? '#fff' : (index % 2 ? '#f1f1f1' : '#fff')
     }}>
         <View style={styles.commentContainer}>
             <Text style={{ fontSize: 12 }}>{item.author}</Text>
@@ -42,17 +45,29 @@ export default class RideScreen extends React.Component {
         this.navigation = this.props.navigation
         this.loadComments = this.loadComments.bind(this)
         this.postComment = this.postComment.bind(this)
+        this.handleMuteDisqusToggle = this.handleMuteDisqusToggle.bind(this)
         this.state = {
             comments: [],
             refreshing: true,
-            newComment: ""
+            newComment: "",
+            mute: false
         }
     }
 
     componentDidMount() {
-        if (this.props.route.params.rideId !== undefined)
+        if (this.props.route.params.rideId !== undefined) {
             this.loadComments()
-        else this.setState({ refreshing: false })
+            getMuteDisqusStatus(this.props.route.params.rideId)
+                .then(res => {
+                    this.setState({ mute: res.mute_disqus })
+                })
+                .catch(err => {
+                    this.setState({ refreshing: false })
+                    alert(i18n.t("getCommentsErr"))
+                })
+        } else {
+            this.setState({ refreshing: false })
+        }
     }
 
     loadComments() {
@@ -67,6 +82,17 @@ export default class RideScreen extends React.Component {
             })
     }
 
+    handleMuteDisqusToggle() {
+        if (this.props.route.params.rideId !== undefined) {
+            this.setState({ mute: !this.state.mute })
+            changeMuteDisqusStatus(this.props.route.params.rideId)
+            .catch(err => {
+                console.log(err)
+                this.setState({ mute: !this.state.mute })
+            })
+        }
+    }
+
     postComment() {
         if (this.state.newComment.length > 0
             && this.props.route.params.rideId !== undefined) {
@@ -74,19 +100,19 @@ export default class RideScreen extends React.Component {
                 rideId: this.props.route.params.rideId,
                 comment: this.state.newComment
             })
-            .then(res => {
-                this.setState({ newComment: "" })
-                this.loadComments()
-            })
-            .catch(err => {
-                if (err.code == "notMember") {
-                    alert(i18n.t("discussionNotMember"))
-                } else if (err.code == "ridePast")  {
-                    alert(i18n.t("discussionRidePast"))
-                } else {
-                    alert(err.message)
-                } 
-            })
+                .then(res => {
+                    this.setState({ newComment: "" })
+                    this.loadComments()
+                })
+                .catch(err => {
+                    if (err.code == "notMember") {
+                        alert(i18n.t("discussionNotMember"))
+                    } else if (err.code == "ridePast") {
+                        alert(i18n.t("discussionRidePast"))
+                    } else {
+                        alert(err.message)
+                    }
+                })
         }
     }
 
@@ -94,7 +120,19 @@ export default class RideScreen extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={
-                    <Header title={i18n.t("discussion")} navigation={this.navigation} />
+                    <View>
+                        <Header title={i18n.t("discussion")} navigation={this.navigation} />
+                        <View style={{
+                            borderTopLeftRadius: 20,
+                            borderTopRightRadius: 20,
+                            backgroundColor: '#f1f1f1',
+                            marginTop: -26
+                        }}>
+                            <ToggleSwitch isEnabled={this.state.mute}
+                                changeState={this.handleMuteDisqusToggle}
+                                title={`${i18n.t("mute")}`} />
+                        </View>
+                    </View>
                 }
                 style={styles.flatList}
                 data={this.state.comments}

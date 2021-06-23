@@ -125,6 +125,8 @@ const locationPermission = async () => {
 
 const setDefaultPreferences = async () => {
   const ridesFilter = await AsyncStorage.getItem('rides_filter')
+  const dateLow = new Date(), dateHigh = new Date()
+  dateHigh.setDate(dateLow.getDate() + 7)
   if (ridesFilter == null) {
     AsyncStorage.setItem('rides_filter', JSON.stringify({
       onlyMyRides: false,
@@ -135,18 +137,16 @@ const setDefaultPreferences = async () => {
       avgSpd: 15,
       avgSpdLow: null,
       avgSpdHigh: null,
-      preferedDistLow: 0,
-      preferedDistHigh: 100,
+      preferedDistLow: null,
+      preferedDistHigh: null,
       rideTimeLow: 0,
       rideTimeHigh: 24,
-      rideDateLow: null,
-      rideDateHigh: null,
+      rideDateLow: dateLow,
+      rideDateHigh: dateHigh,
       wattsKgLow: null,
       wattsKgHigh: null
     }))
   } else {
-    const dateLow = new Date(), dateHigh = new Date()
-    dateHigh.setDate(dateLow.getDate() + 7)
     let parsed = JSON.parse(ridesFilter)
     parsed.rideDateLow = dateLow
     parsed.rideDateHigh = dateHigh

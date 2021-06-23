@@ -102,6 +102,7 @@ export default {
     edit: "Redaguoti",
     delete: "Ištrinti",
     cancel: "Atšaukti",
+    mute: "Nutildyti",
 
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
