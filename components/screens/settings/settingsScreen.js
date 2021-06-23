@@ -7,6 +7,7 @@ import TextInputModal from '../../modals/textInputModal';
 import SelectionList from '../../picker';
 import ToggleSwitch from '../../switch';
 import i18n from "../../../i18n";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -15,18 +16,14 @@ export default class Settings extends React.Component {
         this.handleShowEmergencyPhoneToggle = this.handleShowEmergencyPhoneToggle.bind(this);
         this.navigation = this.props.navigation
         this.state = {
-            preferedDistLow: 30,
-            preferedDistHigh: 100,
-            avgSpd: 30,
-            groupType: null,
+            prefs: {},
             groupTypes: [
-                { label: i18n.t("all"), value: null },
-                { label: i18n.t("man"), value: "man" },
-                { label: i18n.t("woman"), value: "woman" },
+                { label: i18n.t("all"), value: 'A' },
+                { label: i18n.t("man"), value: "M" },
+                { label: i18n.t("woman"), value: "W" },
             ],
-            bikeType: null,
             bikeTypes: [
-                { label: i18n.t("all"), value: null },
+                { label: i18n.t("all"), value: 'all' },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
             ],
@@ -35,6 +32,21 @@ export default class Settings extends React.Component {
             //UI states
             isModalVisible: false,
         };
+    }
+
+    async componentDidMount() {
+        let prefs = await AsyncStorage.getItem('settings')
+        this.setState({ prefs: JSON.parse(prefs) })
+    }
+
+    updatePrefs(items) {
+        let newState = this.state.prefs
+        for (let key in items) {
+            if (items[key] !== "" && items[key] !== NaN)
+                newState[key] = items[key]
+        }
+        AsyncStorage.setItem('settings', JSON.stringify(newState))
+        this.setState({ prefs: newState })
     }
 
     handleShowMyDistToFriendsToggle() {
@@ -50,8 +62,10 @@ export default class Settings extends React.Component {
             {
                 id: '1', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                    <Text style={styles.optionValue}>{this.state.preferedDistLow} - {this.state.preferedDistHigh}km</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("defaultDistance")}</Text>
+                    <Text style={styles.optionValue}>
+                        {this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}km
+                    </Text>
                 </View>
             },
             {
@@ -59,9 +73,9 @@ export default class Settings extends React.Component {
                     min={0}
                     max={150}
                     step={1}
-                    low={this.state.preferedDistLow}
-                    high={this.state.preferedDistHigh}
-                    onValueChanged={(low, high) => this.setState({ preferedDistLow: low, preferedDistHigh: high })}
+                    low={this.state.prefs.preferedDistLow}
+                    high={this.state.prefs.preferedDistHigh}
+                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                 />
             },
             {
@@ -71,28 +85,30 @@ export default class Settings extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                        <Text style={styles.optionValue}>{this.state.avgSpd} km/h</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("defaultAvgSpeed")}</Text>
+                        <Text style={styles.optionValue}>{this.state.prefs.avgSpd} km/h</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
             {
                 id: '4', component: <SelectionList
-                    title={i18n.t("groupType")}
+                    title={i18n.t("defaultGroupType")}
                     items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.setState({ groupType: itemValue }) }} />
+                    defaultValue={this.state.prefs.groupType}
+                    updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
             },
             {
                 id: '5', component: <SelectionList
-                    title={i18n.t("prefBikeType")}
+                    title={i18n.t("defaultPrefBikeType")}
                     items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.setState({ bikeType: itemValue }) }} />
+                    defaultValue={this.state.prefs.bikeType}
+                    updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
             },
-            {
+            /*{
                 id: '6', component: <ToggleSwitch isEnabled={this.state.showMyDistForFriends}
                     changeState={this.handleShowMyDistToFriendsToggle}
                     title={i18n.t("showMyDistToFriends")} />
-            },
+            },*/
             {
                 id: '7', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('NotificationSettings', {}) }}
@@ -250,7 +266,9 @@ export default class Settings extends React.Component {
                 type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={this.state.maxStartDist}
-                onSubmit={(value) => { this.setState({ avgSpd: value, isModalVisible: false }) }}
+                onSubmit={(value) => { 
+                    this.updatePrefs({ avgSpd: value }) 
+                    this.setState({ isModalVisible: false }) }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
             />

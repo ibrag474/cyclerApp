@@ -125,10 +125,11 @@ const setDefaultPreferences = async () => {
       bikeType: null,
       groupType: null,
       maxStartDist: 100,
+      avgSpd: 15,
       avgSpdLow: null,
       avgSpdHigh: null,
-      preferedDistLow: null,
-      preferedDistHigh: null,
+      preferedDistLow: 0,
+      preferedDistHigh: 100,
       rideTimeLow: 0,
       rideTimeHigh: 24,
       rideDateLow: null,
@@ -144,4 +145,18 @@ const setDefaultPreferences = async () => {
     parsed.rideDateHigh = dateHigh
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }
+
+  const settingsFilter = await AsyncStorage.getItem('settings')
+  if (settingsFilter == null) {
+    AsyncStorage.setItem('settings', JSON.stringify({
+      onlyMyRides: false,
+      onlyFriendRides: false,
+      bikeType: 'all',
+      groupType: 'A',
+      avgSpd: 15,
+      preferedDistLow: 0,
+      preferedDistHigh: 100,
+    }))
+  }
+
 }

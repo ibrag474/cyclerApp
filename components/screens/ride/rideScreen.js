@@ -237,7 +237,9 @@ export default class RideScreen extends React.Component {
             {
                 id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <Text style={styles.optionTitle}>{this.state.ride.comment}</Text>
+                    <Text style={[styles.optionTitle, { fontSize: 16, paddingBottom: 20 }]}>
+                        {this.state.ride.comment}
+                    </Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
