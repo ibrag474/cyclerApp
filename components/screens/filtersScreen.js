@@ -220,7 +220,12 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.wattsKgLow}
                     high={this.state.prefs.wattsKgHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ wattsKgLow: low, wattsKgHigh: high })}
+                    onValueChanged={(low, high) => {
+                        this.updatePrefs({
+                            wattsKgLow: low > 0 ? low : null,
+                            wattsKgHigh: high > 0 ? high : null 
+                        })
+                    }}
                 />
             },
             {
@@ -257,6 +262,7 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.rideTimeLow}
                     high={this.state.prefs.rideTimeHigh}
+                    minRange={1}
                     onValueChanged={(low, high) => {
                         this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
                     }}

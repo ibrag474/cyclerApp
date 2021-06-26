@@ -51,7 +51,7 @@ export default class NewRideScreen extends React.Component {
                 source: null,
                 source_url: null,
                 participant_limit: "16",
-                watts_kg: null,
+                watts_kg: 0,
                 visibility: 'a' // cyqler://app/ride/YYruPWO7IkT
             },
             bikeTypes: [
