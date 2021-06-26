@@ -10,6 +10,8 @@ import SpeedIcon from '../../icons/Speed'
 import DurationIcon from '../../icons/Duration'
 import RoadBikeIcon from '../../icons/bikeMinimalistic'
 import MTBBikeIcon from '../../icons/mtbBike'
+import GravelBikeIcon from '../../icons/gravelBike'
+import TouringBikeIcon from '../../icons/touringBike'
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
@@ -32,8 +34,12 @@ const getBikeTypeIcon = (type) => {
     switch (type) {
         case 'road':
             return <RoadBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case 'mtb' :
+        case 'mtb':
             return <MTBBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
+        case 'gravel':
+            return <GravelBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
+        case 'touring':
+            return <TouringBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
     }
 }
 

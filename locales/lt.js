@@ -78,6 +78,8 @@ export default {
     all: "Visi",
     road: "Plentinis",
     mtb: "MTB",
+    gravel: "Gravel",
+    touring: "Touring",
 
     public: "Public",
     hidden: "Share via link",
