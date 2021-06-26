@@ -257,7 +257,9 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.rideTimeLow}
                     high={this.state.prefs.rideTimeHigh}
-                    onValueChanged={(low, high) => { this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high }) }}
+                    onValueChanged={(low, high) => {
+                        this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
+                    }}
                 />
             },
             {
@@ -303,11 +305,12 @@ export default class Filters extends React.Component {
                 type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={(this.state.prefs.maxStartDist).toString()}
-                onSubmit={(value) => { 
+                onSubmit={(value) => {
                     if (value) {
-                        this.updatePrefs({ maxStartDist: parseInt(value) }) 
-                        this.setState({ isModalVisible: false })} 
+                        this.updatePrefs({ maxStartDist: parseInt(value) })
+                        this.setState({ isModalVisible: false })
                     }
+                }
                 }
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("maxStartDist")}

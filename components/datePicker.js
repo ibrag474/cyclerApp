@@ -6,9 +6,6 @@ export default class DatePicker extends React.Component {
     constructor(props) {
         super(props) //mode, onChange
         this.date = new Date()
-        this.timeZoneOffsetInMinutes = 
-            this.date.getTimezoneOffset() > 0 ?
-                this.date.getTimezoneOffset() * -1 : Math.abs(this.date.getTimezoneOffset())
     }
 
     render() {
@@ -17,7 +14,6 @@ export default class DatePicker extends React.Component {
                     testID="dateTimePicker"
                     value={this.props.value}
                     mode={this.props.mode}
-                    timeZoneOffsetInMinutes={this.timeZoneOffsetInMinutes}
                     is24Hour={true}
                     display="default"
                     minimumDate={this.props.minimumDate}

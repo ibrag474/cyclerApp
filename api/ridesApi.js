@@ -10,13 +10,14 @@ export function nearbyRides({ coords, filter }) {
         filter.preferedDistHigh !== null ? params.dist_max = filter.preferedDistHigh * 1000 : null
         filter.bikeType !== null ? params.bike_type = filter.bikeType : null
         filter.groupType !== null ? params.group_type = filter.groupType : null
-        filter.rideDateLow !== null? params.date_min = filter.rideDateLow : null
+        filter.rideDateLow !== null ? params.date_min = filter.rideDateLow : null
         filter.rideDateHigh !== null ? params.date_max = filter.rideDateHigh : null
         filter.wattsKgLow !== null ? params.watts_kg_min = filter.wattsKgLow : null
         filter.wattsKgHigh !== null ? params.watts_kg_max = filter.wattsKgHigh : null
         if (filter.rideTimeLow != 0 || filter.rideTimeHigh != 24) {
-            params.time_min = filter.rideTimeLow
-            params.time_max = filter.rideTimeHigh
+            const timeZoneOffsetInHours = new Date().getTimezoneOffset() / 60
+            params.time_min = filter.rideTimeLow + timeZoneOffsetInHours
+            params.time_max = filter.rideTimeHigh + timeZoneOffsetInHours
         }
         API.get('rides/nearby', {
             params: params
@@ -52,7 +53,7 @@ export function getRide({ coords, id }) {
     return promise
 }
 
-export function getMyStravaRide({coords, id}) {
+export function getMyStravaRide({ coords, id }) {
     let promise = new Promise((resolve, reject) => {
         API.get('rides/strava-ride', {
             params: {

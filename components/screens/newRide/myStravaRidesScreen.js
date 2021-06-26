@@ -21,7 +21,6 @@ export default class MyStravaRideScreen extends React.Component {
     }
 
     componentDidUpdate() {
-        console.log(this.props.route.params.auth)
         if (this.props.route.params.auth && !this.state.reloadedAfterStravaLogin) {
             this.load()
             this.setState({reloadedAfterStravaLogin: true})
