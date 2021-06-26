@@ -394,16 +394,16 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         paddingLeft: 20
     },
 
     optionValue: {
         position: 'absolute',
-        top: 10,
+        top: 13,
         right: 20,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: '200',
         opacity: 0.5
     },

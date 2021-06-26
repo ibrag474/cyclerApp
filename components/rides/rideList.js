@@ -5,7 +5,7 @@ import Header from '../headers/headerWIcon'
 import pointIcon from '../../icons/point'
 import calendarIcon from '../../icons/calendar'
 import ClockIcon from '../../icons/clock'
-import RouteIcon from '../../icons/route'
+import DistanceIcon from '../../icons/distance'
 import SpeedIcon from '../../icons/Speed'
 import DurationIcon from '../../icons/Duration'
 import RoadBikeIcon from '../../icons/bikeMinimalistic'
@@ -79,7 +79,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
-                    <RouteIcon style={styles.icon} />
+                    <DistanceIcon style={styles.icon} />
                     {' '}{(item.distance / 1000).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>

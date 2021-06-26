@@ -41,9 +41,11 @@ export default class Filters extends React.Component {
                 wattsKgHigh: null
             },
             bikeTypes: [
-                { label: i18n.t("all"), value: "all" },
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
+                { label: "Gravel", value: "gravel" },
+                { label: "Touring", value: "touring" },
             ],
             groupTypes: [
                 { label: i18n.t("all"), value: "A" },
@@ -341,16 +343,16 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20
     },
 
     optionValue: {
         position: 'absolute',
-        top: 10,
+        top: 13,
         right: 20,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: '200',
         opacity: 0.5
     },

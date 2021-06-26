@@ -22,7 +22,7 @@ export default class SelectionList extends React.Component {
             <Picker
                 selectedValue={this.props.defaultValue}
                 style={styles.picker}
-                textStyle={{ fontSize: 20 }}
+                textStyle={{ fontSize: 16 }}
                 onValueChange={(itemValue, itemIndex) => {
                     if (this.state.updates > 0) {
                         this.props.updateSelection(itemValue);
@@ -55,16 +55,12 @@ const styles = StyleSheet.create({
         top: 0,
         right: 6,
         opacity: 0.5,
-        transform: [
-            { scaleX: 1.2 },
-            { scaleY: 1.2 },
-        ]
     },
 
     title: {
         position: 'absolute',
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20,
         alignSelf: 'flex-start',
     },

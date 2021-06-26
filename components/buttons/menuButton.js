@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     appButtonText: {
-        fontSize: 14,
+        fontSize: 12,
         color: "#fff",
         fontWeight: "normal",
         alignSelf: "center",
