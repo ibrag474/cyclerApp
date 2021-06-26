@@ -26,7 +26,8 @@ const renderRailSelected = () => <RailSelected />;
 
 export default class RangeSlider extends React.Component {
     constructor(props) {
-        super(props) //min, max, low, high, step, onValueChanged
+        super(props) //min, max, low, high, step, onValueChanged, (minRange)
+        this.minRange = this.props.minRange ? this.props.minRange : 0 
     }
 
     render() {
@@ -42,8 +43,13 @@ export default class RangeSlider extends React.Component {
                 renderRail={renderRail}
                 renderRailSelected={renderRailSelected}
                 onValueChanged={(low, high, fromUser) => {
-                    if (fromUser)
-                        this.props.onValueChanged(low, high);
+                    if (fromUser && ((high - low) >= this.minRange)) {
+                        if (high > 0) {
+                            this.props.onValueChanged(low, high)
+                        } else {
+                            this.props.onValueChanged(null, null)
+                        }
+                    }
                 }}
             />
         </View>
@@ -53,7 +59,7 @@ export default class RangeSlider extends React.Component {
 const styles = StyleSheet.create({
     container: {
         height: 50,
-        
+
     },
 
     slider: {

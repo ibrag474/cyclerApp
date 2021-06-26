@@ -13,9 +13,10 @@ import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import haversine from '../../../utils/haversine';
-import RideSourceModal from '../../modals/rideSourceModal'
+import RideSourceModal from '../../modals/rideSourceModal';
 import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import CountingTextInput from '../../countingTextInput';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -50,13 +51,14 @@ export default class NewRideScreen extends React.Component {
                 source: null,
                 source_url: null,
                 participant_limit: "16",
-                watts_kg: null,
+                watts_kg: 0,
                 visibility: 'a' // cyqler://app/ride/YYruPWO7IkT
             },
             bikeTypes: [
-                { label: i18n.t("all"), value: "all" },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
+                { label: "Gravel", value: "gravel" },
+                { label: "Touring", value: "touring" },
             ],
             groupTypes: [
                 { label: i18n.t("all"), value: "A" },
@@ -402,11 +404,12 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '16', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <TextInput
+                    style={{ flexDirection: 'row', width: '100%', height: 70 }}>
+                    <CountingTextInput
                         style={styles.textInput}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
                         placeholder={i18n.t("addName")}
+                        limit={150}
                         defaultValue={this.state.ride.title}
                     />
                 </View>
@@ -447,10 +450,11 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '21', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <TextInput
+                    <CountingTextInput
                         style={styles.textInput}
                         onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
                         placeholder={i18n.t("addComments")}
+                        limit={500}
                         multiline={true}
                         defaultValue={this.state.ride.comment}
                     />
@@ -580,16 +584,16 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20
     },
 
     optionValue: {
         position: 'absolute',
-        top: 10,
+        top: 13,
         right: 20,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: '200',
         opacity: 0.5
     },
@@ -597,7 +601,7 @@ const styles = StyleSheet.create({
     textInput: {
         width: "100%",
         borderRadius: 5,
-        paddingVertical: 0,
+        paddingVertical: 10,
         paddingHorizontal: 20,
     },
 

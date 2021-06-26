@@ -56,7 +56,6 @@ export default class RideScreen extends React.Component {
 
     componentDidMount() {
         if (this.props.route.params.rideId !== undefined) {
-            this.loadComments()
             getMuteDisqusStatus(this.props.route.params.rideId)
                 .then(res => {
                     this.setState({ mute: res.mute_disqus })
@@ -65,6 +64,7 @@ export default class RideScreen extends React.Component {
                     this.setState({ refreshing: false })
                     alert(i18n.t("getCommentsErr"))
                 })
+            this.loadComments()
         } else {
             this.setState({ refreshing: false })
         }
@@ -75,6 +75,7 @@ export default class RideScreen extends React.Component {
         getComments(this.props.route.params.rideId)
             .then(res => {
                 this.setState({ comments: res, refreshing: false })
+                this.flatList.scrollToEnd()
             })
             .catch(err => {
                 this.setState({ refreshing: false })
@@ -86,10 +87,10 @@ export default class RideScreen extends React.Component {
         if (this.props.route.params.rideId !== undefined) {
             this.setState({ mute: !this.state.mute })
             changeMuteDisqusStatus(this.props.route.params.rideId)
-            .catch(err => {
-                console.log(err)
-                this.setState({ mute: !this.state.mute })
-            })
+                .catch(err => {
+                    console.log(err)
+                    this.setState({ mute: !this.state.mute })
+                })
         }
     }
 
@@ -119,6 +120,8 @@ export default class RideScreen extends React.Component {
     render() {
         return <View style={styles.container}>
             <FlatList
+                ref={ref => this.flatList = ref}
+                onContentSizeChange={() => this.flatList.scrollToEnd()}
                 ListHeaderComponent={
                     <View>
                         <Header title={i18n.t("discussion")} navigation={this.navigation} />

@@ -56,8 +56,8 @@ const styles = StyleSheet.create({
 
     title: {
         position: 'absolute',
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20,
         alignSelf: 'flex-start',
     },

@@ -41,9 +41,11 @@ export default class Filters extends React.Component {
                 wattsKgHigh: null
             },
             bikeTypes: [
-                { label: i18n.t("all"), value: "all" },
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
+                { label: "Gravel", value: "gravel" },
+                { label: "Touring", value: "touring" },
             ],
             groupTypes: [
                 { label: i18n.t("all"), value: "A" },
@@ -218,7 +220,12 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.wattsKgLow}
                     high={this.state.prefs.wattsKgHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ wattsKgLow: low, wattsKgHigh: high })}
+                    onValueChanged={(low, high) => {
+                        this.updatePrefs({
+                            wattsKgLow: low > 0 ? low : null,
+                            wattsKgHigh: high > 0 ? high : null 
+                        })
+                    }}
                 />
             },
             {
@@ -255,7 +262,10 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.rideTimeLow}
                     high={this.state.prefs.rideTimeHigh}
-                    onValueChanged={(low, high) => { this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high }) }}
+                    minRange={1}
+                    onValueChanged={(low, high) => {
+                        this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
+                    }}
                 />
             },
             {
@@ -301,11 +311,12 @@ export default class Filters extends React.Component {
                 type={"numeric"}
                 visible={this.state.isModalVisible}
                 defaultValue={(this.state.prefs.maxStartDist).toString()}
-                onSubmit={(value) => { 
+                onSubmit={(value) => {
                     if (value) {
-                        this.updatePrefs({ maxStartDist: parseInt(value) }) 
-                        this.setState({ isModalVisible: false })} 
+                        this.updatePrefs({ maxStartDist: parseInt(value) })
+                        this.setState({ isModalVisible: false })
                     }
+                }
                 }
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("maxStartDist")}
@@ -341,16 +352,16 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20
     },
 
     optionValue: {
         position: 'absolute',
-        top: 10,
+        top: 13,
         right: 20,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: '200',
         opacity: 0.5
     },

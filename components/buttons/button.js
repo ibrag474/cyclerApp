@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
         borderRadius: 25
     },
     appButtonText: {
-        fontSize: 20,
+        fontSize: 16,
         color: "#fff",
         fontWeight: "normal",
     }

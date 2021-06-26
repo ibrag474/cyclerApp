@@ -21,7 +21,6 @@ export default class MyStravaRideScreen extends React.Component {
     }
 
     componentDidUpdate() {
-        console.log(this.props.route.params.auth)
         if (this.props.route.params.auth && !this.state.reloadedAfterStravaLogin) {
             this.load()
             this.setState({reloadedAfterStravaLogin: true})
@@ -64,7 +63,7 @@ export default class MyStravaRideScreen extends React.Component {
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
                         >
                             <View
-                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                                style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                                 <Text style={styles.optionTitle}>{item.name}</Text>
                                 <Text style={styles.optionValue}>{">"}</Text>
                             </View>
@@ -76,7 +75,7 @@ export default class MyStravaRideScreen extends React.Component {
                                 background={TouchableNativeFeedback.Ripple('#707070', true)}
                             >
                                 <View
-                                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                                     <Text style={styles.optionTitle}>{item.name}</Text>
                                     <Text style={styles.optionValue}>{">"}</Text>
                                 </View>
@@ -103,16 +102,16 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        fontSize: 20,
-        top: 10,
+        fontSize: 16,
+        top: 13,
         left: 20
     },
 
     optionValue: {
         position: 'absolute',
-        top: 10,
+        top: 13,
         right: 20,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: '200',
         opacity: 0.5
     },
