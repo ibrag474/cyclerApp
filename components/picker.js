@@ -13,7 +13,10 @@ export default class SelectionList extends React.Component {
     }
 
     componentDidMount() {
-        this.setState({ items: this.props.items })
+        if (this.props.defaultValue !== undefined)
+            this.setState({ items: this.props.items, updates: 1 })
+        else
+            this.setState({ items: this.props.items })
     }
 
     render() {

@@ -8,7 +8,7 @@ import ClockIcon from '../../icons/clock'
 import DistanceIcon from '../../icons/distance'
 import SpeedIcon from '../../icons/Speed'
 import DurationIcon from '../../icons/Duration'
-import RoadBikeIcon from '../../icons/bikeMinimalistic'
+import RoadBikeIcon from '../../icons/roadBike'
 import MTBBikeIcon from '../../icons/mtbBike'
 import GravelBikeIcon from '../../icons/gravelBike'
 import TouringBikeIcon from '../../icons/touringBike'
@@ -16,6 +16,7 @@ import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import Svg, { Path } from 'react-native-svg';
+import ToggleSwitch from '../switch';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -32,13 +33,13 @@ const getTime = (hours, minutes) => {
 
 const getBikeTypeIcon = (type) => {
     switch (type) {
-        case 'road':
+        case "road":
             return <RoadBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case 'mtb':
+        case "mtb":
             return <MTBBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case 'gravel':
+        case "gravel":
             return <GravelBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case 'touring':
+        case "touring":
             return <TouringBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
     }
 }
@@ -78,8 +79,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
+                {getBikeTypeIcon(item.bike_type)}
                 <Text style={styles.participantsText}>
-                    {getBikeTypeIcon(item.bike_type)}
                     {item.participants}
                 </Text>
             </View>
@@ -115,7 +116,7 @@ export class RideList extends React.Component {
         super(props)
         this.navigation = this.props.navigation
         this.handleJoinRide = this.handleJoinRide.bind(this)
-        this.state = { rides: [], refreshing: true }
+        this.state = { rides: [], refreshing: false }
     }
 
     componentDidMount() {
@@ -153,7 +154,9 @@ export class RideList extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    if (err.code == "ridePast") {
+                        alert(err.message)
+                    }
                 })
         }
     }
@@ -180,7 +183,7 @@ export class RideList extends React.Component {
     }
 }
 
-export class RideListWHeader extends RideList {
+export class MyRideListWHeader extends RideList {
     constructor(props) {
         super(props)
         this.handleRideDelete = this.handleRideDelete
@@ -208,8 +211,22 @@ export class RideListWHeader extends RideList {
         return (
             <View style={styles.container} style={{ paddingTop: 0 }}>
                 <FlatList
-                    ListHeaderComponent={<Header title={this.props.title} navigation={this.navigation}
-                        icon={this.props.icon} />}
+                    ListHeaderComponent={
+                        <View>
+                            <Header title={this.props.title} navigation={this.navigation}
+                                icon={this.props.icon} />
+                            <View style={{
+                                borderTopLeftRadius: 20,
+                                borderTopRightRadius: 20,
+                                backgroundColor: '#E6E6E6',
+                                marginTop: -24
+                            }}>
+                                <ToggleSwitch isEnabled={this.props.pastRides}
+                                    changeState={() => this.props.onPastRidesToggle()}
+                                    title={`${i18n.t("showPastRides")}`} />
+                            </View>
+                        </View>
+                    }
                     style={styles.flatList}
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
@@ -284,6 +301,7 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+        flexDirection: "row",
         alignItems: 'center',
         justifyContent: 'center',
     },

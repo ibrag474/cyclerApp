@@ -73,13 +73,15 @@ export function getMyStravaRide({ coords, id }) {
     return promise
 }
 
-export function getMyRides(coords) {
+export function getMyRides(coords, pastRides) {
     let promise = new Promise((resolve, reject) => {
+        let params = {
+            lat: coords.latitude,
+            lon: coords.longitude,
+        }
+        if (pastRides) params.pastRides = true
         API.get('rides/my', {
-            params: {
-                lat: coords.latitude,
-                lon: coords.longitude
-            }
+            params: params
         })
             .then(res => {
                 resolve(res.data.rides);
@@ -186,7 +188,6 @@ export function leaveRide(id) {
                 resolve(res.data.success)
             })
             .catch(err => {
-                console.log(err)
                 reject(err.response.data.error)
             })
     });
@@ -204,7 +205,6 @@ export function getComments(rideId) {
                 resolve(res.data.comments)
             })
             .catch(err => {
-                console.log(err)
                 reject(err.response.data.error)
             })
     });

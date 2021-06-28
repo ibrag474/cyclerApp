@@ -32,6 +32,7 @@ export default {
     visibility: "Visibility",
     participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
+    showPastRides: "Show past rides",
     comments: "Comments",
     discussion: "Discussion",
     addComments: "Add comments",
