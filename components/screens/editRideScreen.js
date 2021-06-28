@@ -9,16 +9,16 @@ import * as Location from 'expo-location'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
-        this.setState({isImportFromBtnHidden: true, submitBtnTitle: i18n.t("editRideBtn")})
+        this.setState({ isImportFromBtnHidden: true, submitBtnTitle: i18n.t("editRideBtn") })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
             })
-            
+
 
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
-                res.participant_limit = res.participant_limit.toString() 
+                res.participant_limit = res.participant_limit.toString()
                 res.date = new Date(res.date)
                 res.time = new Date(res.date)
                 this.setState({ ride: res })
@@ -30,20 +30,23 @@ export default class EditRideScreen extends NewRideScreen {
     }
 
     async handlePostRide() {
-        let { coords } = await Location.getLastKnownPositionAsync()
-            .catch(err => {
-                alert(i18n.t("getLocationErr"))
-            })
-        let state = this.state.ride
-        state.lat = coords.latitude
-        state.lon = coords.longitude
-        editRide(state)
-            .then(res => {
-                this.navigation.goBack()
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+        if (!this.state.isCreateBtnClicked) {
+            this.setState({ isCreateBtnClicked: true })
+            let { coords } = await Location.getLastKnownPositionAsync()
+                .catch(err => {
+                    alert(i18n.t("getLocationErr"))
+                })
+            let state = this.state.ride
+            state.lat = coords.latitude
+            state.lon = coords.longitude
+            editRide(state)
+                .then(res => {
+                    this.navigation.goBack()
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        }
     }
 }

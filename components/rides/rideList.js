@@ -219,7 +219,6 @@ export class MyRideListWHeader extends RideList {
                                 borderTopLeftRadius: 20,
                                 borderTopRightRadius: 20,
                                 backgroundColor: '#E6E6E6',
-                                marginTop: -24
                             }}>
                                 <ToggleSwitch isEnabled={this.props.pastRides}
                                     changeState={() => this.props.onPastRidesToggle()}

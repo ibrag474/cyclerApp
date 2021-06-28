@@ -82,6 +82,7 @@ export default class NewRideScreen extends React.Component {
             isTrackPointsAdded: false,
             isDurationSetManually: false,
             isSpeedSetManually: false,
+            isCreateBtnClicked: false,
             submitBtnTitle: i18n.t("createRideBtn"),
             routeImportStatus: ''
         }
@@ -159,21 +160,25 @@ export default class NewRideScreen extends React.Component {
     }
 
     async handlePostRide() {
-        let { coords } = await Location.getLastKnownPositionAsync()
-            .catch(err => {
-                alert(i18n.t("getLocationErr"))
-            })
-        let state = this.state.ride
-        state.lat = coords.latitude
-        state.lon = coords.longitude
-        postRide(state)
-            .then(res => {
-                this.navigation.goBack()
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+        if (!this.state.isCreateBtnClicked) {
+            this.setState({ isCreateBtnClicked: true })
+            let { coords } = await Location.getLastKnownPositionAsync()
+                .catch(err => {
+                    alert(i18n.t("getLocationErr"))
+                })
+            let state = this.state.ride
+            state.lat = coords.latitude
+            state.lon = coords.longitude
+            postRide(state)
+                .then(res => {
+                    this.navigation.goBack()
+                })
+                .catch(err => {
+                    this.setState({ isCreateBtnClicked: false })
+                    console.log(err)
+                    alert(err.message)
+                })
+        }
     }
 
     handleSelectGpxFile() {
