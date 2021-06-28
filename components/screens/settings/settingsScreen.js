@@ -60,7 +60,7 @@ export default class Settings extends React.Component {
 
     render() {
         let optionsList = [
-            {
+            /*{
                 id: '1', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("defaultDistance")}</Text>
@@ -78,7 +78,7 @@ export default class Settings extends React.Component {
                     high={this.state.prefs.preferedDistHigh}
                     onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                 />
-            },
+            },*/
             {
                 id: '3', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isModalVisible: true }) }}

@@ -146,7 +146,7 @@ export default class RideScreen extends React.Component {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => {
                         this.state.ride.trackpoints.length > 1 ?
-                            [Clipboard.setString(`${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}`),
+                            [Clipboard.setString(`${this.state.ride.trackpoints[0]},${this.state.ride.trackpoints[1]}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
                             : ''
                     }}
