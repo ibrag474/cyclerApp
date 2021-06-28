@@ -32,6 +32,7 @@ export default {
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
+    showPastRides: "Rodyti praėjusius važiavimus",
     comments: "Komentarai",
     discussion: "Diskusija",
     addComments: "Pridėti komentarą",

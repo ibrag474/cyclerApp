@@ -39,7 +39,7 @@ const renderItem = (item, index) => {
     </View>
 }
 
-export default class RideScreen extends React.Component {
+export default class CommentsScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
@@ -61,8 +61,10 @@ export default class RideScreen extends React.Component {
                     this.setState({ mute: res.mute_disqus })
                 })
                 .catch(err => {
-                    this.setState({ refreshing: false })
-                    alert(i18n.t("getCommentsErr"))
+                    if(err.code == "notMember") {
+                        this.setState({ mute: !this.state.mute })
+                        this.setState({ refreshing: false })
+                    }
                 })
             this.loadComments()
         } else {
@@ -74,6 +76,7 @@ export default class RideScreen extends React.Component {
         this.setState({ refreshing: true })
         getComments(this.props.route.params.rideId)
             .then(res => {
+                console.log(res)
                 this.setState({ comments: res, refreshing: false })
                 this.flatList.scrollToEnd()
             })

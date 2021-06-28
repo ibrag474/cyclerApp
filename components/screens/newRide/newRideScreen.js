@@ -126,6 +126,7 @@ export default class NewRideScreen extends React.Component {
                         source: "strava",
                         source_url: res.link
                     })
+                    this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
                     this.setState({ routeImportStatus: 'V' })
                 })
                 .catch(err => {
@@ -196,6 +197,7 @@ export default class NewRideScreen extends React.Component {
                                 i += 2
                             }
                             this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance), source: "gpx" })
+                            this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
                             this.setState({ isTrackPointsAdded: true, routeImportStatus: 'V' })
                         })
                         .catch(err => {
@@ -454,7 +456,7 @@ export default class NewRideScreen extends React.Component {
                         style={styles.textInput}
                         onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
                         placeholder={i18n.t("addComments")}
-                        limit={500}
+                        limit={2000}
                         multiline={true}
                         defaultValue={this.state.ride.comment}
                     />
@@ -531,18 +533,6 @@ export default class NewRideScreen extends React.Component {
                 }}
                 onClose={() => { this.setState({ isDurModalVisible: false }) }}
                 title={i18n.t("duration")}
-            />
-            <TextInputModal
-                placeholder={"Comment your ride..."}
-                type={"default"}
-                visible={this.state.isRideCommentModalVisible}
-                defaultValue={this.state.ride.comment}
-                onSubmit={(value) => {
-                    this.updatePrefs({ comment: value });
-                    this.setState({ isRideCommentModalVisible: false })
-                }}
-                onClose={() => { this.setState({ isRideCommentModalVisible: false }) }}
-                title={i18n.t("comments")}
             />
             <RideSourceModal
                 visible={this.state.isRideSourceModalVisible}
