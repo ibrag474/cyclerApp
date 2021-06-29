@@ -16,7 +16,7 @@ export default class HomeScreen extends React.Component {
     }
 
     componentDidMount() {
-        Location.getLastKnownPositionAsync()
+        Location.getLastKnownPositionAsync({accuracy: Location.Accuracy.High})
             .then(({ coords }) => {
                 this.setState({ coords: coords })
                 this.loadNearbyRides()
