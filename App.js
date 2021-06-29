@@ -34,7 +34,7 @@ const config = {
       },
     },
     RideComments: {
-      path: "rideComments/:rideId",
+      path: "discussion/:rideId",
       parse: {
         rideId: (rideId) => `${rideId}`,
       },
@@ -61,12 +61,6 @@ export default class App extends React.Component {
         shouldSetBadge: false,
       }),
     });
-    // notification click handling
-    const subscription = Notifications.addNotificationResponseReceivedListener(response => {
-      const data = response.notification.request.content.data;
-      Linking.openURL("cyqler://app/rideComments/" + data.rideId)
-      subscription.remove()
-    });
     locationPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("loginToken").then(value => {
@@ -79,6 +73,13 @@ export default class App extends React.Component {
         initialRouteName: "Home"
       })
     })
+    // notification click handling
+    const subscription = Notifications.addNotificationResponseReceivedListener(response => {
+      const data = response.notification.request.content.data;
+      console.log(data)
+      Linking.openURL(data.url)
+      subscription.remove()
+    });
   }
 
   render() {
