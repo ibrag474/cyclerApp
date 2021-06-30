@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2021.06.29",
+    "version": "2021.06.29.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -20,20 +20,21 @@
     "ios": {
       "supportsTablet": true
     },
-
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 7,
+      "versionCode": 8,
       "intentFilters": [
         {
           "action": "VIEW",
-          "data": [{
-            "scheme": "cyqler"
-          }],
+          "data": [
+            {
+              "scheme": "cyqler"
+            }
+          ],
           "category": [
             "BROWSABLE",
             "DEFAULT"
@@ -41,13 +42,15 @@
         }
       ],
       "googleServicesFile": "./google-services.json",
-      "userInterfaceStyle": "light"
+      "userInterfaceStyle": "light",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
-
     "web": {
       "favicon": "./assets/favicon.png"
     },
-
     "packagerOpts": {
       "config": "metro.config.js",
       "sourceExts": [
