@@ -7,8 +7,9 @@ export default {
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
 
-    importFrom: "Įkelti iš...",
-    importFromGpx: "Įkelti žemėlapį iš GPX",
+    importFrom: "Įkelti maršrutą...",
+    importFromGpx: "Įkelti maršrutą iš GPX",
+    importFromStrava: "Įkelti maršrutą iš Strava",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
@@ -112,6 +113,7 @@ export default {
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti diskusijoje gali tik dalyviai.",
     discussionRidePast: "Negalima tęsti praėjusių važiavimų diskusijos.",
+    startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
     cpToClipboard: "Nukopijuota į iškarpinę",

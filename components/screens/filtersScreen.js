@@ -313,7 +313,8 @@ export default class Filters extends React.Component {
                 defaultValue={(this.state.prefs.maxStartDist).toString()}
                 onSubmit={(value) => {
                     if (value) {
-                        this.updatePrefs({ maxStartDist: parseInt(value) })
+                        if (parseInt(value) <= 100)
+                            this.updatePrefs({ maxStartDist: parseInt(value) })
                         this.setState({ isModalVisible: false })
                     }
                 }

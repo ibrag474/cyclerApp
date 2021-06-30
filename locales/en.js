@@ -7,8 +7,9 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
-    importFrom: "Import from...",
-    importFromGpx: "Import a ride from GPX",
+    importFrom: "Import route...",
+    importFromGpx: "Import a route from GPX",
+    importFromStrava: "Import a route from Strava",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
@@ -112,6 +113,7 @@ export default {
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can discuss.",
     discussionRidePast: "Ride past, discussion is closed.",
+    startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
 
     noRidesFound: "No rides found, try changing filter settings",
     cpToClipboard: "Copied to clipboard",

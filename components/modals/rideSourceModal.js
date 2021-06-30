@@ -19,36 +19,33 @@ export default class RideSourceModal extends React.Component {
 
     render() {
         return <View>
-            {
-                <Modal animationType="slide"
-                    transparent visible={this.props.visible}
-                    presentationStyle="overFullScreen"
-                    onRequestClose={() => { this.props.onClose() }}
-                    onDismiss={() => { () => { this.props.onClose() } }}>
-                    <View style={styles.viewWrapper}>
-                        <View style={styles.modalView}>
-                            <TouchableNativeFeedback
-                                onPress={() => { this.props.onSubmit("strava") }}
-                                background={TouchableNativeFeedback.Ripple('#707070', true)}
-                            >
-                                <View style={[styles.sourceSelectionView, { backgroundColor: "#f1f1f1" }]}>
-                                    <Text style={styles.optionTitle}>{"Strava"}</Text>
-                                </View>
-                            </TouchableNativeFeedback>
-                            <TouchableNativeFeedback
-                                onPress={() => { this.props.onSubmit("gpx") }}
-                                background={TouchableNativeFeedback.Ripple('#707070', true)}
-                            >
-                                <View
-                                    style={[styles.sourceSelectionView, { backgroundColor: "#fff" }]}>
-                                    <Text style={styles.optionTitle}>{i18n.t("importFromGpx")}</Text>
-                                </View>
-                            </TouchableNativeFeedback>
-                        </View>
+            <Modal animationType="slide"
+                transparent visible={this.props.visible}
+                presentationStyle="overFullScreen"
+                onRequestClose={() => { this.props.onClose() }}
+                onDismiss={() => { () => { this.props.onClose() } }}>
+                <View style={styles.viewWrapper}>
+                    <View style={styles.modalView}>
+                        <TouchableNativeFeedback
+                            onPress={() => { this.props.onSubmit("strava") }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View style={[styles.sourceSelectionView, { backgroundColor: "#f1f1f1" }]}>
+                                <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
+                        <TouchableNativeFeedback
+                            onPress={() => { this.props.onSubmit("gpx") }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={[styles.sourceSelectionView, { backgroundColor: "#fff" }]}>
+                                <Text style={styles.optionTitle}>{i18n.t("importFromGpx")}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
                     </View>
-                </Modal>
-            }
-
+                </View>
+            </Modal>
         </View>
     }
 }

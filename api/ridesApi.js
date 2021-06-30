@@ -115,7 +115,10 @@ export function getMyStravaRides(coords) {
 
 export function postRide(data) {
     let promise = new Promise((resolve, reject) => {
-        API.post('rides/ride', data)
+        let params = {}
+        Object.assign(params, data)
+        if (params.date === null) delete params.date
+        API.post('rides/ride', params)
             .then(res => {
                 resolve(res.data.success)
             })

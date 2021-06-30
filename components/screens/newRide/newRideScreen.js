@@ -42,7 +42,7 @@ export default class NewRideScreen extends React.Component {
                 avg_speed: '0',
                 distance: '0',
                 duration: '0',
-                date: this.defDate,
+                date: null,
                 title: '',
                 comment: '',
                 start_lat: null,
@@ -74,7 +74,7 @@ export default class NewRideScreen extends React.Component {
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
-            isRideSourceModalVisible: false,
+            isRideSourceModalVisible: true,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
@@ -175,8 +175,12 @@ export default class NewRideScreen extends React.Component {
                 })
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: false })
-                    console.log(err)
-                    alert(err.message)
+                    if (err.code === "startTooFar") {
+                        alert(i18n.t("startTooFarErr"))
+                    } else {
+                        console.log(err)
+                        alert(err.message)
+                    }
                 })
         }
     }
@@ -247,8 +251,8 @@ export default class NewRideScreen extends React.Component {
     }
 
     render() {
-        const rideDate = new Date(this.state.ride.date);
-        const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
+        const rideDate = new Date(this.defDate);
+        const rideTime = new Date(this.defDate).toLocaleTimeString().split(':');
         let optionsList = [
             {
                 id: '2', component: <TouchableNativeFeedback
@@ -386,7 +390,14 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-                        <Text style={styles.optionValue}>{`${months[rideDate.getMonth()]} ${rideDate.getDate()}`}</Text>
+                        <Text style={styles.optionValue}>
+                            { 
+                                this.state.ride.date !== null ?
+                                    `${months[rideDate.getMonth()]} ${rideDate.getDate()}` 
+                                :
+                                    '–'
+                            }
+                        </Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -398,7 +409,14 @@ export default class NewRideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
-                        <Text style={styles.optionValue}>{`${rideTime[0]}:${rideTime[1]}`}</Text>
+                        <Text style={styles.optionValue}>
+                            {
+                                this.state.ride.date !== null ?
+                                    `${rideTime[0]}:${rideTime[1]}`
+                                :
+                                    '–'
+                            }
+                        </Text>
                     </View>
                 </TouchableNativeFeedback>
             },
