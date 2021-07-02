@@ -37,8 +37,8 @@ export default class NewRideScreen extends React.Component {
         this.state = {
             stravaRideId: null,
             ride: {
-                bike_type: 'all',
-                group_type: 'a',
+                bike_type: 'road',
+                group_type: 'A',
                 avg_speed: '0',
                 distance: '0',
                 duration: '0',

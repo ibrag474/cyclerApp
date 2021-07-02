@@ -158,8 +158,8 @@ const setDefaultPreferences = async () => {
     AsyncStorage.setItem('settings', JSON.stringify({
       onlyMyRides: false,
       onlyFriendRides: false,
-      bikeType: 'all',
-      groupType: null,
+      bikeType: 'road',
+      groupType: 'A',
       avgSpd: 20,
       preferedDistLow: 0,
       preferedDistHigh: 100,
