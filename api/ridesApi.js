@@ -5,7 +5,7 @@ export function nearbyRides({ coords, filter }) {
         let params = { lat: coords.latitude, lon: coords.longitude }
         filter.maxStartDist !== null ? params.from_me = filter.maxStartDist * 1000 : null
         filter.avgSpdLow !== null ? params.avg_spd_min = filter.avgSpdLow : null
-        filter.avgSpdHigh !== null ? params.avg_spd_max = filter.avgSpdHigh : null
+        filter.avgSpdHigh !== null && filter.avgSpdHigh <= 40 ? params.avg_spd_max = filter.avgSpdHigh : null
         filter.preferedDistLow !== null ? params.dist_min = filter.preferedDistLow * 1000 : null
         filter.preferedDistHigh !== null ? params.dist_max = filter.preferedDistHigh * 1000 : null
         filter.bikeType !== null ? params.bike_type = filter.bikeType : null

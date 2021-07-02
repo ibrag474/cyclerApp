@@ -191,7 +191,11 @@ export default class RideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>Watts/kg</Text>
-                        <Text style={styles.optionValue}>{this.state.ride.watts_kg / 10}</Text>
+                        <Text style={styles.optionValue}>
+                            {
+                                this.state.ride.watts_kg == null ? '-' : this.state.ride.watts_kg / 10
+                            }
+                        </Text>
                     </View>
                 </TouchableNativeFeedback>
             },

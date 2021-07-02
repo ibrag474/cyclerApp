@@ -135,7 +135,6 @@ const setDefaultPreferences = async () => {
       bikeType: null,
       groupType: null,
       maxStartDist: 100,
-      avgSpd: 15,
       avgSpdLow: null,
       avgSpdHigh: null,
       preferedDistLow: null,
@@ -161,7 +160,7 @@ const setDefaultPreferences = async () => {
       onlyFriendRides: false,
       bikeType: 'all',
       groupType: 'A',
-      avgSpd: 15,
+      avgSpd: 20,
       preferedDistLow: 0,
       preferedDistHigh: 100,
     }))
