@@ -14,7 +14,7 @@ export default class SelectionList extends React.Component {
 
     componentDidMount() {
         if (this.props.defaultValue !== undefined)
-            this.setState({ items: this.props.items, updates: 1 })
+            this.setState({ items: this.props.items })
         else
             this.setState({ items: this.props.items })
     }
@@ -29,7 +29,7 @@ export default class SelectionList extends React.Component {
                 onValueChange={(itemValue, itemIndex) => {
                     if (this.state.updates > 0) {
                         this.props.updateSelection(itemValue);
-                        this.setState({ selectedValue: itemValue });
+                        //this.setState({ selectedValue: itemValue });
                     } else {
                         this.setState({updates: 1})
                     }

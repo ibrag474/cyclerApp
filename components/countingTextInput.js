@@ -24,7 +24,7 @@ export default class CountingTextInput extends React.Component {
                     defaultValue={this.props.defaultValue}
                     multiline={this.props.multiline ? this.props.multiline : false}
                 />
-                <Text style={{ width: "98%", textAlign: "right", opacity: 0.5 }}>
+                <Text style={{ width: "95.5%", textAlign: "right", opacity: 0.5 }}>
                     {this.state.length}/{this.props.limit}
                 </Text>
             </View>

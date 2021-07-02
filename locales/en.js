@@ -24,7 +24,7 @@ export default {
     prefBikeType: "Bike type",
     defaultPrefBikeType: "Default bike type",
     date: "Date",
-    time: "Time",
+    startTime: "Start time",
     picture: "Picture",
     startPoint: "Start point",
     author: "Author",

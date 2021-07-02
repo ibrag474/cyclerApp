@@ -24,7 +24,7 @@ export default {
     prefBikeType: "Dviračių tipas",
     defaultPrefBikeType: "Numatytasis dviračių tipas",
     date: "Data",
-    time: "Laikas",
+    startTime: "Starto laikas",
     picture: "Paveikslėlis",
     startPoint: "Starto taškas",
     author: "Autorius",

@@ -48,7 +48,7 @@ export default class Filters extends React.Component {
                 { label: "Touring", value: "touring" },
             ],
             groupTypes: [
-                { label: i18n.t("all"), value: "A" },
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("man"), value: "M" },
                 { label: i18n.t("woman"), value: "W" },
             ],
@@ -166,17 +166,22 @@ export default class Filters extends React.Component {
                 id: '4', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                    <Text style={styles.optionValue}>{this.state.prefs.avgSpdLow} - {this.state.prefs.avgSpdHigh} km/h</Text>
+                    <Text style={styles.optionValue}>
+                        {this.state.prefs.avgSpdLow}
+                        {" - "}
+                        {this.state.prefs.avgSpdHigh > 40 ? ">40" : this.state.prefs.avgSpdHigh} km/h</Text>
                 </View>
             },
             {
                 id: '5', component: <RangeSlider
-                    min={0}
-                    max={60}
+                    min={10}
+                    max={41}
                     step={1}
                     low={this.state.prefs.avgSpdLow}
                     high={this.state.prefs.avgSpdHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ avgSpdLow: low, avgSpdHigh: high })}
+                    onValueChanged={(low, high) => {
+                        this.updatePrefs({ avgSpdLow: low, avgSpdHigh: high })
+                    }}
                 />
             },
             {
@@ -215,15 +220,15 @@ export default class Filters extends React.Component {
             },
             {
                 id: '9', component: <RangeSlider
-                    min={0}
-                    max={100}
+                    min={10}
+                    max={50}
                     step={1}
                     low={this.state.prefs.wattsKgLow}
                     high={this.state.prefs.wattsKgHigh}
                     onValueChanged={(low, high) => {
                         this.updatePrefs({
-                            wattsKgLow: low > 0 ? low : null,
-                            wattsKgHigh: high > 0 ? high : null 
+                            wattsKgLow: low,
+                            wattsKgHigh: high
                         })
                     }}
                 />
@@ -251,7 +256,7 @@ export default class Filters extends React.Component {
             {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
                 </View>
             },

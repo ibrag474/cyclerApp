@@ -43,12 +43,12 @@ export default class RangeSlider extends React.Component {
                 renderRail={renderRail}
                 renderRailSelected={renderRailSelected}
                 onValueChanged={(low, high, fromUser) => {
-                    if (fromUser && ((high - low) >= this.minRange)) {
-                        if (high > 0) {
-                            this.props.onValueChanged(low, high)
+                    if (fromUser) {
+                        if (((high - low) > this.minRange)) {
+                            this.props.onValueChanged(low, high)  
                         } else {
                             this.props.onValueChanged(null, null)
-                        }
+                        }                      
                     }
                 }}
             />

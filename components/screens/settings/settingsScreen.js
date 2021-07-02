@@ -18,7 +18,7 @@ export default class Settings extends React.Component {
         this.state = {
             prefs: {},
             groupTypes: [
-                { label: i18n.t("all"), value: 'A' },
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("man"), value: "M" },
                 { label: i18n.t("woman"), value: "W" },
             ],

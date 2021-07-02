@@ -191,7 +191,11 @@ export default class RideScreen extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>Watts/kg</Text>
-                        <Text style={styles.optionValue}>{this.state.ride.watts_kg / 10}</Text>
+                        <Text style={styles.optionValue}>
+                            {
+                                this.state.ride.watts_kg == null ? '-' : this.state.ride.watts_kg / 10
+                            }
+                        </Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -223,7 +227,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
                     <Text style={styles.optionValue}>
                         {`${getTime(new Date(this.state.ride.date).getHours(), new Date(this.state.ride.date).getMinutes())}`}
                     </Text>
