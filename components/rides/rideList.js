@@ -101,6 +101,16 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             <View style={styles.joinBtnView}>
                 <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
             </View>
+            <View style={styles.rideTitleView}>
+                <View style={{
+                    backgroundColor: "#2C2C2C", position: "absolute",
+                    width: "100%", height: "100%", borderRadius: 15,
+                    opacity: 0.8
+                }}></View>
+                <Text style={styles.rideTitleText}>
+                    {item.title.substring(0, 40)}{item.title.length > 40 ? '...' : ''}
+                </Text>
+            </View>
         </View>
     </TouchableNativeFeedback>
 )
@@ -330,6 +340,21 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 1
+    },
+
+    rideTitleView: {
+        position: 'absolute',
+        left: 10,
+        right: 10,
+        top: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 3,
+    },
+
+    rideTitleText: {
+        fontSize: 18,
+        color: '#fff'
     },
 
     icon: {
