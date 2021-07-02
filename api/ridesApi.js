@@ -118,7 +118,6 @@ export function postRide(data) {
         let params = {}
         Object.assign(params, data)
         if (params.date === null) delete params.date
-        console.log(params)
         API.post('rides/ride', params)
             .then(res => {
                 resolve(res.data.success)
