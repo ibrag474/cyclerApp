@@ -216,7 +216,7 @@ export default class Filters extends React.Component {
             {
                 id: '9', component: <RangeSlider
                     min={0}
-                    max={100}
+                    max={50}
                     step={1}
                     low={this.state.prefs.wattsKgLow}
                     high={this.state.prefs.wattsKgHigh}
@@ -251,7 +251,7 @@ export default class Filters extends React.Component {
             {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
                     <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
                 </View>
             },

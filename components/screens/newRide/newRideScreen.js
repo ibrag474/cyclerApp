@@ -244,7 +244,14 @@ export default class NewRideScreen extends React.Component {
     handleRideTime(date) {
         if (date) {
             this.setState({ isRideTimePickerVisible: false })
-            this.updatePrefs({ date: date })
+            if (this.state.ride.date == null) {
+                const currentDate = new Date()
+                currentDate.setHours(date.getHours())
+                currentDate.setMinutes(date.getMinutes())
+                this.updatePrefs({ date: currentDate })
+            } else {
+                this.updatePrefs({ date: date })
+            }
         } else {
             this.setState({ isRideTimePickerVisible: false })
         }
@@ -361,8 +368,8 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '10', component: <Slider
-                    min={0}
-                    max={100}
+                    min={10}
+                    max={50}
                     step={1}
                     defaultValue={this.state.ride.watts_kg}
                     onValueChanged={(value) => { this.updatePrefs({ watts_kg: value }) }}
@@ -408,7 +415,7 @@ export default class NewRideScreen extends React.Component {
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("time")}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
                         <Text style={styles.optionValue}>
                             {
                                 this.state.ride.date !== null ?
