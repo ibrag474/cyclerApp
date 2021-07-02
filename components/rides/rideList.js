@@ -101,16 +101,20 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             <View style={styles.joinBtnView}>
                 <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
             </View>
-            <View style={styles.rideTitleView}>
-                <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", borderRadius: 15,
-                    opacity: 0.8
-                }}></View>
-                <Text style={styles.rideTitleText}>
-                    {item.title.substring(0, 40)}{item.title.length > 40 ? '...' : ''}
-                </Text>
-            </View>
+            {
+                item.title.length > 0 ?
+                    <View style={styles.rideTitleView}>
+                        <View style={{
+                            backgroundColor: "#2C2C2C", position: "absolute",
+                            width: "100%", height: "100%", borderRadius: 15,
+                            opacity: 0.8
+                        }}></View>
+                        <Text style={styles.rideTitleText}>
+                            {item.title.substring(0, 40)}{item.title.length > 40 ? '...' : ''}
+                        </Text>
+                    </View>
+                    : null
+            }
         </View>
     </TouchableNativeFeedback>
 )
