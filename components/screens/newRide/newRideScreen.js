@@ -103,6 +103,7 @@ export default class NewRideScreen extends React.Component {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
+                isRideDatePickerVisible: true,
                 routeImportStatus: i18n.t("importStatusLoading")
             })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -190,6 +191,7 @@ export default class NewRideScreen extends React.Component {
         DocumentPicker.getDocumentAsync()
             .then(({ type, uri }) => {
                 if (type === "success") {
+                    this.setState({ isRideDatePickerVisible: true })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
                             const xml = new XMLParser().parseFromString(file, "text/xml")
