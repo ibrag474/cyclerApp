@@ -9,7 +9,11 @@ import * as Location from 'expo-location'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
-        this.setState({ isImportFromBtnHidden: true, submitBtnTitle: i18n.t("editRideBtn") })
+        this.setState({ 
+            isImportFromBtnHidden: true,
+            isRideSourceModalVisible: false,
+            submitBtnTitle: i18n.t("editRideBtn")
+        })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))

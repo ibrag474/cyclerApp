@@ -251,8 +251,8 @@ export default class NewRideScreen extends React.Component {
     }
 
     render() {
-        const rideDate = new Date(this.defDate);
-        const rideTime = new Date(this.defDate).toLocaleTimeString().split(':');
+        const rideDate = new Date(this.state.ride.date);
+        const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
         let optionsList = [
             {
                 id: '2', component: <TouchableNativeFeedback
