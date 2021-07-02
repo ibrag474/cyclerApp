@@ -48,7 +48,7 @@ export default class Filters extends React.Component {
                 { label: "Touring", value: "touring" },
             ],
             groupTypes: [
-                { label: i18n.t("all"), value: "A" },
+                { label: i18n.t("all"), value: null },
                 { label: i18n.t("man"), value: "M" },
                 { label: i18n.t("woman"), value: "W" },
             ],
@@ -62,6 +62,7 @@ export default class Filters extends React.Component {
 
     async componentDidMount() {
         let prefs = await AsyncStorage.getItem('rides_filter')
+        console.log(prefs)
         this.setState({ prefs: JSON.parse(prefs) })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
     }
@@ -168,8 +169,8 @@ export default class Filters extends React.Component {
                     <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                     <Text style={styles.optionValue}>
                         {this.state.prefs.avgSpdLow}
-                        {" - "} 
-                        {this.state.prefs.avgSpdHigh > 40? ">40" : this.state.prefs.avgSpdHigh} km/h</Text>
+                        {" - "}
+                        {this.state.prefs.avgSpdHigh > 40 ? ">40" : this.state.prefs.avgSpdHigh} km/h</Text>
                 </View>
             },
             {
