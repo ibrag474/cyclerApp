@@ -9,13 +9,22 @@ export default class CountingTextInput extends React.Component {
         }
     }
 
+    componentDidMount() {
+        this.setState({ length: this.props.defaultValue.length })
+    }
+
+    componentDidUpdate() {
+        if (this.state.length != this.props.defaultValue.length) {
+            this.setState({ length: this.props.defaultValue.length })
+        }
+    }
+
     render() {
         return (
             <View style={{ width: "100%" }}>
                 <TextInput
                     style={this.props.style}
                     onChangeText={(text) => {
-                        this.setState({ length: text.length})
                         if (text.length <= this.props.limit)
                             this.props.onChangeText(text)
                     }}
