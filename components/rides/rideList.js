@@ -106,11 +106,11 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                     <View style={styles.rideTitleView}>
                         <View style={{
                             backgroundColor: "#2C2C2C", position: "absolute",
-                            width: "100%", height: "100%", borderRadius: 15,
-                            opacity: 0.8
+                            width: "100%", height: "100%", opacity: 0.5,
+                            borderTopStartRadius: 25, borderTopEndRadius: 25
                         }}></View>
                         <Text style={styles.rideTitleText}>
-                            {item.title.substring(0, 40)}{item.title.length > 40 ? '...' : ''}
+                            {item.title.substring(0, 35)}{item.title.length > 35 ? '...' : ''}
                         </Text>
                     </View>
                     : null
@@ -348,9 +348,9 @@ const styles = StyleSheet.create({
 
     rideTitleView: {
         position: 'absolute',
-        left: 10,
-        right: 10,
-        top: 10,
+        left: 0,
+        right: 0,
+        top: 0,
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 3,
