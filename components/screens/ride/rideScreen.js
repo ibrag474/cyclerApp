@@ -123,7 +123,7 @@ export default class RideScreen extends React.Component {
             },
             {
                 id: '2', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                     <Text style={styles.optionTitle}>{this.state.ride.title}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
@@ -257,7 +257,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '16', component: <View
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <Text style={[styles.optionTitle, { fontSize: 16, paddingBottom: 20 }]}>
+                    <Text style={styles.optionTitle}>
                         {this.state.ride.comment}
                     </Text>
                     <Text style={styles.optionValue}></Text>
@@ -399,7 +399,8 @@ const styles = StyleSheet.create({
 
     optionTitle: {
         fontSize: 16,
-        top: 13,
+        marginTop: 13,
+        marginBottom: 13,
         paddingLeft: 20
     },
 
