@@ -62,6 +62,8 @@ export default class Filters extends React.Component {
 
     async componentDidMount() {
         let prefs = await AsyncStorage.getItem('rides_filter')
+        //this.updatePrefs(JSON.parse(prefs))
+        console.log(JSON.parse(prefs))
         this.setState({ prefs: JSON.parse(prefs) })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
     }
