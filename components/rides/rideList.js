@@ -191,6 +191,8 @@ export class RideList extends React.Component {
                     }, () => { }, (rideId) => this.handleJoinRide(rideId))}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
+                    onEndReached={() => this.props.onEndReached()}
+                    onEndReachedThreshold={this.props.onEndReachedThreshold}
                 />
             </View>
         );
