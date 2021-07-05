@@ -261,7 +261,7 @@ export default class NewRideScreen extends React.Component {
     }
 
     render() {
-        const rideDate = new Date(this.state.ride.date);
+        const rideDate = new Date(this.state.ride.date == null ? this.defDate : this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
         let optionsList = [
             /*{
@@ -574,7 +574,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
                 value={rideDate}
-                onChange={(date) => { this.handleRideTime(date) }}
+                onChange={(date) => { this.handleRideTime(date); console.log(date) }}
             />
             <FlashMessage style={styles.flashMessage} />
         </View>
