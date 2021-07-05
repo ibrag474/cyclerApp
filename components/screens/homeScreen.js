@@ -52,7 +52,7 @@ export default class HomeScreen extends React.Component {
         nearbyRides({ 
             coords: this.state.coords,
             filter: JSON.parse(rideFilters),
-            range: this.state.rides.length
+            range: loadMore ? this.state.rides.length : 0
         })
             .then(res => {
                 if (loadMore) {
@@ -75,6 +75,8 @@ export default class HomeScreen extends React.Component {
                     navigation={this.navigation}
                     rides={this.state.rides}
                     onEndReached={() => {
+                        console.log("end reached")
+                        console.log(this.state.rides.length)
                         if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
                     }}
                     onEndReachedThreshold={1.5}
