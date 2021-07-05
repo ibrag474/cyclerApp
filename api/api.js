@@ -1,5 +1,6 @@
 import axios from 'axios'
 import * as SecureStore from 'expo-secure-store';
+import * as RootNavigation from '../RootNavigation.js';
 
 const axiosInstance = axios.create({
   baseURL: "http://192.168.1.5:8080/"
@@ -7,7 +8,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(async function (config) {
   let token = await SecureStore.getItemAsync('loginToken')
-  config.headers.token = token 
+  config.headers.token = token
   return config;
 });
 
@@ -16,8 +17,12 @@ axiosInstance.interceptors.response.use(function (response) {
 }, function (error) {
   if (error.response.status == 401) {
     SecureStore.deleteItemAsync('loginToken')
+    RootNavigation.navigate('Login', {
+      title: 'Login',
+      headerLeft: () => null
+    })
   }
-  
+
   return Promise.reject(error);
 });
 
