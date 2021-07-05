@@ -1,6 +1,6 @@
 import API from '../api/api';
 
-export function nearbyRides({ coords, filter }) {
+export function nearbyRides({ coords, filter, range }) {
     let promise = new Promise((resolve, reject) => {
         let params = { lat: coords.latitude, lon: coords.longitude }
         filter.maxStartDist !== null ? params.from_me = filter.maxStartDist * 1000 : null
@@ -19,6 +19,7 @@ export function nearbyRides({ coords, filter }) {
             params.time_min = filter.rideTimeLow + timeZoneOffsetInHours
             params.time_max = filter.rideTimeHigh + timeZoneOffsetInHours
         }
+        params.range = range
         API.get('rides/nearby', {
             params: params
         })

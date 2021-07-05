@@ -22,6 +22,7 @@ import NotificationSettingsScreen from './components/screens/settings/notificati
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
+import { navigationRef } from './RootNavigation';
 
 const Stack = createStackNavigator();
 
@@ -76,7 +77,6 @@ export default class App extends React.Component {
     // notification click handling
     const subscription = Notifications.addNotificationResponseReceivedListener(response => {
       const data = response.notification.request.content.data;
-      console.log(data)
       Linking.openURL(data.url)
       subscription.remove()
     });
@@ -87,7 +87,7 @@ export default class App extends React.Component {
       return null;
     }
     return (
-      <NavigationContainer linking={this.linking}>
+      <NavigationContainer ref={navigationRef} linking={this.linking}>
         <Stack.Navigator
           initialRouteName={this.state.initialRouteName}
           screenOptions={{

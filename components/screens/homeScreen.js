@@ -16,14 +16,22 @@ export default class HomeScreen extends React.Component {
     }
 
     componentDidMount() {
-        Location.getLastKnownPositionAsync({accuracy: Location.Accuracy.High})
+        Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
             .then(({ coords }) => {
                 this.setState({ coords: coords })
                 this.loadNearbyRides()
             })
             .catch(err => {
                 console.log(err)
-                alert(i18n.t("getLocationErr"))
+                Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                    .then(({ coords }) => {
+                        this.setState({ coords: coords })
+                        this.loadNearbyRides()
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        alert(i18n.t("getLocationErr"))
+                    })
             })
     }
 
@@ -38,12 +46,20 @@ export default class HomeScreen extends React.Component {
         }
     }
 
-    async loadNearbyRides() {
+    async loadNearbyRides(loadMore) {
         this.setState({ loading: true })
         let rideFilters = await AsyncStorage.getItem('rides_filter')
-        nearbyRides({ coords: this.state.coords, filter: JSON.parse(rideFilters) })
+        nearbyRides({ 
+            coords: this.state.coords,
+            filter: JSON.parse(rideFilters),
+            range: this.state.rides.length
+        })
             .then(res => {
-                this.setState({ rides: res, loading: false })
+                if (loadMore) {
+                    this.setState({ rides: this.state.rides.concat(res), loading: false })
+                } else {
+                    this.setState({ rides: res, loading: false })
+                }
             })
             .catch(err => {
                 console.log(err)
@@ -58,6 +74,10 @@ export default class HomeScreen extends React.Component {
                     refreshing={this.state.loading}
                     navigation={this.navigation}
                     rides={this.state.rides}
+                    onEndReached={() => {
+                        if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                    }}
+                    onEndReachedThreshold={1.5}
                 />
                 <BottomNav navigation={this.navigation} />
             </View>
