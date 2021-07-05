@@ -16,14 +16,22 @@ export default class HomeScreen extends React.Component {
     }
 
     componentDidMount() {
-        Location.getLastKnownPositionAsync({accuracy: Location.Accuracy.High})
+        Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
             .then(({ coords }) => {
                 this.setState({ coords: coords })
                 this.loadNearbyRides()
             })
             .catch(err => {
                 console.log(err)
-                alert(i18n.t("getLocationErr"))
+                Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                    .then(({ coords }) => {
+                        this.setState({ coords: coords })
+                        this.loadNearbyRides()
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        alert(i18n.t("getLocationErr"))
+                    })
             })
     }
 
