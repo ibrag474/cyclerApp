@@ -108,12 +108,14 @@ export default {
     cancel: "Cancel",
     mute: "Mute",
 
+    error: "Error",
     getLocationErr: "Failed to get your location.",
     getPrefsErr: "Failed to get your preferences.",
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can discuss.",
     discussionRidePast: "Ride past, discussion is closed.",
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
+    mapUploadErr: "Failed to upload map.",
 
     noRidesFound: "No rides found, try changing filter settings",
     cpToClipboard: "Copied to clipboard",
