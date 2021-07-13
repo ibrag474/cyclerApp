@@ -266,7 +266,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '17', component: <TouchableNativeFeedback
                     onPress={() => {
-                        Clipboard.setString(`cyqler.com/api/share?id=${this.state.ride.id}`),
+                        Clipboard.setString(`https://cyqler.com/internal-test-api/share?id=${this.state.ride.id}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
