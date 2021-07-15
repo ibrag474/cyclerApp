@@ -308,8 +308,8 @@ export default class RideScreen extends React.Component {
                             if (this.state.ride.source == "gpx") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
-                                    imageWidth: 428,
-                                    imageHeight: 172
+                                    imageWidth: 1280,
+                                    imageHeight: 720
                                 })
                             } else {
                                 Linking.openURL(this.state.ride.source_url)

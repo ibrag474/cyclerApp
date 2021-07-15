@@ -576,7 +576,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
                 value={rideDate}
-                onChange={(date) => { this.handleRideTime(date); console.log(date) }}
+                onChange={(date) => { this.handleRideTime(date) }}
             />
             <FlashMessage style={styles.flashMessage} />
         </View>
