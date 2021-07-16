@@ -266,7 +266,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '17', component: <TouchableNativeFeedback
                     onPress={() => {
-                        Clipboard.setString(`cyqler.com/api?page=ride&id=${this.state.ride.id}`),
+                        Clipboard.setString(`https://cyqler.com/internal-test-api/share?id=${this.state.ride.id}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -308,8 +308,8 @@ export default class RideScreen extends React.Component {
                             if (this.state.ride.source == "gpx") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
-                                    imageWidth: 428,
-                                    imageHeight: 172
+                                    imageWidth: 1280,
+                                    imageHeight: 720
                                 })
                             } else {
                                 Linking.openURL(this.state.ride.source_url)

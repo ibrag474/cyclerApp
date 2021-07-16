@@ -108,12 +108,14 @@ export default {
     cancel: "Atšaukti",
     mute: "Nutildyti",
 
+    error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti diskusijoje gali tik dalyviai.",
     discussionRidePast: "Negalima tęsti praėjusių važiavimų diskusijos.",
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
+    mapUploadErr: "Nepavyko įkelti žemėlapio.",
 
     noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
     cpToClipboard: "Nukopijuota į iškarpinę",

@@ -76,7 +76,6 @@ export default class CommentsScreen extends React.Component {
         this.setState({ refreshing: true })
         getComments(this.props.route.params.rideId)
             .then(res => {
-                console.log(res)
                 this.setState({ comments: res, refreshing: false })
                 this.flatList.scrollToEnd()
             })

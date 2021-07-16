@@ -75,8 +75,6 @@ export default class HomeScreen extends React.Component {
                     navigation={this.navigation}
                     rides={this.state.rides}
                     onEndReached={() => {
-                        console.log("end reached")
-                        console.log(this.state.rides.length)
                         if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
                     }}
                     onEndReachedThreshold={1.5}

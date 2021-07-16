@@ -172,15 +172,17 @@ export default class NewRideScreen extends React.Component {
             state.lon = coords.longitude
             postRide(state)
                 .then(res => {
-                    this.navigation.goBack()
+                    this.navigation.navigate('Home', { refresh: true })
                 })
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: false })
                     if (err.code === "startTooFar") {
-                        alert(i18n.t("startTooFarErr"))
+                        alert(i18n.t("error"), i18n.t("startTooFarErr"))
+                    } else if (err.code === "mapUploadErr") {
+                        alert(i18n.t("error"), i18n.t("mapUploadErr"))
                     } else {
                         console.log(err)
-                        alert(err.message)
+                        alert(i18n.t("error"), err.message)
                     }
                 })
         }
@@ -574,7 +576,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isRideTimePickerVisible}
                 mode={"time"}
                 value={rideDate}
-                onChange={(date) => { this.handleRideTime(date); console.log(date) }}
+                onChange={(date) => { this.handleRideTime(date) }}
             />
             <FlashMessage style={styles.flashMessage} />
         </View>
