@@ -90,6 +90,7 @@ export default class NewRideScreen extends React.Component {
     }
 
     async componentDidMount() {
+        this.navigation.navigate("Map")
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
         this.updatePrefs({
@@ -100,6 +101,11 @@ export default class NewRideScreen extends React.Component {
     }
 
     async componentDidUpdate() {
+        if (this.props.route.params.startPoint) {
+            alert(this.props.route.params.startPoint.lat)
+            this.props.route.params.startPoint = false
+        }
+
         if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
