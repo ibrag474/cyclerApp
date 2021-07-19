@@ -13,6 +13,7 @@ export default {
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
+    advancedOptions: "Išplėstiniai parametrai",
     startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",
     defaultAvgSpeed: "Numatytasis vidutinis greitis",
