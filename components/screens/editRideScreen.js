@@ -53,4 +53,12 @@ export default class EditRideScreen extends NewRideScreen {
                 })
         }
     }
+
+    openMap() {
+        this.navigation.navigate("Map", { 
+            start_lat: this.state.ride.start_lat,
+            start_lng: this.state.ride.start_lon,
+            screen: "EditRide"
+        })
+    }
 }

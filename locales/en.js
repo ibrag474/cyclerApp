@@ -13,6 +13,7 @@ export default {
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
+    advancedOptions: "Advanced options",
     startPoint: 'Start point',
     avgSpeed: "Average speed",
     defaultAvgSpeed: "Default average speed",

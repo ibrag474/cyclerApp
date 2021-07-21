@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Clipboard } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
 import SelectionList from '../../picker';
@@ -11,7 +11,6 @@ import * as Location from 'expo-location';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
-import FlashMessage, { showMessage } from "react-native-flash-message";
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/rideSourceModal';
 import BikeIcon from '../../../icons/bikeMinimalistic';
@@ -83,6 +82,7 @@ export default class NewRideScreen extends React.Component {
             isDurationSetManually: false,
             isSpeedSetManually: false,
             isCreateBtnClicked: false,
+            isAdvancedOptionsVisible: false,
             submitBtnTitle: i18n.t("createRideBtn"),
             routeImportStatus: ''
         }
@@ -99,6 +99,15 @@ export default class NewRideScreen extends React.Component {
     }
 
     async componentDidUpdate() {
+        if (this.props.route.params.startPoint) {
+            const startPoint = this.props.route.params.startPoint
+            this.updatePrefs({
+                start_lat: Number.parseFloat(startPoint.lat).toFixed(5),
+                start_lon: Number.parseFloat(startPoint.lng).toFixed(5)
+            })
+            this.props.route.params.startPoint = false
+        }
+
         if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
@@ -209,7 +218,13 @@ export default class NewRideScreen extends React.Component {
                                 distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
                                 i += 2
                             }
-                            this.updatePrefs({ trackpoints: trackpoints, distance: parseInt(distance), source: "gpx" })
+                            this.updatePrefs({ 
+                                trackpoints: trackpoints,
+                                start_lat: trackpoints[0],
+                                start_lon: trackpoints[1],
+                                distance: parseInt(distance),
+                                source: "gpx"
+                            })
                             this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
                             this.setState({ isTrackPointsAdded: true, routeImportStatus: 'V' })
                         })
@@ -262,17 +277,18 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
+    openMap() {
+        this.navigation.navigate("Map", { 
+            start_lat: this.state.ride.start_lat,
+            start_lng: this.state.ride.start_lon,
+            screen: "NewRide"
+        })
+    }
+
     render() {
         const rideDate = new Date(this.state.ride.date == null ? this.defDate : this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
         let optionsList = [
-            /*{
-                id: '15', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("rideName")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },*/
             {
                 id: '2', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 70 }}>
@@ -287,6 +303,23 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '3', component: <TouchableNativeFeedback
+                    onPress={() => { 
+                        this.openMap()
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+
+            },
+            {
+                id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDatePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -305,7 +338,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '4', component: <TouchableNativeFeedback
+                id: '5', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideTimePickerVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -324,7 +357,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '5', component: <TouchableNativeFeedback
+                id: '6', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -336,7 +369,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '6', component: <Slider
+                id: '7', component: <Slider
                     min={10}
                     max={60}
                     step={1}
@@ -349,7 +382,7 @@ export default class NewRideScreen extends React.Component {
                 />
             },
             {
-                id: '7', component: <TouchableNativeFeedback
+                id: '8', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isDistModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -361,7 +394,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '8', component: <Slider
+                id: '9', component: <Slider
                     min={0}
                     max={500000}
                     step={5000}
@@ -372,7 +405,7 @@ export default class NewRideScreen extends React.Component {
                 />
             },
             {
-                id: '9', component: <TouchableNativeFeedback
+                id: '10', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isDurModalVisible: true }) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -384,7 +417,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '10', component: <Slider
+                id: '11', component: <Slider
                     min={0}
                     max={1440}
                     step={30}
@@ -397,7 +430,73 @@ export default class NewRideScreen extends React.Component {
                 />
             },
             {
-                id: '11', component: <TouchableNativeFeedback
+                id: '12', component: <SelectionList
+                    title={i18n.t("groupType")}
+                    defaultValue={this.state.ride.group_type}
+                    items={this.state.groupTypes}
+                    updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
+            },
+            {
+                id: '13', component: <SelectionList
+                    title={i18n.t("prefBikeType")}
+                    defaultValue={this.state.ride.bike_type}
+                    items={this.state.bikeTypes}
+                    updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
+            },
+            {
+                id: '14', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
+                    <Text style={styles.optionValue}></Text>
+                </View>
+            },
+            {
+                id: '15', component: <View
+                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                    <CountingTextInput
+                        style={styles.textInput}
+                        onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
+                        placeholder={i18n.t("addComments")}
+                        limit={2000}
+                        multiline={true}
+                        defaultValue={this.state.ride.comment}
+                    />
+                </View>
+            },
+            {
+                id: '16', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isAdvancedOptionsVisible: !this.state.isAdvancedOptionsVisible }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("advancedOptions")}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                </TouchableNativeFeedback>
+            }
+        ]
+        
+        if (!this.state.isImportFromBtnHidden) {
+            optionsList.unshift({
+                id: '1', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideSourceModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.routeImportStatus
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            })
+        }
+
+        if (this.state.isAdvancedOptionsVisible) {
+            optionsList.push({
+                id: '17', component: <TouchableNativeFeedback
                     onPress={() => { }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
@@ -413,7 +512,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '12', component: <Slider
+                id: '18', component: <Slider
                     min={9}
                     max={50}
                     step={1}
@@ -424,48 +523,14 @@ export default class NewRideScreen extends React.Component {
                 />
             },
             {
-                id: '13', component: <SelectionList
-                    title={i18n.t("groupType")}
-                    defaultValue={this.state.ride.group_type}
-                    items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
-            },
-            {
-                id: '14', component: <SelectionList
-                    title={i18n.t("prefBikeType")}
-                    defaultValue={this.state.ride.bike_type}
-                    items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
-            },
-            {
-                id: '15', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '16', component: <View
-                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <CountingTextInput
-                        style={styles.textInput}
-                        onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
-                        placeholder={i18n.t("addComments")}
-                        limit={2000}
-                        multiline={true}
-                        defaultValue={this.state.ride.comment}
-                    />
-                </View>
-            },
-            {
-                id: '17', component: <View
+                id: '19', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
                     <Text style={styles.optionValue}></Text>
                 </View>
             },
             {
-                id: '18', component: <View
+                id: '20', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <TextInput
                         style={styles.textInput}
@@ -477,27 +542,11 @@ export default class NewRideScreen extends React.Component {
                 </View>
             },
             {
-                id: '19', component: <SelectionList
+                id: '21', component: <SelectionList
                     title={i18n.t("visibility")}
                     defaultValue={this.state.ride.visibility}
                     items={this.state.visibilityTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
-            }
-        ]
-        if (!this.state.isImportFromBtnHidden) {
-            optionsList.unshift({
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideSourceModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.routeImportStatus
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
             })
         }
         return <View style={styles.container}>
@@ -578,7 +627,6 @@ export default class NewRideScreen extends React.Component {
                 value={rideDate}
                 onChange={(date) => { this.handleRideTime(date) }}
             />
-            <FlashMessage style={styles.flashMessage} />
         </View>
     }
 }
@@ -616,10 +664,6 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         paddingVertical: 10,
         paddingHorizontal: 20,
-    },
-
-    flashMessage: {
-        backgroundColor: "#333333"
     },
 
     headerIcon: {
