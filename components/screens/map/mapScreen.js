@@ -33,7 +33,7 @@ export default class MapScreen extends React.Component {
   }
 
   handleMessage(data) {
-    this.navigation.navigate('NewRide', { startPoint: data })
+    this.navigation.navigate(this.props.route.params.screen, { startPoint: data })
   }
 
   render() {

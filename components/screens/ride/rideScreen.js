@@ -156,7 +156,7 @@ export default class RideScreen extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                         <Text style={styles.optionValue}>
-                            {`${this.state.ride.start_lat} | ${this.state.ride.start_lon}`}
+                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
                         </Text>
                     </View>
                 </TouchableNativeFeedback>

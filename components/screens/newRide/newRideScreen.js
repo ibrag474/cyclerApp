@@ -277,6 +277,14 @@ export default class NewRideScreen extends React.Component {
         }
     }
 
+    openMap() {
+        this.navigation.navigate("Map", { 
+            start_lat: this.state.ride.start_lat,
+            start_lng: this.state.ride.start_lon,
+            screen: "NewRide"
+        })
+    }
+
     render() {
         const rideDate = new Date(this.state.ride.date == null ? this.defDate : this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
@@ -296,10 +304,7 @@ export default class NewRideScreen extends React.Component {
             {
                 id: '3', component: <TouchableNativeFeedback
                     onPress={() => { 
-                        this.navigation.navigate("Map", { 
-                            start_lat: this.state.ride.start_lat,
-                            start_lng: this.state.ride.start_lon
-                        }) 
+                        this.openMap()
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
