@@ -52,7 +52,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={{ uri: item.mapImg }}
+                source={item.mapImg ? { uri: item.mapImg } : require("../../icons/freeRideThumb.png")}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
@@ -186,9 +186,18 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
-                    renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('Ride', { rideId: item.id })
-                    }, () => { }, (rideId) => this.handleJoinRide(rideId))}
+                    renderItem={({ item }) => renderItem(
+                        item,
+                        () => {
+                            this.navigation.navigate(
+                                this.props.rideScreen,
+                                {
+                                    rideId: item.id
+                                })
+                        },
+                        () => { },
+                        (rideId) => this.handleJoinRide(rideId)
+                    )}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                     onEndReached={() => this.props.onEndReached()}

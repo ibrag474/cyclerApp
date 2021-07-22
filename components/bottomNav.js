@@ -9,7 +9,7 @@ import MyIcon from '../icons/bikeMinimalistic';
 import SettingsIcon from '../icons/settings';
 import MessageIcon from '../icons/message';
 
-const BottomNav = ({ navigation, onGoBack }) => {
+const BottomNav = ({ navigation, parentScreen }) => {
     return (
         <View style={styles.bottomNav}>
             <MenuBtn
@@ -30,7 +30,10 @@ const BottomNav = ({ navigation, onGoBack }) => {
                 }
                 title={i18n.t("filterTitle")}
                 onPress={() =>
-                    navigation.navigate('Filters', {})
+                    navigation.navigate('Filters', { 
+                        parentScreen: parentScreen ? 
+                            parentScreen : "Home"
+                    })
                 }
             />
             <MenuBtn

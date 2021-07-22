@@ -43,6 +43,15 @@ export default class RideSourceModal extends React.Component {
                                 <Text style={styles.optionTitle}>{i18n.t("importFromGpx")}</Text>
                             </View>
                         </TouchableNativeFeedback>
+                        <TouchableNativeFeedback
+                            onPress={() => { this.props.onSubmit("free") }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={[styles.sourceSelectionView, { backgroundColor: "#f1f1f1" }]}>
+                                <Text style={styles.optionTitle}>{i18n.t("freeRide")}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
                     </View>
                 </View>
             </Modal>
@@ -60,7 +69,7 @@ const styles = StyleSheet.create({
 
     modalView: {
         position: "absolute",
-        top: "42%",
+        top: "40%",
         left: "10%",
         right: "10%",
         elevation: 5,

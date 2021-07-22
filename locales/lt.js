@@ -10,6 +10,7 @@ export default {
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
+    freeRide: "Laisvasis važiavimas",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
@@ -73,6 +74,7 @@ export default {
     getStarted: "Pradėkite",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
+    loginGuest: "Tęsti kaip svečias",
     footerText: "Spustelėdami Prisijungti sutinkate su mūsų Sąlygomis, sužinokite, kaip mes"+
     " tvarkome jūsų duomenis mūsų privatumo ir slapukų politikoje",
 

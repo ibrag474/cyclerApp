@@ -70,6 +70,7 @@ export default class HomeScreen extends React.Component {
         return (
             <View style={styles.container}>
                 <RideList
+                    rideScreen={"Ride"}
                     onRefresh={this.loadNearbyRides}
                     refreshing={this.state.loading}
                     navigation={this.navigation}

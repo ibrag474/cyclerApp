@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Alert } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
 import SelectionList from '../../picker';
@@ -117,7 +117,7 @@ export default class NewRideScreen extends React.Component {
             })
             let { coords } = await Location.getLastKnownPositionAsync()
                 .catch(err => {
-                    alert(i18n.t("getLocationErr"))
+                    Alert.alert(i18n.t("getLocationErr"))
                 })
             getMyStravaRide({ coords: coords, id: this.props.route.params.stravaRideId })
                 .then(res => {
@@ -142,7 +142,7 @@ export default class NewRideScreen extends React.Component {
                 })
                 .catch(err => {
                     this.setState({ routeImportStatus: 'X' })
-                    alert(err.message)
+                    Alert.alert(err.message)
                 })
         }
     }
@@ -174,7 +174,7 @@ export default class NewRideScreen extends React.Component {
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
                 .catch(err => {
-                    alert(i18n.t("getLocationErr"))
+                    Alert.alert(i18n.t("getLocationErr"))
                 })
             let state = this.state.ride
             state.lat = coords.latitude
@@ -186,12 +186,12 @@ export default class NewRideScreen extends React.Component {
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: false })
                     if (err.code === "startTooFar") {
-                        alert(i18n.t("error"), i18n.t("startTooFarErr"))
+                        Alert.alert(i18n.t("error"), i18n.t("startTooFarErr"))
                     } else if (err.code === "mapUploadErr") {
-                        alert(i18n.t("error"), i18n.t("mapUploadErr"))
+                        Alert.alert(i18n.t("error"), i18n.t("mapUploadErr"))
                     } else {
                         console.log(err)
-                        alert(i18n.t("error"), err.message)
+                        Alert.alert(i18n.t("error"), err.message)
                     }
                 })
         }
@@ -218,7 +218,7 @@ export default class NewRideScreen extends React.Component {
                                 distance += haversine(trackpoints[i], trackpoints[i + 1], trackpoints[i + 2], trackpoints[i + 3])
                                 i += 2
                             }
-                            this.updatePrefs({ 
+                            this.updatePrefs({
                                 trackpoints: trackpoints,
                                 start_lat: trackpoints[0],
                                 start_lon: trackpoints[1],
@@ -230,7 +230,7 @@ export default class NewRideScreen extends React.Component {
                         })
                         .catch(err => {
                             console.error(err)
-                            alert("Failed to import gpx.")
+                            Alert.alert("Failed to import gpx.")
                             this.setState({ isTrackPointsAdded: false, routeImportStatus: 'X' })
                         })
                 }
@@ -240,13 +240,24 @@ export default class NewRideScreen extends React.Component {
             })
     }
 
-    handleImportFrom(selection) {
+    async handleImportFrom(selection) {
         switch (selection) {
             case 'strava':
                 this.navigation.navigate('MyStravaRides', {})
                 break;
             case 'gpx':
                 this.handleSelectGpxFile()
+                break;
+            case 'free':
+                let { coords } = await Location.getLastKnownPositionAsync()
+                .catch(err => {
+                    Alert.alert(i18n.t("getLocationErr"))
+                })
+                this.updatePrefs({ 
+                    start_lat: coords.latitude.toFixed(5),
+                    start_lon: coords.longitude.toFixed(5),
+                    source: "free" 
+                })
                 break;
         }
     }
@@ -278,7 +289,7 @@ export default class NewRideScreen extends React.Component {
     }
 
     openMap() {
-        this.navigation.navigate("Map", { 
+        this.navigation.navigate("Map", {
             start_lat: this.state.ride.start_lat,
             start_lng: this.state.ride.start_lon,
             screen: "NewRide"
@@ -303,7 +314,7 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '3', component: <TouchableNativeFeedback
-                    onPress={() => { 
+                    onPress={() => {
                         this.openMap()
                     }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -312,7 +323,7 @@ export default class NewRideScreen extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                         <Text style={styles.optionValue}>
-                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
+                            {this.state.ride.start_lat !== null ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
                         </Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -476,7 +487,7 @@ export default class NewRideScreen extends React.Component {
                 </TouchableNativeFeedback>
             }
         ]
-        
+
         if (!this.state.isImportFromBtnHidden) {
             optionsList.unshift({
                 id: '1', component: <TouchableNativeFeedback
@@ -511,43 +522,43 @@ export default class NewRideScreen extends React.Component {
                     </View>
                 </TouchableNativeFeedback>
             },
-            {
-                id: '18', component: <Slider
-                    min={9}
-                    max={50}
-                    step={1}
-                    defaultValue={this.state.ride.watts_kg}
-                    onValueChanged={(value) => {
-                        this.updatePrefs({ watts_kg: value > 9 ? value : null })
-                    }}
-                />
-            },
-            {
-                id: '19', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '20', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <TextInput
-                        style={styles.textInput}
-                        onChangeText={(text) => { this.updatePrefs({ participant_limit: text }) }}
-                        placeholder={i18n.t("participant_limit")}
-                        keyboardType="numeric"
-                        defaultValue={this.state.ride.participant_limit}
+                {
+                    id: '18', component: <Slider
+                        min={9}
+                        max={50}
+                        step={1}
+                        defaultValue={this.state.ride.watts_kg}
+                        onValueChanged={(value) => {
+                            this.updatePrefs({ watts_kg: value > 9 ? value : null })
+                        }}
                     />
-                </View>
-            },
-            {
-                id: '21', component: <SelectionList
-                    title={i18n.t("visibility")}
-                    defaultValue={this.state.ride.visibility}
-                    items={this.state.visibilityTypes}
-                    updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
-            })
+                },
+                {
+                    id: '19', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                },
+                {
+                    id: '20', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <TextInput
+                            style={styles.textInput}
+                            onChangeText={(text) => { this.updatePrefs({ participant_limit: text }) }}
+                            placeholder={i18n.t("participant_limit")}
+                            keyboardType="numeric"
+                            defaultValue={this.state.ride.participant_limit}
+                        />
+                    </View>
+                },
+                {
+                    id: '21', component: <SelectionList
+                        title={i18n.t("visibility")}
+                        defaultValue={this.state.ride.visibility}
+                        items={this.state.visibilityTypes}
+                        updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
+                })
         }
         return <View style={styles.container}>
             <FlatList

@@ -10,6 +10,7 @@ export default {
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
+    freeRide: "Free ride",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
@@ -73,6 +74,7 @@ export default {
     getStarted: "Get Started",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
+    loginGuest: "Continue as guest",
     footerText: "By clicking Log in, you agree with our Terms, Learn how we" +
     "process your data in our Privacy Policy and Cookies Policy",
 

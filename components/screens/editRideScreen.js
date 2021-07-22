@@ -1,5 +1,5 @@
 import React from 'react'
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native'
+import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, Alert } from 'react-native'
 import Header from '../headers/headerWBtn'
 import filterIcon from '../../icons/filter'
 import NewRideScreen from './newRide/newRideScreen'
@@ -38,7 +38,7 @@ export default class EditRideScreen extends NewRideScreen {
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
                 .catch(err => {
-                    alert(i18n.t("getLocationErr"))
+                    Alert.alert(i18n.t("getLocationErr"))
                 })
             let state = this.state.ride
             state.lat = coords.latitude
@@ -48,8 +48,13 @@ export default class EditRideScreen extends NewRideScreen {
                     this.navigation.goBack()
                 })
                 .catch(err => {
+                    this.setState({ isCreateBtnClicked: true })
                     console.log(err)
-                    alert(err.message)
+                    if (err.code === "startTooFar") {
+                        Alert.alert(i18n.t("error"), i18n.t("startTooFarErr"))
+                    } else {
+                        Alert.alert(err.message)
+                    }
                 })
         }
     }

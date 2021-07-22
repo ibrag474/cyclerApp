@@ -15,6 +15,7 @@ const INJECTED_JAVASCRIPT = (lat, lng) => (`
   });
   L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
   maxZoom: 18,
+  minZoom: 6,
   id: 'mapbox/streets-v11',
   tileSize: 512,
   zoomOffset: -1,
