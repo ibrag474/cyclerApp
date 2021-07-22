@@ -103,15 +103,15 @@ export default class LoginScreen extends React.Component {
                     </View>
                 </TouchableNativeFeedback>
             },
-            /*{
+            {
                 id: '3', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isModalVisible: true }) }}
+                    onPress={() => { this.navigation.navigate('GuestHome') }}
                 >
                     <View style={styles.button}>
-                        <Text style={styles.buttonTitle}>{ }</Text>
+                        <Text style={styles.buttonTitle}>{i18n.t("loginGuest").toUpperCase()}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            }*/
+            }
         ]
         return (
             <View style={styles.container}>

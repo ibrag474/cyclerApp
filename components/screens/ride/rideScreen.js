@@ -4,7 +4,7 @@ import {
     ImageBackground, Linking, Clipboard
 } from 'react-native';
 import BackBtn from '../../buttons/backButton'
-import i18n from "../../../i18n";
+import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import * as Location from 'expo-location'
 import Button from '../../buttons/button'
@@ -57,6 +57,8 @@ export default class RideScreen extends React.Component {
                 source: "",
                 source_url: "",
                 trackpoints: [],
+                start_lat: null,
+                start_lon: null,
                 editable: false
             },
             jLBtnTitle: ''

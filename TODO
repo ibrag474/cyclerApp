@@ -7,7 +7,7 @@ po pasirinkimo žemėlapyje, kad apart skaičių būtų ir pavadinimas. V
 
 2. Dar viena new ride galimybė, trečias punktas žemiau GPX importo - Coffee Ride Mode, 
 pasirenkama tik starto vieta,  data/laikas ir greitis. Advanced nustatymai paslėpti, 
-jų nesimato. Vietoje mapo piešinio - standartinė foto su kava ar kokia kita, aš padarysiu foto. - in progress
+jų nesimato. Vietoje mapo piešinio - standartinė foto su kava ar kokia kita, aš padarysiu foto. V
 
 3. Wishlist - gauti push pranešimą, jei yra naujas ride šalia pagal filtro nustatymus, pagal 
 nutylėjimą funkcija atjungta.
@@ -32,6 +32,6 @@ kad reikia atšaukti.
 
 10. Galimybė matyti rides be logino. Jei nori prisijungti ar padaryti naują, prašyti iš karto prisiloginti.
 Tuomet login ekrane pridėti dar vieną mygtuką kad galima būtų login padaryti vėliau, nežinau kaip 
-jį pavadinti, "Laikinai nesijungti" ... "Skip Login" ???
+jį pavadinti, "Laikinai nesijungti" ... "Skip Login" ??? - in progress
 
 11. Copy ride. Galimybė nukopijuoti vieną iš ankstesnių savo ride pasirenkant kitą datą ir laiką.

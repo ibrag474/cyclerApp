@@ -74,6 +74,7 @@ export default {
     getStarted: "Get Started",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
+    loginGuest: "Continue as guest",
     footerText: "By clicking Log in, you agree with our Terms, Learn how we" +
     "process your data in our Privacy Policy and Cookies Policy",
 

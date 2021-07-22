@@ -89,7 +89,10 @@ export default class Filters extends React.Component {
     }
 
     onBackPress() {
-        this.navigation.navigate('Home', { refresh: this.state.filtersChanged })
+        this.navigation.navigate(
+            this.props.route.params.parentScreen,
+            { refresh: this.state.filtersChanged }
+        )
         return true
     }
 

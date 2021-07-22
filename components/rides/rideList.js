@@ -186,9 +186,18 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
-                    renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('Ride', { rideId: item.id })
-                    }, () => { }, (rideId) => this.handleJoinRide(rideId))}
+                    renderItem={({ item }) => renderItem(
+                        item,
+                        () => {
+                            this.navigation.navigate(
+                                this.props.rideScreen,
+                                {
+                                    rideId: item.id
+                                })
+                        },
+                        () => { },
+                        (rideId) => this.handleJoinRide(rideId)
+                    )}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                     onEndReached={() => this.props.onEndReached()}
