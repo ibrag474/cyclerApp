@@ -10,6 +10,7 @@ export default {
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
+    freeRide: "Laisvasis važiavimas",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',

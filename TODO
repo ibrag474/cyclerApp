@@ -3,11 +3,11 @@ mygtuko paspaudimo atsiranda start point koordinatės ir klausimas
 "use current/override meeting point"? Jei paspaudžiama override, 
 automatiškai atidaromas langas su žemelapiu naujo susitikimo taško 
 pasirinkimui, taip pat galima pasiulyti aprasyti starto vietą tekstu, 
-po pasirinkimo žemėlapyje, kad apart skaičių būtų ir pavadinimas. - in progress
+po pasirinkimo žemėlapyje, kad apart skaičių būtų ir pavadinimas. V
 
 2. Dar viena new ride galimybė, trečias punktas žemiau GPX importo - Coffee Ride Mode, 
 pasirenkama tik starto vieta,  data/laikas ir greitis. Advanced nustatymai paslėpti, 
-jų nesimato. Vietoje mapo piešinio - standartinė foto su kava ar kokia kita, aš padarysiu foto.
+jų nesimato. Vietoje mapo piešinio - standartinė foto su kava ar kokia kita, aš padarysiu foto. - in progress
 
 3. Wishlist - gauti push pranešimą, jei yra naujas ride šalia pagal filtro nustatymus, pagal 
 nutylėjimą funkcija atjungta.

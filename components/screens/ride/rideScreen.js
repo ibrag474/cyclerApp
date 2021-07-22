@@ -145,7 +145,7 @@ export default class RideScreen extends React.Component {
             {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => {
-                        this.state.ride.trackpoints.length > 1 ?
+                        this.state.ride.start_lat !== null && this.state.ride.start_lon !== null ?
                             [Clipboard.setString(`${this.state.ride.start_lat},${this.state.ride.start_lon}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
                             : ''
@@ -156,7 +156,7 @@ export default class RideScreen extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                         <Text style={styles.optionValue}>
-                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
+                            {this.state.ride.start_lat !== null ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
                         </Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -305,18 +305,20 @@ export default class RideScreen extends React.Component {
                     }} />
                     <TouchableNativeFeedback
                         onPress={() => {
-                            if (this.state.ride.source == "gpx") {
+                            if (this.state.ride.source === "gpx") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
                                     imageWidth: 1280,
                                     imageHeight: 720
                                 })
-                            } else {
+                            } else if (this.state.ride.source === "strava") {
                                 Linking.openURL(this.state.ride.source_url)
                             }
                         }}
                     >
-                        <ImageBackground source={{ uri: this.state.ride.mapImg }}
+                        <ImageBackground 
+                            source={this.state.ride.source !== "free" ? 
+                                { uri: this.state.ride.mapImg } : require("../../../icons/freeRideThumb.png")}
                             style={{
                                 flex: 1, resizeMode: 'cover', justifyContent: 'center',
                                 alignItems: 'center', paddingTop: 100
