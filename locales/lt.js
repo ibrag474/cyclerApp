@@ -49,6 +49,7 @@ export default {
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
+    newRideNotificationSettings: "Naujų važiavimų įspėjimai",
     account: "Paskyra",
     statistics: "Statistika",
     upgradeToGold: "Upgrade to Gold",
