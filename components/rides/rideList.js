@@ -254,8 +254,8 @@ export class MyRideListWHeader extends RideList {
                 />
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}
-                    onEdit={() => {
-                        this.navigation.navigate('EditRide', { rideId: this.state.rideToManageId })
+                    onCopy={() => {
+                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManageId })
                         this.setState({ rideManageModalVisible: false })
                     }}
                     onDelete={() => {

@@ -110,6 +110,7 @@ export default {
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
+    copy: "Copy",
     mute: "Mute",
 
     error: "Error",

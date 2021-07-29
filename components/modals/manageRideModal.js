@@ -31,8 +31,8 @@ export default class ManageRideModal extends React.Component {
                                 <Button 
                                     style={styles.button}
                                     textStyle={{ fontSize: 14 }}
-                                    title={i18n.t("edit")}
-                                    onPress={() => { this.props.onEdit() }} />
+                                    title={i18n.t("copy")}
+                                    onPress={() => { this.props.onCopy() }} />
                                 <View style={styles.space}></View>
                                 <Button
                                     style={styles.button}
