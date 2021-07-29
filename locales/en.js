@@ -49,6 +49,7 @@ export default {
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",
+    newRideNotificationSettings: "New Ride notifications",
     account: "Account",
     statistics: "Statistics",
     upgradeToGold: "Upgrade to Gold",
