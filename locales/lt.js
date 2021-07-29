@@ -110,6 +110,7 @@ export default {
     edit: "Redaguoti",
     delete: "Ištrinti",
     cancel: "Atšaukti",
+    copy: "Kopijuoti",
     mute: "Nutildyti",
 
     error: "Klaida",

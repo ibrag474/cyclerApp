@@ -6,7 +6,7 @@ import SelectionList from '../../picker';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
-import { getMyStravaRide, postRide } from '../../../api/ridesApi';
+import { getMyStravaRide, postRide, getRide } from '../../../api/ridesApi';
 import * as Location from 'expo-location';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
@@ -96,6 +96,38 @@ export default class NewRideScreen extends React.Component {
             bike_type: prefs.bikeType,
             group_type: prefs.groupType,
         })
+
+        if (this.props.route.params.copyRideId) {
+            this.setState({ 
+                isRideSourceModalVisible: false, 
+                isRideDatePickerVisible: true,
+                routeImportStatus: 'V'
+            })
+            getRide({ coords: { latitude: 0, longitude: 0 }, id: this.props.route.params.copyRideId })
+                .then(res => {
+                    this.updatePrefs({
+                        bike_type: res.bike_type,
+                        group_type: res.group_type,
+                        avg_speed: res.avg_speed,
+                        distance: res.distance,
+                        duration: res.duration,
+                        title: res.title,
+                        comment: res.comment,
+                        start_lat: res.start_lat,
+                        start_lon: res.start_lon,
+                        trackpoints: res.trackpoints,
+                        source: res.source,
+                        source_url: res.source_url,
+                        participant_limit: res.participant_limit.toString(),
+                        watts_kg: res.watts_kg,
+                        visibility: res.visibility
+                    })
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        }
     }
 
     async componentDidUpdate() {
@@ -250,13 +282,13 @@ export default class NewRideScreen extends React.Component {
                 break;
             case 'free':
                 let { coords } = await Location.getLastKnownPositionAsync()
-                .catch(err => {
-                    Alert.alert(i18n.t("getLocationErr"))
-                })
-                this.updatePrefs({ 
+                    .catch(err => {
+                        Alert.alert(i18n.t("getLocationErr"))
+                    })
+                this.updatePrefs({
                     start_lat: coords.latitude.toFixed(5),
                     start_lon: coords.longitude.toFixed(5),
-                    source: "free" 
+                    source: "free"
                 })
                 break;
         }
