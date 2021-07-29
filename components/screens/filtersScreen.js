@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, BackHandler } from 'react-native';
 import Header from '../headers/headerWIcon';
-import filterIcon from '../../icons/filter';
+import FilterIcon from '../../icons/filter';
 import SelectionList from '../picker';
 import RangeSlider from '../sliders/rangeSlider';
 import TextInputModal from '../modals/textInputModal';
@@ -9,7 +9,6 @@ import DatePicker from '../datePicker';
 import i18n from "../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
-import Svg, { Path } from 'react-native-svg';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -293,12 +292,7 @@ export default class Filters extends React.Component {
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
                     passToPrevious={{ refresh: this.state.filtersChanged }} icon={
-                        <Svg style={styles.headerIcon}
-                            viewBox="0 0 477.875 477.875"
-                            fill="#fff"
-                        >
-                            <Path d={filterIcon} />
-                        </Svg>
+                        <FilterIcon style={styles.headerIcon} />
                     } />}
                 style={styles.flatList}
                 data={optionsList}
