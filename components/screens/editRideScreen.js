@@ -9,6 +9,7 @@ import * as Location from 'expo-location'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
+        console.log(this.navigation)
         this.setState({ 
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,

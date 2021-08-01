@@ -309,7 +309,10 @@ export default class NewRideScreen extends React.Component {
 
     handleRideTime(date) {
         if (date) {
-            this.setState({ isRideTimePickerVisible: false, isChangeStartCoordsVisible: true })
+            this.setState({
+                isRideTimePickerVisible: false, 
+                isChangeStartCoordsVisible: !this.state.isImportFromBtnHidden
+            })
             if (this.state.ride.date == null) {
                 const currentDate = new Date()
                 currentDate.setHours(date.getHours())
