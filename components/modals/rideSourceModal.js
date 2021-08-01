@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal, TouchableNativeFeedback, Button } from 'react-native';
+import { StyleSheet, View, Text, Modal, TouchableNativeFeedback } from 'react-native';
 import i18n from "../../i18n";
 
 export default class RideSourceModal extends React.Component {
@@ -26,6 +26,7 @@ export default class RideSourceModal extends React.Component {
                 onDismiss={() => { () => { this.props.onClose() } }}>
                 <View style={styles.viewWrapper}>
                     <View style={styles.modalView}>
+                        <Text style={styles.modalTitle}>{i18n.t("selRideSource")}</Text>
                         <TouchableNativeFeedback
                             onPress={() => { this.props.onSubmit("strava") }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -76,6 +77,12 @@ const styles = StyleSheet.create({
         width: '80%',
         backgroundColor: "#fff",
         borderRadius: 15,
+    },
+
+    modalTitle: {
+        padding: 10,
+        fontSize: 16,
+        textAlign: 'center'
     },
 
     sourceSelectionView: {

@@ -13,6 +13,7 @@ import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/rideSourceModal';
+import ConfirmationModal from '../../modals/confirmationModal';
 import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CountingTextInput from '../../countingTextInput';
@@ -74,6 +75,8 @@ export default class NewRideScreen extends React.Component {
             isDistModalVisible: false,
             isDurModalVisible: false,
             isRideSourceModalVisible: true,
+            isDateSelectExplanationVisible: false,
+            isChangeStartCoordsVisible: false,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
@@ -98,8 +101,8 @@ export default class NewRideScreen extends React.Component {
         })
 
         if (this.props.route.params.copyRideId) {
-            this.setState({ 
-                isRideSourceModalVisible: false, 
+            this.setState({
+                isRideSourceModalVisible: false,
                 isRideDatePickerVisible: true,
                 routeImportStatus: 'V'
             })
@@ -138,13 +141,12 @@ export default class NewRideScreen extends React.Component {
                 start_lon: Number.parseFloat(startPoint.lng).toFixed(5)
             })
             this.props.route.params.startPoint = false
-        }
-
+        } 
         if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
-                isRideDatePickerVisible: true,
+                isDateSelectExplanationVisible: true,
                 routeImportStatus: i18n.t("importStatusLoading")
             })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -234,7 +236,7 @@ export default class NewRideScreen extends React.Component {
         DocumentPicker.getDocumentAsync()
             .then(({ type, uri }) => {
                 if (type === "success") {
-                    this.setState({ isRideDatePickerVisible: true })
+                    this.setState({ isDateSelectExplanationVisible: true })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
                             const xml = new XMLParser().parseFromString(file, "text/xml")
@@ -285,6 +287,7 @@ export default class NewRideScreen extends React.Component {
                     .catch(err => {
                         Alert.alert(i18n.t("getLocationErr"))
                     })
+                this.setState({ isDateSelectExplanationVisible: true })
                 this.updatePrefs({
                     start_lat: coords.latitude.toFixed(5),
                     start_lon: coords.longitude.toFixed(5),
@@ -306,7 +309,7 @@ export default class NewRideScreen extends React.Component {
 
     handleRideTime(date) {
         if (date) {
-            this.setState({ isRideTimePickerVisible: false })
+            this.setState({ isRideTimePickerVisible: false, isChangeStartCoordsVisible: true })
             if (this.state.ride.date == null) {
                 const currentDate = new Date()
                 currentDate.setHours(date.getHours())
@@ -324,7 +327,7 @@ export default class NewRideScreen extends React.Component {
         this.navigation.navigate("Map", {
             start_lat: this.state.ride.start_lat,
             start_lng: this.state.ride.start_lon,
-            screen: "NewRide"
+            screen: "NewRide",
         })
     }
 
@@ -337,6 +340,7 @@ export default class NewRideScreen extends React.Component {
                     style={{ flexDirection: 'row', width: '100%', height: 70 }}>
                     <CountingTextInput
                         style={styles.textInput}
+                        setTextInputRef={(ref) => { this.rideTitleInput = ref }}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
                         placeholder={i18n.t("addName")}
                         limit={150}
@@ -669,6 +673,30 @@ export default class NewRideScreen extends React.Component {
                 mode={"time"}
                 value={rideDate}
                 onChange={(date) => { this.handleRideTime(date) }}
+            />
+            <ConfirmationModal 
+                visible={this.state.isDateSelectExplanationVisible}
+                title={i18n.t("selRideDateTime")}
+                message={i18n.t("selRideDateTimeText")}
+                onSubmit={() => this.setState({isRideDatePickerVisible: true, isDateSelectExplanationVisible: false})}
+                submitBtnTitle={"OK"}
+                closeBtn={false}
+                onClose={() => {}} />
+            <ConfirmationModal 
+                visible={this.state.isChangeStartCoordsVisible}
+                title={i18n.t("changeStartCoordsModalTitle")}
+                message={i18n.t("changeStartCoordsModalText")}
+                onSubmit={() => {
+                    this.setState({isChangeStartCoordsVisible: true})
+                    this.openMap()
+                }}
+                closeBtn={this.state.ride.source !== "free"}
+                submitBtnTitle={i18n.t("yes")}
+                closeBtnTitle={i18n.t("no")}
+                onClose={() => {
+                    if (this.state.ride.source !== "free")
+                        this.setState({isChangeStartCoordsVisible: false})
+                }}
             />
         </View>
     }

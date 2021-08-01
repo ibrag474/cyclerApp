@@ -7,6 +7,12 @@ export default {
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
 
+    selRideSource: "Pasirinkite maršruto šaltinį",
+    selRideDateTime: "Nustatykite važiavimo datą ir starto laiką",
+    selRideDateTimeText: "Paspauskite OK, kad tęsti",
+    changeStartCoordsModalTitle: "Pakeisti starto vietą",
+    changeStartCoordsModalText: "Ar norite pakeisti starto vietą?",
+
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
@@ -112,6 +118,8 @@ export default {
     cancel: "Atšaukti",
     copy: "Kopijuoti",
     mute: "Nutildyti",
+    yes: "Taip",
+    no: "Ne",
 
     error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
