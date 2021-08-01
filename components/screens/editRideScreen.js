@@ -45,7 +45,7 @@ export default class EditRideScreen extends NewRideScreen {
             state.lon = coords.longitude
             editRide(state)
                 .then(res => {
-                    this.navigation.goBack()
+                    this.navigation.navigate("Ride", {rideEdited: true})
                 })
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: true })

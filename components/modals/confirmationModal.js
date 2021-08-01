@@ -30,12 +30,18 @@ export default class ConfirmationModal extends React.Component {
                             <Text style={styles.title}>{this.props.title}</Text>
                             <Text style={styles.message}>{this.props.message}</Text>
                             <View style={styles.buttonView}>
-                                <Button title={this.props.submitBtnTitle} onPress={() => { this.props.onSubmit() }} />
+                                <Button 
+                                    title={this.props.submitBtnTitle} 
+                                    onPress={() => { this.props.onSubmit() }}
+                                    style={{ width: 100 }} />
                                 {
                                     this.props.closeBtn != false ?
                                         [
                                             <View style={styles.space}></View>,
-                                            <Button title={this.props.closeBtnTitle} onPress={() => { this.props.onClose() }} />
+                                            <Button 
+                                                title={this.props.closeBtnTitle}
+                                                onPress={() => { this.props.onClose() }}
+                                                style={{ width: 100 }} />
                                         ]                                    
                                     : null
                                 }
