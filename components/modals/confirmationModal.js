@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal, TextInput, Button } from 'react-native';
-import i18n from "../../i18n";
+import { StyleSheet, View, Text, Modal } from 'react-native';
+import Button from '../buttons/button';
 
 export default class ConfirmationModal extends React.Component {
     constructor(props) {
@@ -11,6 +11,9 @@ export default class ConfirmationModal extends React.Component {
         this.props.onClose
         this.props.title
         this.props.message
+        this.props.submitBtnTitle
+        this.props.closeBtnTitle
+        this.props.closeBtn
         */
     }
 
@@ -27,9 +30,15 @@ export default class ConfirmationModal extends React.Component {
                             <Text style={styles.title}>{this.props.title}</Text>
                             <Text style={styles.message}>{this.props.message}</Text>
                             <View style={styles.buttonView}>
-                                <Button title={i18n.t("confirm")} onPress={() => { this.props.onSubmit() }} />
-                                <View style={styles.space}></View>
-                                <Button title={i18n.t("cancel")} onPress={() => { this.props.onClose() }} />
+                                <Button title={this.props.submitBtnTitle} onPress={() => { this.props.onSubmit() }} />
+                                {
+                                    this.props.closeBtn != false ?
+                                        [
+                                            <View style={styles.space}></View>,
+                                            <Button title={this.props.closeBtnTitle} onPress={() => { this.props.onClose() }} />
+                                        ]                                    
+                                    : null
+                                }
                             </View>
                         </View>
                     </View>
@@ -67,6 +76,7 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingHorizontal: 16,
         marginBottom: 8,
+        textAlign: 'center'
     },
 
     buttonView: {

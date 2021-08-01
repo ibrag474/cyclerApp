@@ -7,6 +7,12 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
+    selRideSource: "Select your route source",
+    selRideDateTime: "Set your ride date and start time",
+    selRideDateTimeText: "Tap OK to proceed",
+    changeStartCoordsModalTitle: "Change start place",
+    changeStartCoordsModalText: "Do you want to change start place?",
+
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
@@ -112,6 +118,8 @@ export default {
     cancel: "Cancel",
     copy: "Copy",
     mute: "Mute",
+    yes: "Yes",
+    no: "No",
 
     error: "Error",
     getLocationErr: "Failed to get your location.",

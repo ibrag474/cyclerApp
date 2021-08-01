@@ -2,10 +2,11 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2021.07.29",
+    "version": "2021.07.29.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
+    "primaryColor": "#589F6F",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -26,7 +27,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 24,
+      "versionCode": 25,
       "intentFilters": [
         {
           "action": "VIEW",
