@@ -41,6 +41,10 @@ export default class HomeScreen extends React.Component {
                 this.loadNearbyRides()
                 this.props.route.params.refresh = false
             }
+            if (this.props.route.params.rideEdited) {
+                this.loadNearbyRides()
+                this.props.route.params.rideEdited = false
+            }
         } catch (e) {
 
         }
@@ -70,6 +74,7 @@ export default class HomeScreen extends React.Component {
         return (
             <View style={styles.container}>
                 <RideList
+                    parentScreen={"Home"}
                     rideScreen={"Ride"}
                     onRefresh={this.loadNearbyRides}
                     refreshing={this.state.loading}

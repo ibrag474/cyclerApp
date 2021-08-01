@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    ImageBackground, Linking, Clipboard
+    ImageBackground, Linking, Clipboard, BackHandler
 } from 'react-native';
 import BackBtn from '../../buttons/backButton'
 import i18n from "../../../i18n"
@@ -10,6 +10,7 @@ import * as Location from 'expo-location'
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message";
+import { deepEqual } from '../../../utils/objectComparison'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -37,6 +38,7 @@ export default class RideScreen extends React.Component {
         this.defDate = new Date()
         this.handleJLButton = this.handleJLButton.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
+        this.onBackPressed = this.onBackPressed.bind(this)
         this.state = {
             ride: {
                 id: '',
@@ -61,7 +63,8 @@ export default class RideScreen extends React.Component {
                 start_lon: null,
                 editable: false
             },
-            jLBtnTitle: ''
+            jLBtnTitle: '',
+            rideEdited: false
         }
     }
 
@@ -73,17 +76,45 @@ export default class RideScreen extends React.Component {
         this.setState({ ride: newState })
     }
 
-    async componentDidMount() {
+    onBackPressed() {
+        if (this.state.rideEdited) {
+            this.navigation.navigate(this.props.route.params.parentScreen, {rideEdited: true})
+        } else {
+            this.navigation.goBack()
+        }
+        return true
+    }
+
+    componentDidMount() {
+        this.loadRide()
+        BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
+    }
+
+    componentDidUpdate() {
+        if (this.props.route.params.rideEdited) {
+            this.props.route.params.rideEdited = false
+            this.setState({ rideEdited: true })
+            this.loadRide()
+        }
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.onBackPressed);
+    }
+
+    async loadRide() {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
             })
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
-                this.setState({
-                    ride: res,
-                    jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
-                })
+                if (!deepEqual(res, this.state.ride)) {
+                    this.setState({
+                        ride: res,
+                        jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
+                    })
+                }
             })
             .catch(err => {
                 console.log(err)
@@ -318,8 +349,8 @@ export default class RideScreen extends React.Component {
                             }
                         }}
                     >
-                        <ImageBackground 
-                            source={this.state.ride.source !== "free" ? 
+                        <ImageBackground
+                            source={this.state.ride.source !== "free" ?
                                 { uri: this.state.ride.mapImg } : require("../../../icons/freeRideThumb.png")}
                             style={{
                                 flex: 1, resizeMode: 'cover', justifyContent: 'center',

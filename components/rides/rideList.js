@@ -181,7 +181,8 @@ export class RideList extends React.Component {
                             this.navigation.navigate(
                                 this.props.rideScreen,
                                 {
-                                    rideId: item.id
+                                    rideId: item.id,
+                                    parentScreen: this.props.parentScreen
                                 })
                         },
                         () => { },
@@ -243,7 +244,7 @@ export class MyRideListWHeader extends RideList {
                     style={styles.flatList}
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('Ride', { rideId: item.id })
+                        this.navigation.navigate('Ride', { rideId: item.id, parentScreen: this.props.parentScreen })
                     },
                         () => {
                             this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
