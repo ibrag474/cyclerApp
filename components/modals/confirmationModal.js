@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal } from 'react-native';
+import { StyleSheet, View, Text, Modal, TouchableNativeFeedback } from 'react-native';
 import Button from '../buttons/button';
 
 export default class ConfirmationModal extends React.Component {
@@ -23,27 +23,49 @@ export default class ConfirmationModal extends React.Component {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
                     presentationStyle="overFullScreen"
-                    onRequestClose={ () => { this.props.onClose() } }
+                    onRequestClose={() => { this.props.onClose() }}
                     onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
-                            <Text style={styles.title}>{this.props.title}</Text>
-                            <Text style={styles.message}>{this.props.message}</Text>
-                            <View style={styles.buttonView}>
-                                <Button 
-                                    title={this.props.submitBtnTitle} 
+                            <View style={styles.modalHeader}>
+                                <Text style={styles.title}>{this.props.title}</Text>
+                            </View>
+                            <View style={{ flexDirection: "column" }}>
+                                <TouchableNativeFeedback
                                     onPress={() => { this.props.onSubmit() }}
-                                    style={{ width: 100 }} />
+                                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                                >
+                                    <View
+                                        style={{ 
+                                            flexDirection: 'row',
+                                            width: '100%', 
+                                            height: 50, 
+                                            backgroundColor: '#f1f1f1',
+                                        }}
+                                    >
+                                        <Text style={styles.buttonText}>{this.props.submitBtnTitle}</Text>
+                                    </View>
+                                </TouchableNativeFeedback>
                                 {
                                     this.props.closeBtn != false ?
                                         [
                                             <View style={styles.space}></View>,
-                                            <Button 
-                                                title={this.props.closeBtnTitle}
+                                            <TouchableNativeFeedback
                                                 onPress={() => { this.props.onClose() }}
-                                                style={{ width: 100 }} />
-                                        ]                                    
-                                    : null
+                                                background={TouchableNativeFeedback.Ripple('#707070', true)}
+                                            >
+                                                <View
+                                                    style={{ 
+                                                        flexDirection: 'row',
+                                                        width: '100%',
+                                                        height: 50
+                                                    }}
+                                                >
+                                                    <Text style={styles.buttonText}>{this.props.closeBtnTitle}</Text>
+                                                </View>
+                                            </TouchableNativeFeedback>
+                                        ]
+                                        : null
                                 }
                             </View>
                         </View>
@@ -65,28 +87,29 @@ const styles = StyleSheet.create({
 
     modalView: {
         alignItems: "center",
-        justifyContent: "center",
         position: "absolute",
         top: "35%",
         left: "10%",
         right: "10%",
         elevation: 5,
-        height: 180,
         width: '80%',
         backgroundColor: "#fff",
         borderRadius: 7,
     },
 
-    message: {
-        width: "80%",
-        paddingVertical: 8,
-        paddingHorizontal: 16,
-        marginBottom: 8,
-        textAlign: 'center'
+    modalHeader: {
+        backgroundColor: "#589F6F",
+        paddingVertical: 13,
+        borderTopLeftRadius: 7,
+        borderTopRightRadius: 7,
+        width: "100%",
+
     },
 
-    buttonView: {
-        flexDirection: 'row'
+    buttonText: {
+        paddingVertical: 14,
+        width: "100%",
+        textAlign: "center"
     },
 
     space: {
@@ -94,6 +117,8 @@ const styles = StyleSheet.create({
     },
 
     title: {
-        fontSize: 16,
+        color: "#fff",
+        fontSize: 24,
+        textAlign: "center"
     },
 });

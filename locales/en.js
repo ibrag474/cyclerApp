@@ -11,7 +11,8 @@ export default {
     selRideDateTime: "Set your ride date and start time",
     selRideDateTimeText: "Tap OK to proceed",
     changeStartCoordsModalTitle: "Change start place",
-    changeStartCoordsModalText: "Do you want to change start place?",
+    changeStartCoordsPositive: "Select new start point",
+    changeStartCoordsNegative: "Leave current",
 
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
@@ -37,7 +38,7 @@ export default {
     startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
-    addName: "Add name...",
+    addName: "Add name",
     visibility: "Visibility",
     participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
