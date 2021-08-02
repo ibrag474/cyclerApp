@@ -11,7 +11,8 @@ export default {
     selRideDateTime: "Nustatykite važiavimo datą ir starto laiką",
     selRideDateTimeText: "Paspauskite OK, kad tęsti",
     changeStartCoordsModalTitle: "Pakeisti starto vietą",
-    changeStartCoordsModalText: "Ar norite pakeisti starto vietą?",
+    changeStartCoordsPositive: "Pasirinkti naują starto vietą",
+    changeStartCoordsNegative: "Palikti esamą",
 
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
@@ -37,7 +38,7 @@ export default {
     startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
-    addName: "Pridėti pavadinimą...",
+    addName: "Pridėti pavadinimą",
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
@@ -79,6 +80,8 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Pradėkite",
+    startJourney: "Pradėkite savo kelionę",
+    plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
     loginGuest: "Tęsti kaip svečias",

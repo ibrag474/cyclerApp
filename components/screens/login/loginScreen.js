@@ -6,6 +6,7 @@ import * as Google from 'expo-google-app-auth';
 import { loginWithFacebook, loginWithGoogle, registerPushToken } from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
+import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 
 export default class LoginScreen extends React.Component {
@@ -121,6 +122,7 @@ export default class LoginScreen extends React.Component {
                             <Svg style={styles.circle}>
                                 <Circle cx="50" cy="100" r="300" stroke="#6C9F87" strokeWidth="2px" fill="#94C1AC" />
                             </Svg>
+                            <Bicycler style={styles.headerIcon} />
                             <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
                             <View style={styles.radiusMaker}></View>
                         </View>
@@ -155,7 +157,14 @@ const styles = StyleSheet.create({
     header: {
         width: '100%',
         height: 400,
-        backgroundColor: '#589F6F'
+        backgroundColor: '#589F6F',
+        alignItems: "center"
+    },
+
+    headerIcon: {
+        marginTop: 40,
+        width: 200,
+        height: 252
     },
 
     headerText: {

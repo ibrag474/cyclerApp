@@ -12,7 +12,9 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import haversine from '../../../utils/haversine';
-import RideSourceModal from '../../modals/rideSourceModal';
+import RideSourceModal from '../../modals/newRide/rideSourceModal';
+import RideBikeTypeModal from '../../modals/newRide/rideBikeTypeModal';
+import RideDistanceModal from '../../modals/newRide/rideDistanceModal';
 import ConfirmationModal from '../../modals/confirmationModal';
 import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -75,12 +77,13 @@ export default class NewRideScreen extends React.Component {
             isDistModalVisible: false,
             isDurModalVisible: false,
             isRideSourceModalVisible: true,
-            isDateSelectExplanationVisible: false,
             isChangeStartCoordsVisible: false,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
+            isRideBikeTypeModalVisible: false,
             isRideCommentModalVisible: false,
+            isRideDistSliderModalVisible: false,
             isTrackPointsAdded: false,
             isDurationSetManually: false,
             isSpeedSetManually: false,
@@ -146,7 +149,7 @@ export default class NewRideScreen extends React.Component {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
-                isDateSelectExplanationVisible: true,
+                isRideDatePickerVisible: true,
                 routeImportStatus: i18n.t("importStatusLoading")
             })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -236,7 +239,7 @@ export default class NewRideScreen extends React.Component {
         DocumentPicker.getDocumentAsync()
             .then(({ type, uri }) => {
                 if (type === "success") {
-                    this.setState({ isDateSelectExplanationVisible: true })
+                    this.setState({ isRideDatePickerVisible: true })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
                             const xml = new XMLParser().parseFromString(file, "text/xml")
@@ -287,7 +290,7 @@ export default class NewRideScreen extends React.Component {
                     .catch(err => {
                         Alert.alert(i18n.t("getLocationErr"))
                     })
-                this.setState({ isDateSelectExplanationVisible: true })
+                this.setState({ isRideDistSliderModalVisible: true })
                 this.updatePrefs({
                     start_lat: coords.latitude.toFixed(5),
                     start_lon: coords.longitude.toFixed(5),
@@ -310,8 +313,8 @@ export default class NewRideScreen extends React.Component {
     handleRideTime(date) {
         if (date) {
             this.setState({
-                isRideTimePickerVisible: false, 
-                isChangeStartCoordsVisible: !this.state.isImportFromBtnHidden
+                isRideTimePickerVisible: false,
+                isRideTitleModalVisible: true,
             })
             if (this.state.ride.date == null) {
                 const currentDate = new Date()
@@ -678,29 +681,57 @@ export default class NewRideScreen extends React.Component {
                 onChange={(date) => { this.handleRideTime(date) }}
             />
             <ConfirmationModal 
-                visible={this.state.isDateSelectExplanationVisible}
-                title={i18n.t("selRideDateTime")}
-                message={i18n.t("selRideDateTimeText")}
-                onSubmit={() => this.setState({isRideDatePickerVisible: true, isDateSelectExplanationVisible: false})}
-                submitBtnTitle={"OK"}
-                closeBtn={false}
-                onClose={() => {}} />
-            <ConfirmationModal 
                 visible={this.state.isChangeStartCoordsVisible}
                 title={i18n.t("changeStartCoordsModalTitle")}
-                message={i18n.t("changeStartCoordsModalText")}
                 onSubmit={() => {
                     this.setState({isChangeStartCoordsVisible: true})
                     this.openMap()
                 }}
                 closeBtn={this.state.ride.source !== "free"}
-                submitBtnTitle={i18n.t("yes")}
-                closeBtnTitle={i18n.t("no")}
+                submitBtnTitle={i18n.t("changeStartCoordsPositive")}
+                closeBtnTitle={i18n.t("changeStartCoordsNegative")}
                 onClose={() => {
                     if (this.state.ride.source !== "free")
                         this.setState({isChangeStartCoordsVisible: false})
                 }}
             />
+            <TextInputModal
+                type={"text"}
+                visible={this.state.isRideTitleModalVisible}
+                defaultValue={this.state.ride.title}
+                placeholder={i18n.t("addName")}
+                onSubmit={(value) => {
+                    this.updatePrefs({ title: value.substring(0, 150) });
+                    this.setState({ 
+                        isRideTitleModalVisible: false,
+                        isRideBikeTypeModalVisible: true
+                    });
+                }}
+                closeBtn={false}
+                onClose={() => {}}
+                title={i18n.t("addName")}
+            />
+            <RideBikeTypeModal 
+                visible={this.state.isRideBikeTypeModalVisible} 
+                title={i18n.t("prefBikeType")}
+                onSubmit={(value) => {
+                    this.updatePrefs({ bike_type: value })
+                    this.setState({ 
+                        isRideBikeTypeModalVisible: false, 
+                        isChangeStartCoordsVisible: !this.state.isImportFromBtnHidden
+                    })
+                }} />
+            <RideDistanceModal 
+                visible={this.state.isRideDistSliderModalVisible} 
+                title={i18n.t("distance")}
+                defaultValue={this.state.ride.distance}
+                onSubmit={(value) => {
+                    this.updatePrefs({ distance: value })
+                    this.setState({ 
+                        isRideDistSliderModalVisible: false,
+                        isRideDatePickerVisible: true
+                    })
+                }} />
         </View>
     }
 }

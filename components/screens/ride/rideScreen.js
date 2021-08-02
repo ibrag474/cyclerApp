@@ -334,7 +334,7 @@ export default class RideScreen extends React.Component {
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>
                     <BackBtn onPress={() => {
-                        this.navigation.goBack()
+                        this.onBackPressed()
                     }} />
                     <TouchableNativeFeedback
                         onPress={() => {

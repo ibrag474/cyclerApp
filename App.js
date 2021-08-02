@@ -18,6 +18,7 @@ import HomeScreen from './components/screens/homeScreen';
 import GuestHomeScreen from './components/screens/guest/homeScreen';
 import GuestRideScreen from './components/screens/guest/rideScreen';
 import LoginScreen from './components/screens/login/loginScreen';
+import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
 import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
@@ -71,7 +72,7 @@ export default class App extends React.Component {
     SecureStore.getItemAsync("loginToken").then(value => {
       if (!value) this.setState({
         appIsReady: true,
-        initialRouteName: "Login"
+        initialRouteName: "GetStarted"
       })
       else this.setState({
         appIsReady: true,
@@ -112,6 +113,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
           <Stack.Screen name="NewRideNotificationSettings" component={NewRideNotificationSettingsScreen} />
+          <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="StravaLogin" component={StravaLoginScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />

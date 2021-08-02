@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, Modal, TouchableNativeFeedback } from 'react-native';
-import i18n from "../../i18n";
+import i18n from "../../../i18n";
 
 export default class RideSourceModal extends React.Component {
     constructor(props) {
@@ -26,12 +26,17 @@ export default class RideSourceModal extends React.Component {
                 onDismiss={() => { () => { this.props.onClose() } }}>
                 <View style={styles.viewWrapper}>
                     <View style={styles.modalView}>
-                        <Text style={styles.modalTitle}>{i18n.t("selRideSource")}</Text>
+                        <View style={styles.modalHeader}>
+                            <Text style={styles.modalTitle}>{i18n.t("selRideSource")}</Text>
+                        </View>
                         <TouchableNativeFeedback
                             onPress={() => { this.props.onSubmit("strava") }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
                         >
-                            <View style={[styles.sourceSelectionView, { backgroundColor: "#f1f1f1" }]}>
+                            <View style={[
+                                styles.sourceSelectionView,
+                                { backgroundColor: "#f1f1f1", borderTopStartRadius: 0, borderTopEndRadius: 0 }
+                            ]}>
                                 <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
                             </View>
                         </TouchableNativeFeedback>
@@ -70,25 +75,34 @@ const styles = StyleSheet.create({
 
     modalView: {
         position: "absolute",
-        top: "40%",
+        top: "31%",
         left: "10%",
         right: "10%",
         elevation: 5,
         width: '80%',
         backgroundColor: "#fff",
-        borderRadius: 15,
+        borderRadius: 7,
+    },
+
+    modalHeader: {
+        backgroundColor: "#589F6F",
+        paddingVertical: 13,
+        borderTopLeftRadius: 7,
+        borderTopRightRadius: 7,
+        width: "100%"
     },
 
     modalTitle: {
         padding: 10,
-        fontSize: 16,
+        fontSize: 24,
+        color: "#fff",
         textAlign: 'center'
     },
 
     sourceSelectionView: {
         width: '100%',
         height: 50,
-        borderRadius: 15,
+        borderRadius: 7,
         padding: 15
     },
 
