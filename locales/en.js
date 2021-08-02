@@ -80,6 +80,8 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Get Started",
+    startJourney: "Start your journey",
+    plan: "Plan a bike ride, create your own ride or join other groups",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
     loginGuest: "Continue as guest",

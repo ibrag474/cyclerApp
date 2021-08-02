@@ -80,6 +80,8 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Pradėkite",
+    startJourney: "Pradėkite savo kelionę",
+    plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
     loginGuest: "Tęsti kaip svečias",

@@ -37,6 +37,7 @@ export default class RideBikeTypeModal extends React.Component {
                             {
                                 bikeTypes.map((t, i) => {
                                     return <TouchableNativeFeedback
+                                        key={i}
                                         onPress={() => { this.props.onSubmit(t.value) }}
                                         background={TouchableNativeFeedback.Ripple('#707070', true)}
                                     >
