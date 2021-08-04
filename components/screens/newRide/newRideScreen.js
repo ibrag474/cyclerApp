@@ -149,7 +149,6 @@ export default class NewRideScreen extends React.Component {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
-                isRideDatePickerVisible: true,
                 routeImportStatus: i18n.t("importStatusLoading")
             })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -175,7 +174,7 @@ export default class NewRideScreen extends React.Component {
                         source_url: res.link
                     })
                     this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
-                    this.setState({ routeImportStatus: 'V' })
+                    this.setState({ routeImportStatus: 'V', isRideDatePickerVisible: true })
                 })
                 .catch(err => {
                     this.setState({ routeImportStatus: 'X' })
@@ -314,7 +313,7 @@ export default class NewRideScreen extends React.Component {
         if (date) {
             this.setState({
                 isRideTimePickerVisible: false,
-                isRideTitleModalVisible: true,
+                isRideTitleModalVisible: !this.state.isImportFromBtnHidden,
             })
             if (this.state.ride.date == null) {
                 const currentDate = new Date()
@@ -428,8 +427,7 @@ export default class NewRideScreen extends React.Component {
                     step={1}
                     defaultValue={this.state.ride.avg_speed}
                     onValueChanged={(value) => {
-                        if (abs(value - this.state.ride.avg_speed) < 10)
-                            this.updatePrefs({ avg_speed: value });
+                        this.updatePrefs({ avg_speed: value });
                         this.autoDurationOrSpeedSet('spd', value);
                         this.setState({ isSpeedSetManually: true });
                     }}
@@ -454,8 +452,7 @@ export default class NewRideScreen extends React.Component {
                     step={5000}
                     defaultValue={this.state.ride.distance}
                     onValueChanged={(value) => {
-                        if (abs(value - this.state.ride.distance) < 10000)
-                            this.updatePrefs({ distance: value })
+                        this.updatePrefs({ distance: value })
                     }}
                 />
             },
@@ -478,8 +475,7 @@ export default class NewRideScreen extends React.Component {
                     step={30}
                     defaultValue={this.state.ride.duration}
                     onValueChanged={(value) => {
-                        if (abs(value - this.state.ride.duration) < 60)
-                            this.updatePrefs({ duration: value });
+                        this.updatePrefs({ duration: value });
                         this.autoDurationOrSpeedSet('dur', value);
                         this.setState({ isDurationSetManually: true });
                     }}
@@ -721,7 +717,7 @@ export default class NewRideScreen extends React.Component {
                     this.updatePrefs({ bike_type: value })
                     this.setState({ 
                         isRideBikeTypeModalVisible: false, 
-                        isChangeStartCoordsVisible: !this.state.isImportFromBtnHidden
+                        isChangeStartCoordsVisible: true
                     })
                 }} />
             <RideDistanceModal 

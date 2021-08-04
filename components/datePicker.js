@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         top: 0,
         width: '100%',
-        height: '20%',
+        height: '100%',
         backgroundColor: '#589F6F',
         flexDirection: 'column',
     },

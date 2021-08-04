@@ -16,6 +16,7 @@ import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch';
+import Bicycler from "../../icons/bicycler";
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -104,12 +105,23 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                     </View>
                     : null
             }
+            <View style={styles.rideAuthorView}>
+                <View style={{
+                    backgroundColor: "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: 0.5,
+                    borderTopEndRadius: 25
+                }}></View>
+                <Text style={styles.rideAuthorText}>
+                    {item.author.substring(0, 26)}{item.author.length > 26 ? '...' : ''}
+                </Text>
+            </View>
         </View>
     </TouchableNativeFeedback>
 )
 
 const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "70%" }}>
+    <View style={{ marginVertical: "40%", alignItems:"center" }}>
+        <Bicycler style={{ width: 100, height: 152 }} />
         <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
     </View>
 )
@@ -229,7 +241,7 @@ export class MyRideListWHeader extends RideList {
                     ListHeaderComponent={
                         <View>
                             <Header title={this.props.title} navigation={this.navigation}
-                                icon={this.props.icon} />
+                                icon={this.props.icon} passToPrevious={{ rideEdited: this.props.rideListUpd }} />
                             <View style={{
                                 borderTopLeftRadius: 20,
                                 borderTopRightRadius: 20,
@@ -360,6 +372,19 @@ const styles = StyleSheet.create({
     rideTitleText: {
         fontSize: 18,
         color: '#fff'
+    },
+
+    rideAuthorView: {
+        position: 'absolute',
+        left: 0,
+        bottom: 104,
+        zIndex: 3,
+    },
+
+    rideAuthorText: {
+        fontSize: 11,
+        color: '#fff',
+        paddingLeft: 5,
     },
 
     icon: {

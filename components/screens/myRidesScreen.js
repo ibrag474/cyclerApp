@@ -1,5 +1,5 @@
 import React from 'react'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, BackHandler } from 'react-native'
 import { MyRideListWHeader } from '../rides/rideList'
 import { getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
@@ -9,17 +9,29 @@ import MyIcon from "../../icons/bikeMinimalistic"
 export default class MyRides extends React.Component {
     constructor(props) {
         super(props)
+        this.onBackPressed = this.onBackPressed.bind(this)
         this.navigation = this.props.navigation
-        this.state = { rides: [], pastRides: false }
+        this.state = { rides: [], pastRides: false, rideListUpd: false }
+    }
+
+    onBackPressed() {
+        if (this.state.rideListUpd) {
+            this.navigation.navigate("Home", {rideEdited: true})
+        } else {
+            this.navigation.goBack()
+        }
+        return true
     }
 
     componentDidMount() {
         this.loadMyRides()
+        BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
     }
 
     componentDidUpdate() {
         if (this.props.route.params.rideEdited) {
             this.props.route.params.rideEdited = false
+            this.setState({ rideListUpd: true })
             this.loadMyRides()
         }
     }
@@ -41,6 +53,7 @@ export default class MyRides extends React.Component {
 
     render() {
         return <MyRideListWHeader
+            rideListUpd={this.state.rideListUpd}
             parentScreen={"MyRides"}
             rides={this.state.rides}
             title={i18n.t("myRidesTitle")}
@@ -51,7 +64,9 @@ export default class MyRides extends React.Component {
             }}
             icon={<MyIcon style={styles.headerIcon} fill={"#fff"} />}
             navigation={this.props.navigation}
-            onDelRide={(rides) => { this.setState({ rides: rides }) }} />
+            onDelRide={(rides) => { 
+                this.setState({ rides: rides, rideListUpd: true }) 
+            }} />
     }
 }
 
