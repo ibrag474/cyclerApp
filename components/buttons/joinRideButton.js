@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
-import PlusIcon from '../../icons/plus';
+import PlusIcon from '../../icons/joinRidePlus';
 import CheckIcon from '../../icons/check'
 const JoinRideButton = ({ onPress, member }) => {
     return <TouchableOpacity 

@@ -1,0 +1,372 @@
+import React from 'react';
+import { StyleSheet, View, FlatList, TouchableNativeFeedback, Text} from 'react-native';
+import Header from '../../headers/headerWIcon';
+import SettingsIcon from '../../../icons/settings';
+import {getPreferences, updatePreferences} from '../../../api/userApi';
+import Slider from '../../sliders/slider';
+import SelectionList from '../../picker';
+import RangeSlider from '../../sliders/rangeSlider';
+import TextInputModal from '../../modals/textInputModal';
+import DatePicker from '../../datePicker';
+import i18n from "../../../i18n";
+
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+
+export default class NewRideNoticationSettings extends React.Component {
+    constructor(props) {
+        super(props);
+        this.updatePrefs = this.updatePrefs.bind(this)
+        this.state = {
+            prefs: {
+                newRideNotif: {
+                    bikeType: null,
+                    groupType: null,
+                    maxStartDist: null,
+                    avgSpdLow: null,
+                    avgSpdHigh: null,
+                    preferedDistLow: null,
+                    preferedDistHigh: null,
+                    rideTimeLow: null,
+                    rideTimeHigh: null,
+                    rideDateLow: null,
+                    rideDateHigh: null,
+                    wattsKgLow: null,
+                    wattsKgHigh: null,
+                }
+            },
+            bikeTypes: [
+                { label: i18n.t("all"), value: null },
+                { label: i18n.t("road"), value: "road" },
+                { label: i18n.t("mtb"), value: "mtb" },
+                { label: "Gravel", value: "gravel" },
+                { label: "Touring", value: "touring" },
+            ],
+            groupTypes: [
+                { label: i18n.t("all"), value: null },
+                { label: i18n.t("man"), value: "M" },
+                { label: i18n.t("woman"), value: "W" },
+            ],
+            filtersChanged: false,
+            //UI states
+            isModalVisible: false,
+            isRideDateLowPickerVisible: false,
+            isRideDateHighPickerVisible: false,
+        }
+    }
+
+    componentDidMount() {
+        getPreferences()
+        .then(res => {
+            if (Object.keys(res).length > 0) {
+                this.updatePrefs(res)
+                this.setState({ prefsChanged: false })
+            }
+        })
+        .catch(() => {
+            alert(i18n.t("getPrefsErr"))
+            this.props.navigation.goBack()
+        })
+    }
+
+    updatePrefs(items) {
+        let newState = this.state.prefs
+        for(let key in items) {
+            newState[key] = items[key]
+        } 
+        //AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
+        this.setState({prefs: newState, prefsChanged: true})
+    }
+
+    updateNewRideNotif(items) {
+        let newState = this.state.prefs.newRideNotif
+        for(let key in items) {
+            newState[key] = items[key]
+        }
+        //AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
+        this.updatePrefs({newRideNotif: newState })
+    }
+
+    componentWillUnmount() {
+        if (this.state.prefsChanged) {
+            updatePreferences({ prefs:this.state.prefs })
+            .catch(err => {
+                alert(err.message)
+            })
+        }
+    }
+
+    handleRideDateLow(date) {
+        if (date) {
+            this.setState({ isRideDateLowPickerVisible: false })
+            this.updateNewRideNotif({ rideDateLow: date })
+            this.setState({ isRideDateHighPickerVisible: true })
+        } else {
+            this.setState({ isRideDateLowPickerVisible: false })
+        }
+    }
+
+    handleRideDateHigh(date) {
+        if (date) {
+            this.setState({
+                isRideDateHighPickerVisible: false
+            });
+            this.updateNewRideNotif({ rideDateHigh: date })
+        } else {
+            this.setState({ isRideDateHighPickerVisible: false });
+        }
+    }
+
+    render() {
+        const rideDateLow = new Date(this.state.prefs.newRideNotif.rideDateLow);
+        const rideDateHigh = new Date(this.state.prefs.newRideNotif.rideDateHigh);
+        let optionsList = [
+            {
+                id: '1', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
+                        <Text style={styles.optionValue}>
+                            { this.state.prefs.newRideNotif.maxStartDist ?
+                                this.state.prefs.newRideNotif.maxStartDist : 0 }
+                            km
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '2', component: <Slider
+                    min={5}
+                    max={100}
+                    step={5}
+                    defaultValue={this.state.prefs.newRideNotif.maxStartDist}
+                    onValueChanged={(value) => {
+                        this.updateNewRideNotif({ maxStartDist: value });
+                    }}
+                />
+            },
+            {
+                id: '3', component: <SelectionList
+                    title={i18n.t("groupType")}
+                    defaultValue={this.state.prefs.newRideNotif.groupType}
+                    items={this.state.groupTypes}
+                    updateSelection={(itemValue) => { this.updateNewRideNotif({ groupType: itemValue }) }} />
+            },
+            {
+                id: '4', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
+                    <Text style={styles.optionValue}>
+                        {this.state.prefs.newRideNotif.avgSpdLow}
+                        {" - "}
+                        {this.state.prefs.newRideNotif.avgSpdHigh > 40 ?
+                            ">40" : this.state.prefs.newRideNotif.avgSpdHigh} km/h</Text>
+                </View>
+            },
+            {
+                id: '5', component: <RangeSlider
+                    min={10}
+                    max={41}
+                    step={1}
+                    low={this.state.prefs.newRideNotif.avgSpdLow}
+                    high={this.state.prefs.newRideNotif.avgSpdHigh}
+                    onValueChanged={(low, high) => {
+                        this.updateNewRideNotif({ avgSpdLow: low, avgSpdHigh: high })
+                    }}
+                />
+            },
+            {
+                id: '6', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
+                    <Text style={styles.optionValue}>
+                        {this.state.prefs.newRideNotif.preferedDistLow} - {this.state.prefs.newRideNotif.preferedDistHigh}
+                        km</Text>
+                </View>
+            },
+            {
+                id: '7', component: <RangeSlider
+                    min={0}
+                    max={1000}
+                    step={10}
+                    low={this.state.prefs.newRideNotif.preferedDistLow}
+                    high={this.state.prefs.newRideNotif.preferedDistHigh}
+                    onValueChanged={(low, high) => this.updateNewRideNotif({ preferedDistLow: low, preferedDistHigh: high })}
+                />
+            },
+            {
+                id: '8', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>Watts/kg</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.prefs.newRideNotif.wattsKgLow ? this.state.prefs.newRideNotif.wattsKgLow / 10 : '-'}
+                            -
+                            {this.state.prefs.newRideNotif.wattsKgHigh ? this.state.prefs.newRideNotif.wattsKgHigh / 10 : '-'}
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '9', component: <RangeSlider
+                    min={10}
+                    max={50}
+                    step={1}
+                    low={this.state.prefs.newRideNotif.wattsKgLow}
+                    high={this.state.prefs.newRideNotif.wattsKgHigh}
+                    onValueChanged={(low, high) => {
+                        this.updateNewRideNotif({
+                            wattsKgLow: low,
+                            wattsKgHigh: high
+                        })
+                    }}
+                />
+            },
+            {
+                id: '10', component: <SelectionList
+                    title={i18n.t("prefBikeType")}
+                    defaultValue={this.state.prefs.newRideNotif.bikeType}
+                    items={this.state.bikeTypes}
+                    updateSelection={(itemValue) => { this.updateNewRideNotif({ bikeType: itemValue }) }} />
+            },
+            /*{
+                id: '11', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
+                        <Text style={styles.optionValue}>{`${months[rideDateLow.getMonth()]} ${rideDateLow.getDate()}`} - {
+                            `${months[rideDateHigh.getMonth()]} ${rideDateHigh.getDate()}`}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },*/
+            {
+                id: '12', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.prefs.newRideNotif.rideTimeLow}:00 - ${this.state.prefs.newRideNotif.rideTimeHigh}:00`}</Text>
+                </View>
+            },
+            {
+                id: '13', component: <RangeSlider
+                    min={0}
+                    max={24}
+                    step={1}
+                    low={this.state.prefs.newRideNotif.rideTimeLow}
+                    high={this.state.prefs.newRideNotif.rideTimeHigh}
+                    minRange={1}
+                    onValueChanged={(low, high) => {
+                        this.updateNewRideNotif({ rideTimeLow: low, rideTimeHigh: high })
+                    }}
+                />
+            },
+            /*{
+                id: '14', component: <TouchableNativeFeedback
+                    onPress={() => { this.resetFilter() }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("resetFilter")}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },*/
+        ]
+        return <View style={styles.container}>
+            <FlatList
+                ListHeaderComponent={<Header title={i18n.t("newRideNotificationSettings")} navigation={this.props.navigation}
+                icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
+                style={styles.flatList}
+                data={optionsList}
+                renderItem={({ item, index }) => {
+                    return index == 0 ? <View style={{
+                        borderTopLeftRadius: 20,
+                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
+                    }}>
+                        {item.component}
+                    </View> :
+                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                            {item.component}
+                        </View>
+                }}
+                keyExtractor={item => item.id}
+            />
+            <TextInputModal
+                type={"numeric"}
+                visible={this.state.isModalVisible}
+                defaultValue={
+                    (this.state.prefs.newRideNotif.maxStartDist ?
+                        this.state.prefs.newRideNotif.maxStartDist : 0 ).toString()}
+                onSubmit={(value) => {
+                    if (value) {
+                        if (parseInt(value) <= 100)
+                            this.updateNewRideNotif({ maxStartDist: parseInt(value) })
+                        this.setState({ isModalVisible: false })
+                    }
+                }
+                }
+                onClose={() => { this.setState({ isModalVisible: false }) }}
+                title={i18n.t("maxStartDist")}
+            />
+            <DatePicker
+                visible={this.state.isRideDateLowPickerVisible}
+                mode={"date"}
+                value={new Date()}
+                minimumDate={new Date()}
+                onChange={(date) => { this.handleRideDateLow(date) }}
+            />
+            <DatePicker
+                visible={this.state.isRideDateHighPickerVisible}
+                mode={"date"}
+                value={new Date()}
+                minimumDate={new Date(this.state.prefs.newRideNotif.rideDateLow)}
+                onChange={(date) => { this.handleRideDateHigh(date) }} />
+        </View>
+    }
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20
+    },
+
+    flatList: {
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20
+    },
+
+    optionTitle: {
+        fontSize: 16,
+        top: 13,
+        left: 20
+    },
+
+    optionValue: {
+        position: 'absolute',
+        top: 13,
+        right: 20,
+        fontSize: 16,
+        fontWeight: '200',
+        opacity: 0.5
+    },
+
+    headerIcon: {
+        height: 109,
+        width: 109,
+        alignItems: 'center',
+        justifyContent: 'center',
+    }
+});

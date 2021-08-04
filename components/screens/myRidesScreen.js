@@ -9,6 +9,7 @@ import MyIcon from "../../icons/bikeMinimalistic"
 export default class MyRides extends React.Component {
     constructor(props) {
         super(props)
+        this.navigation = this.props.navigation
         this.state = { rides: [], pastRides: false }
     }
 
@@ -16,25 +17,32 @@ export default class MyRides extends React.Component {
         this.loadMyRides()
     }
 
+    componentDidUpdate() {
+        if (this.props.route.params.rideEdited) {
+            this.props.route.params.rideEdited = false
+            this.loadMyRides()
+        }
+    }
+
     async loadMyRides() {
         let { coords } = await Location.getLastKnownPositionAsync()
-        .catch(err => {
-            alert(i18n.t("getLocationErr"))
-        })
+            .catch(err => {
+                alert(i18n.t("getLocationErr"))
+            })
         getMyRides(coords, this.state.pastRides)
-        .then(res => {
-            this.setState({ rides: res })
-        })
-        .catch(err => {
-            console.log(err)
-            alert(err.message)
-        })
+            .then(res => {
+                this.setState({ rides: res })
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
     }
 
     render() {
-        return <MyRideListWHeader 
-            header={true} 
-            rides={this.state.rides} 
+        return <MyRideListWHeader
+            parentScreen={"MyRides"}
+            rides={this.state.rides}
             title={i18n.t("myRidesTitle")}
             pastRides={this.state.pastRides}
             onPastRidesToggle={() => {
@@ -43,7 +51,7 @@ export default class MyRides extends React.Component {
             }}
             icon={<MyIcon style={styles.headerIcon} fill={"#fff"} />}
             navigation={this.props.navigation}
-            onDelRide={(rides) => {this.setState({rides: rides})}}/> 
+            onDelRide={(rides) => { this.setState({ rides: rides }) }} />
     }
 }
 
@@ -51,7 +59,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
-    
+
     headerIcon: {
         height: 109,
         width: 109,

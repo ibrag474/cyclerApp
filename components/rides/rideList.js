@@ -2,12 +2,12 @@ import React from 'react';
 import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
-import pointIcon from '../../icons/point'
-import calendarIcon from '../../icons/calendar'
+import PointIcon from '../../icons/point'
+import CalendarIcon from '../../icons/calendar'
 import ClockIcon from '../../icons/clock'
 import DistanceIcon from '../../icons/distance'
-import SpeedIcon from '../../icons/Speed'
-import DurationIcon from '../../icons/Duration'
+import SpeedIcon from '../../icons/speed'
+import DurationIcon from '../../icons/duration'
 import RoadBikeIcon from '../../icons/roadBike'
 import MTBBikeIcon from '../../icons/mtbBike'
 import GravelBikeIcon from '../../icons/gravelBike'
@@ -15,7 +15,6 @@ import TouringBikeIcon from '../../icons/touringBike'
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
-import Svg, { Path } from 'react-native-svg';
 import ToggleSwitch from '../switch';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
@@ -52,25 +51,15 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={{ uri: item.mapImg }}
+                source={item.mapImg ? { uri: item.mapImg } : require("../../icons/freeRideThumb.png")}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
-                    <Svg style={styles.icon}
-                        viewBox="0 0 56.068 100"
-                        fill="#fff"
-                    >
-                        <Path d={pointIcon} />
-                    </Svg>
+                    <PointIcon style={styles.icon} />
                     {' '}{(item.from_me / 1000).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>
-                    <Svg style={styles.icon}
-                        viewBox="0 0 325.594 368.981"
-                        fill="#fff"
-                    >
-                        <Path d={calendarIcon} />
-                    </Svg>
+                    <CalendarIcon style={styles.icon} />
                     {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
                 </Text>
                 <Text style={styles.text}>
@@ -186,9 +175,19 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
-                    renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('Ride', { rideId: item.id })
-                    }, () => { }, (rideId) => this.handleJoinRide(rideId))}
+                    renderItem={({ item }) => renderItem(
+                        item,
+                        () => {
+                            this.navigation.navigate(
+                                this.props.rideScreen,
+                                {
+                                    rideId: item.id,
+                                    parentScreen: this.props.parentScreen
+                                })
+                        },
+                        () => { },
+                        (rideId) => this.handleJoinRide(rideId)
+                    )}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                     onEndReached={() => this.props.onEndReached()}
@@ -245,7 +244,7 @@ export class MyRideListWHeader extends RideList {
                     style={styles.flatList}
                     data={this.state.rides}
                     renderItem={({ item }) => renderItem(item, () => {
-                        this.navigation.navigate('Ride', { rideId: item.id })
+                        this.navigation.navigate('Ride', { rideId: item.id, parentScreen: this.props.parentScreen })
                     },
                         () => {
                             this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
@@ -256,8 +255,8 @@ export class MyRideListWHeader extends RideList {
                 />
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}
-                    onEdit={() => {
-                        this.navigation.navigate('EditRide', { rideId: this.state.rideToManageId })
+                    onCopy={() => {
+                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManageId })
                         this.setState({ rideManageModalVisible: false })
                     }}
                     onDelete={() => {
