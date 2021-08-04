@@ -342,7 +342,8 @@ export default class NewRideScreen extends React.Component {
                     step={1}
                     defaultValue={this.state.ride.avg_speed}
                     onValueChanged={(value) => {
-                        this.updatePrefs({ avg_speed: value });
+                        if (abs(value - this.state.ride.avg_speed) < 10)
+                            this.updatePrefs({ avg_speed: value });
                         this.autoDurationOrSpeedSet('spd', value);
                         this.setState({ isSpeedSetManually: true });
                     }}
@@ -367,7 +368,8 @@ export default class NewRideScreen extends React.Component {
                     step={5000}
                     defaultValue={this.state.ride.distance}
                     onValueChanged={(value) => {
-                        this.updatePrefs({ distance: value })
+                        if (abs(value - this.state.ride.distance) < 10000)
+                            this.updatePrefs({ distance: value })
                     }}
                 />
             },
@@ -390,7 +392,8 @@ export default class NewRideScreen extends React.Component {
                     step={30}
                     defaultValue={this.state.ride.duration}
                     onValueChanged={(value) => {
-                        this.updatePrefs({ duration: value });
+                        if (abs(value - this.state.ride.duration) < 60)
+                            this.updatePrefs({ duration: value });
                         this.autoDurationOrSpeedSet('dur', value);
                         this.setState({ isDurationSetManually: true });
                     }}
