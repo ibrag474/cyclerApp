@@ -1,15 +1,16 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    ImageBackground, Linking, Clipboard
+    ImageBackground, Linking, Clipboard, BackHandler
 } from 'react-native';
 import BackBtn from '../../buttons/backButton'
-import i18n from "../../../i18n";
+import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import * as Location from 'expo-location'
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message";
+import { deepEqual } from '../../../utils/objectComparison'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -37,6 +38,7 @@ export default class RideScreen extends React.Component {
         this.defDate = new Date()
         this.handleJLButton = this.handleJLButton.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
+        this.onBackPressed = this.onBackPressed.bind(this)
         this.state = {
             ride: {
                 id: '',
@@ -57,9 +59,12 @@ export default class RideScreen extends React.Component {
                 source: "",
                 source_url: "",
                 trackpoints: [],
+                start_lat: null,
+                start_lon: null,
                 editable: false
             },
-            jLBtnTitle: ''
+            jLBtnTitle: '',
+            rideEdited: false
         }
     }
 
@@ -71,17 +76,45 @@ export default class RideScreen extends React.Component {
         this.setState({ ride: newState })
     }
 
-    async componentDidMount() {
+    onBackPressed() {
+        if (this.state.rideEdited) {
+            this.navigation.navigate(this.props.route.params.parentScreen, {rideEdited: true})
+        } else {
+            this.navigation.goBack()
+        }
+        return true
+    }
+
+    componentDidMount() {
+        this.loadRide()
+        BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
+    }
+
+    componentDidUpdate() {
+        if (this.props.route.params.rideEdited) {
+            this.props.route.params.rideEdited = false
+            this.setState({ rideEdited: true })
+            this.loadRide()
+        }
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.onBackPressed);
+    }
+
+    async loadRide() {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
             })
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
-                this.setState({
-                    ride: res,
-                    jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
-                })
+                if (!deepEqual(res, this.state.ride)) {
+                    this.setState({
+                        ride: res,
+                        jLBtnTitle: res.status !== 'n' ? i18n.t("leaveRide") : i18n.t("joinRide")
+                    })
+                }
             })
             .catch(err => {
                 console.log(err)
@@ -145,8 +178,8 @@ export default class RideScreen extends React.Component {
             {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => {
-                        this.state.ride.trackpoints.length > 1 ?
-                            [Clipboard.setString(`${this.state.ride.trackpoints[0]},${this.state.ride.trackpoints[1]}`),
+                        this.state.ride.start_lat !== null && this.state.ride.start_lon !== null ?
+                            [Clipboard.setString(`${this.state.ride.start_lat},${this.state.ride.start_lon}`),
                             showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
                             : ''
                     }}
@@ -156,7 +189,7 @@ export default class RideScreen extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                         <Text style={styles.optionValue}>
-                            {this.state.ride.trackpoints.length > 1 ? `${this.state.ride.trackpoints[0]} | ${this.state.ride.trackpoints[1]}` : ''}
+                            {this.state.ride.start_lat !== null ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon}` : ''}
                         </Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -301,22 +334,24 @@ export default class RideScreen extends React.Component {
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>
                     <BackBtn onPress={() => {
-                        this.navigation.goBack()
+                        this.onBackPressed()
                     }} />
                     <TouchableNativeFeedback
                         onPress={() => {
-                            if (this.state.ride.source == "gpx") {
+                            if (this.state.ride.source === "gpx") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
                                     imageWidth: 1280,
                                     imageHeight: 720
                                 })
-                            } else {
+                            } else if (this.state.ride.source === "strava") {
                                 Linking.openURL(this.state.ride.source_url)
                             }
                         }}
                     >
-                        <ImageBackground source={{ uri: this.state.ride.mapImg }}
+                        <ImageBackground
+                            source={this.state.ride.source !== "free" ?
+                                { uri: this.state.ride.mapImg } : require("../../../icons/freeRideThumb.png")}
                             style={{
                                 flex: 1, resizeMode: 'cover', justifyContent: 'center',
                                 alignItems: 'center', paddingTop: 100

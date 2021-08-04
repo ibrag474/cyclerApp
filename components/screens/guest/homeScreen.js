@@ -1,0 +1,96 @@
+import React from 'react'
+import { StyleSheet, View } from 'react-native'
+import BottomNav from '../../bottomNav'
+import { RideList } from '../../rides/rideList'
+import { nearbyRides } from '../../../api/guestApi'
+import * as Location from 'expo-location'
+import i18n from '../../../i18n'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+
+export default class HomeScreen extends React.Component {
+    constructor(props) {
+        super(props)
+        this.navigation = this.props.navigation
+        this.loadNearbyRides = this.loadNearbyRides.bind(this)
+        this.state = { rides: [], coords: {}, loading: false }
+    }
+
+    componentDidMount() {
+        Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
+            .then(({ coords }) => {
+                this.setState({ coords: coords })
+                this.loadNearbyRides()
+            })
+            .catch(err => {
+                console.log(err)
+                Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                    .then(({ coords }) => {
+                        this.setState({ coords: coords })
+                        this.loadNearbyRides()
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        alert(i18n.t("getLocationErr"))
+                    })
+            })
+    }
+
+    componentDidUpdate() {
+        try {
+            if (this.props.route.params.refresh) {
+                this.loadNearbyRides()
+                this.props.route.params.refresh = false
+            }
+        } catch (e) {
+
+        }
+    }
+
+    async loadNearbyRides(loadMore) {
+        this.setState({ loading: true })
+        let rideFilters = await AsyncStorage.getItem('rides_filter')
+        nearbyRides({ 
+            coords: this.state.coords,
+            filter: JSON.parse(rideFilters),
+            range: loadMore ? this.state.rides.length : 0
+        })
+            .then(res => {
+                if (loadMore) {
+                    this.setState({ rides: this.state.rides.concat(res), loading: false })
+                } else {
+                    this.setState({ rides: res, loading: false })
+                }
+            })
+            .catch(err => {
+                console.log(err)
+            })
+    }
+
+    render() {
+        return (
+            <View style={styles.container}>
+                <RideList
+                    rideScreen={"GuestRide"}
+                    onRefresh={this.loadNearbyRides}
+                    refreshing={this.state.loading}
+                    navigation={this.navigation}
+                    rides={this.state.rides}
+                    onEndReached={() => {
+                        if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                    }}
+                    onEndReachedThreshold={1.5}
+                />
+                <BottomNav navigation={this.navigation} parentScreen={"GuestHome"} />
+            </View>
+        );
+    }
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#E6E6E6',
+        height: '100%',
+        width: '100%'
+    }
+});

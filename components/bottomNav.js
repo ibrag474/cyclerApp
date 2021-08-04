@@ -2,14 +2,13 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import MenuBtn from './buttons/menuButton';
 import i18n from "../i18n";
-import Svg, { Path } from 'react-native-svg';
-import filterIcon from '../icons/filter';
+import FilterIcon from '../icons/filter';
 import PlusIcon from '../icons/plus';
 import MyIcon from '../icons/bikeMinimalistic';
 import SettingsIcon from '../icons/settings';
 import MessageIcon from '../icons/message';
 
-const BottomNav = ({ navigation, onGoBack }) => {
+const BottomNav = ({ navigation, parentScreen }) => {
     return (
         <View style={styles.bottomNav}>
             <MenuBtn
@@ -20,21 +19,17 @@ const BottomNav = ({ navigation, onGoBack }) => {
                 }
             />
             <MenuBtn
-                icon={
-                    <Svg style={styles.icon}
-                        viewBox="0 0 477.875 477.875"
-                        fill="#fff"
-                    >
-                        <Path d={filterIcon} />
-                    </Svg>
-                }
+                icon={<FilterIcon style={styles.icon} />}
                 title={i18n.t("filterTitle")}
                 onPress={() =>
-                    navigation.navigate('Filters', {})
+                    navigation.navigate('Filters', { 
+                        parentScreen: parentScreen ? 
+                            parentScreen : "Home"
+                    })
                 }
             />
             <MenuBtn
-                icon={<MyIcon style={styles.icon} fill={"#fff"} />}
+                icon={<MyIcon style={styles.icon} />}
                 title={i18n.t('myRidesTitle')}
                 onPress={() =>
                     navigation.navigate('MyRides', {})

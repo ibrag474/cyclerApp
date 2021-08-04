@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList} from 'react-native';
+import { StyleSheet, View, FlatList } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
 import {getPreferences, updatePreferences} from '../../../api/userApi';
@@ -10,10 +10,11 @@ export default class Settings extends React.Component {
     constructor(props) {
         super(props);
         this.updatePrefs = this.updatePrefs.bind(this)
+        this.navigation = this.props.navigation
         this.state = {
             prefs: {
                 push: true,
-                pushNewRides: true,
+                pushNewRides: false,
                 pushFriendRides: true,
                 pushMessages: false,
                 pushEvents: true,
@@ -25,7 +26,8 @@ export default class Settings extends React.Component {
                 emailEvents: false,
                 emailNewUserInRide: false,
                 team: true,
-                teamPromotions: false
+                teamPromotions: false,
+                newRideNotif: {}
             },
             prefsChanged: false
         }
@@ -72,7 +74,13 @@ export default class Settings extends React.Component {
             },
             {
                 id: '2', component: <ToggleSwitch isEnabled={this.state.prefs.pushNewRides}
-                    changeState={() => { this.updatePrefs({pushNewRides: !this.state.prefs.pushNewRides}) }}
+                    changeState={() => {
+                        this.updatePrefs({pushNewRides: !this.state.prefs.pushNewRides})
+                        if (this.state.prefs.pushNewRides 
+                            && Object.keys(this.state.prefs.newRideNotif).length === 0)
+                            this.navigation.navigate("NewRideNotificationSettings")
+                    }}
+                    onClick={() => { this.navigation.navigate("NewRideNotificationSettings") }}
                     title={`  ${i18n.t("newRides")}`} />
             },
             {

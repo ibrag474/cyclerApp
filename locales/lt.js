@@ -7,12 +7,21 @@ export default {
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
 
+    selRideSource: "Pasirinkite maršruto šaltinį",
+    selRideDateTime: "Nustatykite važiavimo datą ir starto laiką",
+    selRideDateTimeText: "Paspauskite OK, kad tęsti",
+    changeStartCoordsModalTitle: "Pakeisti starto vietą",
+    changeStartCoordsPositive: "Pasirinkti naują starto vietą",
+    changeStartCoordsNegative: "Palikti esamą",
+
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
+    freeRide: "Laisvasis važiavimas",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
+    advancedOptions: "Išplėstiniai parametrai",
     startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",
     defaultAvgSpeed: "Numatytasis vidutinis greitis",
@@ -29,7 +38,7 @@ export default {
     startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
-    addName: "Pridėti pavadinimą...",
+    addName: "Pridėti pavadinimą",
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
@@ -47,6 +56,7 @@ export default {
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
+    newRideNotificationSettings: "Naujų važiavimų įspėjimai",
     account: "Paskyra",
     statistics: "Statistika",
     upgradeToGold: "Upgrade to Gold",
@@ -70,8 +80,11 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Pradėkite",
+    startJourney: "Pradėkite savo kelionę",
+    plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
+    loginGuest: "Tęsti kaip svečias",
     footerText: "Spustelėdami Prisijungti sutinkate su mūsų Sąlygomis, sužinokite, kaip mes"+
     " tvarkome jūsų duomenis mūsų privatumo ir slapukų politikoje",
 
@@ -106,7 +119,10 @@ export default {
     edit: "Redaguoti",
     delete: "Ištrinti",
     cancel: "Atšaukti",
+    copy: "Kopijuoti",
     mute: "Nutildyti",
+    yes: "Taip",
+    no: "Ne",
 
     error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",

@@ -23,6 +23,7 @@ export default class CountingTextInput extends React.Component {
         return (
             <View style={{ width: "100%" }}>
                 <TextInput
+                    ref={this.props.setTextInputRef}
                     style={this.props.style}
                     onChangeText={(text) => {
                         if (text.length <= this.props.limit)
