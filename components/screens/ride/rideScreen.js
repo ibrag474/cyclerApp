@@ -338,20 +338,19 @@ export default class RideScreen extends React.Component {
                     }} />
                     <TouchableNativeFeedback
                         onPress={() => {
-                            if (this.state.ride.source === "gpx") {
+                            if (this.state.ride.source !== "strava") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
                                     imageWidth: 1280,
                                     imageHeight: 720
                                 })
-                            } else if (this.state.ride.source === "strava") {
+                            } else {
                                 Linking.openURL(this.state.ride.source_url)
                             }
                         }}
                     >
                         <ImageBackground
-                            source={this.state.ride.source !== "free" ?
-                                { uri: this.state.ride.mapImg } : require("../../../icons/freeRideThumb.png")}
+                            source={{ uri: this.state.ride.mapImg }}
                             style={{
                                 flex: 1, resizeMode: 'cover', justifyContent: 'center',
                                 alignItems: 'center', paddingTop: 100

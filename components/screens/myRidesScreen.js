@@ -35,6 +35,10 @@ export default class MyRides extends React.Component {
             this.loadMyRides()
         }
     }
+    
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.onBackPressed)
+    }
 
     async loadMyRides() {
         let { coords } = await Location.getLastKnownPositionAsync()

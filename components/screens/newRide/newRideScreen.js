@@ -435,7 +435,10 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '8', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isDistModalVisible: true }) }}
+                    onPress={() => { 
+                        if (this.state.ride.source === "free")
+                            this.setState({ isDistModalVisible: true })
+                    }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
@@ -450,6 +453,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={500000}
                     step={5000}
+                    disabled={this.state.ride.source !== "free"}
                     defaultValue={this.state.ride.distance}
                     onValueChanged={(value) => {
                         this.updatePrefs({ distance: value })
@@ -683,7 +687,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isChangeStartCoordsVisible}
                 title={i18n.t("changeStartCoordsModalTitle")}
                 onSubmit={() => {
-                    this.setState({isChangeStartCoordsVisible: true})
+                    this.setState({isChangeStartCoordsVisible: false})
                     this.openMap()
                 }}
                 closeBtn={this.state.ride.source !== "free"}
