@@ -56,5 +56,6 @@ export const styles = StyleSheet.create({
         height: 4,
         backgroundColor: '#707070',
         borderRadius: 2,
+        opacity: 0
     },
 });

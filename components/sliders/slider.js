@@ -9,7 +9,10 @@ export default class SliderComponent extends React.Component {
     }
 
     render() {
-        return <View style={styles.container}>
+        return <View style={[styles.container, this.props.disabled ? {opacity: 0.5} : {}]}>
+            {
+                this.props.disabled
+            }
             <Slider
                 style={styles.slider}
                 min={this.props.min}
