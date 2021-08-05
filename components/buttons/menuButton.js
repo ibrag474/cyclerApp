@@ -1,6 +1,5 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
-import Svg, {Path} from 'react-native-svg';
 
 const MenuButton = ({ onPress, title, icon }) => {
     return <TouchableOpacity onPress={onPress} style={styles.appButtonContainer}>

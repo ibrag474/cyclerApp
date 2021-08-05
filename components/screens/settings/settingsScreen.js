@@ -16,7 +16,9 @@ export default class Settings extends React.Component {
         this.handleShowEmergencyPhoneToggle = this.handleShowEmergencyPhoneToggle.bind(this);
         this.navigation = this.props.navigation
         this.state = {
-            prefs: {},
+            prefs: {
+                avgSpd: 0
+            },
             groupTypes: [
                 { label: i18n.t("all"), value: 'A' },
                 { label: i18n.t("man"), value: 'M' },
@@ -266,10 +268,12 @@ export default class Settings extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isModalVisible}
-                defaultValue={this.state.maxStartDist}
-                onSubmit={(value) => { 
+                defaultValue={this.state.prefs.avgSpd}
+                placeholder={i18n.t("avgSpeed")}
+                onSubmit={(value) => {
                     this.updatePrefs({ avgSpd: value }) 
-                    this.setState({ isModalVisible: false }) }}
+                    this.setState({ isModalVisible: false })
+                }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
             />

@@ -7,12 +7,21 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
+    selRideSource: "Select your route source",
+    selRideDateTime: "Set your ride date and start time",
+    selRideDateTimeText: "Tap OK to proceed",
+    changeStartCoordsModalTitle: "Override start point",
+    changeStartCoordsPositive: "Select new start point",
+    changeStartCoordsNegative: "Leave current",
+
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
+    freeRide: "Free ride",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
+    advancedOptions: "Advanced options",
     startPoint: 'Start point',
     avgSpeed: "Average speed",
     defaultAvgSpeed: "Default average speed",
@@ -29,7 +38,7 @@ export default {
     startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
-    addName: "Add name...",
+    addName: "Add name",
     visibility: "Visibility",
     participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
@@ -47,6 +56,7 @@ export default {
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",
+    newRideNotificationSettings: "New Ride notifications",
     account: "Account",
     statistics: "Statistics",
     upgradeToGold: "Upgrade to Gold",
@@ -70,8 +80,11 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Get Started",
+    startJourney: "Start your journey",
+    plan: "Plan a bike ride, create your own ride or join other groups",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
+    loginGuest: "Continue as guest",
     footerText: "By clicking Log in, you agree with our Terms, Learn how we" +
     "process your data in our Privacy Policy and Cookies Policy",
 
@@ -106,7 +119,10 @@ export default {
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
+    copy: "Copy",
     mute: "Mute",
+    yes: "Yes",
+    no: "No",
 
     error: "Error",
     getLocationErr: "Failed to get your location.",

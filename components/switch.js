@@ -1,40 +1,47 @@
 import React from 'react';
-import { StyleSheet, Text, View, Switch } from 'react-native';
+import { StyleSheet, Text, View, Switch, TouchableNativeFeedback } from 'react-native';
 
 export default class ToggleSwitch extends React.Component {
     constructor(props) {
         super(props)
         this.toggleSwitch = this.toggleSwitch.bind(this)
-        this.state = {isEnabled: false}
+        this.state = { isEnabled: false }
     }
 
     componentDidMount() {
-        this.setState({isEnabled: this.props.isEnabled})
+        this.setState({ isEnabled: this.props.isEnabled })
     }
 
     componentDidUpdate() {
         if (this.props.isEnabled != this.state.isEnabled) {
-            this.setState({isEnabled: this.props.isEnabled})
+            this.setState({ isEnabled: this.props.isEnabled })
         }
     }
 
     toggleSwitch() {
         this.props.changeState()
-        this.setState({isEnabled: !this.state.isEnabled})
+        this.setState({ isEnabled: !this.state.isEnabled })
     }
 
     render() {
-        return <View style={styles.container}>
-            <Text style={styles.title}>{this.props.title}</Text>
-            <Switch 
-                style={styles.switch}
-                trackColor={{ false: "#707070", true: "#707070" }}
-                thumbColor={this.state.isEnabled ? "#07d900" : "#fff"}
-                ios_backgroundColor="#3e3e3e"
-                onValueChange={this.toggleSwitch}
-                value={this.state.isEnabled}
-            />
-        </View>
+        return <TouchableNativeFeedback
+            onPress={() => {
+                this.props.onClick !== undefined ? this.props.onClick() : null
+            }}
+            background={TouchableNativeFeedback.Ripple('#707070', true)}
+        >
+            <View style={styles.container}>
+                <Text style={styles.title}>{this.props.title}</Text>
+                <Switch
+                    style={styles.switch}
+                    trackColor={{ false: "#707070", true: "#707070" }}
+                    thumbColor={this.state.isEnabled ? "#07d900" : "#fff"}
+                    ios_backgroundColor="#3e3e3e"
+                    onValueChange={this.toggleSwitch}
+                    value={this.state.isEnabled}
+                />
+            </View>
+        </TouchableNativeFeedback>
     }
 }
 

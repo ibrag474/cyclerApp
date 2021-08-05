@@ -15,10 +15,15 @@ import RideCommentsScreen from './components/screens/ride/commentsScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
+import GuestHomeScreen from './components/screens/guest/homeScreen';
+import GuestRideScreen from './components/screens/guest/rideScreen';
 import LoginScreen from './components/screens/login/loginScreen';
+import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
 import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
+import NewRideNotificationSettingsScreen from './components/screens/settings/newRideNotificationSettingsScreen';
+import MapScreen from './components/screens/map/mapScreen';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
@@ -67,7 +72,7 @@ export default class App extends React.Component {
     SecureStore.getItemAsync("loginToken").then(value => {
       if (!value) this.setState({
         appIsReady: true,
-        initialRouteName: "Login"
+        initialRouteName: "GetStarted"
       })
       else this.setState({
         appIsReady: true,
@@ -95,19 +100,24 @@ export default class App extends React.Component {
           }}
         >
           <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="GuestHome" component={GuestHomeScreen} />
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
           <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
           <Stack.Screen name="Ride" component={RideScreen} />
+          <Stack.Screen name="GuestRide" component={GuestRideScreen} />
           <Stack.Screen name="RideComments" component={RideCommentsScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
+          <Stack.Screen name="NewRideNotificationSettings" component={NewRideNotificationSettingsScreen} />
+          <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="StravaLogin" component={StravaLoginScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
+          <Stack.Screen name="Map" component={MapScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
