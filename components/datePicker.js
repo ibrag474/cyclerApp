@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     },
 
     headerText: {
-        marginTop: "8%",
+        marginTop: "12%",
         color: "#fff",
         textAlign: "center",
         fontSize: 24

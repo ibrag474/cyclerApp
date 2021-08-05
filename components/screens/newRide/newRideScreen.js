@@ -347,7 +347,7 @@ export default class NewRideScreen extends React.Component {
                         style={styles.textInput}
                         setTextInputRef={(ref) => { this.rideTitleInput = ref }}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
-                        placeholder={i18n.t("addName")}
+                        placeholder={i18n.t("addRideName")}
                         limit={150}
                         defaultValue={this.state.ride.title}
                     />
@@ -702,7 +702,7 @@ export default class NewRideScreen extends React.Component {
                 type={"text"}
                 visible={this.state.isRideTitleModalVisible}
                 defaultValue={this.state.ride.title}
-                placeholder={i18n.t("addName")}
+                placeholder={i18n.t("addRideName")}
                 onSubmit={(value) => {
                     this.updatePrefs({ title: value.substring(0, 150) });
                     this.setState({ 
@@ -712,7 +712,7 @@ export default class NewRideScreen extends React.Component {
                 }}
                 closeBtn={false}
                 onClose={() => {}}
-                title={i18n.t("addName")}
+                title={i18n.t("addRideName")}
             />
             <RideBikeTypeModal 
                 visible={this.state.isRideBikeTypeModalVisible} 
