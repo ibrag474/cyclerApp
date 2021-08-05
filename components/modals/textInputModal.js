@@ -15,7 +15,7 @@ export default class TextInputModal extends React.Component {
         this.props.type
         this.props.placeholder
         */
-        this.state = { value: '' }
+        this.state = { value: '', changed: false }
     }
 
     componentDidMount() {
@@ -38,14 +38,18 @@ export default class TextInputModal extends React.Component {
                             <TextInput placeholder={this.props.placeholder}
                                 keyboardType={this.props.type}
                                 defaultValue={this.props.defaultValue} style={styles.textInput}
-                                onChangeText={(value) => this.setState({ value: value.toString() })}
+                                onChangeText={(value) => this.setState({ value: value.toString(), changed: true })}
                             />
                             <View style={styles.buttonView}>
                                 <Button
                                     style={styles.button}
                                     textStyle={{ fontSize: 14 }}
                                     title={i18n.t("submit")}
-                                    onPress={() => { this.props.onSubmit(this.state.value) }} />
+                                    onPress={() => { 
+                                        if (this.state.changed)
+                                            this.props.onSubmit(this.state.value)
+                                        else this.props.onSubmit(this.props.defaultValue)
+                                    }} />
                                 {
                                     this.props.closeBtn != false ?
                                         [
@@ -102,6 +106,7 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         paddingHorizontal: 16,
         marginBottom: 8,
+        textAlign: "center"
     },
 
     button: {

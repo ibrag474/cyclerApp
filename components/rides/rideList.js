@@ -52,7 +52,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                source={item.mapImg ? { uri: item.mapImg } : require("../../icons/freeRideThumb.png")}
+                //source={item.mapImg ? { uri: item.mapImg } : require("../../icons/freeRideThumb.png")}
+                source={{ uri: item.mapImg }}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>

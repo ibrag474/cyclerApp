@@ -16,6 +16,7 @@ export default class SliderComponent extends React.Component {
                 max={this.props.max}
                 low={this.props.defaultValue}
                 step={this.props.step}
+                disabled={this.props.disabled}
                 renderThumb={renderThumb}
                 renderRail={renderRail}
                 renderRailSelected={renderRailSelected}

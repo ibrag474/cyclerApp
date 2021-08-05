@@ -10,7 +10,7 @@ export default {
     selRideSource: "Select your route source",
     selRideDateTime: "Set your ride date and start time",
     selRideDateTimeText: "Tap OK to proceed",
-    changeStartCoordsModalTitle: "Change start place",
+    changeStartCoordsModalTitle: "Override start point",
     changeStartCoordsPositive: "Select new start point",
     changeStartCoordsNegative: "Leave current",
 
