@@ -1,12 +1,12 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    ImageBackground, Linking, Clipboard, BackHandler
+    ImageBackground, Clipboard, BackHandler, Linking
 } from 'react-native';
+import * as Location from 'expo-location';
 import BackBtn from '../../buttons/backButton'
 import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
-import * as Location from 'expo-location'
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message";
@@ -338,14 +338,20 @@ export default class RideScreen extends React.Component {
                     }} />
                     <TouchableNativeFeedback
                         onPress={() => {
-                            if (this.state.ride.source !== "strava") {
+                            if (this.state.ride.source === "gpx") {
                                 this.navigation.navigate('ImageViewer', {
                                     source: { uri: this.state.ride.mapImg },
                                     imageWidth: 1280,
                                     imageHeight: 720
                                 })
-                            } else {
+                            } else if (this.state.ride.source === "strava") {
                                 Linking.openURL(this.state.ride.source_url)
+                            } else if (this.state.ride.source === "free") {
+                                this.navigation.navigate("Map", {
+                                    start_lat: this.state.ride.start_lat,
+                                    start_lng: this.state.ride.start_lon,
+                                    screen: "Ride",
+                                })
                             }
                         }}
                     >
