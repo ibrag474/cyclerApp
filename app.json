@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2021.08.09.1",
+    "version": "2021.08.09.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -22,7 +22,13 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cyqler.cyqler",
+      "config": {
+        "googleSignIn": {
+          "reservedClientId": "com.googleusercontent.apps.85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a"
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -30,7 +36,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 34,
+      "versionCode": 35,
       "intentFilters": [
         {
           "action": "VIEW",
