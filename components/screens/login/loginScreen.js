@@ -30,6 +30,8 @@ export default class LoginScreen extends React.Component {
             scopes: ['profile', 'email'],
             androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
             androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
             clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
         }
         const { type, idToken } = await Google.logInAsync(config);

@@ -23,12 +23,7 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.cyqler.cyqler",
-      "config": {
-        "googleSignIn": {
-          "reservedClientId": "com.googleusercontent.apps.85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a"
-        }
-      }
+      "bundleIdentifier": "com.cyqler.cyqler"
     },
     "android": {
       "adaptiveIcon": {

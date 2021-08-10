@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
+import * as Device from 'expo-device';
 
 export default class SelectionList extends React.Component {
     /*constructor(props) {
@@ -30,10 +31,16 @@ export default class SelectionList extends React.Component {
 const styles = StyleSheet.create({
     container: {
         width: '100%',
-        height: 50,
+        height: Device.manufacturer === "Apple" ? 150 : 50,
         flexDirection: 'row',
     },
-
+    picker: {
+        position: 'absolute',
+        width: 105,
+        top: 0,
+        right: 6,
+    },
+    /*
     picker: {
         position: 'absolute',
         height: 50,
@@ -42,7 +49,7 @@ const styles = StyleSheet.create({
         right: 6,
         opacity: 0.5,
     },
-
+    */
     title: {
         position: 'absolute',
         fontSize: 16,

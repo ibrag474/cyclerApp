@@ -7,6 +7,7 @@ import PlusIcon from '../icons/plus';
 import MyIcon from '../icons/bikeMinimalistic';
 import SettingsIcon from '../icons/settings';
 import MessageIcon from '../icons/message';
+import * as Device from 'expo-device';
 
 const BottomNav = ({ navigation, parentScreen }) => {
     return (
@@ -53,13 +54,15 @@ const BottomNav = ({ navigation, parentScreen }) => {
     );
 }
 
+const appleBottomNavHeight = Device.deviceYearClass >= 2017 ? 70 : 56
+
 const styles = StyleSheet.create({
     bottomNav: {
         flexDirection: 'row',
         position: 'relative',
         backgroundColor: '#2A2A2A',
         width: '100%',
-        height: 56,
+        height: Device.manufacturer == "Apple" ? appleBottomNavHeight : 56,
         bottom: 0,
         borderTopColor: '#fff',
         borderTopWidth: 1

@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, TouchableNativeFeedback, Alert } from 'react-native';
+import { 
+    StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
+    TouchableNativeFeedback, Alert 
+} from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
 import SelectionList from '../../picker';
@@ -605,7 +608,9 @@ export default class NewRideScreen extends React.Component {
                         updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
                 })
         }
-        return <View style={styles.container}>
+        return <KeyboardAvoidingView 
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={this.state.submitBtnTitle} navigation={this.navigation}
                     icon={<BikeIcon style={styles.headerIcon} fill={"#fff"} />} onPress={this.handlePostRide} />}
@@ -735,7 +740,7 @@ export default class NewRideScreen extends React.Component {
                         isRideDatePickerVisible: true
                     })
                 }} />
-        </View>
+        </KeyboardAvoidingView>
     }
 }
 

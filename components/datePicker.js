@@ -1,31 +1,48 @@
 import React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import i18n from "../i18n"
+import i18n from "../i18n";
+import * as Device from 'expo-device';
+import Button from "../components/buttons/button"
 
 export default class DatePicker extends React.Component {
     constructor(props) {
         super(props) //mode, onChange
         this.date = new Date()
+        this.state = {
+            date: null
+        }
     }
 
     render() {
-        return this.props.visible ? [
+        return this.props.visible ?
             <View style={styles.container}>
                 <Text style={styles.headerText}>{i18n.t("selRideDateTime")}</Text>
-            </View>,
-            <DateTimePicker
-                testID="dateTimePicker"
-                value={this.props.value}
-                mode={this.props.mode}
-                is24Hour={true}
-                display="default"
-                minimumDate={this.props.minimumDate}
-                onChange={(event, date) => {
-                    this.props.onChange(date)
-                }}
-            />
-        ] : null
+                <DateTimePicker
+                    testID="dateTimePicker"
+                    value={this.state.date == null ? this.props.value : this.state.date}
+                    mode={this.props.mode}
+                    is24Hour={true}
+                    display={Device.manufacturer === "Apple" ? "spinner" : "default"}
+                    minimumDate={this.props.minimumDate}
+                    textColor="white"
+                    onChange={(event, date) => {
+                        if (Device.manufacturer === "Apple") {
+                            this.setState({ date: date })
+                        } else {
+                            this.props.onChange(date)
+                        }
+                    }}
+                />
+                <View style={{ alignItems: "center", marginTop: "15%" }}>
+                    {
+                        Device.manufacturer === "Apple" ?
+                            <Button title={i18n.t("submit")} onPress={() => this.props.onChange(this.state.date)} />
+                            : null
+                    }
+                </View>
+            </View>
+            : null
     }
 }
 
