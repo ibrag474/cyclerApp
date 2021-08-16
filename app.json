@@ -23,7 +23,8 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.cyqler.cyqler"
+      "bundleIdentifier": "com.cyqler.cyqler",
+      "buildNumber": "1"
     }
   },
   "android": {
