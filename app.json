@@ -24,6 +24,9 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cyqler.cyqler"
+    },
+    "android": {
+      "package": "com.cyqler.cyqler"
     }
   },
   "android": {
