@@ -34,13 +34,13 @@ const styles = StyleSheet.create({
         position: "absolute",
         top: 0,
         width: '100%',
-        height: '20%',
+        height: '100%',
         backgroundColor: '#589F6F',
         flexDirection: 'column',
     },
 
     headerText: {
-        marginTop: "8%",
+        marginTop: "12%",
         color: "#fff",
         textAlign: "center",
         fontSize: 24

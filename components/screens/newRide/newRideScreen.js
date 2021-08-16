@@ -149,7 +149,6 @@ export default class NewRideScreen extends React.Component {
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
-                isRideDatePickerVisible: true,
                 routeImportStatus: i18n.t("importStatusLoading")
             })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -175,7 +174,7 @@ export default class NewRideScreen extends React.Component {
                         source_url: res.link
                     })
                     this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
-                    this.setState({ routeImportStatus: 'V' })
+                    this.setState({ routeImportStatus: 'V', isRideDatePickerVisible: true })
                 })
                 .catch(err => {
                     this.setState({ routeImportStatus: 'X' })
@@ -314,7 +313,7 @@ export default class NewRideScreen extends React.Component {
         if (date) {
             this.setState({
                 isRideTimePickerVisible: false,
-                isRideTitleModalVisible: true,
+                isRideTitleModalVisible: !this.state.isImportFromBtnHidden,
             })
             if (this.state.ride.date == null) {
                 const currentDate = new Date()
@@ -348,7 +347,7 @@ export default class NewRideScreen extends React.Component {
                         style={styles.textInput}
                         setTextInputRef={(ref) => { this.rideTitleInput = ref }}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
-                        placeholder={i18n.t("addName")}
+                        placeholder={i18n.t("addRideName")}
                         limit={150}
                         defaultValue={this.state.ride.title}
                     />
@@ -436,7 +435,10 @@ export default class NewRideScreen extends React.Component {
             },
             {
                 id: '8', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isDistModalVisible: true }) }}
+                    onPress={() => { 
+                        if (this.state.ride.source === "free")
+                            this.setState({ isDistModalVisible: true })
+                    }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
@@ -451,6 +453,7 @@ export default class NewRideScreen extends React.Component {
                     min={0}
                     max={500000}
                     step={5000}
+                    disabled={this.state.ride.source !== "free"}
                     defaultValue={this.state.ride.distance}
                     onValueChanged={(value) => {
                         this.updatePrefs({ distance: value })
@@ -684,7 +687,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isChangeStartCoordsVisible}
                 title={i18n.t("changeStartCoordsModalTitle")}
                 onSubmit={() => {
-                    this.setState({isChangeStartCoordsVisible: true})
+                    this.setState({isChangeStartCoordsVisible: false})
                     this.openMap()
                 }}
                 closeBtn={this.state.ride.source !== "free"}
@@ -699,7 +702,7 @@ export default class NewRideScreen extends React.Component {
                 type={"text"}
                 visible={this.state.isRideTitleModalVisible}
                 defaultValue={this.state.ride.title}
-                placeholder={i18n.t("addName")}
+                placeholder={i18n.t("addRideName")}
                 onSubmit={(value) => {
                     this.updatePrefs({ title: value.substring(0, 150) });
                     this.setState({ 
@@ -709,7 +712,7 @@ export default class NewRideScreen extends React.Component {
                 }}
                 closeBtn={false}
                 onClose={() => {}}
-                title={i18n.t("addName")}
+                title={i18n.t("addRideName")}
             />
             <RideBikeTypeModal 
                 visible={this.state.isRideBikeTypeModalVisible} 
@@ -718,7 +721,7 @@ export default class NewRideScreen extends React.Component {
                     this.updatePrefs({ bike_type: value })
                     this.setState({ 
                         isRideBikeTypeModalVisible: false, 
-                        isChangeStartCoordsVisible: !this.state.isImportFromBtnHidden
+                        isChangeStartCoordsVisible: true
                     })
                 }} />
             <RideDistanceModal 
