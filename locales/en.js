@@ -123,6 +123,7 @@ export default {
     mute: "Mute",
     yes: "Yes",
     no: "No",
+    signout: "Sign out",
 
     error: "Error",
     getLocationErr: "Failed to get your location.",

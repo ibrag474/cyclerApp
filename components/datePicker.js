@@ -14,6 +14,14 @@ export default class DatePicker extends React.Component {
         }
     }
 
+    iphoneSubmit() {
+        if (this.state.date !== null) {
+            this.props.onChange(this.state.date)
+        } else {
+            this.props.onChange(this.props.value)
+        }
+    }
+
     render() {
         return this.props.visible ?
             <View style={styles.container}>
@@ -37,7 +45,7 @@ export default class DatePicker extends React.Component {
                 <View style={{ alignItems: "center", marginTop: "15%" }}>
                     {
                         Device.manufacturer === "Apple" ?
-                            <Button title={i18n.t("submit")} onPress={() => this.props.onChange(this.state.date)} />
+                            <Button title={i18n.t("submit")} onPress={() => this.iphoneSubmit()} />
                             : null
                     }
                 </View>

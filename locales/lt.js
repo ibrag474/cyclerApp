@@ -123,6 +123,7 @@ export default {
     mute: "Nutildyti",
     yes: "Taip",
     no: "Ne",
+    signout: "Atsijungti",
 
     error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",

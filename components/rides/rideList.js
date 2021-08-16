@@ -122,7 +122,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
 )
 
 const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", alignItems:"center" }}>
+    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems:"center" }}>
         <Bicycler style={{ width: 100, height: 152 }} />
         <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
     </View>

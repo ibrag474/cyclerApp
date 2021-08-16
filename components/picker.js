@@ -34,11 +34,14 @@ const styles = StyleSheet.create({
         height: Device.manufacturer === "Apple" ? 150 : 50,
         flexDirection: 'row',
     },
+    
     picker: {
         position: 'absolute',
         width: 105,
+        height: Device.manufacturer === "Apple" ? 150 : 50,
         top: 0,
         right: 6,
+        opacity: Device.manufacturer === "Apple" ? 1 : 0.5
     },
     /*
     picker: {

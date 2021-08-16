@@ -68,6 +68,7 @@ export default class App extends React.Component {
       }),
     });
     locationPermission()
+    notificationsPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("loginToken").then(value => {
       if (!value) this.setState({
@@ -131,6 +132,13 @@ const locationPermission = async () => {
     if (status !== 'granted') {
       //locationPermission()
     }
+  }
+}
+
+const notificationsPermission = async () => {
+  let permission = await Notifications.getPermissionsAsync()
+  if (permission.status !== 'granted') {
+    let { status } = await Notifications.requestPermissionsAsync()
   }
 }
 
