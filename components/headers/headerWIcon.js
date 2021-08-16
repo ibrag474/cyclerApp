@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import Svg, { Circle } from 'react-native-svg';
+import * as Device from 'expo-device';
 
 const Header = ({ navigation, title, icon, passToPrevious }) => {
     return <View style={styles.container}>
@@ -19,6 +20,8 @@ const Header = ({ navigation, title, icon, passToPrevious }) => {
         <View style={styles.radiusMaker}></View>
     </View>
 }
+
+const appleIconMarginBottom = Device.deviceYearClass >= 2017 ? 50 : 40
 
 const styles = StyleSheet.create({
     container: {
@@ -63,7 +66,7 @@ const styles = StyleSheet.create({
     iconView: {
         position: 'absolute',
         width: '100%',
-        marginTop: 40,
+        marginTop: Device.manufacturer == "Apple" ? appleIconMarginBottom : 40,
         alignItems: 'center',
     },
 });

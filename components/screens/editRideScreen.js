@@ -1,7 +1,4 @@
-import React from 'react'
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback, Alert } from 'react-native'
-import Header from '../headers/headerWBtn'
-import filterIcon from '../../icons/filter'
+import { Alert } from 'react-native'
 import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'

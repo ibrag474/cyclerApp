@@ -123,6 +123,7 @@ export default {
     mute: "Mute",
     yes: "Yes",
     no: "No",
+    signout: "Sign out",
 
     error: "Error",
     getLocationErr: "Failed to get your location.",
@@ -133,7 +134,7 @@ export default {
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
     mapUploadErr: "Failed to upload map.",
 
-    noRidesFound: "No rides found, try changing filter settings",
+    noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
     shareLink: "Share link",
     resetFilter: "Reset filter"

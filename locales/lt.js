@@ -123,6 +123,7 @@ export default {
     mute: "Nutildyti",
     yes: "Taip",
     no: "Ne",
+    signout: "Atsijungti",
 
     error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
@@ -133,7 +134,7 @@ export default {
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
 
-    noRidesFound: "Važiavimų nerasta, pabandykite pakeisti filtrų nustatymus",
+    noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
     shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą"

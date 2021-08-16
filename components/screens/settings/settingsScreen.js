@@ -8,6 +8,7 @@ import SelectionList from '../../picker';
 import ToggleSwitch from '../../switch';
 import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -58,6 +59,11 @@ export default class Settings extends React.Component {
 
     handleShowEmergencyPhoneToggle() {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
+    }
+
+    signOut() {
+        SecureStore.deleteItemAsync("loginToken")
+        this.navigation.replace("GetStarted")
     }
 
     render() {
@@ -120,6 +126,18 @@ export default class Settings extends React.Component {
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("notifications")}</Text>
+                        <Text style={styles.optionValue}>{'>'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '8', component: <TouchableNativeFeedback
+                    onPress={() => { this.signOut() }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("signout")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
