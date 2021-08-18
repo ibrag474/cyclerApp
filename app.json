@@ -22,7 +22,7 @@
       "**/*"
     ],
     "ios": {
-      "icon":"./assets/icon_ios.png",
+      "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
       "buildNumber": "1"
