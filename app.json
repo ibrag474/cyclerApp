@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2021.08.16.1",
+    "version": "2021.08.19",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -25,7 +25,10 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "1"
+      "buildNumber": "2",
+      "infoPlist": {
+        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
+      }
     },
     "android": {
       "adaptiveIcon": {
