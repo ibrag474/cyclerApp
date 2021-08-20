@@ -286,9 +286,10 @@ export default class Settings extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isModalVisible}
-                defaultValue={this.state.prefs.avgSpd}
+                defaultValue={this.state.prefs.avgSpd.toString()}
                 placeholder={i18n.t("avgSpeed")}
                 onSubmit={(value) => {
+                    console.log(value)
                     this.updatePrefs({ avgSpd: value }) 
                     this.setState({ isModalVisible: false })
                 }}
