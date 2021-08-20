@@ -114,7 +114,11 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>
-                    {item.author.substring(0, 26)}{item.author.length > 26 ? '...' : ''}
+                    {
+                        item.author ? 
+                            `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
+                        : null
+                    }
                 </Text>
             </View>
         </View>
