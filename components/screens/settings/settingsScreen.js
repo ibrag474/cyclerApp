@@ -289,7 +289,6 @@ export default class Settings extends React.Component {
                 defaultValue={this.state.prefs.avgSpd.toString()}
                 placeholder={i18n.t("avgSpeed")}
                 onSubmit={(value) => {
-                    console.log(value)
                     this.updatePrefs({ avgSpd: value }) 
                     this.setState({ isModalVisible: false })
                 }}
