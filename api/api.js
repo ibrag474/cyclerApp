@@ -3,7 +3,11 @@ import * as SecureStore from 'expo-secure-store';
 import * as RootNavigation from '../RootNavigation.js';
 
 const axiosInstance = axios.create({
+<<<<<<< HEAD
   baseURL: "https://cyqler.com/internal-test-api/"
+=======
+  baseURL: "http://192.168.1.13:8080/"
+>>>>>>> development
 });
 
 axiosInstance.interceptors.request.use(async function (config) {

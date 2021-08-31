@@ -31,15 +31,15 @@ export default class SelectionList extends React.Component {
 const styles = StyleSheet.create({
     container: {
         width: '100%',
-        height: Device.manufacturer === "Apple" ? 150 : 50,
+        height: Device.manufacturer === "Apple" ? 180 : 50,
         flexDirection: 'row',
     },
     
     picker: {
         position: 'absolute',
         width: 105,
-        height: Device.manufacturer === "Apple" ? 150 : 50,
-        top: 0,
+        height: Device.manufacturer === "Apple" ? 180 : 50,
+        top: Device.manufacturer === "Apple" ? -15 : 0,
         right: 6,
         opacity: Device.manufacturer === "Apple" ? 1 : 0.5
     },
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     title: {
         position: 'absolute',
         fontSize: 16,
-        top: 13,
+        top: Device.manufacturer === "Apple" ? 80 : 13,
         left: 20,
         alignSelf: 'flex-start',
     },

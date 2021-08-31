@@ -79,7 +79,7 @@ export default class NewRideScreen extends React.Component {
             isAvgSpdModalVisible: false,
             isDistModalVisible: false,
             isDurModalVisible: false,
-            isRideSourceModalVisible: true,
+            isRideSourceModalVisible: false,
             isChangeStartCoordsVisible: false,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
@@ -108,7 +108,7 @@ export default class NewRideScreen extends React.Component {
 
         if (this.props.route.params.copyRideId) {
             this.setState({
-                isRideSourceModalVisible: false,
+                isImportFromBtnHidden: true,
                 isRideDatePickerVisible: true,
                 routeImportStatus: 'V'
             })
@@ -136,6 +136,8 @@ export default class NewRideScreen extends React.Component {
                     console.log(err)
                     alert(err.message)
                 })
+        } else {
+            this.setState({ isRideSourceModalVisible: true })
         }
     }
 
