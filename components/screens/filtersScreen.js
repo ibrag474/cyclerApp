@@ -9,6 +9,7 @@ import DatePicker from '../datePicker';
 import i18n from "../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
+import SelectionListModal from '../../components/modals/newRide/selectionListModal';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -56,6 +57,8 @@ export default class Filters extends React.Component {
             isModalVisible: false,
             isRideDateLowPickerVisible: false,
             isRideDateHighPickerVisible: false,
+            isRideGroupTypeModalVisible: false,
+            isRideBikeTypeModalVisible: false,
         }
     }
 
@@ -158,12 +161,26 @@ export default class Filters extends React.Component {
                 />
             },
             {
+                id: '3', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            /*{
                 id: '3', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.prefs.groupType}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
-            },
+            },*/
             {
                 id: '4', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
@@ -236,12 +253,26 @@ export default class Filters extends React.Component {
                 />
             },
             {
+                id: '10', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            /*{
                 id: '10', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.prefs.bikeType}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
-            },
+            },*/
             {
                 id: '11', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
@@ -337,6 +368,26 @@ export default class Filters extends React.Component {
                 value={new Date()}
                 minimumDate={new Date(this.state.prefs.rideDateLow)}
                 onChange={(date) => { this.handleRideDateHigh(date) }} />
+            <SelectionListModal
+                visible={this.state.isRideGroupTypeModalVisible}
+                title={i18n.t("groupType")}
+                options={this.state.groupTypes}
+                onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ groupType: value })
+                    this.setState({
+                        isRideGroupTypeModalVisible: false
+                    })
+                }} />
+            <SelectionListModal
+                visible={this.state.isRideBikeTypeModalVisible}
+                title={i18n.t("prefBikeType")}
+                options={this.state.bikeTypes}
+                onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ bikeType: value })
+                    this.setState({ isRideBikeTypeModalVisible: false })
+                }} />
         </View>
     }
 }

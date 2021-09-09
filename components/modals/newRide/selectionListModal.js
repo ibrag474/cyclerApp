@@ -2,19 +2,19 @@ import React from 'react';
 import { StyleSheet, View, Text, Modal, TouchableNativeFeedback } from 'react-native';
 import i18n from "../../../i18n";
 
-const bikeTypes = [
-    { label: i18n.t("road"), value: "road" },
-    { label: i18n.t("mtb"), value: "mtb" },
-    { label: "Gravel", value: "gravel" },
-    { label: "Touring", value: "touring" },
+const groupTypes =[
+    { label: i18n.t("all"), value: "A" },
+    { label: i18n.t("man"), value: "M" },
+    { label: i18n.t("woman"), value: "W" },
 ]
 
-export default class RideBikeTypeModal extends React.Component {
+export default class SelectionListModal extends React.Component {
     constructor(props) {
         super(props)
         /*
         this.props.visible
         this.props.title
+        this.props.options
         this.props.onSubmit
         */
     }
@@ -28,14 +28,16 @@ export default class RideBikeTypeModal extends React.Component {
             {
                 <Modal animationType="slide"
                     transparent visible={this.props.visible}
-                    presentationStyle="overFullScreen">
+                    presentationStyle="overFullScreen"
+                    onRequestClose={() => { this.props.onClose() }}
+                    onDismiss={() => { () => { this.props.onClose() } }}>
                     <View style={styles.viewWrapper}>
                         <View style={styles.modalView}>
                             <View style={styles.modalHeader}>
                                 <Text style={styles.title}>{this.props.title}</Text>
                             </View>
                             {
-                                bikeTypes.map((t, i) => {
+                                this.props.options.map((t, i) => {
                                     return <TouchableNativeFeedback
                                         key={i}
                                         onPress={() => { this.props.onSubmit(t.value) }}
