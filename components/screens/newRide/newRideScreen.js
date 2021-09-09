@@ -16,7 +16,7 @@ import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/newRide/rideSourceModal';
-import RideBikeTypeModal from '../../modals/newRide/rideBikeTypeModal';
+import SelectionListModal from '../../modals/newRide/selectionListModal';
 import RideDistanceModal from '../../modals/newRide/rideDistanceModal';
 import ConfirmationModal from '../../modals/confirmationModal';
 import BikeIcon from '../../../icons/bikeMinimalistic';
@@ -84,6 +84,7 @@ export default class NewRideScreen extends React.Component {
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
             isRideTitleModalVisible: false,
+            isRideGroupTypeModalVisible: false,
             isRideBikeTypeModalVisible: false,
             isRideCommentModalVisible: false,
             isRideDistSliderModalVisible: false,
@@ -92,6 +93,7 @@ export default class NewRideScreen extends React.Component {
             isSpeedSetManually: false,
             isCreateBtnClicked: false,
             isAdvancedOptionsVisible: false,
+            importFinished: false,
             submitBtnTitle: i18n.t("createRideBtn"),
             routeImportStatus: ''
         }
@@ -497,20 +499,48 @@ export default class NewRideScreen extends React.Component {
                     }}
                 />
             },
-            {
+            /*{
                 id: '12', component: <SelectionList
                     title={i18n.t("groupType")}
                     defaultValue={this.state.ride.group_type}
                     items={this.state.groupTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
+            },*/
+            {
+                id: '12', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.groupTypes.find(gt => gt.value == this.state.ride.group_type).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             {
+                id: '13', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.bikeTypes.find(bt => bt.value == this.state.ride.bike_type).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            /*{
                 id: '13', component: <SelectionList
                     title={i18n.t("prefBikeType")}
                     defaultValue={this.state.ride.bike_type}
                     items={this.state.bikeTypes}
                     updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
-            },
+            },*/
             {
                 id: '14', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
@@ -727,14 +757,28 @@ export default class NewRideScreen extends React.Component {
                 onClose={() => { }}
                 title={i18n.t("addRideName")}
             />
-            <RideBikeTypeModal
+            <SelectionListModal
+                visible={this.state.isRideGroupTypeModalVisible}
+                title={i18n.t("groupType")}
+                options={this.state.groupTypes}
+                onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ group_type: value })
+                    this.setState({
+                        isRideGroupTypeModalVisible: false
+                    })
+                }} />
+            <SelectionListModal
                 visible={this.state.isRideBikeTypeModalVisible}
                 title={i18n.t("prefBikeType")}
+                options={this.state.bikeTypes}
+                onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
                 onSubmit={(value) => {
                     this.updatePrefs({ bike_type: value })
                     this.setState({
                         isRideBikeTypeModalVisible: false,
-                        isChangeStartCoordsVisible: true
+                        isChangeStartCoordsVisible: !this.state.importFinished,
+                        importFinished: true
                     })
                 }} />
             <RideDistanceModal
