@@ -300,7 +300,7 @@ export default class NewRideScreen extends React.Component {
                     .catch(err => {
                         Alert.alert(i18n.t("getLocationErr"))
                     })
-                this.setState({ 
+                this.setState({
                     isRideSourceModalVisible: false,
                     isRideDistSliderModalVisible: true
                 })
@@ -737,12 +737,11 @@ export default class NewRideScreen extends React.Component {
                 submitBtnTitle={i18n.t("changeStartCoordsPositive")}
                 closeBtnTitle={i18n.t("changeStartCoordsNegative")}
                 onClose={() => {
-                    if (this.state.ride.source !== "free")
-                        this.setState({ isChangeStartCoordsVisible: false })
+                    this.setState({ isChangeStartCoordsVisible: false })
                 }}
             />
             <TextInputModal
-                type={"text"}
+                type={"default"}
                 visible={this.state.isRideTitleModalVisible}
                 defaultValue={this.state.ride.title}
                 placeholder={i18n.t("addRideName")}
@@ -754,7 +753,9 @@ export default class NewRideScreen extends React.Component {
                     });
                 }}
                 closeBtn={false}
-                onClose={() => { }}
+                onClose={() => {
+                    this.setState({ isRideTitleModalVisible: false });
+                }}
                 title={i18n.t("addRideName")}
             />
             <SelectionListModal
@@ -785,6 +786,7 @@ export default class NewRideScreen extends React.Component {
                 visible={this.state.isRideDistSliderModalVisible}
                 title={i18n.t("distance")}
                 defaultValue={this.state.ride.distance}
+                onClose={() => this.setState({ isRideDistSliderModalVisible: false })}
                 onSubmit={(value) => {
                     this.updatePrefs({ distance: value })
                     this.setState({
