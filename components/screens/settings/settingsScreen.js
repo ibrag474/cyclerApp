@@ -10,6 +10,9 @@ import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
+import * as WebBrowser from 'expo-web-browser';
+import { getUserDataDownloadToken } from '../../../api/userApi';
+
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -67,6 +70,18 @@ export default class Settings extends React.Component {
     signOut() {
         SecureStore.deleteItemAsync("loginToken")
         this.navigation.replace("GetStarted")
+    }
+
+    handleDownloadUserData() {
+        getUserDataDownloadToken()
+            .then(res => {
+                WebBrowser.openBrowserAsync(
+                    `https://cyqler.com/internal-test-api/gdpr/userData?token=${res.token}`
+                )
+            }) 
+            .catch(err => {
+                alert(i18n.t("error"))
+            })
     }
 
     render() {
@@ -167,6 +182,20 @@ export default class Settings extends React.Component {
             },
             {
                 id: '8', component: <TouchableNativeFeedback
+                    onPress={() => {
+                        this.handleDownloadUserData()
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("getAllUserData")}</Text>
+                        <Text style={styles.optionValue}>{'>'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '9', component: <TouchableNativeFeedback
                     onPress={() => { this.signOut() }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
