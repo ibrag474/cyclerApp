@@ -18,9 +18,9 @@ export default class LoginScreen extends React.Component {
         this.state = { user: null }
     }
 
-    async registerPushToken(userToken) {
+    async registerPushToken(refreshToken) {
         let token = await Notifications.getExpoPushTokenAsync()
-        token.userToken = userToken
+        token.refreshToken = refreshToken
         registerPushToken(token)
         .catch((err) => console.error(err))
     }

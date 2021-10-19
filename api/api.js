@@ -32,7 +32,7 @@ axiosInstance.interceptors.response.use(function (response) {
         .catch(err => {
           console.log(err)
         })
-    } else if (error.response.data.tokenType === "REFRESH") {
+    } else {
       SecureStore.deleteItemAsync('refreshToken')
       RootNavigation.navigate('Login', {
         title: 'Login',
