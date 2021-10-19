@@ -68,10 +68,12 @@ export default class Settings extends React.Component {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
     }
 
-    signOut() {
-        logout()
+    async signOut() {
+        const refresh_token = await SecureStore.getItemAsync('refreshToken')
+        logout(refresh_token)
         .then(res => {
             SecureStore.deleteItemAsync("refreshToken")
+            SecureStore.deleteItemAsync("accessToken")
             this.navigation.replace("GetStarted")
         })
         .catch(err => {

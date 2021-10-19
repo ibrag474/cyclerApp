@@ -38,9 +38,9 @@ export function loginWithGoogle(idToken) {
     return promise;
 }
 
-export function logout() {
+export function logout(refreshToken) {
     let promise = new Promise((resolve, reject) => {
-        API.post('auth/logout')
+        API.post('auth/logout', null, { headers: { refreshToken: refreshToken } })
             .then(res => {
                 resolve(res.data.success);
             })

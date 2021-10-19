@@ -20,18 +20,17 @@ axiosInstance.interceptors.response.use(function (response) {
     if (error.response.data.error.tokenType === "ACCESS" && !originalRequest._retry) {
       originalRequest._retry = true;
       const refresh_token = await SecureStore.getItemAsync('refreshToken');
-      axiosInstance.post('auth/refresh_token', {}, {
+      return axiosInstance.post('auth/refresh_token', {}, {
         headers: {
           refreshToken: refresh_token
         }
       })
         .then(res => {
           SecureStore.setItemAsync("accessToken", res.data.success.token);
-          return axiosApiInstance(originalRequest);
+          return axiosInstance(originalRequest);
         })
         .catch(err => {
           console.log(err)
-          reject(err.response.data.error);
         })
     } else if (error.response.data.tokenType === "REFRESH") {
       SecureStore.deleteItemAsync('refreshToken')
