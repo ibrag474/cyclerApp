@@ -70,7 +70,7 @@ export default class App extends React.Component {
     locationPermission()
     notificationsPermission()
     setDefaultPreferences()
-    SecureStore.getItemAsync("loginToken").then(value => {
+    SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) this.setState({
         appIsReady: true,
         initialRouteName: "GetStarted"

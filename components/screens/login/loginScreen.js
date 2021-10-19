@@ -38,7 +38,7 @@ export default class LoginScreen extends React.Component {
         if (type === 'success') {
             loginWithGoogle(idToken)
                 .then(res => {
-                    SecureStore.setItemAsync("loginToken", res.token)
+                    SecureStore.setItemAsync("refreshToken", res.token)
                     this.registerPushToken(res.token)
                     this.navigation.replace('Home')
                 })
@@ -69,7 +69,7 @@ export default class LoginScreen extends React.Component {
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
                     .then(res => {
-                        SecureStore.setItemAsync("loginToken", res.token)
+                        SecureStore.setItemAsync("refreshToken", res.token)
                         this.registerPushToken(res.token)
                         this.navigation.replace('Home')
                     })

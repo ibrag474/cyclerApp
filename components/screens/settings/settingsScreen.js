@@ -12,6 +12,7 @@ import * as SecureStore from 'expo-secure-store';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
 import * as WebBrowser from 'expo-web-browser';
 import { getUserDataDownloadToken } from '../../../api/userApi';
+import { logout } from '../../../api/authApi';
 
 
 export default class Settings extends React.Component {
@@ -68,8 +69,14 @@ export default class Settings extends React.Component {
     }
 
     signOut() {
-        SecureStore.deleteItemAsync("loginToken")
-        this.navigation.replace("GetStarted")
+        logout()
+        .then(res => {
+            SecureStore.deleteItemAsync("refreshToken")
+            this.navigation.replace("GetStarted")
+        })
+        .catch(err => {
+            alert(err.message)
+        })
     }
 
     handleDownloadUserData() {

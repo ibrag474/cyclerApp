@@ -1,8 +1,11 @@
 import API from '../api/api';
+import * as Device from 'expo-device';
 
 export function loginWithFacebook(accessToken) {
     let promise = new Promise((resolve, reject) => {
-        API.post('auth/login_fb', {}, {
+        API.post('auth/login_fb', {
+            modelName: Device.modelName
+        }, {
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }
@@ -21,8 +24,23 @@ export function loginWithFacebook(accessToken) {
 export function loginWithGoogle(idToken) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/login_google', {
-            idToken: idToken
+            idToken: idToken,
+            modelName: Device.modelName
         }, {})
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
+
+export function logout() {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/logout')
             .then(res => {
                 resolve(res.data.success);
             })
