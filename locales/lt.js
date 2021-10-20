@@ -69,6 +69,7 @@ export default {
     language: "Kalba",
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Atsisiųsti visus duomenis",
+    deleteAccount: "Ištrinti paskyrą",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
