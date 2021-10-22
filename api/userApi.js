@@ -41,3 +41,31 @@ export function connectStrava(data) {
     });
     return promise
 }
+
+export function getUserDataDownloadToken() {
+    let promise = new Promise((resolve, reject) => {
+        API.get('gdpr/user_data_download_token')
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function deleteAccount() {
+    let promise = new Promise((resolve, reject) => {
+        API.delete('user/delete_account')
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}

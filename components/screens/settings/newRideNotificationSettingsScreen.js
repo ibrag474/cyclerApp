@@ -1,14 +1,15 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, TouchableNativeFeedback, Text} from 'react-native';
+import { StyleSheet, View, FlatList, TouchableNativeFeedback, Text } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
-import {getPreferences, updatePreferences} from '../../../api/userApi';
+import { getPreferences, updatePreferences } from '../../../api/userApi';
 import Slider from '../../sliders/slider';
 import SelectionList from '../../picker';
 import RangeSlider from '../../sliders/rangeSlider';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
+import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -53,47 +54,49 @@ export default class NewRideNoticationSettings extends React.Component {
             isModalVisible: false,
             isRideDateLowPickerVisible: false,
             isRideDateHighPickerVisible: false,
+            isRideGroupTypeModalVisible: false,
+            isRideBikeTypeModalVisible: false,
         }
     }
 
     componentDidMount() {
         getPreferences()
-        .then(res => {
-            if (Object.keys(res).length > 0) {
-                this.updatePrefs(res)
-                this.setState({ prefsChanged: false })
-            }
-        })
-        .catch(() => {
-            alert(i18n.t("getPrefsErr"))
-            this.props.navigation.goBack()
-        })
+            .then(res => {
+                if (Object.keys(res).length > 0) {
+                    this.updatePrefs(res)
+                    this.setState({ prefsChanged: false })
+                }
+            })
+            .catch(() => {
+                alert(i18n.t("getPrefsErr"))
+                this.props.navigation.goBack()
+            })
     }
 
     updatePrefs(items) {
         let newState = this.state.prefs
-        for(let key in items) {
+        for (let key in items) {
             newState[key] = items[key]
-        } 
+        }
         //AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
-        this.setState({prefs: newState, prefsChanged: true})
+        this.setState({ prefs: newState, prefsChanged: true })
     }
 
     updateNewRideNotif(items) {
         let newState = this.state.prefs.newRideNotif
-        for(let key in items) {
+        for (let key in items) {
             newState[key] = items[key]
         }
         //AsyncStorage.setItem('rides_filter', JSON.stringify(newState))
-        this.updatePrefs({newRideNotif: newState })
+        this.updatePrefs({ newRideNotif: newState })
     }
 
     componentWillUnmount() {
         if (this.state.prefsChanged) {
-            updatePreferences({ prefs:this.state.prefs })
-            .catch(err => {
-                alert(err.message)
-            })
+            updatePreferences({ prefs: this.state.prefs })
+                .catch(err => {
+                    alert(err.message)
+                })
         }
     }
 
@@ -131,8 +134,8 @@ export default class NewRideNoticationSettings extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
                         <Text style={styles.optionValue}>
-                            { this.state.prefs.newRideNotif.maxStartDist ?
-                                this.state.prefs.newRideNotif.maxStartDist : 0 }
+                            {this.state.prefs.newRideNotif.maxStartDist ?
+                                this.state.prefs.newRideNotif.maxStartDist : 0}
                             km
                         </Text>
                     </View>
@@ -150,11 +153,18 @@ export default class NewRideNoticationSettings extends React.Component {
                 />
             },
             {
-                id: '3', component: <SelectionList
-                    title={i18n.t("groupType")}
-                    defaultValue={this.state.prefs.newRideNotif.groupType}
-                    items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.updateNewRideNotif({ groupType: itemValue }) }} />
+                id: '3', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             {
                 id: '4', component: <View
@@ -230,11 +240,18 @@ export default class NewRideNoticationSettings extends React.Component {
                 />
             },
             {
-                id: '10', component: <SelectionList
-                    title={i18n.t("prefBikeType")}
-                    defaultValue={this.state.prefs.newRideNotif.bikeType}
-                    items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.updateNewRideNotif({ bikeType: itemValue }) }} />
+                id: '10', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             /*{
                 id: '11', component: <TouchableNativeFeedback
@@ -285,7 +302,7 @@ export default class NewRideNoticationSettings extends React.Component {
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("newRideNotificationSettings")} navigation={this.props.navigation}
-                icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
+                    icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -306,7 +323,7 @@ export default class NewRideNoticationSettings extends React.Component {
                 visible={this.state.isModalVisible}
                 defaultValue={
                     (this.state.prefs.newRideNotif.maxStartDist ?
-                        this.state.prefs.newRideNotif.maxStartDist : 0 ).toString()}
+                        this.state.prefs.newRideNotif.maxStartDist : 0).toString()}
                 onSubmit={(value) => {
                     if (value) {
                         if (parseInt(value) <= 100)
@@ -331,6 +348,26 @@ export default class NewRideNoticationSettings extends React.Component {
                 value={new Date()}
                 minimumDate={new Date(this.state.prefs.newRideNotif.rideDateLow)}
                 onChange={(date) => { this.handleRideDateHigh(date) }} />
+            <SelectionListModal
+                visible={this.state.isRideGroupTypeModalVisible}
+                title={i18n.t("groupType")}
+                options={this.state.groupTypes}
+                onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ groupType: value })
+                    this.setState({
+                        isRideGroupTypeModalVisible: false
+                    })
+                }} />
+            <SelectionListModal
+                visible={this.state.isRideBikeTypeModalVisible}
+                title={i18n.t("prefBikeType")}
+                options={this.state.bikeTypes}
+                onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ bikeType: value })
+                    this.setState({ isRideBikeTypeModalVisible: false })
+                }} />
         </View>
     }
 }

@@ -18,9 +18,9 @@ export default class LoginScreen extends React.Component {
         this.state = { user: null }
     }
 
-    async registerPushToken(userToken) {
+    async registerPushToken(refreshToken) {
         let token = await Notifications.getExpoPushTokenAsync()
-        token.userToken = userToken
+        token.refreshToken = refreshToken
         registerPushToken(token)
         .catch((err) => console.error(err))
     }
@@ -30,18 +30,21 @@ export default class LoginScreen extends React.Component {
             scopes: ['profile', 'email'],
             androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
             androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
             clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
         }
         const { type, idToken } = await Google.logInAsync(config);
         if (type === 'success') {
             loginWithGoogle(idToken)
                 .then(res => {
-                    SecureStore.setItemAsync("loginToken", res.token)
+                    SecureStore.setItemAsync("refreshToken", res.token)
                     this.registerPushToken(res.token)
                     this.navigation.replace('Home')
                 })
                 .catch(err => {
                     console.log(err)
+                    alert(err.message)
                 })
         } else {
             alert('Login failed.')
@@ -67,16 +70,17 @@ export default class LoginScreen extends React.Component {
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
                     .then(res => {
-                        SecureStore.setItemAsync("loginToken", res.token)
+                        SecureStore.setItemAsync("refreshToken", res.token)
                         this.registerPushToken(res.token)
                         this.navigation.replace('Home')
                     })
                     .catch(err => {
                         console.log(err)
+                        alert(err.message)
                     })
             } else {
                 // type === 'cancel'
-                Alert('canceled');
+                alert('canceled');
             }
         } catch (err) {
             console.log(err)

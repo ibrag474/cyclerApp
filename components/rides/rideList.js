@@ -17,6 +17,7 @@ import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch';
 import Bicycler from "../../icons/bicycler";
+import * as Device from 'expo-device';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -113,7 +114,11 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>
-                    {item.author.substring(0, 26)}{item.author.length > 26 ? '...' : ''}
+                    {
+                        item.author ? 
+                            `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
+                        : null
+                    }
                 </Text>
             </View>
         </View>
@@ -121,7 +126,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
 )
 
 const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", alignItems:"center" }}>
+    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems:"center" }}>
         <Bicycler style={{ width: 100, height: 152 }} />
         <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
     </View>
@@ -291,7 +296,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#E6E6E6',
         height: '100%',
         width: '100%',
-        paddingTop: 25
+        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 40 : 25
     },
 
     flatList: {

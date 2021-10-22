@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput } from 'react-native';
+import { StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView } from 'react-native';
 import Header from '../../headers/smallHeader.js';
 import Button from '../../buttons/button';
 import SendIcon from '../../../icons/send';
@@ -11,6 +11,7 @@ import {
     changeMuteDisqusStatus,
     postComment
 } from "../../../api/ridesApi";
+import * as Device from 'expo-device';
 
 const getTime = (date) => {
     const dateObj = new Date(date)
@@ -120,7 +121,9 @@ export default class CommentsScreen extends React.Component {
     }
 
     render() {
-        return <View style={styles.container}>
+        return <KeyboardAvoidingView 
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            style={styles.container}>
             <FlatList
                 ref={ref => this.flatList = ref}
                 onContentSizeChange={() => this.flatList.scrollToEnd()}
@@ -167,7 +170,7 @@ export default class CommentsScreen extends React.Component {
                     onPress={() => this.postComment()}
                 />
             </View>
-        </View>
+        </KeyboardAvoidingView>
     }
 }
 
@@ -182,11 +185,12 @@ const styles = StyleSheet.create({
     addCommentContainer: {
         width: "100%",
         flexDirection: 'row',
+        backgroundColor: "#f1f1f1"
     },
 
     textInput: {
         width: "85%",
-        minHeight: 50,
+        minHeight: Device.manufacturer === "Apple" && Device.deviceYearClass >= 2017 ? 80 : 50,
         backgroundColor: "#f1f1f1",
         paddingVertical: 0,
         paddingHorizontal: 20,

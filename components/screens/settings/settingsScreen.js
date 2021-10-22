@@ -8,16 +8,20 @@ import SelectionList from '../../picker';
 import ToggleSwitch from '../../switch';
 import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
+import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
+import { logout } from '../../../api/authApi';
+
 
 export default class Settings extends React.Component {
     constructor(props) {
         super(props);
         this.handleShowMyDistToFriendsToggle = this.handleShowMyDistToFriendsToggle.bind(this);
         this.handleShowEmergencyPhoneToggle = this.handleShowEmergencyPhoneToggle.bind(this);
-        this.navigation = this.props.navigation
+        this.navigation = this.props.navigation;
         this.state = {
             prefs: {
-                avgSpd: 0
+                avgSpd: 0,
             },
             groupTypes: [
                 { label: i18n.t("all"), value: 'A' },
@@ -34,6 +38,8 @@ export default class Settings extends React.Component {
             showEmergencyPhone: false,
             //UI states
             isModalVisible: false,
+            isRideGroupTypeModalVisible: false,
+            isRideBikeTypeModalVisible: false
         };
     }
 
@@ -58,6 +64,19 @@ export default class Settings extends React.Component {
 
     handleShowEmergencyPhoneToggle() {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
+    }
+
+    async signOut() {
+        const refresh_token = await SecureStore.getItemAsync('refreshToken')
+        logout(refresh_token)
+        .then(res => {
+            SecureStore.deleteItemAsync("refreshToken")
+            SecureStore.deleteItemAsync("accessToken")
+            this.navigation.replace("GetStarted")
+        })
+        .catch(err => {
+            alert(err.message)
+        })
     }
 
     render() {
@@ -94,18 +113,50 @@ export default class Settings extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
+                id: '4', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("defaultGroupType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.prefs.groupType !== undefined ?
+                                this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                                : null
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            /*{
                 id: '4', component: <SelectionList
                     title={i18n.t("defaultGroupType")}
                     items={this.state.groupTypes}
                     defaultValue={this.state.prefs.groupType}
                     updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
-            },
-            {
+            },*/
+            /*{
                 id: '5', component: <SelectionList
                     title={i18n.t("defaultPrefBikeType")}
                     items={this.state.bikeTypes}
                     defaultValue={this.state.prefs.bikeType}
                     updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
+            },*/
+            {
+                id: '5', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("defaultPrefBikeType")}</Text>
+                        <Text style={styles.optionValue}>{
+                            this.state.prefs.bikeType !== undefined ?
+                                this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
+                                : null
+                        }</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             /*{
                 id: '6', component: <ToggleSwitch isEnabled={this.state.showMyDistForFriends}
@@ -121,6 +172,30 @@ export default class Settings extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("notifications")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '8', component: <TouchableNativeFeedback
+                    onPress={() => { this.navigation.navigate('Account', {}) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
+                        <Text style={styles.optionValue}>{'>'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
+            {
+                id: '9', component: <TouchableNativeFeedback
+                    onPress={() => { this.signOut() }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("signout")}</Text>
+                        <Text style={styles.optionValue}></Text>
                     </View>
                 </TouchableNativeFeedback>
             },
@@ -268,15 +343,35 @@ export default class Settings extends React.Component {
             <TextInputModal
                 type={"numeric"}
                 visible={this.state.isModalVisible}
-                defaultValue={this.state.prefs.avgSpd}
+                defaultValue={this.state.prefs.avgSpd.toString()}
                 placeholder={i18n.t("avgSpeed")}
                 onSubmit={(value) => {
-                    this.updatePrefs({ avgSpd: value }) 
+                    this.updatePrefs({ avgSpd: value })
                     this.setState({ isModalVisible: false })
                 }}
                 onClose={() => { this.setState({ isModalVisible: false }) }}
                 title={i18n.t("avgSpeed")}
             />
+            <SelectionListModal
+                visible={this.state.isRideGroupTypeModalVisible}
+                title={i18n.t("groupType")}
+                options={this.state.groupTypes}
+                onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ groupType: value })
+                    this.setState({
+                        isRideGroupTypeModalVisible: false
+                    })
+                }} />
+            <SelectionListModal
+                visible={this.state.isRideBikeTypeModalVisible}
+                title={i18n.t("prefBikeType")}
+                options={this.state.bikeTypes}
+                onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ bikeType: value })
+                    this.setState({ isRideBikeTypeModalVisible: false })
+                }} />
         </View>
     }
 }

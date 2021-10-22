@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../buttons/button';
-import { StyleSheet, View, Text, Modal } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
+import CloseableModal from './CloseableModal';
 import i18n from "../../i18n";
 
 export default class ManageRideModal extends React.Component {
@@ -16,42 +17,35 @@ export default class ManageRideModal extends React.Component {
     }
 
     render() {
-        return <View>
-            {
-                <Modal animationType="slide"
-                    transparent visible={this.props.visible}
-                    presentationStyle="overFullScreen"
-                    onRequestClose={ () => { this.props.onClose() } }
-                    onDismiss={() => { () => { this.props.onClose() } }}>
-                    <View style={styles.viewWrapper}>
-                        <View style={styles.modalView}>
-                            <Text style={styles.title}>{this.props.title}</Text>
-                            <Text style={styles.message}>{this.props.message}</Text>
-                            <View style={styles.buttonView}>
-                                <Button 
-                                    style={styles.button}
-                                    textStyle={{ fontSize: 14 }}
-                                    title={i18n.t("copy")}
-                                    onPress={() => { this.props.onCopy() }} />
-                                <View style={styles.space}></View>
-                                <Button
-                                    style={styles.button}
-                                    textStyle={{ fontSize: 14 }}
-                                    title={i18n.t("delete")} 
-                                    onPress={() => { this.props.onDelete() }} />
-                                <View style={styles.space}></View>
-                                <Button
-                                    style={styles.button}
-                                    textStyle={{ fontSize: 14 }}
-                                    title={i18n.t("cancel")} 
-                                    onPress={() => { this.props.onClose() }} />
-                            </View>
-                        </View>
+        return (
+            <CloseableModal visible={this.props.visible}
+                onRequestClose={() => { this.props.onClose() }}
+                onDismiss={() => { this.props.onClose() } }>
+                <View style={styles.modalView}>
+                    <Text style={styles.title}>{this.props.title}</Text>
+                    <Text style={styles.message}>{this.props.message}</Text>
+                    <View style={styles.buttonView}>
+                        <Button
+                            style={styles.button}
+                            textStyle={{ fontSize: 14 }}
+                            title={i18n.t("copy")}
+                            onPress={() => { this.props.onCopy() }} />
+                        <View style={styles.space}></View>
+                        <Button
+                            style={styles.button}
+                            textStyle={{ fontSize: 14 }}
+                            title={i18n.t("delete")}
+                            onPress={() => { this.props.onDelete() }} />
+                        <View style={styles.space}></View>
+                        <Button
+                            style={styles.button}
+                            textStyle={{ fontSize: 14 }}
+                            title={i18n.t("cancel")}
+                            onPress={() => { this.props.onClose() }} />
                     </View>
-                </Modal>
-            }
-
-        </View>
+                </View>
+            </CloseableModal>
+        )
     }
 }
 

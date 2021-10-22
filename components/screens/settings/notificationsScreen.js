@@ -83,27 +83,27 @@ export default class Settings extends React.Component {
                     onClick={() => { this.navigation.navigate("NewRideNotificationSettings") }}
                     title={`  ${i18n.t("newRides")}`} />
             },
-            {
+            /*{
                 id: '3', component: <ToggleSwitch isEnabled={this.state.prefs.pushFriendRides}
                     changeState={() => { this.updatePrefs({pushFriendRides: !this.state.prefs.pushFriendRides}) }}
                     title={`  ${i18n.t("friendRides")}`} />
-            },
-            {
+            },*/
+            /*{
                 id: '4', component: <ToggleSwitch isEnabled={this.state.prefs.pushMessages}
                     changeState={() => { this.updatePrefs({pushMessages: !this.state.prefs.pushMessages}) }}
                     title={`  ${i18n.t("messages")}`} />
-            },
-            {
+            },*/
+            /*{
                 id: '5', component: <ToggleSwitch isEnabled={this.state.prefs.pushEvents}
                     changeState={() => { this.updatePrefs({pushEvents: !this.state.prefs.pushEvents}) }}
                     title={`  ${i18n.t("events")}`} />
-            },
+            },*/
             {
                 id: '6', component: <ToggleSwitch isEnabled={this.state.prefs.pushNewUserInRide}
                     changeState={() => { this.updatePrefs({pushNewUserInRide: !this.state.prefs.pushNewUserInRide}) }}
                     title={`  ${i18n.t("newUserInRide")}`} />
             },
-            {
+            /*{
                 id: '7', component: <ToggleSwitch isEnabled={this.state.prefs.email}
                     changeState={() => { this.updatePrefs({email: !this.state.prefs.email}) }}
                     title={`${i18n.t("email")}`} />
@@ -142,7 +142,7 @@ export default class Settings extends React.Component {
                 id: '14', component: <ToggleSwitch isEnabled={this.state.prefs.teamPromotions}
                     changeState={() => { this.updatePrefs({teamPromotions: !this.state.prefs.teamPromotions}) }}
                     title={`  ${i18n.t("promotions")}`} />
-            },
+            },*/
         ]
         return <View style={styles.container}>
             <FlatList

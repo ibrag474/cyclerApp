@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, Text, Modal, TouchableNativeFeedback } from 'react-native';
-import Button from '../buttons/button';
+import { StyleSheet, View, Text, TouchableNativeFeedback } from 'react-native';
+import CloseableModal from './CloseableModal';
 
 export default class ConfirmationModal extends React.Component {
     constructor(props) {
@@ -18,62 +18,56 @@ export default class ConfirmationModal extends React.Component {
     }
 
     render() {
-        return <View>
-            {
-                <Modal animationType="slide"
-                    transparent visible={this.props.visible}
-                    presentationStyle="overFullScreen"
-                    onRequestClose={() => { this.props.onClose() }}
-                    onDismiss={() => { () => { this.props.onClose() } }}>
-                    <View style={styles.viewWrapper}>
-                        <View style={styles.modalView}>
-                            <View style={styles.modalHeader}>
-                                <Text style={styles.title}>{this.props.title}</Text>
-                            </View>
-                            <View style={{ flexDirection: "column" }}>
-                                <TouchableNativeFeedback
-                                    onPress={() => { this.props.onSubmit() }}
-                                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                                >
-                                    <View
-                                        style={{ 
-                                            flexDirection: 'row',
-                                            width: '100%', 
-                                            height: 50, 
-                                            backgroundColor: '#f1f1f1',
-                                        }}
-                                    >
-                                        <Text style={styles.buttonText}>{this.props.submitBtnTitle}</Text>
-                                    </View>
-                                </TouchableNativeFeedback>
-                                {
-                                    this.props.closeBtn != false ?
-                                        [
-                                            <View style={styles.space}></View>,
-                                            <TouchableNativeFeedback
-                                                onPress={() => { this.props.onClose() }}
-                                                background={TouchableNativeFeedback.Ripple('#707070', true)}
-                                            >
-                                                <View
-                                                    style={{ 
-                                                        flexDirection: 'row',
-                                                        width: '100%',
-                                                        height: 50
-                                                    }}
-                                                >
-                                                    <Text style={styles.buttonText}>{this.props.closeBtnTitle}</Text>
-                                                </View>
-                                            </TouchableNativeFeedback>
-                                        ]
-                                        : null
-                                }
-                            </View>
-                        </View>
+        return (
+            <CloseableModal
+                visible={this.props.visible}
+                onRequestClose={() => { this.props.onClose() }}
+                onDismiss={() => { this.props.onClose() } }>
+                <View style={styles.modalView}>
+                    <View style={styles.modalHeader}>
+                        <Text style={styles.title}>{this.props.title}</Text>
                     </View>
-                </Modal>
-            }
-
-        </View>
+                    <View style={{ flexDirection: "column" }}>
+                        <TouchableNativeFeedback
+                            onPress={() => { this.props.onSubmit() }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={{
+                                    flexDirection: 'row',
+                                    width: '100%',
+                                    height: 50,
+                                    backgroundColor: '#f1f1f1',
+                                }}
+                            >
+                                <Text style={styles.buttonText}>{this.props.submitBtnTitle}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
+                        {
+                            this.props.closeBtn != false ?
+                                [
+                                    <View style={styles.space}></View>,
+                                    <TouchableNativeFeedback
+                                        onPress={() => { this.props.onClose() }}
+                                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                                    >
+                                        <View
+                                            style={{
+                                                flexDirection: 'row',
+                                                width: '100%',
+                                                height: 50
+                                            }}
+                                        >
+                                            <Text style={styles.buttonText}>{this.props.closeBtnTitle}</Text>
+                                        </View>
+                                    </TouchableNativeFeedback>
+                                ]
+                                : null
+                        }
+                    </View>
+                </View>
+            </CloseableModal>
+        )
     }
 }
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View, Button } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import Svg, { Circle } from 'react-native-svg';
+import * as Device from 'expo-device';
 
 const Header = ({ navigation, title }) => {
     return <View>
@@ -17,6 +18,8 @@ const Header = ({ navigation, title }) => {
 
 }
 
+const appleTitleTop = Device.deviceYearClass >= 2017 ? 51 : 48
+
 const styles = StyleSheet.create({
     container: {
         backgroundColor: '#589F6F',
@@ -27,7 +30,7 @@ const styles = StyleSheet.create({
 
     title: {
         position: 'absolute',
-        top: 48,
+        top: Device.manufacturer == "Apple" ? appleTitleTop : 48,
         left: 0,
         right: 0,
         color: '#fff',

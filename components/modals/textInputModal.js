@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../buttons/button';
-import { StyleSheet, View, Text, Modal, TextInput } from 'react-native';
+import { StyleSheet, View, Text, TextInput } from 'react-native';
+import CloseableModal from './CloseableModal';
 import i18n from "../../i18n";
 
 export default class TextInputModal extends React.Component {
@@ -23,52 +24,47 @@ export default class TextInputModal extends React.Component {
     }
 
     render() {
-        return <View>
-            {
-                <Modal animationType="slide"
-                    transparent visible={this.props.visible}
-                    presentationStyle="overFullScreen"
-                    onRequestClose={() => { this.props.onClose() }}
-                    onDismiss={() => { () => { this.props.onClose() } }}>
-                    <View style={styles.viewWrapper}>
-                        <View style={styles.modalView}>
-                            <View style={styles.modalHeader}>
-                                <Text style={styles.title}>{this.props.title}</Text>
-                            </View>
-                            <TextInput placeholder={this.props.placeholder}
-                                keyboardType={this.props.type}
-                                defaultValue={this.props.defaultValue} style={styles.textInput}
-                                onChangeText={(value) => this.setState({ value: value.toString(), changed: true })}
-                            />
-                            <View style={styles.buttonView}>
-                                <Button
-                                    style={styles.button}
-                                    textStyle={{ fontSize: 14 }}
-                                    title={i18n.t("submit")}
-                                    onPress={() => { 
-                                        if (this.state.changed)
-                                            this.props.onSubmit(this.state.value)
-                                        else this.props.onSubmit(this.props.defaultValue)
-                                    }} />
-                                {
-                                    this.props.closeBtn != false ?
-                                        [
-                                            <View style={styles.space}></View>,
-                                            <Button
-                                                style={styles.button}
-                                                textStyle={{ fontSize: 14 }}
-                                                title={i18n.t("cancel")}
-                                                onPress={() => { this.props.onClose() }} />
-                                        ]
-                                        : null
-                                }
-                            </View>
-                        </View>
+        return (
+            <CloseableModal animationType="slide"
+                transparent visible={this.props.visible}
+                presentationStyle="overFullScreen"
+                onRequestClose={() => { this.props.onClose() }}
+                onDismiss={() => { this.props.onClose() } }>
+                <View style={styles.modalView}>
+                    <View style={styles.modalHeader}>
+                        <Text style={styles.title}>{this.props.title}</Text>
                     </View>
-                </Modal>
-            }
-
-        </View>
+                    <TextInput placeholder={this.props.placeholder}
+                        keyboardType={this.props.type}
+                        defaultValue={this.props.defaultValue} style={styles.textInput}
+                        onChangeText={(value) => this.setState({ value: value.toString(), changed: true })}
+                    />
+                    <View style={styles.buttonView}>
+                        <Button
+                            style={styles.button}
+                            textStyle={{ fontSize: 14 }}
+                            title={i18n.t("submit")}
+                            onPress={() => {
+                                if (this.state.changed)
+                                    this.props.onSubmit(this.state.value)
+                                else this.props.onSubmit(this.props.defaultValue)
+                            }} />
+                        {
+                            this.props.closeBtn != false ?
+                                [
+                                    <View style={styles.space}></View>,
+                                    <Button
+                                        style={styles.button}
+                                        textStyle={{ fontSize: 14 }}
+                                        title={i18n.t("cancel")}
+                                        onPress={() => { this.props.onClose() }} />
+                                ]
+                                : null
+                        }
+                    </View>
+                </View>
+            </CloseableModal>
+        )
     }
 }
 
