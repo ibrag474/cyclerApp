@@ -66,23 +66,6 @@ export default class Settings extends React.Component {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
     }
 
-<<<<<<< HEAD
-    signOut() {
-        SecureStore.deleteItemAsync("loginToken")
-        this.navigation.replace("GetStarted")
-    }
-
-    handleDownloadUserData() {
-        getUserDataDownloadToken()
-            .then(res => {
-                WebBrowser.openBrowserAsync(
-                    `https://cyqler.com/internal-test-api/gdpr/userData?token=${res.token}`
-                )
-            }) 
-            .catch(err => {
-                alert(i18n.t("error"))
-            })
-=======
     async signOut() {
         const refresh_token = await SecureStore.getItemAsync('refreshToken')
         logout(refresh_token)
@@ -94,7 +77,6 @@ export default class Settings extends React.Component {
         .catch(err => {
             alert(err.message)
         })
->>>>>>> development
     }
 
     render() {
