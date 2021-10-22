@@ -10,8 +10,6 @@ import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
-import * as WebBrowser from 'expo-web-browser';
-import { getUserDataDownloadToken, deleteAccount } from '../../../api/userApi';
 import { logout } from '../../../api/authApi';
 
 
@@ -20,7 +18,7 @@ export default class Settings extends React.Component {
         super(props);
         this.handleShowMyDistToFriendsToggle = this.handleShowMyDistToFriendsToggle.bind(this);
         this.handleShowEmergencyPhoneToggle = this.handleShowEmergencyPhoneToggle.bind(this);
-        this.navigation = this.props.navigation
+        this.navigation = this.props.navigation;
         this.state = {
             prefs: {
                 avgSpd: 0,
@@ -79,30 +77,6 @@ export default class Settings extends React.Component {
         .catch(err => {
             alert(err.message)
         })
-    }
-
-    async deleteAccount() {
-        deleteAccount()
-        .then(res => {
-            SecureStore.deleteItemAsync("refreshToken")
-            SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
-    }
-
-    handleDownloadUserData() {
-        getUserDataDownloadToken()
-            .then(res => {
-                WebBrowser.openBrowserAsync(
-                    `http://192.168.1.11:8080/gdpr/userData?token=${res.token}`
-                )
-            }) 
-            .catch(err => {
-                alert(i18n.t("error"))
-            })
     }
 
     render() {
@@ -203,33 +177,18 @@ export default class Settings extends React.Component {
             },
             {
                 id: '8', component: <TouchableNativeFeedback
-                    onPress={() => {
-                        this.handleDownloadUserData()
-                    }}
+                    onPress={() => { this.navigation.navigate('Account', {}) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("getAllUserData")}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },
-
             {
                 id: '9', component: <TouchableNativeFeedback
-                    onPress={() => { this.deleteAccount() }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("deleteAccount")}</Text>
-                        <Text style={styles.optionValue}></Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '10', component: <TouchableNativeFeedback
                     onPress={() => { this.signOut() }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >

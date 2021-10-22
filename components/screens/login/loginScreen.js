@@ -44,6 +44,7 @@ export default class LoginScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
+                    alert(err.message)
                 })
         } else {
             alert('Login failed.')
@@ -75,6 +76,7 @@ export default class LoginScreen extends React.Component {
                     })
                     .catch(err => {
                         console.log(err)
+                        alert(err.message)
                     })
             } else {
                 // type === 'cancel'
