@@ -7,22 +7,39 @@ const axiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.request.use(async function (config) {
-  let token = await SecureStore.getItemAsync('loginToken')
+  let token = await SecureStore.getItemAsync('accessToken')
   config.headers.token = token
   return config;
 });
 
 axiosInstance.interceptors.response.use(function (response) {
   return response;
-}, function (error) {
+}, async function (error) {
   if (error.response.status == 401) {
-    SecureStore.deleteItemAsync('loginToken')
-    RootNavigation.navigate('Login', {
-      title: 'Login',
-      headerLeft: () => null
-    })
+    const originalRequest = error.config;
+    if (error.response.data.error.tokenType === "ACCESS" && !originalRequest._retry) {
+      originalRequest._retry = true;
+      const refresh_token = await SecureStore.getItemAsync('refreshToken');
+      return axiosInstance.post('auth/refresh_token', {}, {
+        headers: {
+          refreshToken: refresh_token
+        }
+      })
+        .then(res => {
+          SecureStore.setItemAsync("accessToken", res.data.success.token);
+          return axiosInstance(originalRequest);
+        })
+        .catch(err => {
+          console.log(err)
+        })
+    } else {
+      SecureStore.deleteItemAsync('refreshToken')
+      RootNavigation.navigate('Login', {
+        title: 'Login',
+        headerLeft: () => null
+      })
+    }
   }
-
   return Promise.reject(error);
 });
 

@@ -69,6 +69,7 @@ export default {
     language: "Language",
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Download all your data",
+    deleteAccount: "Delete account",
 
     push: "Push",
     newRides: "New rides",

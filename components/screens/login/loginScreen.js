@@ -18,9 +18,9 @@ export default class LoginScreen extends React.Component {
         this.state = { user: null }
     }
 
-    async registerPushToken(userToken) {
+    async registerPushToken(refreshToken) {
         let token = await Notifications.getExpoPushTokenAsync()
-        token.userToken = userToken
+        token.refreshToken = refreshToken
         registerPushToken(token)
         .catch((err) => console.error(err))
     }
@@ -38,12 +38,13 @@ export default class LoginScreen extends React.Component {
         if (type === 'success') {
             loginWithGoogle(idToken)
                 .then(res => {
-                    SecureStore.setItemAsync("loginToken", res.token)
+                    SecureStore.setItemAsync("refreshToken", res.token)
                     this.registerPushToken(res.token)
                     this.navigation.replace('Home')
                 })
                 .catch(err => {
                     console.log(err)
+                    alert(err.message)
                 })
         } else {
             alert('Login failed.')
@@ -69,12 +70,13 @@ export default class LoginScreen extends React.Component {
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
                     .then(res => {
-                        SecureStore.setItemAsync("loginToken", res.token)
+                        SecureStore.setItemAsync("refreshToken", res.token)
                         this.registerPushToken(res.token)
                         this.navigation.replace('Home')
                     })
                     .catch(err => {
                         console.log(err)
+                        alert(err.message)
                     })
             } else {
                 // type === 'cancel'

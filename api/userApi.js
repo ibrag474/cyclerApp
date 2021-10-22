@@ -55,3 +55,17 @@ export function getUserDataDownloadToken() {
     });
     return promise
 }
+
+export function deleteAccount() {
+    let promise = new Promise((resolve, reject) => {
+        API.delete('user/delete_account')
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}

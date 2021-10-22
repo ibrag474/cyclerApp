@@ -24,6 +24,7 @@ import StravaLoginScreen from './components/screens/login/stravaLoginScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import NewRideNotificationSettingsScreen from './components/screens/settings/newRideNotificationSettingsScreen';
 import MapScreen from './components/screens/map/mapScreen';
+import AccountScreen from './components/screens/settings/accountScreen';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
@@ -70,7 +71,7 @@ export default class App extends React.Component {
     locationPermission()
     notificationsPermission()
     setDefaultPreferences()
-    SecureStore.getItemAsync("loginToken").then(value => {
+    SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) this.setState({
         appIsReady: true,
         initialRouteName: "GetStarted"
@@ -119,6 +120,7 @@ export default class App extends React.Component {
           <Stack.Screen name="StravaLogin" component={StravaLoginScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
+          <Stack.Screen name="Account" component={AccountScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
