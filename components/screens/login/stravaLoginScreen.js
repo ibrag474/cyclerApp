@@ -1,10 +1,10 @@
 import React from 'react';
 import { WebView } from 'react-native-webview';
 import { connectStrava } from '../../../api/userApi';
+import { STRAVA_REDIRECT_URI } from '@env'
 
 
 const STRAVA_CLIENT_ID = 65655;
-const REDIRECT_URI = "http://cyqler.com/api/auth/connect_strava";
 const RESPONSE_TYPE = "code";
 const SCOPE = "read_all";
 
@@ -60,7 +60,7 @@ export default class StravaLoginScreen extends React.Component {
                 {
                     uri: `https://www.strava.com/oauth/authorize?`
                         + `client_id=${STRAVA_CLIENT_ID}`
-                        + `&redirect_uri=${REDIRECT_URI}`
+                        + `&redirect_uri=${STRAVA_REDIRECT_URI}`
                         + `&response_type=${RESPONSE_TYPE}`
                         + `&scope=${SCOPE}`
                 }

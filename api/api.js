@@ -1,9 +1,10 @@
 import axios from 'axios'
 import * as SecureStore from 'expo-secure-store';
 import * as RootNavigation from '../RootNavigation.js';
+import { BASE_URL } from '@env'
 
 const axiosInstance = axios.create({
-  baseURL: "https://cyqler.com/internal-test-api/"
+  baseURL: BASE_URL
 });
 
 axiosInstance.interceptors.request.use(async function (config) {
