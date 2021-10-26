@@ -1,9 +1,10 @@
 import axios from 'axios'
 import * as SecureStore from 'expo-secure-store';
 import * as RootNavigation from '../RootNavigation.js';
+import { BASE_URL } from '@env'
 
 const axiosInstance = axios.create({
-  baseURL: "http://192.168.1.11:8080/"
+  baseURL: BASE_URL
 });
 
 axiosInstance.interceptors.request.use(async function (config) {

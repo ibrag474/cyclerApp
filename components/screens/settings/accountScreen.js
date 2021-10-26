@@ -8,6 +8,7 @@ import * as WebBrowser from 'expo-web-browser';
 import ConfirmationModal from '../../modals/confirmationModal';
 import { getUserDataDownloadToken, deleteAccount } from '../../../api/userApi';
 import { logout } from '../../../api/authApi';
+import { BASE_URL } from '@env'
 
 
 export default class Account extends React.Component {
@@ -48,7 +49,7 @@ export default class Account extends React.Component {
         getUserDataDownloadToken()
             .then(res => {
                 WebBrowser.openBrowserAsync(
-                    `http://192.168.1.11:8080/gdpr/userData?token=${res.token}`
+                    `${BASE_URL}gdpr/userData?token=${res.token}`
                 )
             }) 
             .catch(err => {
