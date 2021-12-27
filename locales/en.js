@@ -140,5 +140,9 @@ export default {
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
     shareLink: "Share link",
-    resetFilter: "Reset filter"
+    resetFilter: "Reset filter",
+
+    updateRequired: "Update required",
+    pleaseUpdate: "You are using outdated app version. Please update.",
+    update: "Update"
 };
