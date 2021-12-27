@@ -84,6 +84,7 @@ export default {
     getStarted: "Pradėkite",
     startJourney: "Pradėkite savo kelionę",
     plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
+    login: "Prisijungti",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
     loginGuest: "Tęsti kaip svečias",
@@ -139,5 +140,9 @@ export default {
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
     shareLink: "Pasidalinti nuoroda",
-    resetFilter: "Ištrinti filtrą"
+    resetFilter: "Ištrinti filtrą",
+    
+    updateRequired: "Reikia atnaujinti",
+    pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
+    update: "Atnaujinti"
 };

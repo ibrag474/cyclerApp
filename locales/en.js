@@ -84,6 +84,7 @@ export default {
     getStarted: "Get Started",
     startJourney: "Start your journey",
     plan: "Plan a bike ride, create your own ride or join other groups",
+    login: "Prisijungti",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
     loginGuest: "Continue as guest",
@@ -139,5 +140,9 @@ export default {
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
     shareLink: "Share link",
-    resetFilter: "Reset filter"
+    resetFilter: "Reset filter",
+
+    updateRequired: "Update required",
+    pleaseUpdate: "You are using outdated app version. Please update.",
+    update: "Update"
 };
