@@ -1,10 +1,17 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
 
-const MenuButton = ({ onPress, title, icon }) => {
-    return <TouchableOpacity onPress={onPress} style={styles.appButtonContainer}>
+const MenuButton = ({ onPress, title, icon, disabled }) => {
+    return <TouchableOpacity 
+        onPress={onPress} 
+        style={styles.appButtonContainer}
+        disabled={disabled}>
         {icon}
-        <Text style={styles.appButtonText}>{title}</Text>
+        <Text 
+            style={disabled ? [styles.appButtonText, { color: "#828282" }] : styles.appButtonText}>
+            {title}
+        </Text>
+        
     </TouchableOpacity >
 }
 

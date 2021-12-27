@@ -6,10 +6,11 @@ import FilterIcon from '../icons/filter';
 import PlusIcon from '../icons/plus';
 import MyIcon from '../icons/bikeMinimalistic';
 import SettingsIcon from '../icons/settings';
+import LoginIcon from '../icons/login'
 import MessageIcon from '../icons/message';
 import * as Device from 'expo-device';
 
-const BottomNav = ({ navigation, parentScreen }) => {
+const BottomNav = ({ navigation, parentScreen, guest }) => {
     return (
         <View style={styles.bottomNav}>
             <MenuBtn
@@ -18,6 +19,7 @@ const BottomNav = ({ navigation, parentScreen }) => {
                 onPress={() =>
                     navigation.navigate('NewRide', {})
                 }
+                disabled={guest}
             />
             <MenuBtn
                 icon={<FilterIcon style={styles.icon} />}
@@ -35,14 +37,26 @@ const BottomNav = ({ navigation, parentScreen }) => {
                 onPress={() =>
                     navigation.navigate('MyRides', {})
                 }
+                disabled={guest}
             />
-            <MenuBtn
-                icon={<SettingsIcon style={styles.icon} />}
-                title={i18n.t('settingsTitleShort')}
-                onPress={() =>
-                    navigation.navigate('Settings', {})
-                }
-            />
+            {
+                guest ? 
+                    <MenuBtn
+                        icon={<LoginIcon style={styles.icon} />}
+                        title={i18n.t('login')}
+                        onPress={() =>
+                            navigation.goBack()
+                        }
+                    />
+                :
+                    <MenuBtn
+                        icon={<SettingsIcon style={styles.icon} />}
+                        title={i18n.t('settingsTitleShort')}
+                        onPress={() =>
+                            navigation.navigate('Settings', {})
+                        }
+                    />
+            }
             {/*<MenuBtn
                 icon={<MessageIcon style={styles.icon} />}
                 title={i18n.t('messagesTitle')}

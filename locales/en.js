@@ -84,6 +84,7 @@ export default {
     getStarted: "Get Started",
     startJourney: "Start your journey",
     plan: "Plan a bike ride, create your own ride or join other groups",
+    login: "Prisijungti",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
     loginGuest: "Continue as guest",

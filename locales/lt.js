@@ -84,6 +84,7 @@ export default {
     getStarted: "Pradėkite",
     startJourney: "Pradėkite savo kelionę",
     plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
+    login: "Prisijungti",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
     loginGuest: "Tęsti kaip svečias",
