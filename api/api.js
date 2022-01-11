@@ -6,7 +6,7 @@ import { BASE_URL } from '@env'
 import { promptToUpdate } from '../utils/promptToUpdate'
 
 const axiosInstance = axios.create({
-  baseURL: BASE_URL
+  baseURL: BASE_URL.toString()
 });
 
 axiosInstance.interceptors.request.use(async function (config) {
@@ -18,10 +18,9 @@ axiosInstance.interceptors.request.use(async function (config) {
 
 axiosInstance.interceptors.response.use(function (response) {
   return response;
-}, async function (error) {
+}, async function (error) {  
   if (error.response.status == 401) {
     const originalRequest = error.config;
-    console.log(error.response.data.error.tokenType)
     if (error.response.data.error.tokenType === "ACCESS" && !originalRequest._retry) {
       originalRequest._retry = true;
       const refresh_token = await SecureStore.getItemAsync('refreshToken');
