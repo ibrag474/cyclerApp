@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking, Platform } from 'react-native';
+    Linking } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
