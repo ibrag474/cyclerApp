@@ -69,7 +69,7 @@ export default class StravaLoginScreen extends React.Component {
             onMessage={(message) => { 
                 this.handleRedirectFromStrava(JSON.parse(message.nativeEvent.data))
             }}
-            userAgent="Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19"
+            userAgent="Mozilla/5.0 (Linux; Android 8.1.0; Nexus 5X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.104 Mobile Safari/537.36"
         />;
     }
 }
