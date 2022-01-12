@@ -25,6 +25,7 @@ import NotificationSettingsScreen from './components/screens/settings/notificati
 import NewRideNotificationSettingsScreen from './components/screens/settings/newRideNotificationSettingsScreen';
 import MapScreen from './components/screens/map/mapScreen';
 import AccountScreen from './components/screens/settings/accountScreen';
+import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
@@ -121,6 +122,7 @@ export default class App extends React.Component {
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
+          <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )

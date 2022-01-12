@@ -70,6 +70,7 @@ export default {
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Atsisiųsti visus duomenis",
     deleteAccount: "Ištrinti paskyrą",
+    legalInformation: "Teisinė informacija",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
@@ -84,11 +85,14 @@ export default {
     getStarted: "Pradėkite",
     startJourney: "Pradėkite savo kelionę",
     plan: "Planuokite važiavimus, sukurkite savo arba prisijunkite prie kitų grupių",
+    login: "Prisijungti",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
-    loginGuest: "Tęsti kaip svečias",
-    footerText: "Spustelėdami Prisijungti sutinkate su mūsų Sąlygomis, sužinokite, kaip mes"+
-    " tvarkome jūsų duomenis mūsų privatumo ir slapukų politikoje",
+    loginGuest: "Prisijungti kaip svečias",
+    footerText: ["Prisijungdami sutinkate su mūsų", 
+    ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
+    footerTextTerms: "naudojimosi taisyklėmis",
+    footerTextPrivacy: "privatumo politikoje",
 
     man: "Vyrai",
     woman: "Moterys",
@@ -139,5 +143,9 @@ export default {
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
     shareLink: "Pasidalinti nuoroda",
-    resetFilter: "Ištrinti filtrą"
+    resetFilter: "Ištrinti filtrą",
+    
+    updateRequired: "Reikia atnaujinti",
+    pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
+    update: "Atnaujinti"
 };

@@ -80,7 +80,7 @@ export default class HomeScreen extends React.Component {
                     }}
                     onEndReachedThreshold={1.5}
                 />
-                <BottomNav navigation={this.navigation} parentScreen={"GuestHome"} />
+                <BottomNav navigation={this.navigation} parentScreen={"GuestHome"} guest={true} />
             </View>
         );
     }

@@ -2,7 +2,7 @@ import React from 'react';
 import { WebView } from 'react-native-webview';
 import { connectStrava } from '../../../api/userApi';
 import { STRAVA_REDIRECT_URI } from '@env'
-
+import * as Device from 'expo-device';
 
 const STRAVA_CLIENT_ID = 65655;
 const RESPONSE_TYPE = "code";
@@ -69,7 +69,7 @@ export default class StravaLoginScreen extends React.Component {
             onMessage={(message) => { 
                 this.handleRedirectFromStrava(JSON.parse(message.nativeEvent.data))
             }}
-            userAgent="Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19"
+            userAgent={`Mozilla/5.0 (Linux; ${Device.osName} ${Device.osVersion}; ${Device.modelName}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.104 Mobile Safari/537.36`}
         />;
     }
 }

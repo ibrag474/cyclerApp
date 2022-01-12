@@ -31,7 +31,9 @@ export default class ToggleSwitch extends React.Component {
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >
             <View style={styles.container}>
-                <Text style={styles.title}>{this.props.title}</Text>
+                <View style={styles.titleContainer}>
+                    <Text style={styles.title}>{this.props.title}</Text>
+                </View>
                 <Switch
                     style={styles.switch}
                     trackColor={{ false: "#707070", true: "#707070" }}
@@ -53,19 +55,23 @@ const styles = StyleSheet.create({
     },
 
     switch: {
-        position: 'absolute',
-        top: 10,
-        right: 20,
+        right: 10,
         transform: [{ scaleX: 1.5 }, { scaleY: 1.4 }],
         alignSelf: 'flex-end',
         opacity: 0.5,
     },
 
+    titleContainer: {
+        justifyContent: "center", 
+        width: "85%", 
+        height: 50
+    },
+
     title: {
-        position: 'absolute',
+        width: "85%",
         fontSize: 16,
-        top: 13,
-        left: 20,
+        marginLeft: 20,
         alignSelf: 'flex-start',
+        alignItems: 'center'
     },
 });

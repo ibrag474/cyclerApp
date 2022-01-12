@@ -2,15 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
-import RangeSlider from '../../sliders/rangeSlider';
 import TextInputModal from '../../modals/textInputModal';
-import SelectionList from '../../picker';
-import ToggleSwitch from '../../switch';
 import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as SecureStore from 'expo-secure-store';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
-import { logout } from '../../../api/authApi';
 
 
 export default class Settings extends React.Component {
@@ -64,19 +59,6 @@ export default class Settings extends React.Component {
 
     handleShowEmergencyPhoneToggle() {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
-    }
-
-    async signOut() {
-        const refresh_token = await SecureStore.getItemAsync('refreshToken')
-        logout(refresh_token)
-        .then(res => {
-            SecureStore.deleteItemAsync("refreshToken")
-            SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
     }
 
     render() {
@@ -189,13 +171,13 @@ export default class Settings extends React.Component {
             },
             {
                 id: '9', component: <TouchableNativeFeedback
-                    onPress={() => { this.signOut() }}
+                    onPress={() => { this.navigation.navigate('LegalInfo', {}) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("signout")}</Text>
-                        <Text style={styles.optionValue}></Text>
+                        <Text style={styles.optionTitle}>{i18n.t("legalInformation")}</Text>
+                        <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
             },

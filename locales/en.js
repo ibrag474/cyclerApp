@@ -64,12 +64,13 @@ export default {
     goldBenefs1: "< Start a ride anywhere in the world >",
     restorePurchase: "Restore Purchase",
     privacyPolicy: "Privacy Policy",
-    terms: "Terms of Service",
+    terms: "Terms of Use",
     contactUs: "Contact Us",
     language: "Language",
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Download all your data",
     deleteAccount: "Delete account",
+    legalInformation: "Legal information",
 
     push: "Push",
     newRides: "New rides",
@@ -84,11 +85,14 @@ export default {
     getStarted: "Get Started",
     startJourney: "Start your journey",
     plan: "Plan a bike ride, create your own ride or join other groups",
+    login: "Prisijungti",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
-    loginGuest: "Continue as guest",
-    footerText: "By clicking Log in, you agree with our Terms, Learn how we" +
-    "process your data in our Privacy Policy and Cookies Policy",
+    loginGuest: "Login as guest",
+    footerText: ["By logging in, you agree with our", 
+    ". Learn how we process your data in our"],
+    footerTextTerms: "Terms of Use",
+    footerTextPrivacy: "Privacy Policy",
 
     man: "Man",
     woman: "Woman",
@@ -139,5 +143,9 @@ export default {
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
     shareLink: "Share link",
-    resetFilter: "Reset filter"
+    resetFilter: "Reset filter",
+
+    updateRequired: "Update required",
+    pleaseUpdate: "You are using outdated app version. Please update.",
+    update: "Update"
 };
