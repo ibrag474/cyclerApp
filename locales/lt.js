@@ -147,5 +147,7 @@ export default {
     
     updateRequired: "Reikia atnaujinti",
     pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
-    update: "Atnaujinti"
+    update: "Atnaujinti",
+    exitDialogTitle: "Išeiti",
+    exitDialogMsg: "Ar norite išeiti?",
 };

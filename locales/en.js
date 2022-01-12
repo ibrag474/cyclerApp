@@ -147,5 +147,7 @@ export default {
 
     updateRequired: "Update required",
     pleaseUpdate: "You are using outdated app version. Please update.",
-    update: "Update"
+    update: "Update",
+    exitDialogTitle: "Exit",
+    exitDialogMsg: "Do you want to exit?",
 };
