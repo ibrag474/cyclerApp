@@ -31,17 +31,19 @@ export default class ToggleSwitch extends React.Component {
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >
             <View style={styles.container}>
-                <View style={styles.titleContainer}>
+                <View style={[{ width: "80%" }, styles.column]}>
                     <Text style={styles.title}>{this.props.title}</Text>
                 </View>
-                <Switch
-                    style={styles.switch}
-                    trackColor={{ false: "#707070", true: "#707070" }}
-                    thumbColor={this.state.isEnabled ? "#07d900" : "#fff"}
-                    ios_backgroundColor="#3e3e3e"
-                    onValueChange={this.toggleSwitch}
-                    value={this.state.isEnabled}
-                />
+                <View style={[{ width: "20%" }, styles.column]}>
+                    <Switch
+                        style={styles.switch}
+                        trackColor={{ false: "#707070", true: "#707070" }}
+                        thumbColor={this.state.isEnabled ? "#07d900" : "#fff"}
+                        ios_backgroundColor="#3e3e3e"
+                        onValueChange={this.toggleSwitch}
+                        value={this.state.isEnabled}
+                    />
+                </View>
             </View>
         </TouchableNativeFeedback>
     }
@@ -51,27 +53,23 @@ const styles = StyleSheet.create({
     container: {
         width: '100%',
         height: 50,
-        flexDirection: 'row',
+        flexDirection: "row"
+    },
+
+    column: {
+        height: 50,
+        justifyContent: "center"
     },
 
     switch: {
-        right: 10,
         transform: [{ scaleX: 1.5 }, { scaleY: 1.4 }],
-        alignSelf: 'flex-end',
+        alignSelf: "flex-end",
+        marginRight: 15, 
         opacity: 0.5,
     },
 
-    titleContainer: {
-        justifyContent: "center", 
-        width: "85%", 
-        height: 50
-    },
-
     title: {
-        width: "85%",
         fontSize: 16,
-        marginLeft: 20,
-        alignSelf: 'flex-start',
-        alignItems: 'center'
+        paddingLeft: 20,
     },
 });
