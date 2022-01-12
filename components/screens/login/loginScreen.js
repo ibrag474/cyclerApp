@@ -82,7 +82,7 @@ export default class LoginScreen extends React.Component {
                     })
             } else {
                 // type === 'cancel'
-                alert('canceled');
+                alert('Canceled');
             }
         } catch (err) {
             console.log(err)

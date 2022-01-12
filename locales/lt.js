@@ -38,6 +38,7 @@ export default {
     startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
+    unnamedRide: "Be pavadinimo",
     addRideName: "Pridėti pavadinimą",
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
@@ -147,5 +148,7 @@ export default {
     
     updateRequired: "Reikia atnaujinti",
     pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
-    update: "Atnaujinti"
+    update: "Atnaujinti",
+    exitDialogTitle: "Išeiti",
+    exitDialogMsg: "Ar norite išeiti?",
 };

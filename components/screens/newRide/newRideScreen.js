@@ -193,7 +193,7 @@ export default class NewRideScreen extends React.Component {
     updatePrefs(items) {
         let newState = this.state.ride
         for (let key in items) {
-            if (items[key] !== "" && items[key] != NaN)
+            if (items[key] != NaN)
                 newState[key] = items[key]
         }
         this.setState({ ride: newState })
@@ -202,11 +202,11 @@ export default class NewRideScreen extends React.Component {
     autoDurationOrSpeedSet(param, value) {
         switch (param) {
             case 'spd':
-                if (!this.state.isDurationSetManually)
+                if (!this.state.isDurationSetManually && this.state.ride.distance > 0 && value > 0)
                     this.updatePrefs({ duration: parseInt(((this.state.ride.distance / value * 60) + (this.state.ride.distance / value * 60) * 0.2) / 1000) })
                 break;
             case 'dur':
-                if (!this.state.isSpeedSetManually)
+                if (!this.state.isSpeedSetManually && this.state.ride.distance > 0 && value > 0)
                     this.updatePrefs({ avg_speed: parseInt(((this.state.ride.distance / (value / 60)) - (this.state.ride.distance / value) * 0.2) / 1000) })
                 break;
         }

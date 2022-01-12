@@ -38,6 +38,7 @@ export default {
     startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
+    unnamedRide: "Unnamed ride",
     addRideName: "Add ride name",
     visibility: "Visibility",
     participant_limit: "Participant limit",
@@ -147,5 +148,7 @@ export default {
 
     updateRequired: "Update required",
     pleaseUpdate: "You are using outdated app version. Please update.",
-    update: "Update"
+    update: "Update",
+    exitDialogTitle: "Exit",
+    exitDialogMsg: "Do you want to exit?",
 };
