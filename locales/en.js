@@ -38,6 +38,7 @@ export default {
     startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
+    unnamedRide: "Unnamed ride",
     addRideName: "Add ride name",
     visibility: "Visibility",
     participant_limit: "Participant limit",

@@ -38,6 +38,7 @@ export default {
     startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
+    unnamedRide: "Be pavadinimo",
     addRideName: "Pridėti pavadinimą",
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
