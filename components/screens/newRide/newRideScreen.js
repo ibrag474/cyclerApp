@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
-    TouchableNativeFeedback, Alert
+    TouchableNativeFeedback, Alert, Keyboard
 } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
@@ -26,6 +26,9 @@ import CountingTextInput from '../../countingTextInput';
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
+
+let rideNameInputRef = null
+let rideCommentInputRef = null
 
 export default class NewRideScreen extends React.Component {
     constructor(props) {
@@ -100,6 +103,7 @@ export default class NewRideScreen extends React.Component {
     }
 
     async componentDidMount() {
+        Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
         this.updatePrefs({
@@ -188,6 +192,15 @@ export default class NewRideScreen extends React.Component {
                     Alert.alert(err.message)
                 })
         }
+    }
+
+    componentWillUnmount() {
+        Keyboard.removeListener("keyboardDidHide", this.handleKeyboardHide)
+    }
+
+    handleKeyboardHide() {
+       rideNameInputRef.blur()
+       rideCommentInputRef.blur()
     }
 
     updatePrefs(items) {
@@ -359,7 +372,7 @@ export default class NewRideScreen extends React.Component {
                     style={{ flexDirection: 'row', width: '100%', height: 70 }}>
                     <CountingTextInput
                         style={styles.textInput}
-                        setTextInputRef={(ref) => { this.rideTitleInput = ref }}
+                        setTextInputRef={(ref) => { rideNameInputRef = ref }}
                         onChangeText={(text) => { this.updatePrefs({ title: text }) }}
                         placeholder={i18n.t("addRideName")}
                         limit={150}
@@ -553,6 +566,7 @@ export default class NewRideScreen extends React.Component {
                     style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                     <CountingTextInput
                         style={styles.textInput}
+                        setTextInputRef={(ref) => { rideCommentInputRef = ref }}
                         onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
                         placeholder={i18n.t("addComments")}
                         limit={2000}
