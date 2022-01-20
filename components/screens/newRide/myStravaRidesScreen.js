@@ -4,7 +4,10 @@ import Header from '../../headers/headerWIcon';
 import i18n from "../../../i18n";
 import * as Location from 'expo-location';
 import { getMyStravaRides } from '../../../api/ridesApi';
+import { connectStrava } from '../../../api/userApi';
 import PlusIcon from '../../../icons/plus';
+import * as AuthSession from 'expo-auth-session';
+import { STRAVA_CLIENT_ID, RESPONSE_TYPE, SCOPE } from '@env'
 
 export default class MyStravaRideScreen extends React.Component {
     constructor(props) {
@@ -20,10 +23,40 @@ export default class MyStravaRideScreen extends React.Component {
         this.load()
     }
 
-    componentDidUpdate() {
-        if (this.props.route.params.auth && !this.state.reloadedAfterStravaLogin) {
-            this.load()
-            this.setState({reloadedAfterStravaLogin: true})
+    async authorizeToStrava() {
+        let redirectUrl = AuthSession.getRedirectUrl();
+        let result = await AuthSession.startAsync({
+            authUrl:
+                `https://www.strava.com/oauth/authorize?`
+                + `client_id=${STRAVA_CLIENT_ID}`
+                + `&redirect_uri=${encodeURIComponent(redirectUrl)}`
+                + `&response_type=${RESPONSE_TYPE}`
+                + `&scope=${SCOPE}`,
+            showInRecents: true 
+        });
+        if (result.type ==="success") {
+            if (!result.params.error) {
+                this.handleRedirectFromStrava(result.params)
+            } else {
+                this.navigation.goBack()
+            }
+        } else {
+            this.navigation.goBack()
+        }
+    }
+
+    handleRedirectFromStrava(data) {
+        if (data.error == undefined) {
+            connectStrava(data)
+                .then(res => {
+                    this.load()
+                })
+                .catch(err => {
+                    this.navigation.goBack()
+                })
+        } else {
+            alert(data.error)
+            this.navigation.goBack()
         }
     }
 
@@ -38,7 +71,8 @@ export default class MyStravaRideScreen extends React.Component {
             })
             .catch(err => {
                 if (err.code == "strvNotConn") {
-                    this.navigation.navigate('StravaLogin', { from: "MyStravaRides" })
+                    //this.navigation.navigate('StravaLogin', { from: "MyStravaRides" })
+                    this.authorizeToStrava()
                 } else {
                     console.log(err)
                     alert(err.message)
