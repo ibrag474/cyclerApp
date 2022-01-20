@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
+    Linking } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
@@ -8,6 +9,7 @@ import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
+import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -80,7 +82,7 @@ export default class LoginScreen extends React.Component {
                     })
             } else {
                 // type === 'cancel'
-                alert('canceled');
+                alert('Canceled');
             }
         } catch (err) {
             console.log(err)
@@ -133,7 +135,24 @@ export default class LoginScreen extends React.Component {
                     }
                     ListFooterComponent={
                         <View>
-                            <Text style={styles.footerText}>{i18n.t("footerText")}</Text>
+                            <Text style={styles.footerText}>
+                                {i18n.t("footerText.0")}
+                                <Text 
+                                    style={styles.linkText}
+                                    onPress={
+                                        () => Linking.openURL(getTermsOfUseUrl())
+                                    }>
+                                        {` ${i18n.t("footerTextTerms")}`}
+                                </Text>
+                                {i18n.t("footerText.1")}
+                                <Text 
+                                    style={styles.linkText}
+                                    onPress={
+                                        () => Linking.openURL("https://cyqler.com/privacy-policy.html")
+                                    }>
+                                        {` ${i18n.t("footerTextPrivacy")}. `}
+                                </Text>
+                            </Text>
                         </View>
                     }
                     style={styles.flatList}
@@ -191,6 +210,12 @@ const styles = StyleSheet.create({
         marginTop: 10,
         paddingStart: 20,
         paddingEnd: 20,
+    },
+
+    linkText: {
+        fontWeight: "bold",
+        color: "#589F6F",
+        textDecorationLine: "underline"
     },
 
     radiusMaker: {

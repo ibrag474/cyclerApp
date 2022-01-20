@@ -38,6 +38,7 @@ export default {
     startPoint: "Start point",
     author: "Author",
     rideName: "Ride name",
+    unnamedRide: "Unnamed ride",
     addRideName: "Add ride name",
     visibility: "Visibility",
     participant_limit: "Participant limit",
@@ -64,12 +65,13 @@ export default {
     goldBenefs1: "< Start a ride anywhere in the world >",
     restorePurchase: "Restore Purchase",
     privacyPolicy: "Privacy Policy",
-    terms: "Terms of Service",
+    terms: "Terms of Use",
     contactUs: "Contact Us",
     language: "Language",
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Download all your data",
     deleteAccount: "Delete account",
+    legalInformation: "Legal information",
 
     push: "Push",
     newRides: "New rides",
@@ -87,9 +89,11 @@ export default {
     login: "Prisijungti",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
-    loginGuest: "Continue as guest",
-    footerText: "By clicking Log in, you agree with our Terms, Learn how we" +
-    "process your data in our Privacy Policy and Cookies Policy",
+    loginGuest: "Login as guest",
+    footerText: ["By logging in, you agree with our", 
+    ". Learn how we process your data in our"],
+    footerTextTerms: "Terms of Use",
+    footerTextPrivacy: "Privacy Policy",
 
     man: "Man",
     woman: "Woman",
@@ -144,5 +148,7 @@ export default {
 
     updateRequired: "Update required",
     pleaseUpdate: "You are using outdated app version. Please update.",
-    update: "Update"
+    update: "Update",
+    exitDialogTitle: "Exit",
+    exitDialogMsg: "Do you want to exit?",
 };

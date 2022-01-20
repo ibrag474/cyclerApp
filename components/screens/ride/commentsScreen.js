@@ -12,6 +12,9 @@ import {
     postComment
 } from "../../../api/ridesApi";
 import * as Device from 'expo-device';
+import * as Notifications from 'expo-notifications';
+
+const NEW_RIDE_COMMENT = "newRideComment"
 
 const getTime = (date) => {
     const dateObj = new Date(date)
@@ -47,6 +50,7 @@ export default class CommentsScreen extends React.Component {
         this.loadComments = this.loadComments.bind(this)
         this.postComment = this.postComment.bind(this)
         this.handleMuteDisqusToggle = this.handleMuteDisqusToggle.bind(this)
+        this.subscription = null
         this.state = {
             comments: [],
             refreshing: true,
@@ -68,16 +72,26 @@ export default class CommentsScreen extends React.Component {
                     }
                 })
             this.loadComments()
+            this.subscription = Notifications.addNotificationReceivedListener(notification => {
+                if (notification.request.content.data.type === NEW_RIDE_COMMENT) {
+                    if (notification.request.content.data.rideId === this.props.route.params.rideId) {
+                        this.loadComments()
+                    }
+                }
+            });
         } else {
             this.setState({ refreshing: false })
         }
+    }
+
+    componentWillUnmount() {
+        this.subscription.remove()
     }
 
     loadComments() {
         this.setState({ refreshing: true })
         getComments(this.props.route.params.rideId)
             .then(res => {
-                console.log(res)
                 this.setState({ comments: res, refreshing: false })
                 this.flatList.scrollToEnd()
             })

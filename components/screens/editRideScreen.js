@@ -1,4 +1,4 @@
-import { Alert } from 'react-native'
+import { Alert, Keyboard } from 'react-native'
 import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'
@@ -6,6 +6,7 @@ import * as Location from 'expo-location'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
+        Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         this.setState({ 
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,

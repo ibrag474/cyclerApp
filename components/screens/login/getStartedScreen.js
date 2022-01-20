@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, Text, TouchableNativeFeedback, BackHandler, Alert } from 'react-native';
 import i18n from "../../../i18n";
 import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
@@ -8,6 +8,27 @@ export default class GetStartedScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation;
+    }
+
+    componentDidMount() {
+        BackHandler.addEventListener('hardwareBackPress', this.handleBackButton);
+    }
+
+    componentWillUnmount() {
+        BackHandler.removeEventListener('hardwareBackPress', this.handleBackButton);
+    }
+
+    handleBackButton() {
+        Alert.alert(
+            i18n.t("exitDialogTitle"),
+            i18n.t("exitDialogMsg"),
+            [
+                { text: i18n.t("no"), onPress: () => {}, style: 'cancel' },
+                { text: i18n.t("yes"), onPress: () => BackHandler.exitApp() },
+            ],
+            { cancelable: false }
+        )
+        return true;
     }
 
     render() {

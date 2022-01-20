@@ -38,6 +38,7 @@ export default {
     startPoint: "Starto taškas",
     author: "Autorius",
     rideName: "Pavadinimas",
+    unnamedRide: "Be pavadinimo",
     addRideName: "Pridėti pavadinimą",
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
@@ -70,6 +71,7 @@ export default {
     shareMyEmergNumber: "Share my emergency phone",
     getAllUserData: "Atsisiųsti visus duomenis",
     deleteAccount: "Ištrinti paskyrą",
+    legalInformation: "Teisinė informacija",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
@@ -87,9 +89,11 @@ export default {
     login: "Prisijungti",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
-    loginGuest: "Tęsti kaip svečias",
-    footerText: "Spustelėdami Prisijungti sutinkate su mūsų Sąlygomis, sužinokite, kaip mes"+
-    " tvarkome jūsų duomenis mūsų privatumo ir slapukų politikoje",
+    loginGuest: "Prisijungti kaip svečias",
+    footerText: ["Prisijungdami sutinkate su mūsų", 
+    ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
+    footerTextTerms: "naudojimosi taisyklėmis",
+    footerTextPrivacy: "privatumo politikoje",
 
     man: "Vyrai",
     woman: "Moterys",
@@ -144,5 +148,7 @@ export default {
     
     updateRequired: "Reikia atnaujinti",
     pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
-    update: "Atnaujinti"
+    update: "Atnaujinti",
+    exitDialogTitle: "Išeiti",
+    exitDialogMsg: "Ar norite išeiti?",
 };

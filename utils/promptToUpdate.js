@@ -6,7 +6,7 @@ function linkToAppListingOnStore() {
     if (Platform.OS === "android") {
         Linking.openURL("https://play.google.com/store/apps/details?id=com.cyqler.cyqler")
     } else if (Platform.OS === "ios") {
-        Linking.openURL("https://apps.apple.com/us/app/facebook/id284882215")
+        Linking.openURL("https://apps.apple.com/us/app/cyqler/id1581765840")
     }
 }
 
