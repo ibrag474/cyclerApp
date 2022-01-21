@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.01.16",
+    "version": "2022.01.21",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -25,7 +25,11 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
+<<<<<<< HEAD
       "buildNumber": "12",
+=======
+      "buildNumber": "13",
+>>>>>>> development
       "infoPlist": {
         "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
       }
@@ -36,7 +40,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 51,
+      "versionCode": 53,
       "intentFilters": [
         {
           "action": "VIEW",
