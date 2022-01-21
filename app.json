@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.01.20",
+    "version": "2022.01.21",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -36,7 +36,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 52,
+      "versionCode": 53,
       "intentFilters": [
         {
           "action": "VIEW",
