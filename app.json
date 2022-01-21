@@ -25,11 +25,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-<<<<<<< HEAD
-      "buildNumber": "12",
-=======
       "buildNumber": "13",
->>>>>>> development
       "infoPlist": {
         "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
       }
