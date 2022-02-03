@@ -27,7 +27,9 @@
       "bundleIdentifier": "com.cyqler.cyqler",
       "buildNumber": "13",
       "infoPlist": {
-        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
+        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ],
+        "NSLocationWhenInUseUsageDescription": 
+          "The app uses the right to access your location to find nearby rides"
       }
     },
     "android": {

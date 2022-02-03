@@ -25,7 +25,6 @@ import NewRideNotificationSettingsScreen from './components/screens/settings/new
 import MapScreen from './components/screens/map/mapScreen';
 import AccountScreen from './components/screens/settings/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
-import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
 import { navigationRef } from './RootNavigation';
@@ -68,7 +67,6 @@ export default class App extends React.Component {
         shouldSetBadge: false,
       }),
     });
-    locationPermission()
     notificationsPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
@@ -124,16 +122,6 @@ export default class App extends React.Component {
         </Stack.Navigator>
       </NavigationContainer>
     )
-  }
-}
-
-const locationPermission = async () => {
-  let permission = await Location.getForegroundPermissionsAsync()
-  if (permission.status !== 'granted') {
-    let { status } = await Location.requestForegroundPermissionsAsync()
-    if (status !== 'granted') {
-      //locationPermission()
-    }
   }
 }
 

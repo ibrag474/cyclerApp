@@ -131,9 +131,13 @@ export default {
     yes: "Yes",
     no: "No",
     signout: "Sign out",
+    exitBtn: "Exit",
 
     error: "Error",
     getLocationErr: "Failed to get your location.",
+    rejectedPermission: "Permission rejected",
+    rejectedLocationPermission: "The app absolutely needs your location \
+    to find the nearby rides for you.",
     getPrefsErr: "Failed to get your preferences.",
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can discuss.",
@@ -149,6 +153,7 @@ export default {
     updateRequired: "Update required",
     pleaseUpdate: "You are using outdated app version. Please update.",
     update: "Update",
+    grant: "Grant",
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
 };
