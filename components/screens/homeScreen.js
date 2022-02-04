@@ -6,6 +6,7 @@ import { nearbyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 import i18n from '../../i18n'
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import locationPermission from '../../utils/locationPermission'
 
 export default class HomeScreen extends React.Component {
     constructor(props) {
@@ -15,24 +16,10 @@ export default class HomeScreen extends React.Component {
         this.state = { rides: [], coords: {}, loading: false }
     }
 
-    componentDidMount() {
-        Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
-            .then(({ coords }) => {
-                this.setState({ coords: coords })
-                this.loadNearbyRides()
-            })
-            .catch(err => {
-                console.log(err)
-                Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
-                    .then(({ coords }) => {
-                        this.setState({ coords: coords })
-                        this.loadNearbyRides()
-                    })
-                    .catch(err => {
-                        console.log(err)
-                        alert(i18n.t("getLocationErr"))
-                    })
-            })
+    async componentDidMount() {
+        if (await this.getUserLocation()) {
+            this.loadNearbyRides()
+        }
     }
 
     componentDidUpdate() {
@@ -50,10 +37,41 @@ export default class HomeScreen extends React.Component {
         }
     }
 
+    async getUserLocation() {
+        const result = await new Promise(async (resolve, reject) => {
+            if (await locationPermission()) {
+                await Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
+                    .then(({ coords }) => {
+                        this.setState({ coords: coords })
+                        resolve(true)
+                    })
+                    .catch(async err => {
+                        console.log(err)
+                        await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                            .then(({ coords }) => {
+                                this.setState({ coords: coords })
+                                resolve(true)
+                            })
+                            .catch(err => {
+                                console.log(err)
+                                alert(i18n.t("getLocationErr"))
+                                resolve(false)
+                            })
+                    })
+            } else {
+                resolve(false)
+            }
+        })
+        return result
+    }
+
     async loadNearbyRides(loadMore) {
         this.setState({ loading: true })
+        if (Object.keys(this.state.coords).length == 0) {
+            await this.getUserLocation()
+        }
         let rideFilters = await AsyncStorage.getItem('rides_filter')
-        nearbyRides({ 
+        nearbyRides({
             coords: this.state.coords,
             filter: JSON.parse(rideFilters),
             range: loadMore ? this.state.rides.length : 0
@@ -66,6 +84,7 @@ export default class HomeScreen extends React.Component {
                 }
             })
             .catch(err => {
+                this.setState({ loading: false })
                 console.log(err)
             })
     }

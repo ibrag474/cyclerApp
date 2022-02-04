@@ -90,8 +90,8 @@ export default {
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
     loginGuest: "Prisijungti kaip svečias",
-    footerText: ["Prisijungdami sutinkate su mūsų", 
-    ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
+    footerText: ["Prisijungdami sutinkate su mūsų",
+        ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
     footerTextTerms: "naudojimosi taisyklėmis",
     footerTextPrivacy: "privatumo politikoje",
 
@@ -131,9 +131,13 @@ export default {
     yes: "Taip",
     no: "Ne",
     signout: "Atsijungti",
+    exitBtn: "Išeiti",
 
     error: "Klaida",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
+    rejectedPermission: "Nesuteiktas leidimas",
+    rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
+    kad surasti aplinkui vykstančius važiavimus.",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti diskusijoje gali tik dalyviai.",
@@ -145,10 +149,11 @@ export default {
     cpToClipboard: "Nukopijuota į iškarpinę",
     shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą",
-    
+
     updateRequired: "Reikia atnaujinti",
     pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
     update: "Atnaujinti",
+    grant: "Suteikti",
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
 };

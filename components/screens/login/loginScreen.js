@@ -1,10 +1,12 @@
 import React from 'react';
 import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking } from 'react-native';
+    Linking, Platform } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-import { loginWithFacebook, loginWithGoogle, registerPushToken } from '../../../api/authApi';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { loginWithFacebook, loginWithGoogle, loginWithApple, registerPushToken }
+    from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
@@ -90,6 +92,33 @@ export default class LoginScreen extends React.Component {
         }
     }
 
+    async loginApple() {
+        try {
+            const credential = await AppleAuthentication.signInAsync({
+              requestedScopes: [
+                AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+                AppleAuthentication.AppleAuthenticationScope.EMAIL,
+              ],
+            });
+            loginWithApple(credential.identityToken, credential.fullName)
+            .then(res => {
+                SecureStore.setItemAsync("refreshToken", res.token)
+                this.registerPushToken(res.token)
+                this.navigation.replace('Home')
+            })
+            .catch(err => {
+                console.log(err)
+                alert(err.message)
+            })
+          } catch (e) {
+            if (e.code === 'ERR_CANCELED') {
+                alert('Canceled');
+            } else {
+                alert(e.code)
+            }
+          }
+    }
+
     render() {
         let optionsList = [
             {
@@ -111,7 +140,16 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '3', component: <TouchableNativeFeedback
+                id: '3', component: <AppleAuthentication.AppleAuthenticationButton
+                buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                cornerRadius={5}
+                style={styles.button}
+                onPress={this.loginApple}
+              />
+            },
+            {
+                id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('GuestHome') }}
                 >
                     <View style={styles.button}>
@@ -120,6 +158,7 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             }
         ]
+        if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (
             <View style={styles.container}>
                 <FlatList

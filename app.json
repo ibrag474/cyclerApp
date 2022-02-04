@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.01.21",
+    "version": "2022.02.04",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -25,9 +25,13 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "13",
+      "buildNumber": "14",
+      "usesAppleSignIn": true,
       "infoPlist": {
-        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
+        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ],
+        "NSLocationWhenInUseUsageDescription": 
+          "The app uses the right to access your location to find nearby rides",
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -36,7 +40,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 53,
+      "versionCode": 54,
       "intentFilters": [
         {
           "action": "VIEW",
