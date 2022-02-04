@@ -38,6 +38,25 @@ export function loginWithGoogle(idToken) {
     return promise;
 }
 
+export function loginWithApple(token, fullName) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/login_apple', {
+            token: token,
+            modelName: Device.modelName,
+            givenName: fullName.givenName,
+            familyName: fullName.familyName
+        }, {})
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
+
 export function logout(refreshToken) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/logout', null, { headers: { refreshToken: refreshToken } })
