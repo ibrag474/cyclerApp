@@ -142,21 +142,14 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '3', component: <View>
-                    <View
-                        pointerEvents="none"
-                        style={[{ position: "absolute", zIndex: 1 }, styles.button]}>
-                        <Text style={styles.buttonTitle}>{i18n.t("loginApple").toUpperCase()}</Text>
-                    </View>
-                    <AppleAuthentication.AppleAuthenticationButton
-                        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-                        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                        cornerRadius={25}
-                        style={styles.button}
-                        onPress={() => { this.loginApple() }}
-                    />
-                </View>
-            },
+                id: '3', component: <AppleAuthentication.AppleAuthenticationButton
+                    buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
+                    cornerRadius={25}
+                    style={styles.button}
+                    onPress={() => { this.loginApple() }}
+                />
+            },/*
             {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('GuestHome') }}
@@ -165,7 +158,7 @@ export default class LoginScreen extends React.Component {
                         <Text style={styles.buttonTitle}>{i18n.t("loginGuest").toUpperCase()}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            }
+            }*/
         ]
         if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (
