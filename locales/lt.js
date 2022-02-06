@@ -89,6 +89,7 @@ export default {
     login: "Prisijungti",
     loginFB: "Prisijungti su Facebook",
     loginGOO: "Prisijungti su Google",
+    loginApple: "Prisijungti su Apple",
     loginGuest: "Prisijungti kaip svečias",
     footerText: ["Prisijungdami sutinkate su mūsų",
         ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],

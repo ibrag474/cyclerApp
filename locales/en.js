@@ -89,6 +89,7 @@ export default {
     login: "Prisijungti",
     loginFB: "Login with Facebook",
     loginGOO: "Login with Google",
+    loginApple: "Login with Apple",
     loginGuest: "Login as guest",
     footerText: ["By logging in, you agree with our", 
     ". Learn how we process your data in our"],
