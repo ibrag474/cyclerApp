@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking
+    Linking, Platform
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
@@ -142,6 +142,22 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
+                id: '3', component: <View>
+                    <View
+                        pointerEvents="none"
+                        style={[{ position: "absolute", zIndex: 1 }, styles.button]}>
+                        <Text style={styles.buttonTitle}>{i18n.t("loginApple").toUpperCase()}</Text>
+                    </View>
+                    <AppleAuthentication.AppleAuthenticationButton
+                        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                        cornerRadius={25}
+                        style={styles.button}
+                        onPress={() => { this.loginApple() }}
+                    />
+                </View>
+            },
+            {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('GuestHome') }}
                 >
@@ -151,25 +167,7 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             }
         ]
-        AppleAuthentication.isAvailableAsync().then(available => {
-            if (available)
-                optionsList.splice(1, 0, {
-                    id: '3', component: <View>
-                        <View
-                            pointerEvents="none"
-                            style={[{ position: "absolute", zIndex: 1 }, styles.button]}>
-                            <Text style={styles.buttonTitle}>{i18n.t("loginApple").toUpperCase()}</Text>
-                        </View>
-                        <AppleAuthentication.AppleAuthenticationButton
-                            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-                            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                            cornerRadius={25}
-                            style={styles.button}
-                            onPress={() => { this.loginApple() }}
-                        />
-                    </View>
-                })
-        }).catch(err => { console.log(err) })
+        if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (
             <View style={styles.container}>
                 <FlatList
