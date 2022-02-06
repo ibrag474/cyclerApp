@@ -1,6 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking, Platform } from 'react-native';
+import {
+    StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
+    Linking
+} from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
@@ -26,7 +28,7 @@ export default class LoginScreen extends React.Component {
         let token = await Notifications.getExpoPushTokenAsync()
         token.refreshToken = refreshToken
         registerPushToken(token)
-        .catch((err) => console.error(err))
+            .catch((err) => console.error(err))
     }
 
     async loginGoogle() {
@@ -95,28 +97,28 @@ export default class LoginScreen extends React.Component {
     async loginApple() {
         try {
             const credential = await AppleAuthentication.signInAsync({
-              requestedScopes: [
-                AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-                AppleAuthentication.AppleAuthenticationScope.EMAIL,
-              ],
-            });
+                requestedScopes: [
+                    AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+                    AppleAuthentication.AppleAuthenticationScope.EMAIL,
+                ],
+            })
             loginWithApple(credential.identityToken, credential.fullName)
-            .then(res => {
-                SecureStore.setItemAsync("refreshToken", res.token)
-                this.registerPushToken(res.token)
-                this.navigation.replace('Home')
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
-          } catch (e) {
+                .then(res => {
+                    SecureStore.setItemAsync("refreshToken", res.token)
+                    this.registerPushToken(res.token)
+                    this.navigation.replace('Home')
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        } catch (e) {
             if (e.code === 'ERR_CANCELED') {
                 alert('Canceled');
             } else {
                 alert(e.code)
             }
-          }
+        }
     }
 
     render() {
@@ -140,15 +142,6 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             },
             {
-                id: '3', component: <AppleAuthentication.AppleAuthenticationButton
-                buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                cornerRadius={5}
-                style={styles.button}
-                onPress={this.loginApple}
-              />
-            },
-            {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('GuestHome') }}
                 >
@@ -158,7 +151,25 @@ export default class LoginScreen extends React.Component {
                 </TouchableNativeFeedback>
             }
         ]
-        if (Platform.OS !== "ios") optionsList.splice(2, 1)
+        AppleAuthentication.isAvailableAsync().then(available => {
+            if (available)
+                optionsList.splice(1, 0, {
+                    id: '3', component: <View>
+                        <View
+                            pointerEvents="none"
+                            style={[{ position: "absolute", zIndex: 1 }, styles.button]}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginApple").toUpperCase()}</Text>
+                        </View>
+                        <AppleAuthentication.AppleAuthenticationButton
+                            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                            cornerRadius={25}
+                            style={styles.button}
+                            onPress={() => { this.loginApple() }}
+                        />
+                    </View>
+                })
+        }).catch(err => { console.log(err) })
         return (
             <View style={styles.container}>
                 <FlatList
@@ -176,20 +187,20 @@ export default class LoginScreen extends React.Component {
                         <View>
                             <Text style={styles.footerText}>
                                 {i18n.t("footerText.0")}
-                                <Text 
+                                <Text
                                     style={styles.linkText}
                                     onPress={
                                         () => Linking.openURL(getTermsOfUseUrl())
                                     }>
-                                        {` ${i18n.t("footerTextTerms")}`}
+                                    {` ${i18n.t("footerTextTerms")}`}
                                 </Text>
                                 {i18n.t("footerText.1")}
-                                <Text 
+                                <Text
                                     style={styles.linkText}
                                     onPress={
                                         () => Linking.openURL("https://cyqler.com/privacy-policy.html")
                                     }>
-                                        {` ${i18n.t("footerTextPrivacy")}. `}
+                                    {` ${i18n.t("footerTextPrivacy")}. `}
                                 </Text>
                             </Text>
                         </View>
