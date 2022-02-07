@@ -7,7 +7,7 @@ import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithFacebook, loginWithGoogle, loginWithApple, registerPushToken }
+import { loginWithFacebook, loginWithGoogle, loginWithApple, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
@@ -45,8 +45,13 @@ export default class LoginScreen extends React.Component {
             loginWithGoogle(idToken)
                 .then(res => {
                     SecureStore.setItemAsync("refreshToken", res.token)
-                    this.registerPushToken(res.token)
-                    this.navigation.replace('Home')
+                        .then(() => {
+                            this.registerPushToken(res.token)
+                            this.navigation.replace('Home')
+                        }).catch(() => {
+                            logout(res.token).catch(() => { })
+                            alert('Login failed. Failed to store token.')
+                        })
                 })
                 .catch(err => {
                     console.log(err)
@@ -77,8 +82,13 @@ export default class LoginScreen extends React.Component {
                 loginWithFacebook(token)
                     .then(res => {
                         SecureStore.setItemAsync("refreshToken", res.token)
-                        this.registerPushToken(res.token)
-                        this.navigation.replace('Home')
+                            .then(() => {
+                                this.registerPushToken(res.token)
+                                this.navigation.replace('Home')
+                            }).catch(() => {
+                                logout(res.token).catch(() => { })
+                                alert('Login failed. Failed to store token.')
+                            })
                     })
                     .catch(err => {
                         console.log(err)
@@ -105,8 +115,13 @@ export default class LoginScreen extends React.Component {
             loginWithApple(credential.identityToken, credential.fullName)
                 .then(res => {
                     SecureStore.setItemAsync("refreshToken", res.token)
-                    this.registerPushToken(res.token)
-                    this.navigation.replace('Home')
+                        .then(() => {
+                            this.registerPushToken(res.token)
+                            this.navigation.replace('Home')
+                        }).catch(() => {
+                            logout(res.token).catch(() => { })
+                            alert('Login failed. Failed to store token.')
+                        })
                 })
                 .catch(err => {
                     console.log(err)
@@ -146,7 +161,7 @@ export default class LoginScreen extends React.Component {
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                     buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
                     cornerRadius={25}
-                    style={styles.button}
+                    style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { this.loginApple() }}
                 />
             },/*
