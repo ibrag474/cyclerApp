@@ -161,7 +161,7 @@ export default class LoginScreen extends React.Component {
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                     buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
                     cornerRadius={25}
-                    style={styles.button}
+                    style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { this.loginApple() }}
                 />
             },/*
