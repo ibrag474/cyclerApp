@@ -21,7 +21,8 @@ export default class LoginScreen extends React.Component {
         this.navigation = this.props.navigation;
         this.loginFb = this.loginFb.bind(this);
         this.loginGoogle = this.loginGoogle.bind(this);
-        this.state = { user: null }
+        this.loginApple = this.loginApple.bind(this);
+        this.state = { btnDisabled: false }
     }
 
     async registerPushToken(refreshToken) {
@@ -32,6 +33,7 @@ export default class LoginScreen extends React.Component {
     }
 
     async loginGoogle() {
+        this.setState({ btnDisabled: true })
         const config = {
             scopes: ['profile', 'email'],
             androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
@@ -51,18 +53,22 @@ export default class LoginScreen extends React.Component {
                         }).catch(() => {
                             logout(res.token).catch(() => { })
                             alert('Login failed. Failed to store token.')
+                            this.setState({ btnDisabled: false })
                         })
                 })
                 .catch(err => {
                     console.log(err)
                     alert(err.message)
+                    this.setState({ btnDisabled: false })
                 })
         } else {
             alert('Login failed.')
+            this.setState({ btnDisabled: false })
         }
     }
 
     async loginFb() {
+        this.setState({ btnDisabled: true })
         try {
             await Facebook.initializeAsync({
                 appId: "3337751372997808"
@@ -88,23 +94,28 @@ export default class LoginScreen extends React.Component {
                             }).catch(() => {
                                 logout(res.token).catch(() => { })
                                 alert('Login failed. Failed to store token.')
+                                this.setState({ btnDisabled: false })
                             })
                     })
                     .catch(err => {
                         console.log(err)
                         alert(err.message)
+                        this.setState({ btnDisabled: false })
                     })
             } else {
                 // type === 'cancel'
                 alert('Canceled');
+                this.setState({ btnDisabled: false })
             }
         } catch (err) {
             console.log(err)
             alert(`Facebook Login Error: ${err.message}`);
+            this.setState({ btnDisabled: false })
         }
     }
 
     async loginApple() {
+        this.setState({ btnDisabled: true })
         try {
             const credential = await AppleAuthentication.signInAsync({
                 requestedScopes: [
@@ -121,13 +132,16 @@ export default class LoginScreen extends React.Component {
                         }).catch(() => {
                             logout(res.token).catch(() => { })
                             alert('Login failed. Failed to store token.')
+                            this.setState({ btnDisabled: false })
                         })
                 })
                 .catch(err => {
                     console.log(err)
                     alert(err.message)
+                    this.setState({ btnDisabled: false })
                 })
         } catch (e) {
+            this.setState({ btnDisabled: false })
             if (e.code === 'ERR_CANCELED') {
                 alert('Canceled');
             } else {
@@ -140,6 +154,7 @@ export default class LoginScreen extends React.Component {
         let optionsList = [
             {
                 id: '1', component: <TouchableNativeFeedback
+                    disabled={this.state.btnDisabled}
                     onPress={() => { this.loginFb() }}
                 >
                     <View style={styles.button}>
@@ -149,6 +164,7 @@ export default class LoginScreen extends React.Component {
             },
             {
                 id: '2', component: <TouchableNativeFeedback
+                    disabled={this.state.btnDisabled}
                     onPress={() => { this.loginGoogle() }}
                 >
                     <View style={styles.button}>
@@ -161,6 +177,7 @@ export default class LoginScreen extends React.Component {
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                     buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
                     cornerRadius={25}
+                    pointerEvents={this.state.btnDisabled ? "none" : "auto"}
                     style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { this.loginApple() }}
                 />
