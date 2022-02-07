@@ -90,7 +90,7 @@ export default {
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
     loginGuest: "Continue as guest",
-    footerText: ["By continuing in, you agree with our", 
+    footerText: ["By continuing, you agree with our", 
     ". Learn how we process your data in our"],
     footerTextTerms: "Terms of Use",
     footerTextPrivacy: "Privacy Policy",
