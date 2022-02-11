@@ -23,9 +23,9 @@ export default class Account extends React.Component {
     async signOut() {
         const refresh_token = await SecureStore.getItemAsync('refreshToken')
         logout(refresh_token)
-        .then(res => {
-            SecureStore.deleteItemAsync("refreshToken")
-            SecureStore.deleteItemAsync("accessToken")
+        .then(async res => {
+            await SecureStore.deleteItemAsync("refreshToken")
+            await SecureStore.deleteItemAsync("accessToken")
             this.navigation.replace("GetStarted")
         })
         .catch(err => {
@@ -35,9 +35,9 @@ export default class Account extends React.Component {
 
     async deleteAccount() {
         deleteAccount()
-        .then(res => {
-            SecureStore.deleteItemAsync("refreshToken")
-            SecureStore.deleteItemAsync("accessToken")
+        .then(async res => {
+            await SecureStore.deleteItemAsync("refreshToken")
+            await SecureStore.deleteItemAsync("accessToken")
             this.navigation.replace("GetStarted")
         })
         .catch(err => {
