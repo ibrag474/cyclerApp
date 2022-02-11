@@ -22,6 +22,7 @@ export default class LoginScreen extends React.Component {
         this.loginFb = this.loginFb.bind(this);
         this.loginGoogle = this.loginGoogle.bind(this);
         this.loginApple = this.loginApple.bind(this);
+        this.handleTokens = this.handleTokens.bind(this);
         this.state = { btnDisabled: false }
     }
 
@@ -30,6 +31,19 @@ export default class LoginScreen extends React.Component {
         token.refreshToken = refreshToken
         registerPushToken(token)
             .catch((err) => console.error(err))
+    }
+
+    async handleTokens(res) {
+        SecureStore.setItemAsync("refreshToken", res.refreshToken)
+            .then(async () => {
+                this.registerPushToken(res.refreshToken)
+                await SecureStore.setItemAsync("accessToken", res.accessToken)
+                this.navigation.replace('Home')
+            }).catch(() => {
+                logout(res.token).catch(() => { })
+                alert('Login failed. Failed to store token.')
+                this.setState({ btnDisabled: false })
+            })
     }
 
     async loginGoogle() {
@@ -46,15 +60,7 @@ export default class LoginScreen extends React.Component {
         if (type === 'success') {
             loginWithGoogle(idToken)
                 .then(res => {
-                    SecureStore.setItemAsync("refreshToken", res.token)
-                        .then(() => {
-                            this.registerPushToken(res.token)
-                            this.navigation.replace('Home')
-                        }).catch(() => {
-                            logout(res.token).catch(() => { })
-                            alert('Login failed. Failed to store token.')
-                            this.setState({ btnDisabled: false })
-                        })
+                    this.handleTokens(res)
                 })
                 .catch(err => {
                     console.log(err)
@@ -87,15 +93,7 @@ export default class LoginScreen extends React.Component {
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
                     .then(res => {
-                        SecureStore.setItemAsync("refreshToken", res.token)
-                            .then(() => {
-                                this.registerPushToken(res.token)
-                                this.navigation.replace('Home')
-                            }).catch(() => {
-                                logout(res.token).catch(() => { })
-                                alert('Login failed. Failed to store token.')
-                                this.setState({ btnDisabled: false })
-                            })
+                        this.handleTokens(res)
                     })
                     .catch(err => {
                         console.log(err)
@@ -125,15 +123,7 @@ export default class LoginScreen extends React.Component {
             })
             loginWithApple(credential.identityToken, credential.fullName)
                 .then(res => {
-                    SecureStore.setItemAsync("refreshToken", res.token)
-                        .then(() => {
-                            this.registerPushToken(res.token)
-                            this.navigation.replace('Home')
-                        }).catch(() => {
-                            logout(res.token).catch(() => { })
-                            alert('Login failed. Failed to store token.')
-                            this.setState({ btnDisabled: false })
-                        })
+                    this.handleTokens(res)
                 })
                 .catch(err => {
                     console.log(err)
