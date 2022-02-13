@@ -23,26 +23,30 @@ export default class Account extends React.Component {
     async signOut() {
         const refresh_token = await SecureStore.getItemAsync('refreshToken')
         logout(refresh_token)
-        .then(async res => {
-            await SecureStore.deleteItemAsync("refreshToken")
-            await SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(async err => {
+                if (err.expired && err.tokenType === "REFRESH") {
+                    await SecureStore.deleteItemAsync("refreshToken")
+                    await SecureStore.deleteItemAsync("accessToken")
+                    this.navigation.replace("GetStarted")
+                }
+            })
     }
 
     async deleteAccount() {
         deleteAccount()
-        .then(async res => {
-            await SecureStore.deleteItemAsync("refreshToken")
-            await SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(err => {
+                alert(err.message)
+            })
     }
 
     handleDownloadUserData() {
@@ -51,7 +55,7 @@ export default class Account extends React.Component {
                 WebBrowser.openBrowserAsync(
                     `${BASE_URL}gdpr/userData?token=${res.token}`
                 )
-            }) 
+            })
             .catch(err => {
                 alert(i18n.t("error"))
             })
