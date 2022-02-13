@@ -44,6 +44,7 @@ async function renewAccessToken(originalRequest) {
     }).catch((err) => {
       console.log(err)
       alert("Failed to get new access token.")
+      handleExpiredRefreshToken()
     })
     await SecureStore.setItemAsync("accessToken", accessTokenRes.data.success.token)
       .catch(accessTokenErr => {

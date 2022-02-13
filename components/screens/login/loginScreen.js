@@ -26,9 +26,8 @@ export default class LoginScreen extends React.Component {
         this.state = { btnDisabled: false }
     }
 
-    async registerPushToken(refreshToken) {
+    async registerPushToken() {
         let token = await Notifications.getExpoPushTokenAsync()
-        token.refreshToken = refreshToken
         registerPushToken(token)
             .catch((err) => console.error(err))
     }
@@ -36,8 +35,8 @@ export default class LoginScreen extends React.Component {
     async handleTokens(res) {
         SecureStore.setItemAsync("refreshToken", res.refreshToken)
             .then(async () => {
-                this.registerPushToken(res.refreshToken)
                 await SecureStore.setItemAsync("accessToken", res.accessToken)
+                this.registerPushToken()
                 this.navigation.replace('Home')
             }).catch(() => {
                 logout(res.token).catch(() => { })
