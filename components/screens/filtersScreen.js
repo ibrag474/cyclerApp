@@ -290,7 +290,13 @@ export default class Filters extends React.Component {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.prefs.rideTimeLow}:00 - ${this.state.prefs.rideTimeHigh}:00`}</Text>
+                    {
+                        this.state.prefs.rideTimeLow != null ? <Text style={styles.optionValue}>
+                            {this.state.prefs.rideTimeLow}:00 - {this.state.prefs.rideTimeHigh}:00
+                        </Text> : <Text style={styles.optionValue}>
+                            --:-- - --:--
+                        </Text>
+                    }
                 </View>
             },
             {
@@ -300,7 +306,6 @@ export default class Filters extends React.Component {
                     step={1}
                     low={this.state.prefs.rideTimeLow}
                     high={this.state.prefs.rideTimeHigh}
-                    minRange={1}
                     onValueChanged={(low, high) => {
                         this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
                     }}

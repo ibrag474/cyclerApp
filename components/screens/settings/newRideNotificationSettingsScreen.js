@@ -93,7 +93,6 @@ export default class NewRideNoticationSettings extends React.Component {
 
     componentWillUnmount() {
         if (this.state.prefsChanged) {
-            console.log(this.state.prefs)
             updatePreferences({ prefs: this.state.prefs })
                 .catch(err => {
                     alert(err.message)
@@ -271,7 +270,13 @@ export default class NewRideNoticationSettings extends React.Component {
                 id: '12', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.prefs.newRideNotif.rideTimeLow}:00 - ${this.state.prefs.newRideNotif.rideTimeHigh}:00`}</Text>
+                    {
+                        this.state.prefs.newRideNotif.rideTimeLow != null ? <Text style={styles.optionValue}>
+                            {this.state.prefs.newRideNotif.rideTimeLow}:00 - {this.state.prefs.newRideNotif.rideTimeHigh}:00
+                        </Text> : <Text style={styles.optionValue}>
+                            --:-- - --:--
+                        </Text>
+                    }
                 </View>
             },
             {
@@ -281,7 +286,6 @@ export default class NewRideNoticationSettings extends React.Component {
                     step={1}
                     low={this.state.prefs.newRideNotif.rideTimeLow}
                     high={this.state.prefs.newRideNotif.rideTimeHigh}
-                    minRange={1}
                     onValueChanged={(low, high) => {
                         this.updateNewRideNotif({ rideTimeLow: low, rideTimeHigh: high })
                     }}
