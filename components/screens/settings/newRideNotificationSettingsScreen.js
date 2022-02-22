@@ -93,6 +93,7 @@ export default class NewRideNoticationSettings extends React.Component {
 
     componentWillUnmount() {
         if (this.state.prefsChanged) {
+            console.log(this.state.prefs)
             updatePreferences({ prefs: this.state.prefs })
                 .catch(err => {
                     alert(err.message)
@@ -161,7 +162,7 @@ export default class NewRideNoticationSettings extends React.Component {
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
                         <Text style={styles.optionValue}>{
-                            this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                            this.state.groupTypes.find(bt => bt.value == this.state.prefs.newRideNotif.groupType).label
                         }</Text>
                     </View>
                 </TouchableNativeFeedback>
@@ -354,7 +355,7 @@ export default class NewRideNoticationSettings extends React.Component {
                 options={this.state.groupTypes}
                 onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
                 onSubmit={(value) => {
-                    this.updatePrefs({ groupType: value })
+                    this.updateNewRideNotif({ groupType: value })
                     this.setState({
                         isRideGroupTypeModalVisible: false
                     })
@@ -365,7 +366,7 @@ export default class NewRideNoticationSettings extends React.Component {
                 options={this.state.bikeTypes}
                 onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
                 onSubmit={(value) => {
-                    this.updatePrefs({ bikeType: value })
+                    this.updateNewRideNotif({ bikeType: value })
                     this.setState({ isRideBikeTypeModalVisible: false })
                 }} />
         </View>

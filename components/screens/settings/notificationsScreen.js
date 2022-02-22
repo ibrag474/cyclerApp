@@ -13,7 +13,7 @@ export default class Settings extends React.Component {
         this.navigation = this.props.navigation
         this.state = {
             prefs: {
-                push: true,
+                push: false,
                 pushNewRides: false,
                 pushFriendRides: true,
                 pushMessages: false,
@@ -76,8 +76,7 @@ export default class Settings extends React.Component {
                 id: '2', component: <ToggleSwitch isEnabled={this.state.prefs.pushNewRides}
                     changeState={() => {
                         this.updatePrefs({pushNewRides: !this.state.prefs.pushNewRides})
-                        if (this.state.prefs.pushNewRides 
-                            && Object.keys(this.state.prefs.newRideNotif).length === 0)
+                        if (this.state.prefs.pushNewRides)
                             this.navigation.navigate("NewRideNotificationSettings")
                     }}
                     onClick={() => { this.navigation.navigate("NewRideNotificationSettings") }}
