@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback,
-    Appearance as Appr
+    Appearance as Appr, Alert
 } from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
@@ -231,16 +231,20 @@ export class MyRideListWHeader extends RideList {
     }
 
     handleRideDelete() {
-        deleteRide(this.state.rideToManageId)
-            .then(() => {
-                let newRideList = this.state.rides
-                    .filter(ride => ride.id !== this.state.rideToManageId)
-                this.props.onDelRide(newRideList)
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+        if (this.state.rideToManage.participants <= 1) {
+            deleteRide(this.state.rideToManage.id)
+                .then(() => {
+                    let newRideList = this.state.rides
+                        .filter(ride => ride.id !== this.state.rideToManage.id)
+                    this.props.onDelRide(newRideList)
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        } else {
+            Alert.alert(i18n.t("info"), i18n.t("rideWithParticipantsDeleteInfo"))
+        }
     }
 
     render() {
@@ -264,7 +268,10 @@ export class MyRideListWHeader extends RideList {
                         this.navigation.navigate('Ride', { rideId: item.id, parentScreen: this.props.parentScreen })
                     },
                         () => {
-                            this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
+                            this.setState({
+                                rideManageModalVisible: true,
+                                rideToManage: { id: item.id, participants: item.participants }
+                            })
                         },
                         (rideId) => this.handleJoinRide(rideId)
                     )}
@@ -273,7 +280,7 @@ export class MyRideListWHeader extends RideList {
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}
                     onCopy={() => {
-                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManageId })
+                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManage.id })
                         this.setState({ rideManageModalVisible: false })
                     }}
                     onDelete={() => {

@@ -134,6 +134,7 @@ export default {
     exitBtn: "Išeiti",
 
     error: "Klaida",
+    info: "Information",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     rejectedPermission: "Nesuteiktas leidimas",
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
@@ -144,6 +145,7 @@ export default {
     discussionRidePast: "Negalima tęsti praėjusių važiavimų diskusijos.",
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
+    rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",

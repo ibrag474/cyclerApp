@@ -134,6 +134,7 @@ export default {
     exitBtn: "Exit",
 
     error: "Error",
+    info: "Information",
     getLocationErr: "Failed to get your location.",
     rejectedPermission: "Permission rejected",
     rejectedLocationPermission: "The app absolutely needs your location \
@@ -144,6 +145,7 @@ export default {
     discussionRidePast: "Ride past, discussion is closed.",
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
     mapUploadErr: "Failed to upload map.",
+    rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
