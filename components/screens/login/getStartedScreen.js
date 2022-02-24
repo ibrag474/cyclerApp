@@ -1,8 +1,17 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableNativeFeedback, BackHandler, Alert } from 'react-native';
+import {
+    StyleSheet, View, Text, TouchableNativeFeedback, BackHandler, Alert,
+    Appearance as Appr
+} from 'react-native';
 import i18n from "../../../i18n";
 import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
+
+const colorScheme = Appr.getColorScheme()
+const svgCircleColors = {
+    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
+    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
+}
 
 export default class GetStartedScreen extends React.Component {
     constructor(props) {
@@ -23,7 +32,7 @@ export default class GetStartedScreen extends React.Component {
             i18n.t("exitDialogTitle"),
             i18n.t("exitDialogMsg"),
             [
-                { text: i18n.t("no"), onPress: () => {}, style: 'cancel' },
+                { text: i18n.t("no"), onPress: () => { }, style: 'cancel' },
                 { text: i18n.t("yes"), onPress: () => BackHandler.exitApp() },
             ],
             { cancelable: false }
@@ -36,7 +45,13 @@ export default class GetStartedScreen extends React.Component {
             <View style={styles.container}>
                 <View style={styles.header}>
                     <Svg style={styles.circle}>
-                        <Circle cx="50" cy="100" r="300" stroke="#6C9F87" strokeWidth="2px" fill="#94C1AC" />
+                        <Circle
+                            cx="50"
+                            cy="100"
+                            r="300"
+                            stroke={svgCircleColors.stroke}
+                            strokeWidth="2px"
+                            fill={svgCircleColors.fill} />
                     </Svg>
                     <Bicycler style={styles.headerIcon} />
                     <Text style={styles.headerTitle}>{i18n.t("startJourney")}</Text>
@@ -57,7 +72,7 @@ export default class GetStartedScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#589F6F',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         height: '100%',
         width: '100%',
         alignItems: "center"
@@ -66,7 +81,7 @@ const styles = StyleSheet.create({
     header: {
         width: '100%',
         height: "80%",
-        backgroundColor: '#589F6F',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         alignItems: "center"
     },
 
@@ -122,13 +137,13 @@ const styles = StyleSheet.create({
         width: '80%',
         height: 50,
         borderRadius: 25,
-        backgroundColor: '#fff',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#2a2a2a",
         marginTop: 10,
         marginBottom: 10,
     },
 
     buttonTitle: {
-        color: '#589F6F',
+        color: Appr.getColorScheme() === "light" ? "#589F6F" : "#fff",
         fontSize: 16,
         textAlign: 'center',
         marginTop: 13,

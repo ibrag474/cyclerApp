@@ -1,3 +1,7 @@
+import { Appearance as Appr} from 'react-native'
+
+const background = Appr.getColorScheme() === "light" ? "background: #fff" : "background: #1a1a1a"
+
 const html = `<html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +13,8 @@ const html = `<html>
     integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
     crossorigin=""></script>
     <style>
-        html, body { margin: 0; }
-        #mapid { height: 100%; width: 100% }
+        html, body { margin: 0; ${background}; }
+        #mapid { height: 100%; width: 100%; ${background}; }
     </style>
 </head>
     <body>

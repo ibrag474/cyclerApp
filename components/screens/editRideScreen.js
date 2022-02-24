@@ -1,4 +1,4 @@
-import { Alert, Keyboard } from 'react-native'
+import { Alert, Keyboard, Appearance as Appr } from 'react-native'
 import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'

@@ -7,6 +7,7 @@
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
     "primaryColor": "#589F6F",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -25,8 +26,9 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "21",
+      "buildNumber": "22",
       "usesAppleSignIn": true,
+      "usesIcloudStorage":true,
       "infoPlist": {
         "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ],
         "NSLocationWhenInUseUsageDescription": 
@@ -40,7 +42,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 58,
+      "versionCode": 59,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -55,8 +57,7 @@
           ]
         }
       ],
-      "googleServicesFile": "./google-services.json",
-      "userInterfaceStyle": "light"
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"

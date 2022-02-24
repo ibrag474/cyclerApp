@@ -16,6 +16,8 @@
     "@react-navigation/stack": "^5.14.4",
     "axios": "^0.21.1",
     "expo": "^41.0.0",
+    "expo-apple-authentication": "~3.1.0",
+    "expo-auth-session": "~3.2.3",
     "expo-cli": "^4.5.2",
     "expo-device": "^3.3.0",
     "expo-document-picker": "~9.1.2",
@@ -26,8 +28,11 @@
     "expo-localization": "~10.1.0",
     "expo-location": "~12.0.4",
     "expo-notifications": "~0.11.6",
+    "expo-random": "~11.1.2",
     "expo-secure-store": "~10.1.0",
     "expo-status-bar": "~1.0.4",
+    "expo-system-ui": "^1.1.1",
+    "expo-updates": "~0.5.4",
     "expo-web-browser": "~9.1.0",
     "i18n-js": "^3.8.0",
     "react": "^16.13.1",
@@ -46,11 +51,7 @@
     "react-native-web": "~0.13.12",
     "react-native-webview": "^11.16.0",
     "react-xml-parser": "^1.1.8",
-    "rn-range-slider": "^2.0.4",
-    "expo-auth-session": "~3.2.3",
-    "expo-random": "~11.1.2",
-    "expo-apple-authentication": "~3.1.0",
-    "expo-updates": "~0.5.4"
+    "rn-range-slider": "^2.0.4"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0"

@@ -61,6 +61,7 @@ async function renewAccessToken(originalRequest) {
 async function handleExpiredRefreshToken() {
   try {
     await SecureStore.deleteItemAsync('refreshToken')
+    await SecureStore.deleteItemAsync('accessToken')
     RootNavigation.navigate('Login', {
       title: 'Login',
       headerLeft: () => null

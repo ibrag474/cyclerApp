@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View, Switch, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, Text, View, Switch, TouchableNativeFeedback,
+Appearance as Appr } from 'react-native';
 
 export default class ToggleSwitch extends React.Component {
     constructor(props) {
@@ -71,5 +72,6 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 16,
         paddingLeft: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 });

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, Text, TouchableNativeFeedback, Appearance as Appr } from 'react-native';
 import CloseableModal from '../CloseableModal';
 import i18n from "../../../i18n";
 
@@ -29,7 +29,7 @@ export default class SelectionListModal extends React.Component {
             <CloseableModal
                 visible={this.props.visible}
                 onRequestClose={() => { this.props.onClose() }}
-                onDismiss={() => { this.props.onClose() } }>
+                onDismiss={() => { this.props.onClose() }}>
                 <View style={styles.modalView}>
                     <View style={styles.modalHeader}>
                         <Text style={styles.title}>{this.props.title}</Text>
@@ -43,8 +43,11 @@ export default class SelectionListModal extends React.Component {
                             >
                                 <View style={[
                                     styles.typeSelectionView,
+                                    i % 2 ?
+                                        styles.equalOptionBackground
+                                        :
+                                        styles.unequalOptionBackground,
                                     {
-                                        backgroundColor: i % 2 ? "#f1f1f1" : "#fff",
                                         borderTopStartRadius: 0,
                                         borderTopEndRadius: 0
                                     }
@@ -76,16 +79,24 @@ const styles = StyleSheet.create({
         right: "10%",
         elevation: 5,
         width: '80%',
-        backgroundColor: "#fff",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderRadius: 7,
     },
 
     modalHeader: {
-        backgroundColor: "#589F6F",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         paddingVertical: 13,
         borderTopLeftRadius: 7,
         borderTopRightRadius: 7,
         width: "100%"
+    },
+
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     typeSelectionView: {
@@ -106,6 +117,7 @@ const styles = StyleSheet.create({
     },
 
     optionTitle: {
-        textAlign: 'center'
+        textAlign: 'center',
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     }
 });

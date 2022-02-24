@@ -1,6 +1,6 @@
 import React from 'react';
 import Button from '../buttons/button';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text, Appearance as Appr } from 'react-native';
 import CloseableModal from './CloseableModal';
 import i18n from "../../i18n";
 
@@ -20,9 +20,11 @@ export default class ManageRideModal extends React.Component {
         return (
             <CloseableModal visible={this.props.visible}
                 onRequestClose={() => { this.props.onClose() }}
-                onDismiss={() => { this.props.onClose() } }>
+                onDismiss={() => { this.props.onClose() }}>
                 <View style={styles.modalView}>
-                    <Text style={styles.title}>{this.props.title}</Text>
+                    <View style={styles.modalHeader}>
+                        <Text style={styles.title}>{this.props.title}</Text>
+                    </View>
                     <Text style={styles.message}>{this.props.message}</Text>
                     <View style={styles.buttonView}>
                         <Button
@@ -59,7 +61,6 @@ const styles = StyleSheet.create({
 
     modalView: {
         alignItems: "center",
-        justifyContent: "center",
         position: "absolute",
         top: "35%",
         left: "10%",
@@ -67,21 +68,37 @@ const styles = StyleSheet.create({
         elevation: 5,
         height: 180,
         width: '80%',
-        backgroundColor: "#fff",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderRadius: 7,
+    },
+
+    modalHeader: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
+        paddingVertical: 13,
+        borderTopLeftRadius: 7,
+        borderTopRightRadius: 7,
+        width: "100%"
+    },
+
+    title: {
+        textAlign: "center",
+        fontSize: 24,
+        color: "#fff"
     },
 
     message: {
         width: "80%",
-        paddingVertical: 8,
+        paddingVertical: 20,
         paddingHorizontal: 16,
         marginBottom: 8,
-        textAlign: 'center'
+        textAlign: 'center',
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     button: {
         width: 80,
         height: 40,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#3c6b4b",
     },
 
     buttonView: {
@@ -90,9 +107,5 @@ const styles = StyleSheet.create({
 
     space: {
         width: 10,
-    },
-
-    title: {
-        fontSize: 16,
     },
 });

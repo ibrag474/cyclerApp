@@ -1,7 +1,8 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    ImageBackground, Clipboard, BackHandler, Linking
+    ImageBackground, Clipboard, BackHandler, Linking,
+    Appearance as Appr
 } from 'react-native';
 import * as Location from 'expo-location';
 import BackBtn from '../../buttons/backButton'
@@ -379,13 +380,13 @@ export default class RideScreen extends React.Component {
                 style={styles.flatList}
                 data={list}
                 renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={{
+                    return index == 0 ? <View style={[{
                         borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
-                    }}>
+                        borderTopRightRadius: 20
+                    }, styles.unequalOptionBackground]}>
                         {item.component}
                     </View> :
-                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
                             {item.component}
                         </View>
                 }}
@@ -418,7 +419,8 @@ const styles = StyleSheet.create({
 
     flatList: {
         borderTopLeftRadius: 20,
-        borderTopRightRadius: 20
+        borderTopRightRadius: 20,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     title: {
@@ -435,11 +437,20 @@ const styles = StyleSheet.create({
         textShadowRadius: 10
     },
 
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+    },
+
     optionTitle: {
         fontSize: 16,
         marginTop: 13,
         marginBottom: 13,
-        paddingLeft: 20
+        paddingLeft: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     optionValue: {
@@ -448,7 +459,8 @@ const styles = StyleSheet.create({
         right: 20,
         fontSize: 16,
         fontWeight: '200',
-        opacity: 0.5
+        opacity: 0.5,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     textInput: {

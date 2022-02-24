@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking, Platform
+    Linking, Platform, Appearance as Appr
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
@@ -14,6 +14,12 @@ import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
+
+const colorScheme = Appr.getColorScheme()
+const svgCircleColors = {
+    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
+    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
+}
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -164,7 +170,12 @@ export default class LoginScreen extends React.Component {
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
+                    buttonStyle={
+                        Appr.getColorScheme() === "light" ?
+                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE
+                            :
+                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                    }
                     cornerRadius={25}
                     style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
@@ -187,7 +198,13 @@ export default class LoginScreen extends React.Component {
                     ListHeaderComponent={
                         <View style={styles.header}>
                             <Svg style={styles.circle}>
-                                <Circle cx="50" cy="100" r="300" stroke="#6C9F87" strokeWidth="2px" fill="#94C1AC" />
+                                <Circle
+                                    cx="50"
+                                    cy="100"
+                                    r="300"
+                                    stroke={svgCircleColors.stroke}
+                                    strokeWidth="2px"
+                                    fill={svgCircleColors.fill} />
                             </Svg>
                             <Bicycler style={styles.headerIcon} />
                             <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
@@ -233,15 +250,18 @@ export default class LoginScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
         height: '100%',
         width: '100%'
+    },
+
+    flatList: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
     },
 
     header: {
         width: '100%',
         height: 400,
-        backgroundColor: '#589F6F',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         alignItems: "center"
     },
 
@@ -271,6 +291,7 @@ const styles = StyleSheet.create({
         marginTop: 10,
         paddingStart: 20,
         paddingEnd: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     linkText: {
@@ -284,8 +305,8 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        height: 21,
-        backgroundColor: '#fff',
+        height: 22,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
     },
@@ -295,7 +316,7 @@ const styles = StyleSheet.create({
         width: '80%',
         height: 50,
         borderRadius: 25,
-        backgroundColor: '#589F6F',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
         marginTop: 10,
         marginBottom: 10,
     },

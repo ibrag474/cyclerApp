@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from 'react-native'
+import {
+    StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback,
+    Appearance as Appr
+} from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import PointIcon from '../../icons/point'
@@ -115,9 +118,9 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                 }}></View>
                 <Text style={styles.rideAuthorText}>
                     {
-                        item.author ? 
+                        item.author ?
                             `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
-                        : null
+                            : null
                     }
                 </Text>
             </View>
@@ -126,7 +129,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
 )
 
 const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems:"center" }}>
+    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>
         <Bicycler style={{ width: 100, height: 152 }} />
         <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
     </View>
@@ -248,11 +251,7 @@ export class MyRideListWHeader extends RideList {
                         <View>
                             <Header title={this.props.title} navigation={this.navigation}
                                 icon={this.props.icon} passToPrevious={{ rideEdited: this.props.rideListUpd }} />
-                            <View style={{
-                                borderTopLeftRadius: 20,
-                                borderTopRightRadius: 20,
-                                backgroundColor: '#E6E6E6',
-                            }}>
+                            <View style={styles.toggleSwitchView}>
                                 <ToggleSwitch isEnabled={this.props.pastRides}
                                     changeState={() => this.props.onPastRidesToggle()}
                                     title={`${i18n.t("showPastRides")}`} />
@@ -293,14 +292,16 @@ export class MyRideListWHeader extends RideList {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#E6E6E6',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
         paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 40 : 25
     },
 
     flatList: {
-        backgroundColor: '#E6E6E6',
+        height: '100%',
+        width: '100%',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20
     },
@@ -405,5 +406,11 @@ const styles = StyleSheet.create({
         width: 35,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+
+    toggleSwitchView: {
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#2A2A2A",
     }
 });

@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TouchableNativeFeedback } from 'react-native';
+import {
+    StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
+    Appearance as Appr
+} from 'react-native';
 import Header from '../../headers/headerWIcon';
 import i18n from "../../../i18n";
 import * as Location from 'expo-location';
@@ -32,9 +35,9 @@ export default class MyStravaRideScreen extends React.Component {
                 + `&redirect_uri=${encodeURIComponent(redirectUrl)}`
                 + `&response_type=${RESPONSE_TYPE}`
                 + `&scope=${SCOPE}`,
-            showInRecents: true 
+            showInRecents: true
         });
-        if (result.type ==="success") {
+        if (result.type === "success") {
             if (!result.params.error) {
                 this.handleRedirectFromStrava(result.params)
             } else {
@@ -88,10 +91,10 @@ export default class MyStravaRideScreen extends React.Component {
                 style={styles.flatList}
                 data={this.state.rides}
                 renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={{
+                    return index == 0 ? <View style={[{
                         borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
-                    }}>
+                        borderTopRightRadius: 20
+                    }, styles.unequalOptionBackground]}>
                         <TouchableNativeFeedback
                             onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id_str }) }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -103,7 +106,7 @@ export default class MyStravaRideScreen extends React.Component {
                             </View>
                         </TouchableNativeFeedback>
                     </View> :
-                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
                             <TouchableNativeFeedback
                                 onPress={() => { this.navigation.navigate('NewRide', { stravaRideId: item.id_str }) }}
                                 background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -125,20 +128,29 @@ export default class MyStravaRideScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20
     },
 
     flatList: {
         borderTopLeftRadius: 20,
-        borderTopRightRadius: 20
+        borderTopRightRadius: 20,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+    },
+
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     optionTitle: {
         fontSize: 16,
         top: 13,
-        left: 20
+        left: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     optionValue: {
@@ -147,9 +159,10 @@ const styles = StyleSheet.create({
         right: 20,
         fontSize: 16,
         fontWeight: '200',
-        opacity: 0.5
+        opacity: 0.5,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
-    
+
     headerIcon: {
         height: 109,
         width: 109,

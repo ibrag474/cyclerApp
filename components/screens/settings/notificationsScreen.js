@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, FlatList } from 'react-native';
+import { StyleSheet, View, FlatList, Appearance as Appr } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
 import {getPreferences, updatePreferences} from '../../../api/userApi';
@@ -150,13 +150,13 @@ export default class Settings extends React.Component {
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={{
+                    return index == 0 ? <View style={[{
                         borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
-                    }}>
+                        borderTopRightRadius: 20
+                    }, styles.unequalOptionBackground]}>
                         {item.component}
                     </View> :
-                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
                             {item.component}
                         </View>
                 }}
@@ -173,7 +173,15 @@ const styles = StyleSheet.create({
     },
 
     flatList: {
-        backgroundColor: '#fff',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+    },
+
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     headerIcon: {

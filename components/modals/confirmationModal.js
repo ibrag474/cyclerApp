@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableNativeFeedback } from 'react-native';
+import { StyleSheet, View, Text, TouchableNativeFeedback, Appearance as Appr } from 'react-native';
 import CloseableModal from './CloseableModal';
 
 export default class ConfirmationModal extends React.Component {
@@ -22,7 +22,7 @@ export default class ConfirmationModal extends React.Component {
             <CloseableModal
                 visible={this.props.visible}
                 onRequestClose={() => { this.props.onClose() }}
-                onDismiss={() => { this.props.onClose() } }>
+                onDismiss={() => { this.props.onClose() }}>
                 <View style={styles.modalView}>
                     <View style={styles.modalHeader}>
                         <Text style={styles.title}>{this.props.title}</Text>
@@ -37,7 +37,7 @@ export default class ConfirmationModal extends React.Component {
                                     flexDirection: 'row',
                                     width: '100%',
                                     height: 50,
-                                    backgroundColor: '#f1f1f1',
+                                    backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
                                 }}
                             >
                                 <Text style={styles.buttonText}>{this.props.submitBtnTitle}</Text>
@@ -55,7 +55,8 @@ export default class ConfirmationModal extends React.Component {
                                             style={{
                                                 flexDirection: 'row',
                                                 width: '100%',
-                                                height: 50
+                                                height: 50,
+                                                backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
                                             }}
                                         >
                                             <Text style={styles.buttonText}>{this.props.closeBtnTitle}</Text>
@@ -87,12 +88,12 @@ const styles = StyleSheet.create({
         right: "10%",
         elevation: 5,
         width: '80%',
-        backgroundColor: "#fff",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderRadius: 7,
     },
 
     modalHeader: {
-        backgroundColor: "#589F6F",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         paddingVertical: 13,
         borderTopLeftRadius: 7,
         borderTopRightRadius: 7,
@@ -103,7 +104,8 @@ const styles = StyleSheet.create({
     buttonText: {
         paddingVertical: 14,
         width: "100%",
-        textAlign: "center"
+        textAlign: "center",
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     space: {
