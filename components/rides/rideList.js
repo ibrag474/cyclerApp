@@ -62,7 +62,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
                     <PointIcon style={styles.icon} />
-                    {' '}{(item.from_me / 1000).toFixed(1)} km
+                    {' '}{(item.from_me).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>
                     <CalendarIcon style={styles.icon} />
@@ -82,11 +82,11 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
                     <DistanceIcon style={styles.icon} />
-                    {' '}{(item.distance / 1000).toFixed(1)} km
+                    {' '}{(item.distance).toFixed(1)} km
                 </Text>
                 <Text style={styles.text}>
                     <SpeedIcon style={styles.icon} />
-                    {' '}{item.avg_speed} km/h
+                    {' '}{item.avg_speed.toFixed(1)} km/h
                 </Text>
                 <Text style={styles.text}>
                     <DurationIcon style={styles.icon} />

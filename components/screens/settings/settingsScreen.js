@@ -20,6 +20,7 @@ export default class Settings extends React.Component {
         this.state = {
             prefs: {
                 avgSpd: 0,
+                measureSystem: "metric"
             },
             groupTypes: [
                 { label: i18n.t("all"), value: 'A' },
@@ -32,12 +33,17 @@ export default class Settings extends React.Component {
                 { label: "Gravel", value: "gravel" },
                 { label: "Touring", value: "touring" },
             ],
+            measureSystems: [
+                { label: i18n.t("metric"), value: "metric" },
+                { label: i18n.t("imperial"), value: "imperial" },
+            ],
             showMyDistForFriends: false,
             showEmergencyPhone: false,
             //UI states
             isModalVisible: false,
             isRideGroupTypeModalVisible: false,
-            isRideBikeTypeModalVisible: false
+            isRideBikeTypeModalVisible: false,
+            isChooseMeasureSystemVisible: false
         };
     }
 
@@ -85,6 +91,18 @@ export default class Settings extends React.Component {
                     onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                 />
             },*/
+            {
+                id: '2', component: <TouchableNativeFeedback
+                    onPress={() => { this.setState({ isChooseMeasureSystemVisible: true }) }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("prefMeasureSys")}</Text>
+                        <Text style={styles.optionValue}>{i18n.t(this.state.prefs.measureSystem)}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
             {
                 id: '3', component: <TouchableNativeFeedback
                     onPress={() => { this.setState({ isModalVisible: true }) }}
@@ -356,6 +374,15 @@ export default class Settings extends React.Component {
                 onSubmit={(value) => {
                     this.updatePrefs({ bikeType: value })
                     this.setState({ isRideBikeTypeModalVisible: false })
+                }} />
+            <SelectionListModal
+                visible={this.state.isChooseMeasureSystemVisible}
+                title={i18n.t("prefMeasureSys")}
+                options={this.state.measureSystems}
+                onClose={() => this.setState({ isChooseMeasureSystemVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ measureSystem: value })
+                    this.setState({ isChooseMeasureSystemVisible: false })
                 }} />
         </View>
     }

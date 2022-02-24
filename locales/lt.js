@@ -72,6 +72,7 @@ export default {
     getAllUserData: "Atsisiųsti visus duomenis",
     deleteAccount: "Ištrinti paskyrą",
     legalInformation: "Teisinė informacija",
+    prefMeasureSys: "Matavimo vienetai",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
@@ -102,6 +103,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metrinė",
+    imperial: "Imperinė",
 
     public: "Public",
     hidden: "Share via link",

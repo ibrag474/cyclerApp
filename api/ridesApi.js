@@ -1,4 +1,5 @@
 import API from '../api/api';
+import { convertMeters } from '../utils/unitConverter'
 
 export function nearbyRides({ coords, filter, range }) {
     let promise = new Promise((resolve, reject) => {
@@ -23,8 +24,8 @@ export function nearbyRides({ coords, filter, range }) {
         API.get('rides/nearby', {
             params: params
         })
-            .then(res => {
-                resolve(res.data.rides);
+            .then(async res => {
+                resolve(await convertMeters("nearbyRides", res.data.rides));
             })
             .catch(err => {
                 console.log(err);

@@ -72,6 +72,7 @@ export default {
     getAllUserData: "Download all your data",
     deleteAccount: "Delete account",
     legalInformation: "Legal information",
+    prefMeasureSys: "Measurement system",
 
     push: "Push",
     newRides: "New rides",
@@ -102,6 +103,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metric",
+    imperial: "Imperial",
 
     public: "Public",
     hidden: "Share via link",
