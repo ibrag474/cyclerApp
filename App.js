@@ -171,6 +171,7 @@ const setDefaultPreferences = async () => {
       avgSpd: 20,
       preferedDistLow: 0,
       preferedDistHigh: 100,
+      measureSystem: "metric"
     }))
   }
 

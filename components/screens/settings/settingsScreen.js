@@ -9,7 +9,7 @@ import TextInputModal from '../../modals/textInputModal';
 import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
-
+import UnitConverter from '../../../utils/UnitConverter';
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -37,6 +37,7 @@ export default class Settings extends React.Component {
                 { label: i18n.t("metric"), value: "metric" },
                 { label: i18n.t("imperial"), value: "imperial" },
             ],
+            ucInit: false,
             showMyDistForFriends: false,
             showEmergencyPhone: false,
             //UI states
@@ -48,8 +49,9 @@ export default class Settings extends React.Component {
     }
 
     async componentDidMount() {
+        this.uc = await new UnitConverter.init()
         let prefs = await AsyncStorage.getItem('settings')
-        this.setState({ prefs: JSON.parse(prefs) })
+        this.setState({ prefs: JSON.parse(prefs), ucInit: true })
     }
 
     updatePrefs(items) {
@@ -71,259 +73,266 @@ export default class Settings extends React.Component {
     }
 
     render() {
-        let optionsList = [
-            /*{
-                id: '1', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("defaultDistance")}</Text>
-                    <Text style={styles.optionValue}>
-                        {this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}km
-                    </Text>
-                </View>
-            },
-            {
-                id: '2', component: <RangeSlider
-                    min={0}
-                    max={150}
-                    step={1}
-                    low={this.state.prefs.preferedDistLow}
-                    high={this.state.prefs.preferedDistHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
-                />
-            },*/
-            {
-                id: '2', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isChooseMeasureSystemVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
+        let optionsList = []
+        if (this.state.ucInit) {
+            optionsList = [
+                /*{
+                    id: '1', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("prefMeasureSys")}</Text>
-                        <Text style={styles.optionValue}>{i18n.t(this.state.prefs.measureSystem)}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("defaultDistance")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}km
+                        </Text>
                     </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '3', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("defaultAvgSpeed")}</Text>
-                        <Text style={styles.optionValue}>{this.state.prefs.avgSpd} km/h</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '4', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("defaultGroupType")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.prefs.groupType !== undefined ?
-                                this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
-                                : null
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            /*{
-                id: '4', component: <SelectionList
-                    title={i18n.t("defaultGroupType")}
-                    items={this.state.groupTypes}
-                    defaultValue={this.state.prefs.groupType}
-                    updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
-            },*/
-            /*{
-                id: '5', component: <SelectionList
-                    title={i18n.t("defaultPrefBikeType")}
-                    items={this.state.bikeTypes}
-                    defaultValue={this.state.prefs.bikeType}
-                    updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
-            },*/
-            {
-                id: '5', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("defaultPrefBikeType")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.prefs.bikeType !== undefined ?
-                                this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
-                                : null
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            /*{
-                id: '6', component: <ToggleSwitch isEnabled={this.state.showMyDistForFriends}
-                    changeState={this.handleShowMyDistToFriendsToggle}
-                    title={i18n.t("showMyDistToFriends")} />
-            },*/
-            {
-                id: '7', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('NotificationSettings', {}) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("notifications")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '8', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('Account', {}) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '9', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('LegalInfo', {}) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("legalInformation")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            /*{
-                id: '8', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '9', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("statistics")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '10', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View>
+                },
+                {
+                    id: '2', component: <RangeSlider
+                        min={0}
+                        max={150}
+                        step={1}
+                        low={this.state.prefs.preferedDistLow}
+                        high={this.state.prefs.preferedDistHigh}
+                        onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
+                    />
+                },*/
+                {
+                    id: '2', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isChooseMeasureSystemVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
                         <View
                             style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("upgradeToGold")}</Text>
+                            <Text style={styles.optionTitle}>{i18n.t("prefMeasureSys")}</Text>
+                            <Text style={styles.optionValue}>{i18n.t(this.state.prefs.measureSystem)}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '3', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("defaultAvgSpeed")}</Text>
+                            <Text style={styles.optionValue}>{
+                                this.uc.convert("speed", this.state.prefs.avgSpd)}
+                                {` ${this.uc.getUnitTitle("speed")}`}
+                            </Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '4', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("defaultGroupType")}</Text>
+                            <Text style={styles.optionValue}>{
+                                this.state.prefs.groupType !== undefined ?
+                                    this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                                    : null
+                            }</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                /*{
+                    id: '4', component: <SelectionList
+                        title={i18n.t("defaultGroupType")}
+                        items={this.state.groupTypes}
+                        defaultValue={this.state.prefs.groupType}
+                        updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
+                },*/
+                /*{
+                    id: '5', component: <SelectionList
+                        title={i18n.t("defaultPrefBikeType")}
+                        items={this.state.bikeTypes}
+                        defaultValue={this.state.prefs.bikeType}
+                        updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
+                },*/
+                {
+                    id: '5', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("defaultPrefBikeType")}</Text>
+                            <Text style={styles.optionValue}>{
+                                this.state.prefs.bikeType !== undefined ?
+                                    this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
+                                    : null
+                            }</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                /*{
+                    id: '6', component: <ToggleSwitch isEnabled={this.state.showMyDistForFriends}
+                        changeState={this.handleShowMyDistToFriendsToggle}
+                        title={i18n.t("showMyDistToFriends")} />
+                },*/
+                {
+                    id: '7', component: <TouchableNativeFeedback
+                        onPress={() => { this.navigation.navigate('NotificationSettings', {}) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("notifications")}</Text>
                             <Text style={styles.optionValue}>{'>'}</Text>
                         </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '8', component: <TouchableNativeFeedback
+                        onPress={() => { this.navigation.navigate('Account', {}) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
                         <View
-                            style={{ flexDirection: 'column', width: '100%', height: 120 }}
-                        >
-                            <Text style={styles.goldTitle}>{i18n.t("goldBenefs")}</Text>
-                            <Text style={styles.goldBenefs}>{i18n.t("goldBenefs1")}</Text>
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
                         </View>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '11', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("restorePurchase")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '12', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("privacyPolicy")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '13', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("terms")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '14', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("contactUs")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '15', component: <TouchableNativeFeedback
-                    onPress={() => { }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("language")}</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '16', component: <ToggleSwitch isEnabled={this.state.showEmergencyPhone}
-                    changeState={this.handleShowEmergencyPhoneToggle}
-                    title={i18n.t("shareMyEmergNumber")} />
-            },*/
-            /*{
-                id: '17', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('StravaLogin', {}) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Strava login</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },*/
-        ]
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '9', component: <TouchableNativeFeedback
+                        onPress={() => { this.navigation.navigate('LegalInfo', {}) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("legalInformation")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                /*{
+                    id: '8', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '9', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("statistics")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '10', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View>
+                            <View
+                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                                <Text style={styles.optionTitle}>{i18n.t("upgradeToGold")}</Text>
+                                <Text style={styles.optionValue}>{'>'}</Text>
+                            </View>
+                            <View
+                                style={{ flexDirection: 'column', width: '100%', height: 120 }}
+                            >
+                                <Text style={styles.goldTitle}>{i18n.t("goldBenefs")}</Text>
+                                <Text style={styles.goldBenefs}>{i18n.t("goldBenefs1")}</Text>
+                            </View>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '11', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("restorePurchase")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '12', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("privacyPolicy")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '13', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("terms")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '14', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("contactUs")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '15', component: <TouchableNativeFeedback
+                        onPress={() => { }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("language")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '16', component: <ToggleSwitch isEnabled={this.state.showEmergencyPhone}
+                        changeState={this.handleShowEmergencyPhoneToggle}
+                        title={i18n.t("shareMyEmergNumber")} />
+                },*/
+                /*{
+                    id: '17', component: <TouchableNativeFeedback
+                        onPress={() => { this.navigation.navigate('StravaLogin', {}) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>Strava login</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },*/
+            ]
+        }
+
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("settingsTitle")} navigation={this.props.navigation}
@@ -343,18 +352,20 @@ export default class Settings extends React.Component {
                 }}
                 keyExtractor={item => item.id}
             />
-            <TextInputModal
-                type={"numeric"}
-                visible={this.state.isModalVisible}
-                defaultValue={this.state.prefs.avgSpd.toString()}
-                placeholder={i18n.t("avgSpeed")}
-                onSubmit={(value) => {
-                    this.updatePrefs({ avgSpd: value })
-                    this.setState({ isModalVisible: false })
-                }}
-                onClose={() => { this.setState({ isModalVisible: false }) }}
-                title={i18n.t("avgSpeed")}
-            />
+            {
+                this.state.ucInit ? <TextInputModal
+                    type={"numeric"}
+                    visible={this.state.isModalVisible}
+                    defaultValue={this.uc.convert("speed", this.state.prefs.avgSpd).toString()}
+                    placeholder={i18n.t("avgSpeed")}
+                    onSubmit={(value) => {
+                        this.updatePrefs({ avgSpd: this.uc.convertToMetric("speed", value) })
+                        this.setState({ isModalVisible: false })
+                    }}
+                    onClose={() => { this.setState({ isModalVisible: false }) }}
+                    title={i18n.t("avgSpeed")}
+                /> : null
+            }
             <SelectionListModal
                 visible={this.state.isRideGroupTypeModalVisible}
                 title={i18n.t("groupType")}
