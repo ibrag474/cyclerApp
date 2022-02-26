@@ -6,7 +6,7 @@ import MapHtml from './map'
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
 const INJECTED_JAVASCRIPT = (lat, lng) => (`
-  var mymap = L.map('mapid', {attributionControl: false}).setView([${lat}, ${lng}], 13);
+  var mymap = L.map('mapid', {attributionControl: false, zoomControl: false}).setView([${lat}, ${lng}], 13);
   var greenIcon = new L.Icon({
     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -15,6 +15,9 @@ const INJECTED_JAVASCRIPT = (lat, lng) => (`
     popupAnchor: [1, -34],
     shadowSize: [41, 41]
   });
+  L.control.zoom({
+    position: 'bottomright'
+  }).addTo(mymap);
   L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
   maxZoom: 18,
   minZoom: 6,
