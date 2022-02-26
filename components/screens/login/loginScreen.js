@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     },
 
     flatList: {
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     header: {
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         height: 22,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
     },
