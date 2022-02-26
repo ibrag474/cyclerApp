@@ -29,12 +29,13 @@ export default class TextInputModal extends React.Component {
                 transparent visible={this.props.visible}
                 presentationStyle="overFullScreen"
                 onRequestClose={() => { this.props.onClose() }}
-                onDismiss={() => { this.props.onClose() } }>
+                onDismiss={() => { this.props.onClose() }}>
                 <View style={styles.modalView}>
                     <View style={styles.modalHeader}>
                         <Text style={styles.title}>{this.props.title}</Text>
                     </View>
                     <TextInput placeholder={this.props.placeholder}
+                        placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                         keyboardType={this.props.type}
                         defaultValue={this.props.defaultValue} style={styles.textInput}
                         onChangeText={(value) => this.setState({ value: value.toString(), changed: true })}

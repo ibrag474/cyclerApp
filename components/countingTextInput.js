@@ -25,6 +25,7 @@ export default class CountingTextInput extends React.Component {
                 <TextInput
                     ref={this.props.setTextInputRef}
                     style={this.props.style}
+                    placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                     onChangeText={(text) => {
                         if (text.length <= this.props.limit)
                             this.props.onChangeText(text)

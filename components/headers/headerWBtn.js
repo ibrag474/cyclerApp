@@ -10,10 +10,11 @@ const svgCircleColors = {
     stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
 }
 
-const Header = ({ navigation, title, icon, onPress }) => {
+const Header = ({ navigation, title, icon, onPress, passToPrevious }) => {
     return <View style={styles.container}>
         <BackBtn onPress={() => {
-            navigation.goBack()
+            passToPrevious == undefined ? navigation.goBack() :
+                navigation.navigate('Home', passToPrevious);
         }} />
         <View style={styles.iconView}>
             {icon}

@@ -667,6 +667,7 @@ export default class NewRideScreen extends React.Component {
                                 style={styles.textInput}
                                 onChangeText={(text) => { this.updatePrefs({ participant_limit: text }) }}
                                 placeholder={i18n.t("participant_limit")}
+                                placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                                 keyboardType="numeric"
                                 defaultValue={this.state.ride.participant_limit}
                             />
