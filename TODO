@@ -1,5 +1,5 @@
-1. Visual changes for dark mode. (Change background to #fff where needed)
-2. Convertation to imperial units.
+1. Visual changes for dark mode. V
+2. Convertation to imperial units. V
 3. Check discussion message onClick action. V
 4. Block deleting ride which have participants on client sided. V
-5. Created edit ride confirmation dialog.
+5. Created edit ride confirmation dialog. V

@@ -45,6 +45,7 @@ export default {
     friendRidesOnly: "Friend Rides Only",
     showPastRides: "Show past rides",
     comments: "Comments",
+    watts_kg: "Watts/kg",
     discussion: "Discussion",
     addComments: "Add comments",
     maxStartDist: "Max start distance",
@@ -152,6 +153,7 @@ export default {
     mapUploadErr: "Failed to upload map.",
     rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
     restartRequired: "Restart is required in order to changes take effect.",
+    confirmEdit: "You are about to edit:",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

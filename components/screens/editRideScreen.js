@@ -1,4 +1,4 @@
-import { Alert, Keyboard, Appearance as Appr } from 'react-native'
+import { Alert, Keyboard } from 'react-native'
 import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'
@@ -12,7 +12,7 @@ export default class EditRideScreen extends NewRideScreen {
         this.tc = await new TimeConverter.init()
         this.setState({ ucInit: true })
         Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
-        this.setState({ 
+        this.setState({
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,
             submitBtnTitle: i18n.t("editRideBtn")
@@ -36,8 +36,38 @@ export default class EditRideScreen extends NewRideScreen {
             })
     }
 
+    async askEditConfirmation() {
+        const promise = await new Promise((resolve) => {
+            let msg = `${i18n.t("confirmEdit")}\n`
+            this.state.changes.forEach(change => {
+                if (change === "avg_speed") change = "avgSpeed"
+                else if (change === "start_lat") change = "startPoint"
+                else if (change === "start_lon") change = "startPoint"
+                else if (change === "title") change = "rideName"
+                else if (change === "group_type") change = "groupType"
+                else if (change === "bike_type") change = "prefBikeType"
+                else if (change === "comment") change = "comments"
+                msg += `- ${i18n.t(change)}\n `
+            })
+            Alert.alert(
+                i18n.t("info"),
+                msg,
+                [
+                    {
+                        text: i18n.t("cancel"),
+                        onPress: () => resolve(false),
+                        style: "cancel"
+                    },
+                    { text: i18n.t("confirm"), onPress: () => resolve(true) }
+                ]
+            )
+        })
+        return promise
+    }
+
     async handlePostRide() {
-        if (!this.state.isCreateBtnClicked) {
+        if (!this.state.isCreateBtnClicked 
+            && await this.askEditConfirmation()) {
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
                 .catch(err => {
@@ -48,7 +78,7 @@ export default class EditRideScreen extends NewRideScreen {
             state.lon = coords.longitude
             editRide(state)
                 .then(res => {
-                    this.navigation.navigate("Ride", {rideEdited: true})
+                    this.navigation.navigate("Ride", { rideEdited: true })
                 })
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: true })
@@ -63,7 +93,7 @@ export default class EditRideScreen extends NewRideScreen {
     }
 
     openMap() {
-        this.navigation.navigate("Map", { 
+        this.navigation.navigate("Map", {
             start_lat: this.state.ride.start_lat,
             start_lng: this.state.ride.start_lon,
             screen: "EditRide"

@@ -64,6 +64,7 @@ export default class NewRideScreen extends React.Component {
                 watts_kg: null,
                 visibility: 'a' // cyqler://app/ride/YYruPWO7IkT
             },
+            changes: [],
             bikeTypes: [
                 { label: i18n.t("road"), value: "road" },
                 { label: i18n.t("mtb"), value: "mtb" },
@@ -211,11 +212,14 @@ export default class NewRideScreen extends React.Component {
 
     updatePrefs(items) {
         let newState = this.state.ride
+        let changes = this.state.changes
         for (let key in items) {
+            if (!changes.includes(key))
+                changes.push(key)
             if (items[key] != NaN)
                 newState[key] = items[key]
         }
-        this.setState({ ride: newState })
+        this.setState({ ride: newState, changes: changes })
     }
 
     autoDurationOrSpeedSet(param, value) {

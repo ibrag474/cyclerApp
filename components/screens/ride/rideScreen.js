@@ -34,7 +34,7 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const renderItems = (ride, uc, tc) => ([
+const renderItems = (navigation, ride, uc, tc) => ([
     {
         id: '1', component: <View
             style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
@@ -50,7 +50,7 @@ const renderItems = (ride, uc, tc) => ([
     {
         id: '2', component: <TouchableNativeFeedback
             onPress={() => {
-                this.navigation.navigate('RideComments', { rideId: ride.id })
+                navigation.navigate('RideComments', { rideId: ride.id })
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >
@@ -345,7 +345,7 @@ export default class RideScreen extends React.Component {
     }
 
     render() {
-        let list = this.state.rideLoaded ? renderItems(this.state.ride, this.uc, this.tc) : [] 
+        let list = this.state.rideLoaded ? renderItems(this.navigation, this.state.ride, this.uc, this.tc) : [] 
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>

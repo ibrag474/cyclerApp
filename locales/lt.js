@@ -45,6 +45,7 @@ export default {
     friendRidesOnly: "Tik draugų važiavimai",
     showPastRides: "Rodyti praėjusius važiavimus",
     comments: "Komentarai",
+    watts_kg: "Watts/kg",
     discussion: "Diskusija",
     addComments: "Pridėti komentarą",
     maxStartDist: "Maksimalus atstumas iki starto",
@@ -152,6 +153,7 @@ export default {
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
     rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
     restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
+    confirmEdit: "Jūsų pakeitimai:",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
