@@ -72,6 +72,8 @@ export default {
     getAllUserData: "Download all your data",
     deleteAccount: "Delete account",
     legalInformation: "Legal information",
+    prefMeasureSys: "Measurement system",
+    use24Hour: "Use 24h format",
 
     push: "Push",
     newRides: "New rides",
@@ -102,6 +104,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metric",
+    imperial: "Imperial",
 
     public: "Public",
     hidden: "Share via link",
@@ -146,6 +151,7 @@ export default {
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
     mapUploadErr: "Failed to upload map.",
     rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
+    restartRequired: "Restart is required in order to changes take effect.",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

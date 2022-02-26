@@ -72,6 +72,8 @@ export default {
     getAllUserData: "Atsisiųsti visus duomenis",
     deleteAccount: "Ištrinti paskyrą",
     legalInformation: "Teisinė informacija",
+    prefMeasureSys: "Matavimo vienetai",
+    use24Hour: "Naudoti 24h formatą",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
@@ -102,6 +104,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metrinė",
+    imperial: "Imperinė",
 
     public: "Public",
     hidden: "Share via link",
@@ -146,6 +151,7 @@ export default {
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
     rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
+    restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",

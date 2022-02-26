@@ -23,8 +23,8 @@ export function nearbyRides({ coords, filter, range }) {
         API.get('rides/nearby', {
             params: params
         })
-            .then(res => {
-                resolve(res.data.rides);
+            .then(async res => {
+                resolve(res.data.rides)
             })
             .catch(err => {
                 console.log(err);
@@ -43,8 +43,8 @@ export function getRide({ coords, id }) {
                 id: id
             }
         })
-            .then(res => {
-                resolve(res.data.ride);
+            .then(async res => {
+                resolve(res.data.ride)
             })
             .catch(err => {
                 console.log(err);
@@ -84,7 +84,7 @@ export function getMyRides(coords, pastRides) {
         API.get('rides/my', {
             params: params
         })
-            .then(res => {
+            .then(async res => {
                 resolve(res.data.rides);
             })
             .catch(err => {

@@ -3,9 +3,14 @@ import NewRideScreen from './newRide/newRideScreen'
 import i18n from "../../i18n";
 import { getRide, editRide } from '../../api/ridesApi'
 import * as Location from 'expo-location'
+import UnitConverter from '../../utils/UnitConverter'
+import TimeConverter from '../../utils/TimeConverter'
 
 export default class EditRideScreen extends NewRideScreen {
     async componentDidMount() {
+        this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
+        this.setState({ ucInit: true })
         Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         this.setState({ 
             isImportFromBtnHidden: true,

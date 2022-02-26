@@ -13,6 +13,9 @@ import i18n from "../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
 import SelectionListModal from '../../components/modals/newRide/selectionListModal';
+import UnitConverter from '../../utils/UnitConverter';
+import TimeConverter from '../../utils/TimeConverter';
+
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -55,6 +58,7 @@ export default class Filters extends React.Component {
                 { label: i18n.t("man"), value: "M" },
                 { label: i18n.t("woman"), value: "W" },
             ],
+            ucInit: false,
             filtersChanged: false,
             //UI states
             isModalVisible: false,
@@ -66,8 +70,10 @@ export default class Filters extends React.Component {
     }
 
     async componentDidMount() {
+        this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
         let prefs = await AsyncStorage.getItem('rides_filter')
-        this.setState({ prefs: JSON.parse(prefs) })
+        this.setState({ prefs: JSON.parse(prefs), ucInit: true })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
     }
 
@@ -139,194 +145,211 @@ export default class Filters extends React.Component {
     render() {
         const rideDateLow = new Date(this.state.prefs.rideDateLow);
         const rideDateHigh = new Date(this.state.prefs.rideDateHigh);
-        let optionsList = [
-            {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
+        let optionsList = []
+        if (this.state.ucInit) {
+            optionsList = [
+                {
+                    id: '1', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
+                            <Text style={styles.optionValue}>{
+                                `${this.uc.convert("distanceKm", this.state.prefs.maxStartDist)}`
+                                + ` ${this.uc.getUnitTitle("distance")}`
+                            }</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '2', component: <Slider
+                        min={5}
+                        max={100}
+                        step={5}
+                        defaultValue={this.state.prefs.maxStartDist}
+                        onValueChanged={(value) => {
+                            this.updatePrefs({ maxStartDist: value });
+                        }}
+                    />
+                },
+                {
+                    id: '3', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
+                            <Text style={styles.optionValue}>{
+                                this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
+                            }</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                /*{
+                    id: '3', component: <SelectionList
+                        title={i18n.t("groupType")}
+                        defaultValue={this.state.prefs.groupType}
+                        items={this.state.groupTypes}
+                        updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
+                },*/
+                {
+                    id: '4', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("maxStartDist")}</Text>
-                        <Text style={styles.optionValue}>{this.state.prefs.maxStartDist}km</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '2', component: <Slider
-                    min={5}
-                    max={100}
-                    step={5}
-                    defaultValue={this.state.prefs.maxStartDist}
-                    onValueChanged={(value) => {
-                        this.updatePrefs({ maxStartDist: value });
-                    }}
-                />
-            },
-            {
-                id: '3', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.groupTypes.find(bt => bt.value == this.state.prefs.groupType).label
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            /*{
-                id: '3', component: <SelectionList
-                    title={i18n.t("groupType")}
-                    defaultValue={this.state.prefs.groupType}
-                    items={this.state.groupTypes}
-                    updateSelection={(itemValue) => { this.updatePrefs({ groupType: itemValue }) }} />
-            },*/
-            {
-                id: '4', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                    <Text style={styles.optionValue}>
-                        {this.state.prefs.avgSpdLow}
-                        {" - "}
-                        {this.state.prefs.avgSpdHigh > 40 ? ">40" : this.state.prefs.avgSpdHigh} km/h</Text>
-                </View>
-            },
-            {
-                id: '5', component: <RangeSlider
-                    min={10}
-                    max={41}
-                    step={1}
-                    low={this.state.prefs.avgSpdLow}
-                    high={this.state.prefs.avgSpdHigh}
-                    onValueChanged={(low, high) => {
-                        this.updatePrefs({ avgSpdLow: low, avgSpdHigh: high })
-                    }}
-                />
-            },
-            {
-                id: '6', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                    <Text style={styles.optionValue}>{this.state.prefs.preferedDistLow} - {this.state.prefs.preferedDistHigh}
-                        km</Text>
-                </View>
-            },
-            {
-                id: '7', component: <RangeSlider
-                    min={0}
-                    max={1000}
-                    step={10}
-                    low={this.state.prefs.preferedDistLow}
-                    high={this.state.prefs.preferedDistHigh}
-                    onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
-                />
-            },
-            {
-                id: '8', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Watts/kg</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                         <Text style={styles.optionValue}>
-                            {this.state.prefs.wattsKgLow ? this.state.prefs.wattsKgLow / 10 : '-'}
-                            -
-                            {this.state.prefs.wattsKgHigh ? this.state.prefs.wattsKgHigh / 10 : '-'}
+                            {this.uc.convert("speed", this.state.prefs.avgSpdLow)}
+                            {" - "}
+                            {this.state.prefs.avgSpdHigh > 40 ? `>${this.uc.convert("speed", 40)}` 
+                            : this.uc.convert("speed", this.state.prefs.avgSpdHigh)}
+                            {` ${this.uc.getUnitTitle("speed")}`}
                         </Text>
                     </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '9', component: <RangeSlider
-                    min={10}
-                    max={50}
-                    step={1}
-                    low={this.state.prefs.wattsKgLow}
-                    high={this.state.prefs.wattsKgHigh}
-                    onValueChanged={(low, high) => {
-                        this.updatePrefs({
-                            wattsKgLow: low,
-                            wattsKgHigh: high
-                        })
-                    }}
-                />
-            },
-            {
-                id: '10', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
+                },
+                {
+                    id: '5', component: <RangeSlider
+                        min={10}
+                        max={41}
+                        step={1}
+                        low={this.state.prefs.avgSpdLow}
+                        high={this.state.prefs.avgSpdHigh}
+                        onValueChanged={(low, high) => {
+                            this.updatePrefs({ avgSpdLow: low, avgSpdHigh: high })
+                        }}
+                    />
+                },
+                {
+                    id: '6', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-                        <Text style={styles.optionValue}>{
-                            this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
-                        }</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            /*{
-                id: '10', component: <SelectionList
-                    title={i18n.t("prefBikeType")}
-                    defaultValue={this.state.prefs.bikeType}
-                    items={this.state.bikeTypes}
-                    updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
-            },*/
-            {
-                id: '11', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-                        <Text style={styles.optionValue}>{`${months[rideDateLow.getMonth()]} ${rideDateLow.getDate()}`} - {
-                            `${months[rideDateHigh.getMonth()]} ${rideDateHigh.getDate()}`}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '12', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-                    {
-                        this.state.prefs.rideTimeLow != null ? <Text style={styles.optionValue}>
-                            {this.state.prefs.rideTimeLow}:00 - {this.state.prefs.rideTimeHigh}:00
-                        </Text> : <Text style={styles.optionValue}>
-                            --:-- - --:--
+                        <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
+                        <Text style={styles.optionValue}>
+                            {this.uc.convert("distance", this.state.prefs.preferedDistLow)} 
+                            {" - "} 
+                            {this.uc.convert("distance", this.state.prefs.preferedDistHigh)}
+                            {` ${this.uc.getUnitTitle("distance")}`}
                         </Text>
-                    }
-                </View>
-            },
-            {
-                id: '13', component: <RangeSlider
-                    min={0}
-                    max={24}
-                    step={1}
-                    low={this.state.prefs.rideTimeLow}
-                    high={this.state.prefs.rideTimeHigh}
-                    onValueChanged={(low, high) => {
-                        this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
-                    }}
-                />
-            },
-            {
-                id: '14', component: <TouchableNativeFeedback
-                    onPress={() => { this.resetFilter() }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("resetFilter")}</Text>
-                        <Text style={styles.optionValue}></Text>
                     </View>
-                </TouchableNativeFeedback>
-            },
-        ]
+                },
+                {
+                    id: '7', component: <RangeSlider
+                        min={0}
+                        max={1000}
+                        step={10}
+                        low={this.state.prefs.preferedDistLow}
+                        high={this.state.prefs.preferedDistHigh}
+                        onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
+                    />
+                },
+                {
+                    id: '8', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isDurModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>Watts/kg</Text>
+                            <Text style={styles.optionValue}>
+                                {this.state.prefs.wattsKgLow ? this.state.prefs.wattsKgLow / 10 : '-'}
+                                -
+                                {this.state.prefs.wattsKgHigh ? this.state.prefs.wattsKgHigh / 10 : '-'}
+                            </Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '9', component: <RangeSlider
+                        min={10}
+                        max={50}
+                        step={1}
+                        low={this.state.prefs.wattsKgLow}
+                        high={this.state.prefs.wattsKgHigh}
+                        onValueChanged={(low, high) => {
+                            this.updatePrefs({
+                                wattsKgLow: low,
+                                wattsKgHigh: high
+                            })
+                        }}
+                    />
+                },
+                {
+                    id: '10', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
+                            <Text style={styles.optionValue}>{
+                                this.state.bikeTypes.find(bt => bt.value == this.state.prefs.bikeType).label
+                            }</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                /*{
+                    id: '10', component: <SelectionList
+                        title={i18n.t("prefBikeType")}
+                        defaultValue={this.state.prefs.bikeType}
+                        items={this.state.bikeTypes}
+                        updateSelection={(itemValue) => { this.updatePrefs({ bikeType: itemValue }) }} />
+                },*/
+                {
+                    id: '11', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
+                            <Text style={styles.optionValue}>{`${months[rideDateLow.getMonth()]} ${rideDateLow.getDate()}`} - {
+                                `${months[rideDateHigh.getMonth()]} ${rideDateHigh.getDate()}`}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '12', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
+                        {
+                            this.state.prefs.rideTimeLow != null ? <Text style={styles.optionValue}>
+                                {`${this.tc.getHour(this.state.prefs.rideTimeLow)}`
+                                +`:00 ${this.tc.getDayPart()} -`
+                                +` ${this.tc.getHour(this.state.prefs.rideTimeHigh)}`+
+                                `:00 ${this.tc.getDayPart()}`}
+                            </Text> : <Text style={styles.optionValue}>
+                                --:-- - --:--
+                            </Text>
+                        }
+                    </View>
+                },
+                {
+                    id: '13', component: <RangeSlider
+                        min={0}
+                        max={24}
+                        step={1}
+                        low={this.state.prefs.rideTimeLow}
+                        high={this.state.prefs.rideTimeHigh}
+                        onValueChanged={(low, high) => {
+                            this.updatePrefs({ rideTimeLow: low, rideTimeHigh: high })
+                        }}
+                    />
+                },
+                {
+                    id: '14', component: <TouchableNativeFeedback
+                        onPress={() => { this.resetFilter() }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("resetFilter")}</Text>
+                            <Text style={styles.optionValue}></Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+            ]
+        }
+
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("filterTitle")} navigation={this.navigation}
@@ -342,7 +365,7 @@ export default class Filters extends React.Component {
                     }, styles.unequalOptionBackground]}>
                         {item.component}
                     </View> :
-                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground }>
+                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
                             {item.component}
                         </View>
                 }}
