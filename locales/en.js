@@ -73,6 +73,7 @@ export default {
     deleteAccount: "Delete account",
     legalInformation: "Legal information",
     prefMeasureSys: "Measurement system",
+    use24Hour: "Use 24h format",
 
     push: "Push",
     newRides: "New rides",

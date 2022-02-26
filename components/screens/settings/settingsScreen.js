@@ -10,6 +10,7 @@ import i18n from "../../../i18n";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
 import UnitConverter from '../../../utils/UnitConverter';
+import ToggleSwitch from '../../switch';
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -20,7 +21,8 @@ export default class Settings extends React.Component {
         this.state = {
             prefs: {
                 avgSpd: 0,
-                measureSystem: "metric"
+                measureSystem: "metric",
+                use24Hour: true
             },
             groupTypes: [
                 { label: i18n.t("all"), value: 'A' },
@@ -95,6 +97,11 @@ export default class Settings extends React.Component {
                         onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                     />
                 },*/
+                {
+                    id: '1', component: <ToggleSwitch isEnabled={this.state.prefs.use24Hour}
+                        changeState={() => { this.updatePrefs({use24Hour: !this.state.prefs.use24Hour}) }}
+                        title={`${i18n.t("use24Hour")}`} />
+                },
                 {
                     id: '2', component: <TouchableNativeFeedback
                         onPress={() => { this.setState({ isChooseMeasureSystemVisible: true }) }}

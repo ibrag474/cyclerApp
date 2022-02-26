@@ -73,6 +73,7 @@ export default {
     deleteAccount: "Ištrinti paskyrą",
     legalInformation: "Teisinė informacija",
     prefMeasureSys: "Matavimo vienetai",
+    use24Hour: "Naudoti 24h formatą",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",

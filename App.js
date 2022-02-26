@@ -161,18 +161,15 @@ const setDefaultPreferences = async () => {
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }
 
-  const settingsFilter = await AsyncStorage.getItem('settings')
-  if (settingsFilter == null) {
-    AsyncStorage.setItem('settings', JSON.stringify({
-      onlyMyRides: false,
-      onlyFriendRides: false,
-      bikeType: 'road',
-      groupType: 'A',
-      avgSpd: 20,
-      preferedDistLow: 0,
-      preferedDistHigh: 100,
-      measureSystem: "metric"
-    }))
-  }
-
+  const settings = JSON.parse(await AsyncStorage.getItem('settings'))
+  if (!settings.hasOwnProperty("onlyMyRides")) settings.onlyMyRides = false
+  if (!settings.hasOwnProperty("onlyFriendRides")) settings.onlyFriendRides = false
+  if (!settings.hasOwnProperty("bikeType")) settings.bikeType = 'road'
+  if (!settings.hasOwnProperty("groupType")) settings.groupType = 'A'
+  if (!settings.hasOwnProperty("avgSpd")) settings.avgSpd = 20
+  if (!settings.hasOwnProperty("preferedDistLow")) settings.preferedDistLow = 0
+  if (!settings.hasOwnProperty("preferedDistHigh")) settings.preferedDistHigh = 100
+  if (!settings.hasOwnProperty("measureSystem")) settings.measureSystem = "metric"
+  if (!settings.hasOwnProperty("use24Hour")) settings.use24Hour = true
+  AsyncStorage.setItem('settings', JSON.stringify(settings))
 }
