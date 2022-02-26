@@ -23,6 +23,7 @@ import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CountingTextInput from '../../countingTextInput';
 import UnitConverter from '../../../utils/UnitConverter';
+import TimeConverter from '../../../utils/TimeConverter';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -106,6 +107,7 @@ export default class NewRideScreen extends React.Component {
 
     async componentDidMount() {
         this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
         this.setState({ ucInit: true })
         Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
@@ -433,7 +435,8 @@ export default class NewRideScreen extends React.Component {
                             <Text style={styles.optionValue}>
                                 {
                                     this.state.ride.date !== null ?
-                                        `${rideTime[0]}:${rideTime[1]}`
+                                        `${this.tc.getHour(rideTime[0])}:${rideTime[1]}`
+                                        + ` ${this.tc.getDayPart()}`
                                         :
                                         '–'
                                 }

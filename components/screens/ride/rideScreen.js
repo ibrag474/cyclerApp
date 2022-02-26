@@ -13,6 +13,7 @@ import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import { deepEqual } from '../../../utils/objectComparison'
 import UnitConverter from '../../../utils/UnitConverter';
+import TimeConverter from '../../../utils/TimeConverter';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -33,7 +34,7 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const renderItems = (ride, uc) => ([
+const renderItems = (ride, uc, tc) => ([
     {
         id: '1', component: <View
             style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
@@ -151,7 +152,8 @@ const renderItems = (ride, uc) => ([
             style={{ flexDirection: 'row', width: '100%', height: 50 }}>
             <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
             <Text style={styles.optionValue}>
-                {`${getTime(new Date(ride.date).getHours(), new Date(ride.date).getMinutes())}`}
+                {`${getTime(tc.getHour(new Date(ride.date).getHours()), new Date(ride.date).getMinutes())}`
+                +` ${tc.getDayPart()}`}
             </Text>
         </View>
     },
@@ -280,6 +282,7 @@ export default class RideScreen extends React.Component {
 
     async componentDidMount() {
         this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
         await this.loadRide()
         BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
     }
@@ -342,7 +345,7 @@ export default class RideScreen extends React.Component {
     }
 
     render() {
-        let list = this.state.rideLoaded ? renderItems(this.state.ride, this.uc) : [] 
+        let list = this.state.rideLoaded ? renderItems(this.state.ride, this.uc, this.tc) : [] 
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>

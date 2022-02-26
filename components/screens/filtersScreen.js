@@ -14,6 +14,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Slider from '../sliders/slider';
 import SelectionListModal from '../../components/modals/newRide/selectionListModal';
 import UnitConverter from '../../utils/UnitConverter';
+import TimeConverter from '../../utils/TimeConverter';
+
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -69,6 +71,7 @@ export default class Filters extends React.Component {
 
     async componentDidMount() {
         this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
         let prefs = await AsyncStorage.getItem('rides_filter')
         this.setState({ prefs: JSON.parse(prefs), ucInit: true })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPress);
@@ -310,7 +313,10 @@ export default class Filters extends React.Component {
                         <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
                         {
                             this.state.prefs.rideTimeLow != null ? <Text style={styles.optionValue}>
-                                {this.state.prefs.rideTimeLow}:00 - {this.state.prefs.rideTimeHigh}:00
+                                {`${this.tc.getHour(this.state.prefs.rideTimeLow)}`
+                                +`:00 ${this.tc.getDayPart()} -`
+                                +` ${this.tc.getHour(this.state.prefs.rideTimeHigh)}`+
+                                `:00 ${this.tc.getDayPart()}`}
                             </Text> : <Text style={styles.optionValue}>
                                 --:-- - --:--
                             </Text>

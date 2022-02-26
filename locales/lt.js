@@ -151,6 +151,7 @@ export default {
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
     rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
+    restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",

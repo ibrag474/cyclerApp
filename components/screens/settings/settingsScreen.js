@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, Text, View, FlatList, TouchableNativeFeedback,
-    Appearance as Appr
+    Appearance as Appr, Alert
 } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
@@ -99,7 +99,10 @@ export default class Settings extends React.Component {
                 },*/
                 {
                     id: '1', component: <ToggleSwitch isEnabled={this.state.prefs.use24Hour}
-                        changeState={() => { this.updatePrefs({use24Hour: !this.state.prefs.use24Hour}) }}
+                        changeState={() => {
+                            this.updatePrefs({ use24Hour: !this.state.prefs.use24Hour })
+                            Alert.alert(i18n.t("info"), i18n.t("restartRequired"))
+                        }}
                         title={`${i18n.t("use24Hour")}`} />
                 },
                 {
@@ -401,6 +404,9 @@ export default class Settings extends React.Component {
                 onSubmit={(value) => {
                     this.updatePrefs({ measureSystem: value })
                     this.setState({ isChooseMeasureSystemVisible: false })
+                    setTimeout(function () {
+                        Alert.alert(i18n.t("info"), i18n.t("restartRequired"))
+                    }, 1000);
                 }} />
         </View>
     }

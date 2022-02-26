@@ -151,6 +151,7 @@ export default {
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
     mapUploadErr: "Failed to upload map.",
     rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
+    restartRequired: "Restart is required in order to changes take effect.",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
