@@ -25,8 +25,8 @@ export default {
     startPoint: 'Pradžios taškas',
     avgSpeed: "Vidutinis greitis",
     defaultAvgSpeed: "Numatytasis vidutinis greitis",
-    distance: "Atstūmas",
-    defaultDistance: "Numatytasis atstūmas",
+    distance: "Atstumas",
+    defaultDistance: "Numatytasis atstumas",
     duration: "Trukmė",
     groupType: "Grupės tipas",
     defaultGroupType: "Numatytasis grupės tipas",
@@ -45,9 +45,10 @@ export default {
     friendRidesOnly: "Tik draugų važiavimai",
     showPastRides: "Rodyti praėjusius važiavimus",
     comments: "Komentarai",
+    watts_kg: "Watts/kg",
     discussion: "Diskusija",
     addComments: "Pridėti komentarą",
-    maxStartDist: "Maksimalus atstūmas iki starto",
+    maxStartDist: "Maksimalus atstumas iki starto",
     allMyRides: "Visi / Mano važiavimai",
     participants: 'Dalyviai',
     joinRide: 'Dalyvauti',
@@ -72,6 +73,8 @@ export default {
     getAllUserData: "Atsisiųsti visus duomenis",
     deleteAccount: "Ištrinti paskyrą",
     legalInformation: "Teisinė informacija",
+    prefMeasureSys: "Matavimo vienetai",
+    use24Hour: "Naudoti 24h formatą",
 
     push: "Pranešti",
     newRides: "Nauji važiavimai",
@@ -102,6 +105,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metrinė",
+    imperial: "Imperinė",
 
     public: "Public",
     hidden: "Share via link",
@@ -134,6 +140,7 @@ export default {
     exitBtn: "Išeiti",
 
     error: "Klaida",
+    info: "Information",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     rejectedPermission: "Nesuteiktas leidimas",
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
@@ -144,6 +151,9 @@ export default {
     discussionRidePast: "Negalima tęsti praėjusių važiavimų diskusijos.",
     startTooFarErr: "Jus galite kurti važiavimus atstumu iki 100 km. nuo Jūsų iki starto taško.",
     mapUploadErr: "Nepavyko įkelti žemėlapio.",
+    rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
+    restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
+    confirmEdit: "Jūsų pakeitimai:",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",

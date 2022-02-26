@@ -1,6 +1,6 @@
 import React from 'react';
 import Button from '../buttons/button';
-import { StyleSheet, View, Text, TextInput } from 'react-native';
+import { StyleSheet, View, Text, TextInput, Appearance as Appr } from 'react-native';
 import CloseableModal from './CloseableModal';
 import i18n from "../../i18n";
 
@@ -85,12 +85,12 @@ const styles = StyleSheet.create({
         elevation: 5,
         height: 180,
         width: '80%',
-        backgroundColor: "#fff",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderRadius: 7,
     },
 
     modalHeader: {
-        backgroundColor: "#589F6F",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         paddingVertical: 13,
         borderTopLeftRadius: 7,
         borderTopRightRadius: 7,
@@ -102,12 +102,14 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         paddingHorizontal: 16,
         marginBottom: 8,
-        textAlign: "center"
+        textAlign: "center",
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     button: {
         width: 80,
         height: 40,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#3c6b4b"
     },
 
     buttonView: {

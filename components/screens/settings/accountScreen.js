@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View, FlatList, TouchableNativeFeedback } from 'react-native';
+import {
+    StyleSheet, Text, View, FlatList, TouchableNativeFeedback,
+    Appearance as Appr
+} from 'react-native';
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
 import i18n from "../../../i18n";
@@ -23,26 +26,30 @@ export default class Account extends React.Component {
     async signOut() {
         const refresh_token = await SecureStore.getItemAsync('refreshToken')
         logout(refresh_token)
-        .then(async res => {
-            await SecureStore.deleteItemAsync("refreshToken")
-            await SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(async err => {
+                if (err.expired && err.tokenType === "REFRESH") {
+                    await SecureStore.deleteItemAsync("refreshToken")
+                    await SecureStore.deleteItemAsync("accessToken")
+                    this.navigation.replace("GetStarted")
+                }
+            })
     }
 
     async deleteAccount() {
         deleteAccount()
-        .then(async res => {
-            await SecureStore.deleteItemAsync("refreshToken")
-            await SecureStore.deleteItemAsync("accessToken")
-            this.navigation.replace("GetStarted")
-        })
-        .catch(err => {
-            alert(err.message)
-        })
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(err => {
+                alert(err.message)
+            })
     }
 
     handleDownloadUserData() {
@@ -51,7 +58,7 @@ export default class Account extends React.Component {
                 WebBrowser.openBrowserAsync(
                     `${BASE_URL}gdpr/userData?token=${res.token}`
                 )
-            }) 
+            })
             .catch(err => {
                 alert(i18n.t("error"))
             })
@@ -106,13 +113,13 @@ export default class Account extends React.Component {
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={{
+                    return index == 0 ? <View style={[{
                         borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20, backgroundColor: '#f1f1f1'
-                    }}>
+                        borderTopRightRadius: 20
+                    }, styles.unequalOptionBackground]}>
                         {item.component}
                     </View> :
-                        <View style={index % 2 ? { backgroundColor: '#fff' } : { backgroundColor: '#f1f1f1' }}>
+                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
                             {item.component}
                         </View>
                 }}
@@ -143,13 +150,22 @@ const styles = StyleSheet.create({
     },
 
     flatList: {
-        backgroundColor: '#fff',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+    },
+
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     optionTitle: {
         fontSize: 16,
         top: 13,
-        left: 20
+        left: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     optionValue: {
@@ -158,7 +174,8 @@ const styles = StyleSheet.create({
         right: 20,
         fontSize: 16,
         fontWeight: '200',
-        opacity: 0.5
+        opacity: 0.5,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     headerIcon: {

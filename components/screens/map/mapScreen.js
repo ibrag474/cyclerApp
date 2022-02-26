@@ -1,7 +1,9 @@
 import * as React from 'react';
-import { StyleSheet, Text, View, Dimensions } from 'react-native';
+import { StyleSheet, View, Dimensions, Appearance as Appr } from 'react-native';
 import WebView from 'react-native-webview';
 import MapHtml from './map'
+
+const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
 const INJECTED_JAVASCRIPT = (lat, lng) => (`
   var mymap = L.map('mapid', {attributionControl: false}).setView([${lat}, ${lng}], 13);
@@ -16,7 +18,7 @@ const INJECTED_JAVASCRIPT = (lat, lng) => (`
   L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
   maxZoom: 18,
   minZoom: 6,
-  id: 'mapbox/streets-v11',
+  id: "${mapColorScheme}",
   tileSize: 512,
   zoomOffset: -1,
   accessToken: 'pk.eyJ1IjoiaWJyYWc0NzQiLCJhIjoiY2ttMmJ0Y2R6NDR4dzJ1bnd5YnFldHllMSJ9.75ta8RQLbadHp97GqhZahQ'
@@ -58,7 +60,7 @@ export default class MapScreen extends React.Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -45,6 +45,7 @@ export default {
     friendRidesOnly: "Friend Rides Only",
     showPastRides: "Show past rides",
     comments: "Comments",
+    watts_kg: "Watts/kg",
     discussion: "Discussion",
     addComments: "Add comments",
     maxStartDist: "Max start distance",
@@ -72,6 +73,8 @@ export default {
     getAllUserData: "Download all your data",
     deleteAccount: "Delete account",
     legalInformation: "Legal information",
+    prefMeasureSys: "Measurement system",
+    use24Hour: "Use 24h format",
 
     push: "Push",
     newRides: "New rides",
@@ -102,6 +105,9 @@ export default {
     mtb: "MTB",
     gravel: "Gravel",
     touring: "Touring",
+
+    metric: "Metric",
+    imperial: "Imperial",
 
     public: "Public",
     hidden: "Share via link",
@@ -134,6 +140,7 @@ export default {
     exitBtn: "Exit",
 
     error: "Error",
+    info: "Information",
     getLocationErr: "Failed to get your location.",
     rejectedPermission: "Permission rejected",
     rejectedLocationPermission: "The app absolutely needs your location \
@@ -144,6 +151,9 @@ export default {
     discussionRidePast: "Ride past, discussion is closed.",
     startTooFarErr: "You can only create rides with distance to start up to 100 km. from you.",
     mapUploadErr: "Failed to upload map.",
+    rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
+    restartRequired: "Restart is required in order to changes take effect.",
+    confirmEdit: "You are about to edit:",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

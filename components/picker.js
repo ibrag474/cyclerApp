@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Appearance as Appr } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import * as Device from 'expo-device';
 
@@ -14,7 +14,12 @@ export default class SelectionList extends React.Component {
             <Picker
                 selectedValue={this.props.defaultValue}
                 style={styles.picker}
-                textStyle={{ fontSize: 16 }}
+                itemStyle={{
+                    color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+                }}
+                textStyle={{
+                    fontSize: 16,
+                }}
                 onValueChange={(itemValue) => {
                     this.props.updateSelection(itemValue);
                 }}>
@@ -34,14 +39,14 @@ const styles = StyleSheet.create({
         height: Device.manufacturer === "Apple" ? 180 : 50,
         flexDirection: 'row',
     },
-    
+
     picker: {
         position: 'absolute',
         width: 105,
         height: Device.manufacturer === "Apple" ? 180 : 50,
         top: Device.manufacturer === "Apple" ? -15 : 0,
         right: 6,
-        opacity: Device.manufacturer === "Apple" ? 1 : 0.5
+        opacity: Device.manufacturer === "Apple" ? 1 : 0.5,
     },
     /*
     picker: {
@@ -59,5 +64,6 @@ const styles = StyleSheet.create({
         top: Device.manufacturer === "Apple" ? 80 : 13,
         left: 20,
         alignSelf: 'flex-start',
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 });
