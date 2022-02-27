@@ -74,7 +74,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => (
                     <ClockIcon style={styles.icon} />
                     {' '}
                     {`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
-                    + ` ${tc.getDayPart()}`}
+                        + ` ${tc.getDayPart()}`}
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
@@ -135,7 +135,10 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => (
 const ListEmptyComponent = () => (
     <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>
         <Bicycler style={{ width: 100, height: 152 }} />
-        <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
+        <Text style={{
+            textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
+            color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+        }}>{i18n.t("noRidesFound")}</Text>
     </View>
 )
 
