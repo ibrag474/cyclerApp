@@ -161,15 +161,29 @@ const setDefaultPreferences = async () => {
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }
 
-  const settings = JSON.parse(await AsyncStorage.getItem('settings'))
-  if (!settings.hasOwnProperty("onlyMyRides")) settings.onlyMyRides = false
-  if (!settings.hasOwnProperty("onlyFriendRides")) settings.onlyFriendRides = false
-  if (!settings.hasOwnProperty("bikeType")) settings.bikeType = 'road'
-  if (!settings.hasOwnProperty("groupType")) settings.groupType = 'A'
-  if (!settings.hasOwnProperty("avgSpd")) settings.avgSpd = 20
-  if (!settings.hasOwnProperty("preferedDistLow")) settings.preferedDistLow = 0
-  if (!settings.hasOwnProperty("preferedDistHigh")) settings.preferedDistHigh = 100
-  if (!settings.hasOwnProperty("measureSystem")) settings.measureSystem = "metric"
-  if (!settings.hasOwnProperty("use24Hour")) settings.use24Hour = true
+  let settings = JSON.parse(await AsyncStorage.getItem('settings'))
+  if (settings != null) {
+    if (!settings.hasOwnProperty("onlyMyRides")) settings.onlyMyRides = false
+    if (!settings.hasOwnProperty("onlyFriendRides")) settings.onlyFriendRides = false
+    if (!settings.hasOwnProperty("bikeType")) settings.bikeType = 'road'
+    if (!settings.hasOwnProperty("groupType")) settings.groupType = 'A'
+    if (!settings.hasOwnProperty("avgSpd")) settings.avgSpd = 20
+    if (!settings.hasOwnProperty("preferedDistLow")) settings.preferedDistLow = 0
+    if (!settings.hasOwnProperty("preferedDistHigh")) settings.preferedDistHigh = 100
+    if (!settings.hasOwnProperty("measureSystem")) settings.measureSystem = "metric"
+    if (!settings.hasOwnProperty("use24Hour")) settings.use24Hour = true
+  } else {
+    settings = {}
+    settings.onlyMyRides = false
+    settings.onlyFriendRides = false
+    settings.bikeType = 'road'
+    settings.groupType = 'A'
+    settings.avgSpd = 20
+    settings.preferedDistLow = 0
+    settings.preferedDistHigh = 100
+    settings.measureSystem = "metric"
+    settings.use24Hour = true
+  }
+
   AsyncStorage.setItem('settings', JSON.stringify(settings))
 }
