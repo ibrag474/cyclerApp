@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import * as Location from 'expo-location';
 import BackBtn from '../../buttons/backButton'
+import SendIcon from '../../../icons/send';
 import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import Button from '../../buttons/button'
@@ -57,13 +58,22 @@ const renderItems = (navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t('discussion')}</Text>
-                <Text style={styles.optionValue}>{'>'}</Text>
+                <Text style={styles.optionValue}>
+                    <SendIcon style={styles.chatIcon} fill={"#589F6F"} />
+                </Text>
             </View>
         </TouchableNativeFeedback>
     },
     {
         id: '3', component: <TouchableNativeFeedback
             onPress={() => {
+                navigation.navigate("Map", {
+                    start_lat: ride.start_lat,
+                    start_lng: ride.start_lon,
+                    screen: "NewRide",
+                })
+            }}
+            onLongPress={() => {
                 ride.start_lat !== null && ride.start_lon !== null ?
                     [Clipboard.setString(`${ride.start_lat},${ride.start_lon}`),
                     showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
@@ -76,6 +86,7 @@ const renderItems = (navigation, ride, uc, tc) => ([
                 <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                 <Text style={styles.optionValue}>
                     {ride.start_lat !== null ? `${ride.start_lat} | ${ride.start_lon}` : ''}
+                    {" >"}
                 </Text>
             </View>
         </TouchableNativeFeedback>
@@ -153,7 +164,7 @@ const renderItems = (navigation, ride, uc, tc) => ([
             <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
             <Text style={styles.optionValue}>
                 {`${getTime(tc.getHour(new Date(ride.date).getHours()), new Date(ride.date).getMinutes())}`
-                +` ${tc.getDayPart()}`}
+                    + ` ${tc.getDayPart()}`}
             </Text>
         </View>
     },
@@ -345,7 +356,7 @@ export default class RideScreen extends React.Component {
     }
 
     render() {
-        let list = this.state.rideLoaded ? renderItems(this.navigation, this.state.ride, this.uc, this.tc) : [] 
+        let list = this.state.rideLoaded ? renderItems(this.navigation, this.state.ride, this.uc, this.tc) : []
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>
@@ -489,5 +500,12 @@ const styles = StyleSheet.create({
 
     flashMessage: {
         backgroundColor: "#333333"
+    },
+
+    chatIcon: {
+        height: 25,
+        width: 25,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });
