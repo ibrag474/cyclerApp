@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { StyleSheet, View, Dimensions, Appearance as Appr } from 'react-native';
 import WebView from 'react-native-webview';
+import BackBtn from '../../buttons/backButton';
 import MapHtml from './map'
 
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
@@ -44,17 +45,20 @@ export default class MapScreen extends React.Component {
 
   render() {
     return (
-      <View style={styles.container}>
-        <WebView
-          style={styles.map}
-          source={{ html: MapHtml }}
-          injectedJavaScript={
-            INJECTED_JAVASCRIPT(this.props.route.params.start_lat, this.props.route.params.start_lng)
-          }
-          onMessage={(message) => {
-            this.handleMessage(JSON.parse(message.nativeEvent.data))
-          }}
-        />
+      <View style={{ height: "100%" }}>
+        <BackBtn onPress={() => this.navigation.goBack()} />
+        <View style={styles.container}>
+          <WebView
+            style={styles.map}
+            source={{ html: MapHtml }}
+            injectedJavaScript={
+              INJECTED_JAVASCRIPT(this.props.route.params.start_lat, this.props.route.params.start_lng)
+            }
+            onMessage={(message) => {
+              this.handleMessage(JSON.parse(message.nativeEvent.data))
+            }}
+          />
+        </View>
       </View>
     );
   }

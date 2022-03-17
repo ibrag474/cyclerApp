@@ -1,10 +1,16 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import Svg, {Path} from 'react-native-svg';
+import BackBtnIcon from '../../icons/back'
 
 const BackButton = ({ onPress }) => {
     return <TouchableOpacity onPress={onPress} style={styles.appButtonContainer}>
-        <Svg style={styles.icon}
+        <BackBtnIcon style={styles.icon} />
+    </TouchableOpacity >
+}
+
+/*
+<Svg style={styles.icon}
         viewBox="0 0 447.243 447.243"
         fill="#fff"
         >
@@ -15,8 +21,7 @@ const BackButton = ({ onPress }) => {
 			l-88.32-88.64c-4.695-4.7-10.093-8.641-16-11.68l-9.6-4.32h314.24c16.347,0.607,30.689-10.812,33.76-26.88
 			C449.654,211.494,437.806,195.059,420.361,192.229z" />
         </Svg>
-    </TouchableOpacity >
-}
+*/
 
 const styles = StyleSheet.create({
     // ...
@@ -39,8 +44,8 @@ const styles = StyleSheet.create({
     },
 
     icon: {
-        height: 22,
-        width: 22,
+        height: 36,
+        width: 36,
         alignItems: 'center',
         justifyContent: 'center',
     }
