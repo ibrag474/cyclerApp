@@ -197,7 +197,7 @@ export default class Settings extends React.Component {
                 },
                 {
                     id: '8', component: <TouchableNativeFeedback
-                        onPress={() => { this.navigation.navigate('Account', {}) }}
+                        onPress={() => { this.navigation.navigate('MyAccount', {}) }}
                         background={TouchableNativeFeedback.Ripple('#707070', true)}
                     >
                         <View

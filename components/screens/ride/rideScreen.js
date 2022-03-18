@@ -171,11 +171,18 @@ const renderItems = (navigation, ride, uc, tc) => ([
         </View>
     },
     {
-        id: '12', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
-            <Text style={styles.optionValue}>{ride.author}</Text>
-        </View>
+        id: '12', component: <TouchableNativeFeedback
+            onPress={() => {
+                navigation.navigate("Account", {})
+            }}
+            background={TouchableNativeFeedback.Ripple('#707070', true)}
+        >
+            <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
+                <Text style={styles.optionValue}>{ride.author}</Text>
+            </View>
+        </TouchableNativeFeedback>
     },
     {
         id: '13', component: <View
