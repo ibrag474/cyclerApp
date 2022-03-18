@@ -6,8 +6,23 @@ import MapHtml from './map'
 
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
-const INJECTED_JAVASCRIPT = (lat, lng) => (`
+const INJECTED_JAVASCRIPT = (lat, lng, tpoints) => (`
   var mymap = L.map('mapid', {attributionControl: false, zoomControl: false}).setView([${lat}, ${lng}], 13);
+  var tpoints = [${tpoints}];
+  if (tpoints.length > 4) {
+    var pointList = [], i = 0;
+    while (i < tpoints.length - 1) {
+      pointList.push(new L.LatLng(tpoints[i], tpoints[i + 1]));
+      i += 2;
+    }
+    new L.polyline(pointList, {
+      color: 'red',
+      weight: 3,
+      opacity: 0.5,
+      smoothFactor: 1
+      
+    }).addTo(mymap);
+  }
   var greenIcon = new L.Icon({
     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -52,7 +67,11 @@ export default class MapScreen extends React.Component {
             style={styles.map}
             source={{ html: MapHtml }}
             injectedJavaScript={
-              INJECTED_JAVASCRIPT(this.props.route.params.start_lat, this.props.route.params.start_lng)
+              INJECTED_JAVASCRIPT(
+                this.props.route.params.start_lat,
+                this.props.route.params.start_lng,
+                this.props.route.params.trackpoints
+              )
             }
             onMessage={(message) => {
               this.handleMessage(JSON.parse(message.nativeEvent.data))

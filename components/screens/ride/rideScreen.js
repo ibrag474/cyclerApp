@@ -67,9 +67,11 @@ const renderItems = (navigation, ride, uc, tc) => ([
     {
         id: '3', component: <TouchableNativeFeedback
             onPress={() => {
+                // Absolutely no reason to not draw entire route!
                 navigation.navigate("Map", {
                     start_lat: ride.start_lat,
                     start_lng: ride.start_lon,
+                    trackpoints: ride.trackpoints,
                     screen: "NewRide",
                 })
             }}
