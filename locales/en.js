@@ -76,6 +76,8 @@ export default {
     prefMeasureSys: "Measurement system",
     use24Hour: "Use 24h format",
 
+    organizedRides: "Rides organized",
+    ridesParticipated: "Rides participated",
     bio: "Bio",
     birthday: "Birthday",
     city: "City",

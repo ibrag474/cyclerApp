@@ -4,7 +4,7 @@ import {
     Appearance as Appr
 } from 'react-native';
 import Header from '../../headers/headerWIcon';
-import SettingsIcon from '../../../icons/settings';
+import MyIcon from "../../../icons/bikeMinimalistic"
 import i18n from "../../../i18n";
 import { getUserPublicProfile } from '../../../api/userApi';
 
@@ -22,6 +22,7 @@ export default class Account extends React.Component {
     componentDidMount() {
         getUserPublicProfile(this.props.route.params.userid)
             .then(res => {
+                console.log(res)
                 if (res.birthdate != null) {
                     const birthdate = new Date(res.birthdate)
                     res.birthdate = 
@@ -54,40 +55,54 @@ export default class Account extends React.Component {
                 {
                     id: '1', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("organizedRides")}</Text>
+                        <Text style={styles.optionValue}>{this.state.user.created_rides}</Text>
+                    </View>
+                },
+                {
+                    id: '2', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("ridesParticipated")}</Text>
+                        <Text style={styles.optionValue}>{this.state.user.participated}</Text>
+                    </View>
+                },
+                {
+                    id: '3', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("bio")}</Text>
                         <Text style={styles.optionValue}></Text>
                     </View>
                 },
                 {
-                    id: '2', component: <View
+                    id: '4', component: <View
                         style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                         <Text style={styles.optionTitle}>{this.getAttribute("about")}</Text>
                         <Text style={styles.optionValue}></Text>
                     </View>
                 },
                 {
-                    id: '3', component: <View
+                    id: '5', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("birthday")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("birthdate")}</Text>
                     </View>
                 },
                 {
-                    id: '4', component: <View
+                    id: '6', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("city")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("city")}</Text>
                     </View>
                 },
                 {
-                    id: '5', component: <View
+                    id: '7', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("gender")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("gender")}</Text>
                     </View>
                 },
                 {
-                    id: '6', component: <View
+                    id: '8', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("joinDate")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("reg_date")}</Text>
@@ -100,7 +115,7 @@ export default class Account extends React.Component {
                 ListHeaderComponent={<Header
                     title={`${this.state.user.name} ${this.state.user.surname}`}
                     navigation={this.props.navigation}
-                    icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
+                    icon={<MyIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {

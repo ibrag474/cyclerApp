@@ -180,7 +180,7 @@ const renderItems = (navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
-                <Text style={styles.optionValue}>{ride.author}</Text>
+                <Text style={styles.optionValue}>{`${ride.author} >`}</Text>
             </View>
         </TouchableNativeFeedback>
     },
