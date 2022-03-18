@@ -22,7 +22,6 @@ export default class Account extends React.Component {
     componentDidMount() {
         getUserPublicProfile(this.props.route.params.userid)
             .then(res => {
-                console.log(res)
                 if (res.birthdate != null) {
                     const birthdate = new Date(res.birthdate)
                     res.birthdate = 

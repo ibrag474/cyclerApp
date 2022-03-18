@@ -234,12 +234,11 @@ const renderItems = (navigation, ride, uc, tc) => ([
     },
     {
         id: '18', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
-            <FlatList
-                data={ride.participants}
-                renderItem={({ item }) => ParticipantListItem(item)}
-                keyExtractor={item => item.id}
-            />
+            style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap',
+                width: '100%', height: "auto" }}>
+                {
+                    ride.participants.map(p => ParticipantListItem(p, navigation))
+                }
         </View>
     },
 ])
