@@ -173,7 +173,7 @@ const renderItems = (navigation, ride, uc, tc) => ([
     {
         id: '12', component: <TouchableNativeFeedback
             onPress={() => {
-                navigation.navigate("Account", {})
+                navigation.navigate("Account", { userid: ride.user_id })
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >

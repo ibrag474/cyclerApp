@@ -6,35 +6,100 @@ import {
 import Header from '../../headers/headerWIcon';
 import SettingsIcon from '../../../icons/settings';
 import i18n from "../../../i18n";
+import { getUserPublicProfile } from '../../../api/userApi';
+
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
 export default class Account extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
-        this.state = {  }
+        this.state = { user: { name: "", surname: "" }, loaded: false }
+    }
+
+    componentDidMount() {
+        getUserPublicProfile(this.props.route.params.userid)
+            .then(res => {
+                if (res.birthdate != null) {
+                    const birthdate = new Date(res.birthdate)
+                    res.birthdate = 
+                    `${months[birthdate.getMonth()]} ${birthdate.getDate()},`
+                    + ` ${birthdate.getFullYear()}`
+                }
+                const reg_date = new Date(res.reg_date)
+                res.reg_date = 
+                `${months[reg_date.getMonth()]} ${reg_date.getDate()},`
+                + ` ${reg_date.getFullYear()}`
+                this.setState({ user: res, loaded: true })
+            })
+            .catch(err => {
+                alert(err.message)
+            })
+    }
+
+    getAttribute(attr) {
+        if (this.state.user[attr] != null) {
+            return this.state.user[attr]
+        } else {
+            return '-'
+        }
     }
 
     render() {
-        let optionsList = [
-            {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => {
-                        
-                    }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
+        let optionsList = []
+        if (this.state.loaded) {
+            optionsList = [
+                {
+                    id: '1', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Info</Text>
-                        <Text style={styles.optionValue}>{'>'}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("bio")}</Text>
+                        <Text style={styles.optionValue}></Text>
                     </View>
-                </TouchableNativeFeedback>
-            },
-
-        ]
+                },
+                {
+                    id: '2', component: <View
+                        style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                        <Text style={styles.optionTitle}>{this.getAttribute("about")}</Text>
+                        <Text style={styles.optionValue}></Text>
+                    </View>
+                },
+                {
+                    id: '3', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("birthday")}</Text>
+                        <Text style={styles.optionValue}>{this.getAttribute("birthdate")}</Text>
+                    </View>
+                },
+                {
+                    id: '4', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("city")}</Text>
+                        <Text style={styles.optionValue}>{this.getAttribute("city")}</Text>
+                    </View>
+                },
+                {
+                    id: '5', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("gender")}</Text>
+                        <Text style={styles.optionValue}>{this.getAttribute("gender")}</Text>
+                    </View>
+                },
+                {
+                    id: '6', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("joinDate")}</Text>
+                        <Text style={styles.optionValue}>{this.getAttribute("reg_date")}</Text>
+                    </View>
+                },
+            ]
+        }
         return <View style={styles.container}>
             <FlatList
-                ListHeaderComponent={<Header title={i18n.t("account")} navigation={this.props.navigation}
+                ListHeaderComponent={<Header
+                    title={`${this.state.user.name} ${this.state.user.surname}`}
+                    navigation={this.props.navigation}
                     icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={optionsList}

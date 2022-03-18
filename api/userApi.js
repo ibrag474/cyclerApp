@@ -14,6 +14,24 @@ export function getPreferences() {
     return promise
 }
 
+export function getUserPublicProfile(userid) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('user/profile', {
+            params: {
+                userid: userid
+            }
+        })
+            .then(res => {
+                resolve(res.data.user)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
 export function updatePreferences(data) {
     let promise = new Promise((resolve, reject) => {
         API.put('user/settings', data)

@@ -14,7 +14,7 @@ import { logout } from '../../../api/authApi';
 import { BASE_URL } from '@env'
 
 
-export default class Account extends React.Component {
+export default class MyAccount extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
