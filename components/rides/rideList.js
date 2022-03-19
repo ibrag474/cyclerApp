@@ -15,6 +15,7 @@ import RoadBikeIcon from '../../icons/roadBike'
 import MTBBikeIcon from '../../icons/mtbBike'
 import GravelBikeIcon from '../../icons/gravelBike'
 import TouringBikeIcon from '../../icons/touringBike'
+import Medal from "../../icons/medal"
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
@@ -50,8 +51,14 @@ const getBikeTypeIcon = (type) => {
     }
 }
 
-const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => (
-    <TouchableNativeFeedback
+const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
+    let award
+    if (item.author_rides > 10
+        && item.author_rides <= 50) award = <Medal width={10} height={10} fill={"#CD7F32"} />
+    if (item.author_rides >= 51
+        && item.author_rides <= 100) award = <Medal width={10} height={10} fill={"#C0C0C0"} />
+    if (item.author_rides >= 101) award = <Medal width={10} height={10} fill={"#D4AF37"} />
+    return <TouchableNativeFeedback
         onPress={() => { onPress() }}
         onLongPress={() => { onLongPress() }}
         background={TouchableNativeFeedback.Ripple('#707070', true)}>
@@ -125,11 +132,12 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => (
                             `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
                             : null
                     }
+                    {award}
                 </Text>
             </View>
         </View>
     </TouchableNativeFeedback>
-)
+}
 
 const ListEmptyComponent = () => (
     <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>

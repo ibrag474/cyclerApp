@@ -76,6 +76,7 @@ export default {
     prefMeasureSys: "Matavimo vienetai",
     use24Hour: "Naudoti 24h formatą",
 
+    awards: "Apdovanojimai",
     organizedRides: "Organizavo važiavimų",
     ridesParticipated: "Dalyvavo važiavimų",
     bio: "Bio",

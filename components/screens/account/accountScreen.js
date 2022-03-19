@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import MyIcon from "../../../icons/bikeMinimalistic"
+import Medal from "../../../icons/medal"
 import i18n from "../../../i18n";
 import { getUserPublicProfile } from '../../../api/userApi';
 
@@ -24,14 +25,14 @@ export default class Account extends React.Component {
             .then(res => {
                 if (res.birthdate != null) {
                     const birthdate = new Date(res.birthdate)
-                    res.birthdate = 
-                    `${months[birthdate.getMonth()]} ${birthdate.getDate()},`
-                    + ` ${birthdate.getFullYear()}`
+                    res.birthdate =
+                        `${months[birthdate.getMonth()]} ${birthdate.getDate()},`
+                        + ` ${birthdate.getFullYear()}`
                 }
                 const reg_date = new Date(res.reg_date)
-                res.reg_date = 
-                `${months[reg_date.getMonth()]} ${reg_date.getDate()},`
-                + ` ${reg_date.getFullYear()}`
+                res.reg_date =
+                    `${months[reg_date.getMonth()]} ${reg_date.getDate()},`
+                    + ` ${reg_date.getFullYear()}`
                 this.setState({ user: res, loaded: true })
             })
             .catch(err => {
@@ -48,60 +49,74 @@ export default class Account extends React.Component {
     }
 
     render() {
-        let optionsList = []
+        let optionsList = [], awards = []
         if (this.state.loaded) {
+            if (this.state.user.created_rides > 10) awards.push(<Medal fill={"#CD7F32"}/>)
+            if (this.state.user.created_rides > 50) awards.push(<Medal fill={"#C0C0C0"}/>)
+            if (this.state.user.created_rides > 100) awards.push(<Medal fill={"#D4AF37"}/>)
             optionsList = [
                 {
                     id: '1', component: <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{i18n.t("awards")}</Text>
+                        <View style={{
+                            position: "absolute", top: 15, right: 20, flexDirection: "row"
+                        }}>
+                            {awards.map(a => a)}
+                        </View>
+                    </View>
+                },
+                {
+                    id: '2', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("organizedRides")}</Text>
                         <Text style={styles.optionValue}>{this.state.user.created_rides}</Text>
                     </View>
                 },
                 {
-                    id: '2', component: <View
+                    id: '3', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("ridesParticipated")}</Text>
                         <Text style={styles.optionValue}>{this.state.user.participated}</Text>
                     </View>
                 },
                 {
-                    id: '3', component: <View
+                    id: '4', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("bio")}</Text>
                         <Text style={styles.optionValue}></Text>
                     </View>
                 },
                 {
-                    id: '4', component: <View
+                    id: '5', component: <View
                         style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
                         <Text style={styles.optionTitle}>{this.getAttribute("about")}</Text>
                         <Text style={styles.optionValue}></Text>
                     </View>
                 },
                 {
-                    id: '5', component: <View
+                    id: '6', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("birthday")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("birthdate")}</Text>
                     </View>
                 },
                 {
-                    id: '6', component: <View
+                    id: '7', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("city")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("city")}</Text>
                     </View>
                 },
                 {
-                    id: '7', component: <View
+                    id: '8', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("gender")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("gender")}</Text>
                     </View>
                 },
                 {
-                    id: '8', component: <View
+                    id: '9', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("joinDate")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("reg_date")}</Text>
