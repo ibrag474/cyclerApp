@@ -226,14 +226,29 @@ const renderItems = (navigation, ride, uc, tc) => ([
 
     },
     {
-        id: '17', component: <View
+        id: '17', component: <TouchableNativeFeedback
+            onPress={() => {
+                navigation.navigate("GpxDownload", { rideId: ride.id})
+            }}
+            background={TouchableNativeFeedback.Ripple('#707070', true)}
+        >
+            <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>Export GPX</Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        </TouchableNativeFeedback>
+
+    },
+    {
+        id: '18', component: <View
             style={{ flexDirection: 'row', width: '100%', height: 50 }}>
             <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
             <Text style={styles.optionValue}></Text>
         </View>
     },
     {
-        id: '18', component: <View
+        id: '19', component: <View
             style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap',
                 width: '100%', height: "auto" }}>
                 {

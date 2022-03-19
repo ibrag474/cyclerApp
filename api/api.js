@@ -11,6 +11,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(async function (config) {
   let token = await SecureStore.getItemAsync('accessToken')
+  console.log(token)
   config.headers.token = token
   config.headers.clientVersion = Constants.manifest.version
   return config;
