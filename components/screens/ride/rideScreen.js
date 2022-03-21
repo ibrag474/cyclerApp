@@ -125,20 +125,15 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
         </View>
     },
     {
-        id: '7', component: <TouchableNativeFeedback
-            onPress={() => { this.setState({ isDurModalVisible: true }) }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
-                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>Watts/kg</Text>
-                <Text style={styles.optionValue}>
-                    {
-                        ride.watts_kg == null ? '-' : ride.watts_kg / 10
-                    }
-                </Text>
-            </View>
-        </TouchableNativeFeedback>
+        id: '7', component: <View
+            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+            <Text style={styles.optionTitle}>Watts/kg</Text>
+            <Text style={styles.optionValue}>
+                {
+                    ride.watts_kg == null ? '-' : ride.watts_kg / 10
+                }
+            </Text>
+        </View>
     },
     {
         id: '8', component: <View
@@ -225,7 +220,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
-                <Text style={styles.optionValue}></Text>
+                <Text style={styles.optionValue}>{'>'}</Text>
             </View>
         </TouchableNativeFeedback>
 
@@ -240,7 +235,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t("getGpx")}</Text>
-                <Text style={styles.optionValue}></Text>
+                <Text style={styles.optionValue}>{'>'}</Text>
             </View>
         </TouchableNativeFeedback>
 

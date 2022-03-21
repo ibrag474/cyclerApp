@@ -80,7 +80,7 @@ export default class Account extends React.Component {
                         <Text style={styles.optionValue}>{this.state.user.participated}</Text>
                     </View>
                 },
-                {
+                /*{
                     id: '4', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                         <Text style={styles.optionTitle}>{i18n.t("bio")}</Text>
@@ -114,7 +114,7 @@ export default class Account extends React.Component {
                         <Text style={styles.optionTitle}>{i18n.t("gender")}</Text>
                         <Text style={styles.optionValue}>{this.getAttribute("gender")}</Text>
                     </View>
-                },
+                },*/
                 {
                     id: '9', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
