@@ -406,7 +406,7 @@ export default class RideScreen extends React.Component {
         if (downloadedFile.status == 200) {
             const shareResult = await Sharing.shareAsync(downloadedFile.uri, {
                 uti: "public.item",
-                mimeType: "application/xml"
+                mimeType: "application/gpx+xml"
             })
         } else {
             alert("Download failed.")
