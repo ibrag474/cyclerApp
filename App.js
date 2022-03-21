@@ -11,7 +11,6 @@ import NewRideScreen from './components/screens/newRide/newRideScreen';
 import MyStravaRidesScreen from './components/screens/newRide/myStravaRidesScreen';
 import EditRideScreen from './components/screens/editRideScreen';
 import RideScreen from './components/screens/ride/rideScreen';
-import GpxDownloadScreen from './components/screens/ride/gpxDownloadScreen';
 import RideCommentsScreen from './components/screens/ride/commentsScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
@@ -109,7 +108,6 @@ export default class App extends React.Component {
           <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
           <Stack.Screen name="Ride" component={RideScreen} />
-          <Stack.Screen name="GpxDownload" component={GpxDownloadScreen} />
           <Stack.Screen name="GuestRide" component={GuestRideScreen} />
           <Stack.Screen name="RideComments" component={RideCommentsScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />

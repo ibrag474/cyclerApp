@@ -36,6 +36,7 @@ export default {
     startTime: "Start time",
     picture: "Picture",
     startPoint: "Start point",
+    getGpx: "Get GPX",
     author: "Author",
     rideName: "Ride name",
     unnamedRide: "Unnamed ride",

@@ -36,6 +36,7 @@ export default {
     startTime: "Starto laikas",
     picture: "Paveikslėlis",
     startPoint: "Starto taškas",
+    getGpx: "Gauti GPX",
     author: "Autorius",
     rideName: "Pavadinimas",
     unnamedRide: "Be pavadinimo",
