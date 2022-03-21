@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Clipboard, BackHandler, Linking,
@@ -6,14 +6,20 @@ import {
 } from 'react-native';
 import * as Location from 'expo-location';
 import BackBtn from '../../buttons/backButton'
+import SendIcon from '../../../icons/send';
 import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
-import FlashMessage, { showMessage } from "react-native-flash-message";
+import FlashMessage, { showMessage } from "react-native-flash-message"
 import { deepEqual } from '../../../utils/objectComparison'
-import UnitConverter from '../../../utils/UnitConverter';
-import TimeConverter from '../../../utils/TimeConverter';
+import UnitConverter from '../../../utils/UnitConverter'
+import TimeConverter from '../../../utils/TimeConverter'
+import * as FileSystem from 'expo-file-system'
+import * as SecureStore from 'expo-secure-store'
+import Constants from "expo-constants"
+import * as Sharing from "expo-sharing";
+import { BASE_URL } from '@env'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -34,7 +40,7 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const renderItems = (navigation, ride, uc, tc) => ([
+const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '1', component: <View
             style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
@@ -57,13 +63,24 @@ const renderItems = (navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t('discussion')}</Text>
-                <Text style={styles.optionValue}>{'>'}</Text>
+                <Text style={styles.optionValue}>
+                    <SendIcon style={styles.chatIcon} fill={"#589F6F"} />
+                </Text>
             </View>
         </TouchableNativeFeedback>
     },
     {
         id: '3', component: <TouchableNativeFeedback
             onPress={() => {
+                // Absolutely no reason to not draw entire route!
+                navigation.navigate("Map", {
+                    start_lat: ride.start_lat,
+                    start_lng: ride.start_lon,
+                    trackpoints: ride.trackpoints,
+                    screen: "NewRide",
+                })
+            }}
+            onLongPress={() => {
                 ride.start_lat !== null && ride.start_lon !== null ?
                     [Clipboard.setString(`${ride.start_lat},${ride.start_lon}`),
                     showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
@@ -76,6 +93,7 @@ const renderItems = (navigation, ride, uc, tc) => ([
                 <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                 <Text style={styles.optionValue}>
                     {ride.start_lat !== null ? `${ride.start_lat} | ${ride.start_lon}` : ''}
+                    {" >"}
                 </Text>
             </View>
         </TouchableNativeFeedback>
@@ -153,16 +171,23 @@ const renderItems = (navigation, ride, uc, tc) => ([
             <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
             <Text style={styles.optionValue}>
                 {`${getTime(tc.getHour(new Date(ride.date).getHours()), new Date(ride.date).getMinutes())}`
-                +` ${tc.getDayPart()}`}
+                    + ` ${tc.getDayPart()}`}
             </Text>
         </View>
     },
     {
-        id: '12', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
-            <Text style={styles.optionValue}>{ride.author}</Text>
-        </View>
+        id: '12', component: <TouchableNativeFeedback
+            onPress={() => {
+                navigation.navigate("Account", { userid: ride.user_id })
+            }}
+            background={TouchableNativeFeedback.Ripple('#707070', true)}
+        >
+            <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
+                <Text style={styles.optionValue}>{`${ride.author} >`}</Text>
+            </View>
+        </TouchableNativeFeedback>
     },
     {
         id: '13', component: <View
@@ -206,20 +231,36 @@ const renderItems = (navigation, ride, uc, tc) => ([
 
     },
     {
-        id: '17', component: <View
+        id: '17', component: <TouchableNativeFeedback
+            onPress={() => {
+                context.handleGetGpx()
+            }}
+            background={TouchableNativeFeedback.Ripple('#707070', true)}
+        >
+            <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("getGpx")}</Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        </TouchableNativeFeedback>
+
+    },
+    {
+        id: '18', component: <View
             style={{ flexDirection: 'row', width: '100%', height: 50 }}>
             <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
             <Text style={styles.optionValue}></Text>
         </View>
     },
     {
-        id: '18', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: "auto" }}>
-            <FlatList
-                data={ride.participants}
-                renderItem={({ item }) => ParticipantListItem(item)}
-                keyExtractor={item => item.id}
-            />
+        id: '19', component: <View
+            style={{
+                flex: 1, flexDirection: 'row', flexWrap: 'wrap',
+                width: '100%', height: "auto"
+            }}>
+            {
+                ride.participants.map(p => ParticipantListItem(p, navigation))
+            }
         </View>
     },
 ])
@@ -232,6 +273,7 @@ export default class RideScreen extends React.Component {
         this.handleJLButton = this.handleJLButton.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
         this.onBackPressed = this.onBackPressed.bind(this)
+        this.handleGetGpx = this.handleGetGpx.bind(this)
         this.state = {
             ride: {
                 id: '',
@@ -344,8 +386,35 @@ export default class RideScreen extends React.Component {
         }
     }
 
+    async handleGetGpx() {
+        let token = await SecureStore.getItemAsync('accessToken')
+        const fileUri = `${FileSystem.documentDirectory}export.gpx`
+        const downloadResumable = FileSystem.createDownloadResumable(
+            BASE_URL + "rides/gpx?id="
+            + this.state.ride.id,
+            fileUri,
+            {
+                headers: {
+                    token: token,
+                    clientVersion: Constants.manifest.version
+                }
+            },
+            () => { }
+        )
+
+        const downloadedFile = await downloadResumable.downloadAsync()
+        if (downloadedFile.status == 200) {
+            const shareResult = await Sharing.shareAsync(downloadedFile.uri, {
+                uti: "public.item",
+                mimeType: "application/gpx+xml"
+            })
+        } else {
+            alert("Download failed.")
+        }
+    }
+
     render() {
-        let list = this.state.rideLoaded ? renderItems(this.navigation, this.state.ride, this.uc, this.tc) : [] 
+        let list = this.state.rideLoaded ? renderItems(this, this.navigation, this.state.ride, this.uc, this.tc) : []
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>
@@ -489,5 +558,12 @@ const styles = StyleSheet.create({
 
     flashMessage: {
         backgroundColor: "#333333"
+    },
+
+    chatIcon: {
+        height: 25,
+        width: 25,
+        alignItems: 'center',
+        justifyContent: 'center',
     }
 });
