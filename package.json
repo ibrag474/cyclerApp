@@ -30,6 +30,7 @@
     "expo-notifications": "~0.11.6",
     "expo-random": "~11.1.2",
     "expo-secure-store": "~10.1.0",
+    "expo-sharing": "^10.1.1",
     "expo-status-bar": "~1.0.4",
     "expo-system-ui": "^1.1.1",
     "expo-updates": "~0.5.4",

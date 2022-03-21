@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Clipboard, BackHandler, Linking,
@@ -11,10 +11,15 @@ import i18n from "../../../i18n"
 import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
-import FlashMessage, { showMessage } from "react-native-flash-message";
+import FlashMessage, { showMessage } from "react-native-flash-message"
 import { deepEqual } from '../../../utils/objectComparison'
-import UnitConverter from '../../../utils/UnitConverter';
-import TimeConverter from '../../../utils/TimeConverter';
+import UnitConverter from '../../../utils/UnitConverter'
+import TimeConverter from '../../../utils/TimeConverter'
+import * as FileSystem from 'expo-file-system'
+import * as SecureStore from 'expo-secure-store'
+import Constants from "expo-constants"
+import * as Sharing from "expo-sharing";
+import { BASE_URL } from '@env'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -35,7 +40,7 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const renderItems = (navigation, ride, uc, tc) => ([
+const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '1', component: <View
             style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
@@ -228,13 +233,14 @@ const renderItems = (navigation, ride, uc, tc) => ([
     {
         id: '17', component: <TouchableNativeFeedback
             onPress={() => {
-                navigation.navigate("GpxDownload", { rideId: ride.id})
+                //navigation.navigate("GpxDownload", { rideId: ride.id})
+                context.handleGetGpx()
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>Export GPX</Text>
+                <Text style={styles.optionTitle}>Get GPX</Text>
                 <Text style={styles.optionValue}></Text>
             </View>
         </TouchableNativeFeedback>
@@ -249,11 +255,13 @@ const renderItems = (navigation, ride, uc, tc) => ([
     },
     {
         id: '19', component: <View
-            style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap',
-                width: '100%', height: "auto" }}>
-                {
-                    ride.participants.map(p => ParticipantListItem(p, navigation))
-                }
+            style={{
+                flex: 1, flexDirection: 'row', flexWrap: 'wrap',
+                width: '100%', height: "auto"
+            }}>
+            {
+                ride.participants.map(p => ParticipantListItem(p, navigation))
+            }
         </View>
     },
 ])
@@ -266,6 +274,7 @@ export default class RideScreen extends React.Component {
         this.handleJLButton = this.handleJLButton.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
         this.onBackPressed = this.onBackPressed.bind(this)
+        this.handleGetGpx = this.handleGetGpx.bind(this)
         this.state = {
             ride: {
                 id: '',
@@ -378,8 +387,34 @@ export default class RideScreen extends React.Component {
         }
     }
 
+    async handleGetGpx() {
+        let token = await SecureStore.getItemAsync('accessToken')
+        const fileUri = `${FileSystem.documentDirectory}export.gpx`
+        const downloadResumable = FileSystem.createDownloadResumable(
+            BASE_URL + "rides/gpx?id="
+            + this.state.ride.id,
+            fileUri,
+            {
+                headers: {
+                    token: token,
+                    clientVersion: Constants.manifest.version
+                }
+            },
+            () => { }
+        )
+        
+        const downloadedFile = await downloadResumable.downloadAsync()
+        if (downloadedFile.status == 200) {
+            const UTI = 'public.item';
+            const shareResult = await Sharing.shareAsync(downloadedFile.uri, {uti: UTI,
+            mimeType: "application/xml"});
+        } else {
+            console.log("Download failed")
+        }
+    }
+
     render() {
-        let list = this.state.rideLoaded ? renderItems(this.navigation, this.state.ride, this.uc, this.tc) : []
+        let list = this.state.rideLoaded ? renderItems(this, this.navigation, this.state.ride, this.uc, this.tc) : []
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>
