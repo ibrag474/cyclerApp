@@ -388,7 +388,10 @@ export default class RideScreen extends React.Component {
 
     async handleGetGpx() {
         let token = await SecureStore.getItemAsync('accessToken')
-        const fileUri = `${FileSystem.documentDirectory}export.gpx`
+        const fileTitle = this.state.ride.title.length > 0 ?
+            this.state.ride.title.replace(/[^a-zA-Z0-9]/g, '_')
+            : "untitled_ride"
+        const fileUri = `${FileSystem.documentDirectory}${fileTitle}.gpx`
         const downloadResumable = FileSystem.createDownloadResumable(
             BASE_URL + "rides/gpx?id="
             + this.state.ride.id,
