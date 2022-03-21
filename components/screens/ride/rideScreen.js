@@ -125,20 +125,15 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
         </View>
     },
     {
-        id: '7', component: <TouchableNativeFeedback
-            onPress={() => { this.setState({ isDurModalVisible: true }) }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
-                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>Watts/kg</Text>
-                <Text style={styles.optionValue}>
-                    {
-                        ride.watts_kg == null ? '-' : ride.watts_kg / 10
-                    }
-                </Text>
-            </View>
-        </TouchableNativeFeedback>
+        id: '7', component: <View
+            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+            <Text style={styles.optionTitle}>Watts/kg</Text>
+            <Text style={styles.optionValue}>
+                {
+                    ride.watts_kg == null ? '-' : ride.watts_kg / 10
+                }
+            </Text>
+        </View>
     },
     {
         id: '8', component: <View
@@ -225,7 +220,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
-                <Text style={styles.optionValue}></Text>
+                <Text style={styles.optionValue}>{'>'}</Text>
             </View>
         </TouchableNativeFeedback>
 
@@ -240,7 +235,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
             <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t("getGpx")}</Text>
-                <Text style={styles.optionValue}></Text>
+                <Text style={styles.optionValue}>{'>'}</Text>
             </View>
         </TouchableNativeFeedback>
 
@@ -388,7 +383,10 @@ export default class RideScreen extends React.Component {
 
     async handleGetGpx() {
         let token = await SecureStore.getItemAsync('accessToken')
-        const fileUri = `${FileSystem.documentDirectory}export.gpx`
+        const fileTitle = this.state.ride.title.length > 0 ?
+            this.state.ride.title.replace(/[^a-zA-Z0-9]/g, '_')
+            : "untitled_ride"
+        const fileUri = `${FileSystem.documentDirectory}${fileTitle}.gpx`
         const downloadResumable = FileSystem.createDownloadResumable(
             BASE_URL + "rides/gpx?id="
             + this.state.ride.id,
