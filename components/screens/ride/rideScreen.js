@@ -233,7 +233,6 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '17', component: <TouchableNativeFeedback
             onPress={() => {
-                //navigation.navigate("GpxDownload", { rideId: ride.id})
                 context.handleGetGpx()
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -402,14 +401,15 @@ export default class RideScreen extends React.Component {
             },
             () => { }
         )
-        
+
         const downloadedFile = await downloadResumable.downloadAsync()
         if (downloadedFile.status == 200) {
-            const UTI = 'public.item';
-            const shareResult = await Sharing.shareAsync(downloadedFile.uri, {uti: UTI,
-            mimeType: "application/xml"});
+            const shareResult = await Sharing.shareAsync(downloadedFile.uri, {
+                uti: "public.item",
+                mimeType: "application/xml"
+            })
         } else {
-            console.log("Download failed")
+            alert("Download failed.")
         }
     }
 
