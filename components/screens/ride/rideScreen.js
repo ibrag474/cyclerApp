@@ -212,7 +212,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '16', component: <TouchableNativeFeedback
             onPress={() => {
-                Clipboard.setString(`cyqler.com/internal-test-api/share?id=${ride.id}`),
+                Clipboard.setString(`${BASE_URL}share?id=${ride.id}`),
                     showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}

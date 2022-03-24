@@ -26,7 +26,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "26",
+      "buildNumber": "28",
       "usesAppleSignIn": true,
       "usesIcloudStorage":true,
       "infoPlist": {
