@@ -22,17 +22,26 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "autolinking": {
+      "android": {
+        "exclude": [
+          "react-native-reanimated"
+        ]
+      }
+    },
     "ios": {
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
       "buildNumber": "28",
       "usesAppleSignIn": true,
-      "usesIcloudStorage":true,
+      "usesIcloudStorage": true,
       "infoPlist": {
-        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ],
-        "NSLocationWhenInUseUsageDescription": 
-          "The app uses the right to access your location to find nearby rides",
+        "NSUserActivityTypes": [
+          "INSendMessageIntent",
+          "INStartCallIntent"
+        ],
+        "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
         "CFBundleAllowMixedLocalizations": true
       }
     },
