@@ -310,7 +310,7 @@ export default class RideScreen extends React.Component {
 
     onBackPressed() {
         if (this.state.rideEdited) {
-            this.navigation.navigate(this.props.route.params.parentScreen, { rideEdited: true })
+            this.navigation.navigate(this.state.parentScreen, { rideEdited: true })
         } else {
             this.navigation.goBack()
         }
@@ -321,6 +321,7 @@ export default class RideScreen extends React.Component {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
         await this.loadRide()
+        this.setState({ parentScreen: this.props.route.params.parentScreen })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
     }
 
