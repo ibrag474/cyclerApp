@@ -35,7 +35,6 @@
       "bundleIdentifier": "com.cyqler.cyqler",
       "buildNumber": "28",
       "usesAppleSignIn": true,
-      "usesIcloudStorage": true,
       "infoPlist": {
         "NSUserActivityTypes": [
           "INSendMessageIntent",
@@ -43,6 +42,11 @@
         ],
         "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
         "CFBundleAllowMixedLocalizations": true
+      },
+      "entitlements": {
+        "com.apple.developer.icloud-services": ["CloudKit"],
+        "com.apple.developer.icloud-container-environment": "Production",
+        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
       }
     },
     "android": {
