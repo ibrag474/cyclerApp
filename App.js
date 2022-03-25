@@ -29,6 +29,7 @@ import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
 import { navigationRef } from './RootNavigation';
+import amp from "./utils/analyticsAmplitude"
 
 const Stack = createStackNavigator();
 
@@ -71,21 +72,26 @@ export default class App extends React.Component {
     notificationsPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
-      if (!value) this.setState({
-        appIsReady: true,
-        initialRouteName: "GetStarted"
-      })
-      else this.setState({
-        appIsReady: true,
-        initialRouteName: "Home"
-      })
+      if (!value) {
+        amp.track("NOT_LOGGED_IN_USER_ENTERED")
+        this.setState({
+          appIsReady: true,
+          initialRouteName: "GetStarted"
+        })
+      } else {
+        amp.track("LOGGED_IN_USER_ENTERED")
+        this.setState({
+          appIsReady: true,
+          initialRouteName: "Home"
+        })
+      }
     })
     // notification click handling
     const subscription = Notifications.addNotificationResponseReceivedListener(response => {
       const data = response.notification.request.content.data;
       Linking.openURL(data.url)
       subscription.remove()
-    });
+    })
   }
 
   render() {
