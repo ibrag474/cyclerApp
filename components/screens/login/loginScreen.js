@@ -14,6 +14,8 @@ import Svg, { Circle } from 'react-native-svg';
 import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
+import amp from "../../../utils/analyticsAmplitude"
+import jwtDecode from "jwt-decode"
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -25,6 +27,7 @@ export default class LoginScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation;
+        this.amp = null
         this.loginFb = this.loginFb.bind(this);
         this.loginGoogle = this.loginGoogle.bind(this);
         this.loginApple = this.loginApple.bind(this);
@@ -39,6 +42,8 @@ export default class LoginScreen extends React.Component {
     }
 
     async handleTokens(res) {
+        const userid = jwtDecode(res.refreshToken).userid
+        amp.setUserIdAsync(userid)
         SecureStore.setItemAsync("refreshToken", res.refreshToken)
             .then(async () => {
                 await SecureStore.setItemAsync("accessToken", res.accessToken)
@@ -65,6 +70,7 @@ export default class LoginScreen extends React.Component {
         if (type === 'success') {
             loginWithGoogle(idToken)
                 .then(res => {
+                    amp.track('LOGGED_IN_WITH_GOOGLE')
                     this.handleTokens(res)
                 })
                 .catch(err => {
@@ -98,6 +104,7 @@ export default class LoginScreen extends React.Component {
                 //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
                 loginWithFacebook(token)
                     .then(res => {
+                        amp.track('LOGGED_IN_WITH_FACEBOOK')
                         this.handleTokens(res)
                     })
                     .catch(err => {
@@ -128,6 +135,7 @@ export default class LoginScreen extends React.Component {
             })
             loginWithApple(credential.identityToken, credential.fullName)
                 .then(res => {
+                    amp.track('LOGGED_IN_WITH_APPLE')
                     this.handleTokens(res)
                 })
                 .catch(err => {

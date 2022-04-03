@@ -212,7 +212,7 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '16', component: <TouchableNativeFeedback
             onPress={() => {
-                Clipboard.setString(`cyqler.com/internal-test-api/share?id=${ride.id}`),
+                Clipboard.setString(`${BASE_URL}share?id=${ride.id}`),
                     showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -310,7 +310,7 @@ export default class RideScreen extends React.Component {
 
     onBackPressed() {
         if (this.state.rideEdited) {
-            this.navigation.navigate(this.props.route.params.parentScreen, { rideEdited: true })
+            this.navigation.navigate(this.state.parentScreen, { rideEdited: true })
         } else {
             this.navigation.goBack()
         }
@@ -321,6 +321,7 @@ export default class RideScreen extends React.Component {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
         await this.loadRide()
+        this.setState({ parentScreen: this.props.route.params.parentScreen })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
     }
 

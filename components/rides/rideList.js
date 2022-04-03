@@ -54,10 +54,10 @@ const getBikeTypeIcon = (type) => {
 const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
     let award
     if (item.author_rides > 10
-        && item.author_rides <= 50) award = <Medal width={10} height={10} fill={"#CD7F32"} />
+        && item.author_rides <= 50) award = <Medal width={13} height={14} fill={"#CD7F32"} />
     if (item.author_rides >= 51
-        && item.author_rides <= 100) award = <Medal width={10} height={10} fill={"#C0C0C0"} />
-    if (item.author_rides >= 101) award = <Medal width={10} height={10} fill={"#D4AF37"} />
+        && item.author_rides <= 100) award = <Medal width={13} height={14} fill={"#C0C0C0"} />
+    if (item.author_rides >= 101) award = <Medal width={13} height={14} fill={"#D4AF37"} />
     return <TouchableNativeFeedback
         onPress={() => { onPress() }}
         onLongPress={() => { onLongPress() }}
@@ -132,8 +132,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                             `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
                             : null
                     }
-                    {award}
                 </Text>
+                {award}
             </View>
         </View>
     </TouchableNativeFeedback>
@@ -407,6 +407,7 @@ const styles = StyleSheet.create({
     },
 
     rideAuthorView: {
+        flexDirection: "row",
         position: 'absolute',
         left: 0,
         bottom: 104,
