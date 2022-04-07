@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.04.03",
+    "version": "2022.04.05",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
@@ -22,18 +22,11 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "autolinking": {
-      "android": {
-        "exclude": [
-          "react-native-reanimated"
-        ]
-      }
-    },
     "ios": {
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "29",
+      "buildNumber": "30",
       "usesAppleSignIn": true,
       "infoPlist": {
         "NSUserActivityTypes": [
@@ -55,7 +48,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 65,
+      "versionCode": 67,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -70,7 +63,11 @@
           ]
         }
       ],
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

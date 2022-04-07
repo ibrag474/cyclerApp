@@ -44,7 +44,7 @@ export default {
     visibility: "Visibility",
     participant_limit: "Participant limit",
     friendRidesOnly: "Friend Rides Only",
-    showPastRides: "Show past rides",
+    showCompletedRides: "Show completed rides",
     comments: "Comments",
     watts_kg: "Watts/kg",
     discussion: "Chat",
@@ -56,6 +56,8 @@ export default {
     leaveRide: 'Leave ride',
     rideManageModalTitle: 'Ride Management',
     qRideManage: 'What do you want to do?',
+    seenBy: "Seen by",
+    nearbyUsersNumber: "There are %{nearbyUsers} users in your area",
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",

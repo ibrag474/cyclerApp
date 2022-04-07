@@ -44,7 +44,7 @@ export default {
     visibility: "Matomumas",
     participant_limit: "Dalyvių apribojimas",
     friendRidesOnly: "Tik draugų važiavimai",
-    showPastRides: "Rodyti praėjusius važiavimus",
+    showCompletedRides: "Rodyti pabaigtus važiavimus",
     comments: "Komentarai",
     watts_kg: "Watts/kg",
     discussion: "Pokalbis",
@@ -56,6 +56,8 @@ export default {
     leaveRide: 'Nedalyvauti',
     rideManageModalTitle: 'Važiavimo valdymas',
     qRideManage: 'Ką norėtumėtę padaryti?',
+    seenBy: "Matė",
+    nearbyUsersNumber: "Naudotojų Jūsų regione – %{nearbyUsers}",
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",

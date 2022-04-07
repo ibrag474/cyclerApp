@@ -135,6 +135,17 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
                 {award}
             </View>
+            <View style={styles.viewsView}>
+                <View style={{
+                    backgroundColor: "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: 0.5,
+                    borderTopStartRadius: 25
+                }}></View>
+                <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
+                    {`${i18n.t("seenBy")} ${item.views}`}
+                </Text>
+                {award}
+            </View>
         </View>
     </TouchableNativeFeedback>
 }
@@ -146,6 +157,12 @@ const ListEmptyComponent = () => (
             textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
             color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
         }}>{i18n.t("noRidesFound")}</Text>
+    </View>
+)
+
+const ListHeaderItem = ({ nearbyUsers }) => (
+    <View style={styles.nearbyUsersCard}>
+        <Text style={styles.nearbyUsersText}>{i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}</Text>
     </View>
 )
 
@@ -212,6 +229,7 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
+                    ListHeaderComponent={<ListHeaderItem nearbyUsers={this.props.nearbyUsers} />}
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
@@ -275,7 +293,7 @@ export class MyRideListWHeader extends RideList {
                             <View style={styles.toggleSwitchView}>
                                 <ToggleSwitch isEnabled={this.props.pastRides}
                                     changeState={() => this.props.onPastRidesToggle()}
-                                    title={`${i18n.t("showPastRides")}`} />
+                                    title={`${i18n.t("showCompletedRides")}`} />
                             </View>
                         </View>
                     }
@@ -414,6 +432,14 @@ const styles = StyleSheet.create({
         zIndex: 3,
     },
 
+    viewsView: {
+        flexDirection: "row",
+        position: 'absolute',
+        right: 0,
+        bottom: 104,
+        zIndex: 3,
+    },
+
     rideAuthorText: {
         fontSize: 11,
         color: '#fff',
@@ -438,5 +464,19 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#2A2A2A",
+    },
+
+    nearbyUsersCard: {
+        backgroundColor: '#808080',
+        borderRadius: 25,
+        marginVertical: 2,
+        marginHorizontal: 0,
+        minHeight: 40,
+        padding: 20
+    },
+
+    nearbyUsersText: {
+        color: '#fff',
+        textAlign: "center"
     }
 });

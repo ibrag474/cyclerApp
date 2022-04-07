@@ -5,25 +5,27 @@ import { getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 import i18n from "../../i18n"
 import MyIcon from "../../icons/bikeMinimalistic"
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default class MyRides extends React.Component {
     constructor(props) {
         super(props)
         this.onBackPressed = this.onBackPressed.bind(this)
         this.navigation = this.props.navigation
-        this.state = { rides: [], pastRides: false, rideListUpd: false }
+        this.state = { rides: [], pastRides: true, rideListUpd: false }
     }
 
     onBackPressed() {
         if (this.state.rideListUpd) {
-            this.navigation.navigate("Home", {rideEdited: true})
+            this.navigation.navigate("Home", { rideEdited: true })
         } else {
             this.navigation.goBack()
         }
         return true
     }
 
-    componentDidMount() {
+    async componentDidMount() {
+        await this.loadPastRidesSetting()
         this.loadMyRides()
         BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
     }
@@ -35,9 +37,18 @@ export default class MyRides extends React.Component {
             this.loadMyRides()
         }
     }
-    
+
     componentWillUnmount() {
         BackHandler.removeEventListener('hardwareBackPress', this.onBackPressed)
+    }
+
+    async loadPastRidesSetting() {
+        let showPastRides = await AsyncStorage.getItem("showPastRides")
+        if (showPastRides != null) {
+            this.setState({ pastRides: (showPastRides === 'true') })
+        } else {
+            AsyncStorage.setItem("showPastRides", JSON.stringify(this.state.pastRides))
+        }
     }
 
     async loadMyRides() {
@@ -63,13 +74,14 @@ export default class MyRides extends React.Component {
             title={i18n.t("myRidesTitle")}
             pastRides={this.state.pastRides}
             onPastRidesToggle={() => {
+                AsyncStorage.setItem("showPastRides", JSON.stringify(!this.state.pastRides))
                 this.setState({ pastRides: !this.state.pastRides })
                 this.loadMyRides()
             }}
             icon={<MyIcon style={styles.headerIcon} fill={"#fff"} />}
             navigation={this.props.navigation}
-            onDelRide={(rides) => { 
-                this.setState({ rides: rides, rideListUpd: true }) 
+            onDelRide={(rides) => {
+                this.setState({ rides: rides, rideListUpd: true })
             }} />
     }
 }
