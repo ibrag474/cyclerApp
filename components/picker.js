@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
 
     picker: {
         position: 'absolute',
-        width: 105,
+        width: 155,
         height: Device.manufacturer === "Apple" ? 180 : 50,
         top: Device.manufacturer === "Apple" ? -15 : 0,
         right: 6,

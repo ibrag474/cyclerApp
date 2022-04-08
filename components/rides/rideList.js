@@ -471,12 +471,12 @@ const styles = StyleSheet.create({
     },
 
     nearbyUsersCard: {
-        backgroundColor: '#808080',
+        backgroundColor: '#2C2C2C',
         borderRadius: 25,
         marginVertical: 2,
         marginHorizontal: 0,
-        minHeight: 40,
-        padding: 20
+        minHeight: 20,
+        padding: 10
     },
 
     nearbyUsersText: {

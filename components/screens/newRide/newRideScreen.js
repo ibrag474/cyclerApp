@@ -5,7 +5,6 @@ import {
 } from 'react-native';
 import Slider from '../../sliders/slider';
 import Header from '../../headers/headerWBtn';
-import SelectionList from '../../picker';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
@@ -95,6 +94,7 @@ export default class NewRideScreen extends React.Component {
             isRideBikeTypeModalVisible: false,
             isRideCommentModalVisible: false,
             isRideDistSliderModalVisible: false,
+            isRideVisibilityTypeModalVisible: false,
             isTrackPointsAdded: false,
             isDurationSetManually: false,
             isSpeedSetManually: false,
@@ -674,11 +674,22 @@ export default class NewRideScreen extends React.Component {
                         </View>
                     },
                     {
-                        id: '21', component: <SelectionList
-                            title={i18n.t("visibility")}
-                            defaultValue={this.state.ride.visibility}
-                            items={this.state.visibilityTypes}
-                            updateSelection={(itemValue) => { this.updatePrefs({ visibility: itemValue }) }} />
+                        id: '21', component: <TouchableNativeFeedback
+                            onPress={() => { this.setState({ isRideVisibilityTypeModalVisible: true }) }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                                <Text style={styles.optionTitle}>{i18n.t("visibility")}</Text>
+                                <Text style={styles.optionValue}>
+                                    {
+                                        this.state.visibilityTypes.find(
+                                            v => v.value == this.state.ride.visibility
+                                        ).label
+                                    }
+                                </Text>
+                            </View>
+                        </TouchableNativeFeedback>
                     })
             }
         }
@@ -822,6 +833,17 @@ export default class NewRideScreen extends React.Component {
                         isRideBikeTypeModalVisible: false,
                         isChangeStartCoordsVisible: !this.state.importFinished,
                         importFinished: true
+                    })
+                }} />
+            <SelectionListModal
+                visible={this.state.isRideVisibilityTypeModalVisible}
+                title={i18n.t("visibility")}
+                options={this.state.visibilityTypes}
+                onClose={() => this.setState({ isRideVisibilityTypeModalVisible: false })}
+                onSubmit={(value) => {
+                    this.updatePrefs({ visibility: value })
+                    this.setState({
+                        isRideVisibilityTypeModalVisible: false,
                     })
                 }} />
             <RideDistanceModal
