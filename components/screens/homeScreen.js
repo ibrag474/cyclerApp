@@ -111,6 +111,7 @@ export default class HomeScreen extends React.Component {
                     nearbyUsers={this.state.nearbyUsers}
                     onEndReached={() => {
                         if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                        // else means no more upcomming, let's load past rides
                     }}
                     onEndReachedThreshold={1.5}
                 />

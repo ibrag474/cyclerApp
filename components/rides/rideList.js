@@ -229,7 +229,11 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
-                    ListHeaderComponent={<ListHeaderItem nearbyUsers={this.props.nearbyUsers} />}
+                    ListHeaderComponent={
+                        this.props.nearbyUsers > 0 ?
+                        <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
+                        : null
+                    }
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
