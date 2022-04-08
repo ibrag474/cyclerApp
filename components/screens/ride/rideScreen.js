@@ -2,7 +2,7 @@ import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Clipboard, BackHandler, Linking,
-    Appearance as Appr
+    Appearance as Appr, Share, Platform
 } from 'react-native';
 import * as Location from 'expo-location';
 import BackBtn from '../../buttons/backButton'
@@ -212,8 +212,9 @@ const renderItems = (context, navigation, ride, uc, tc) => ([
     {
         id: '16', component: <TouchableNativeFeedback
             onPress={() => {
-                Clipboard.setString(`${BASE_URL}share?id=${ride.id}`),
-                    showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
+                Platform.OS === "ios" ?
+                    Share.share({ url: `${BASE_URL}share?id=${ride.id}` }) :
+                    Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
             }}
             background={TouchableNativeFeedback.Ripple('#707070', true)}
         >
