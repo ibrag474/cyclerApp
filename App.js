@@ -66,7 +66,7 @@ export default class App extends React.Component {
       handleNotification: async () => ({
         shouldShowAlert: true,
         shouldPlaySound: false,
-        shouldSetBadge: false,
+        shouldSetBadge: true,
       }),
     });
     notificationsPermission()

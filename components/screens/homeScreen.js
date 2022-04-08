@@ -7,17 +7,20 @@ import * as Location from 'expo-location'
 import i18n from '../../i18n'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import locationPermission from '../../utils/locationPermission'
+import getNearbyUserNumber from '../../utils/usersInAreaCounter';
 
 export default class HomeScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
+        this.loadNearbyUsers = this.loadNearbyUsers.bind(this)
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
-        this.state = { rides: [], coords: {}, loading: false }
+        this.state = { rides: [], coords: {}, loading: false, nearbyUsers: 0 }
     }
 
     async componentDidMount() {
         if (await this.getUserLocation()) {
+            this.loadNearbyUsers()
             this.loadNearbyRides()
         }
     }
@@ -65,6 +68,12 @@ export default class HomeScreen extends React.Component {
         return result
     }
 
+    async loadNearbyUsers() {
+        const nearbyUserNumber = await getNearbyUserNumber(this.state.coords)
+            .catch(e => { })
+        this.setState({ nearbyUsers: nearbyUserNumber })
+    }
+
     async loadNearbyRides(loadMore) {
         this.setState({ loading: true })
         if (Object.keys(this.state.coords).length == 0) {
@@ -99,8 +108,10 @@ export default class HomeScreen extends React.Component {
                     refreshing={this.state.loading}
                     navigation={this.navigation}
                     rides={this.state.rides}
+                    nearbyUsers={this.state.nearbyUsers}
                     onEndReached={() => {
                         if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                        // else means no more upcomming, let's load past rides
                     }}
                     onEndReachedThreshold={1.5}
                 />
