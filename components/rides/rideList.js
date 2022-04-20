@@ -144,7 +144,6 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
                     {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
-                {award}
             </View>
         </View>
     </TouchableNativeFeedback>
@@ -318,6 +317,8 @@ export class MyRideListWHeader extends RideList {
                         this.uc, this.tc
                     )}
                     keyExtractor={item => item.id}
+                    onEndReached={() => this.props.onEndReached()}
+                    onEndReachedThreshold={this.props.onEndReachedThreshold}
                 />
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}

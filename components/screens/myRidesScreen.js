@@ -51,14 +51,18 @@ export default class MyRides extends React.Component {
         }
     }
 
-    async loadMyRides() {
+    async loadMyRides(loadMore) {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
                 alert(i18n.t("getLocationErr"))
             })
-        getMyRides(coords, this.state.pastRides)
+        getMyRides(coords, this.state.pastRides, loadMore ? this.state.rides.length : 0)
             .then(res => {
-                this.setState({ rides: res })
+                if (loadMore) {
+                    this.setState({ rides: this.state.rides.concat(res) })
+                } else {
+                    this.setState({ rides: res })
+                }
             })
             .catch(err => {
                 console.log(err)
@@ -82,7 +86,13 @@ export default class MyRides extends React.Component {
             navigation={this.props.navigation}
             onDelRide={(rides) => {
                 this.setState({ rides: rides, rideListUpd: true })
-            }} />
+            }}
+            onEndReached={() => {
+                if (this.state.rides.length % 10 == 0) this.loadMyRides(true)
+                // else means no more upcomming, let's load past rides
+            }}
+            onEndReachedThreshold={1.5}
+        />
     }
 }
 

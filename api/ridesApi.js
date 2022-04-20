@@ -74,11 +74,12 @@ export function getMyStravaRide({ coords, id }) {
     return promise
 }
 
-export function getMyRides(coords, pastRides) {
+export function getMyRides(coords, pastRides, offset) {
     let promise = new Promise((resolve, reject) => {
         let params = {
             lat: coords.latitude,
             lon: coords.longitude,
+            range: offset
         }
         if (pastRides) params.pastRides = true
         API.get('rides/my', {
