@@ -162,7 +162,9 @@ const ListEmptyComponent = () => (
 
 const ListHeaderItem = ({ nearbyUsers }) => (
     <View style={styles.nearbyUsersCard}>
-        <Text style={styles.nearbyUsersText}>{i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}</Text>
+        <Text style={styles.nearbyUsersText}>
+            {i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}
+        </Text>
     </View>
 )
 
@@ -231,8 +233,8 @@ export class RideList extends React.Component {
                     refreshing={this.state.refreshing}
                     ListHeaderComponent={
                         this.props.nearbyUsers > 0 ?
-                        <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
-                        : null
+                            <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
+                            : null
                     }
                     renderItem={({ item }) => renderItem(
                         item,
@@ -342,7 +344,7 @@ const styles = StyleSheet.create({
         backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
-        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 40 : 25
+        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
     },
 
     flatList: {
@@ -471,8 +473,6 @@ const styles = StyleSheet.create({
     },
 
     nearbyUsersCard: {
-        backgroundColor: '#2C2C2C',
-        borderRadius: 25,
         marginVertical: 2,
         marginHorizontal: 0,
         minHeight: 20,
@@ -480,7 +480,7 @@ const styles = StyleSheet.create({
     },
 
     nearbyUsersText: {
-        color: '#fff',
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
         textAlign: "center"
     }
 });

@@ -29,7 +29,7 @@ export default {
     defaultDistance: "Default distance",
     duration: "Duration",
     groupType: "Group type",
-    defaultGroupType: "Default group Type",
+    defaultGroupType: "Default group type",
     prefBikeType: "Bike type",
     defaultPrefBikeType: "Default bike type",
     date: "Date",
