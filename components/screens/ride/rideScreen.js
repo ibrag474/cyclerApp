@@ -3,12 +3,13 @@ import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Clipboard, BackHandler, Linking,
     Appearance as Appr, Share, Platform
-} from 'react-native';
-import * as Location from 'expo-location';
+} from 'react-native'
+import * as Location from 'expo-location'
 import BackBtn from '../../buttons/backButton'
-import SendIcon from '../../../icons/send';
+import SendIcon from '../../../icons/send'
 import i18n from "../../../i18n"
-import { getRide, joinRide, leaveRide } from "../../../api/ridesApi"
+import { getRide, getRideParticipants, joinRide, leaveRide }
+    from "../../../api/ridesApi"
 import Button from '../../buttons/button'
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message"
@@ -18,8 +19,9 @@ import TimeConverter from '../../../utils/TimeConverter'
 import * as FileSystem from 'expo-file-system'
 import * as SecureStore from 'expo-secure-store'
 import Constants from "expo-constants"
-import * as Sharing from "expo-sharing";
+import * as Sharing from "expo-sharing"
 import { BASE_URL } from '@env'
+import jwtDecode from "jwt-decode"
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -40,226 +42,245 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const renderItems = (context, navigation, ride, uc, tc) => ([
-    {
-        id: '1', component: <View
-            style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-            <Text style={styles.optionTitle}>
-                {
-                    ride.title.length > 0 ? ride.title
-                        : i18n.t("unnamedRide")
-                }
-            </Text>
-            <Text style={styles.optionValue}></Text>
-        </View>
-    },
-    {
-        id: '2', component: <TouchableNativeFeedback
-            onPress={() => {
-                navigation.navigate('RideComments', { rideId: ride.id })
-            }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
+const renderItems = (context, navigation, ride, uc, tc, permissions) => {
+    let items = [
+        {
+            id: '1', component: <View
+                style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                <Text style={styles.optionTitle}>
+                    {
+                        ride.title.length > 0 ? ride.title
+                            : i18n.t("unnamedRide")
+                    }
+                </Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        },
+        {
+            id: '2', component: <TouchableNativeFeedback
+                onPress={() => {
+                    navigation.navigate('RideComments', { rideId: ride.id })
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t('discussion')}</Text>
+                    <Text style={styles.optionValue}>
+                        <SendIcon style={styles.chatIcon} fill={"#589F6F"} />
+                    </Text>
+                </View>
+            </TouchableNativeFeedback>
+        },
+        {
+            id: '3', component: <TouchableNativeFeedback
+                onPress={() => {
+                    // Absolutely no reason to not draw entire route!
+                    navigation.navigate("Map", {
+                        start_lat: ride.start_lat,
+                        start_lng: ride.start_lon,
+                        trackpoints: ride.trackpoints,
+                        screen: "NewRide",
+                    })
+                }}
+                onLongPress={() => {
+                    ride.start_lat !== null && ride.start_lon !== null ?
+                        [Clipboard.setString(`${ride.start_lat},${ride.start_lon}`),
+                        showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
+                        : ''
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
+                    <Text style={styles.optionValue}>
+                        {ride.start_lat !== null ? `${ride.start_lat} | ${ride.start_lon}` : ''}
+                        {" >"}
+                    </Text>
+                </View>
+            </TouchableNativeFeedback>
+
+        },
+        {
+            id: '4', component: <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>{i18n.t('discussion')}</Text>
+                <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
                 <Text style={styles.optionValue}>
-                    <SendIcon style={styles.chatIcon} fill={"#589F6F"} />
+                    {`${uc.convert("speed", ride.avg_speed)} ${uc.getUnitTitle("speed")}`}
                 </Text>
             </View>
-        </TouchableNativeFeedback>
-    },
-    {
-        id: '3', component: <TouchableNativeFeedback
-            onPress={() => {
-                // Absolutely no reason to not draw entire route!
-                navigation.navigate("Map", {
-                    start_lat: ride.start_lat,
-                    start_lng: ride.start_lon,
-                    trackpoints: ride.trackpoints,
-                    screen: "NewRide",
-                })
-            }}
-            onLongPress={() => {
-                ride.start_lat !== null && ride.start_lon !== null ?
-                    [Clipboard.setString(`${ride.start_lat},${ride.start_lon}`),
-                    showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
-                    : ''
-            }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
+        },
+        {
+            id: '5', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
+                <Text style={styles.optionValue}>
+                    {`${uc.convert("distance", ride.distance)} ${uc.getUnitTitle("distance")}`}
+                </Text>
+            </View>
+        },
+        {
+            id: '6', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
+                <Text style={styles.optionValue}>{`${(ride.duration / 60).toFixed(1)} h`}</Text>
+            </View>
+        },
+        {
+            id: '7', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>Watts/kg</Text>
+                <Text style={styles.optionValue}>
+                    {
+                        ride.watts_kg == null ? '-' : ride.watts_kg / 10
+                    }
+                </Text>
+            </View>
+        },
+        {
+            id: '8', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
+                <Text style={styles.optionValue}>
+                    {groupType[ride.group_type]}
+                </Text>
+            </View>
+        },
+        {
+            id: '9', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
+                <Text style={styles.optionValue}>{i18n.t(ride.bike_type)}</Text>
+            </View>
+        },
+        {
+            id: '10', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
+                <Text style={styles.optionValue}>
+                    {`${months[new Date(ride.date).getMonth()]} ${new Date(ride.date).getDate()}`}
+                </Text>
+            </View>
+        },
+        {
+            id: '11', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
+                <Text style={styles.optionValue}>
+                    {`${getTime(tc.getHour(new Date(ride.date).getHours()), new Date(ride.date).getMinutes())}`
+                        + ` ${tc.getDayPart()}`}
+                </Text>
+            </View>
+        },
+        {
+            id: '12', component: <TouchableNativeFeedback
+                onPress={() => {
+                    navigation.navigate("Account", { userid: ride.user_id })
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
+                    <Text style={styles.optionValue}>{`${ride.author} >`}</Text>
+                </View>
+            </TouchableNativeFeedback>
+        },
+        {
+            id: '13', component: <View
                 style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                 <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
                 <Text style={styles.optionValue}>
-                    {ride.start_lat !== null ? `${ride.start_lat} | ${ride.start_lon}` : ''}
-                    {" >"}
+                    {`${uc.convert("distance", ride.from_me)} ${uc.getUnitTitle("distance")}`}
                 </Text>
             </View>
-        </TouchableNativeFeedback>
+        },
+        {
+            id: '14', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        },
+        {
+            id: '15', component: <View
+                style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
+                <Text style={styles.optionTitle}>
+                    {ride.comment}
+                </Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        },
+        {
+            id: '16', component: <TouchableNativeFeedback
+                onPress={() => {
+                    Platform.OS === "ios" ?
+                        Share.share({ url: `${BASE_URL}share?id=${ride.id}` }) :
+                        Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
+                    <Text style={styles.optionValue}>{'>'}</Text>
+                </View>
+            </TouchableNativeFeedback>
 
-    },
-    {
-        id: '4', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-            <Text style={styles.optionValue}>
-                {`${uc.convert("speed", ride.avg_speed)} ${uc.getUnitTitle("speed")}`}
-            </Text>
-        </View>
-    },
-    {
-        id: '5', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-            <Text style={styles.optionValue}>
-                {`${uc.convert("distance", ride.distance)} ${uc.getUnitTitle("distance")}`}
-            </Text>
-        </View>
-    },
-    {
-        id: '6', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
-            <Text style={styles.optionValue}>{`${(ride.duration / 60).toFixed(1)} h`}</Text>
-        </View>
-    },
-    {
-        id: '7', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>Watts/kg</Text>
-            <Text style={styles.optionValue}>
+        },
+        {
+            id: '17', component: <TouchableNativeFeedback
+                onPress={() => {
+                    context.handleGetGpx()
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("getGpx")}</Text>
+                    <Text style={styles.optionValue}>{'>'}</Text>
+                </View>
+            </TouchableNativeFeedback>
+
+        },
+        {
+            id: '18', component: <View
+                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
+                <Text style={styles.optionValue}></Text>
+            </View>
+        },
+        {
+            id: '20', component: <View
+                style={{
+                    flex: 1, flexDirection: 'row', flexWrap: 'wrap',
+                    width: '100%', height: "auto"
+                }}>
                 {
-                    ride.watts_kg == null ? '-' : ride.watts_kg / 10
+                    ride.participants.map(p => ParticipantListItem(p, navigation))
                 }
-            </Text>
-        </View>
-    },
-    {
-        id: '8', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
-            <Text style={styles.optionValue}>
-                {groupType[ride.group_type]}
-            </Text>
-        </View>
-    },
-    {
-        id: '9', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-            <Text style={styles.optionValue}>{i18n.t(ride.bike_type)}</Text>
-        </View>
-    },
-    {
-        id: '10', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-            <Text style={styles.optionValue}>
-                {`${months[new Date(ride.date).getMonth()]} ${new Date(ride.date).getDate()}`}
-            </Text>
-        </View>
-    },
-    {
-        id: '11', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-            <Text style={styles.optionValue}>
-                {`${getTime(tc.getHour(new Date(ride.date).getHours()), new Date(ride.date).getMinutes())}`
-                    + ` ${tc.getDayPart()}`}
-            </Text>
-        </View>
-    },
-    {
-        id: '12', component: <TouchableNativeFeedback
-            onPress={() => {
-                navigation.navigate("Account", { userid: ride.user_id })
-            }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
-                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
-                <Text style={styles.optionValue}>{`${ride.author} >`}</Text>
             </View>
-        </TouchableNativeFeedback>
-    },
-    {
-        id: '13', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
-            <Text style={styles.optionValue}>
-                {`${uc.convert("distance", ride.from_me)} ${uc.getUnitTitle("distance")}`}
-            </Text>
-        </View>
-    },
-    {
-        id: '14', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
-            <Text style={styles.optionValue}></Text>
-        </View>
-    },
-    {
-        id: '15', component: <View
-            style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-            <Text style={styles.optionTitle}>
-                {ride.comment}
-            </Text>
-            <Text style={styles.optionValue}></Text>
-        </View>
-    },
-    {
-        id: '16', component: <TouchableNativeFeedback
-            onPress={() => {
-                Platform.OS === "ios" ?
-                    Share.share({ url: `${BASE_URL}share?id=${ride.id}` }) :
-                    Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
-            }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
-                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
-                <Text style={styles.optionValue}>{'>'}</Text>
-            </View>
-        </TouchableNativeFeedback>
+        },
+    ]
+    if (permissions.includes("download_ride_participants"))
+        items.splice(18, 0, {
+            id: '19', component: <TouchableNativeFeedback
+                onPress={() => {
+                    context.handleGetParticipants()
+                }}
+                background={TouchableNativeFeedback.Ripple('#707070', true)}
+            >
+                <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("getParticipants")}</Text>
+                    <Text style={styles.optionValue}>{'>'}</Text>
+                </View>
+            </TouchableNativeFeedback>
 
-    },
-    {
-        id: '17', component: <TouchableNativeFeedback
-            onPress={() => {
-                context.handleGetGpx()
-            }}
-            background={TouchableNativeFeedback.Ripple('#707070', true)}
-        >
-            <View
-                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                <Text style={styles.optionTitle}>{i18n.t("getGpx")}</Text>
-                <Text style={styles.optionValue}>{'>'}</Text>
-            </View>
-        </TouchableNativeFeedback>
-
-    },
-    {
-        id: '18', component: <View
-            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-            <Text style={styles.optionTitle}>{i18n.t('participants')}</Text>
-            <Text style={styles.optionValue}></Text>
-        </View>
-    },
-    {
-        id: '19', component: <View
-            style={{
-                flex: 1, flexDirection: 'row', flexWrap: 'wrap',
-                width: '100%', height: "auto"
-            }}>
-            {
-                ride.participants.map(p => ParticipantListItem(p, navigation))
-            }
-        </View>
-    },
-])
+        })
+    return items
+}
 
 export default class RideScreen extends React.Component {
     constructor(props) {
@@ -296,6 +317,7 @@ export default class RideScreen extends React.Component {
                 editable: false
             },
             jLBtnTitle: '',
+            isExportRideParticipantsVisible: false,
             rideEdited: false,
             rideLoaded: false
         }
@@ -324,6 +346,8 @@ export default class RideScreen extends React.Component {
         await this.loadRide()
         this.setState({ parentScreen: this.props.route.params.parentScreen })
         BackHandler.addEventListener('hardwareBackPress', this.onBackPressed)
+        const accessToken = await SecureStore.getItemAsync("accessToken")
+        this.setState({ permissions: jwtDecode(accessToken).permissions })
     }
 
     componentDidUpdate() {
@@ -408,13 +432,36 @@ export default class RideScreen extends React.Component {
                 uti: "public.item",
                 mimeType: "application/gpx+xml"
             })
+            FileSystem.deleteAsync(downloadedFile.uri, { idempotent: true })
         } else {
             alert("Download failed.")
         }
     }
 
+    handleGetParticipants() {
+        getRideParticipants({ id: this.props.route.params.rideId })
+            .then(async res => {
+                let csv = "Name;Surname;Email;Phone\n"
+                res.forEach(p => {
+                    csv += `${p.name};${p.surname};${p.email};${p.phone}\n`
+                })
+                let fileUri = FileSystem.documentDirectory + "participants.csv";
+                await FileSystem.writeAsStringAsync(fileUri, csv, { encoding: FileSystem.EncodingType.UTF8 });
+                const shareResult = await Sharing.shareAsync(fileUri, {
+                    uti: "public.item",
+                    mimeType: "text/csv"
+                })
+                FileSystem.deleteAsync(fileUri, { idempotent: true })
+            })
+            .catch(err => {
+                alert(err.message)
+            })
+    }
+
     render() {
-        let list = this.state.rideLoaded ? renderItems(this, this.navigation, this.state.ride, this.uc, this.tc) : []
+        let list = this.state.rideLoaded ?
+            renderItems(this, this.navigation, this.state.ride, this.uc, this.tc, this.state.permissions)
+            : []
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<View style={styles.headerContainer}>

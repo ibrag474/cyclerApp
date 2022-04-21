@@ -37,6 +37,7 @@ export default {
     picture: "Paveikslėlis",
     startPoint: "Starto taškas",
     getGpx: "Gauti GPX",
+    getParticipants: "Gauti dalyvių sąrašą",
     author: "Autorius",
     rideName: "Pavadinimas",
     unnamedRide: "Be pavadinimo",

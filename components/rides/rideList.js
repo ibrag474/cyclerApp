@@ -122,8 +122,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
             }
             <View style={styles.rideAuthorView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: 0.5,
+                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>
@@ -144,7 +144,6 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
                     {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
-                {award}
             </View>
         </View>
     </TouchableNativeFeedback>
@@ -162,7 +161,9 @@ const ListEmptyComponent = () => (
 
 const ListHeaderItem = ({ nearbyUsers }) => (
     <View style={styles.nearbyUsersCard}>
-        <Text style={styles.nearbyUsersText}>{i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}</Text>
+        <Text style={styles.nearbyUsersText}>
+            {i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}
+        </Text>
     </View>
 )
 
@@ -231,8 +232,8 @@ export class RideList extends React.Component {
                     refreshing={this.state.refreshing}
                     ListHeaderComponent={
                         this.props.nearbyUsers > 0 ?
-                        <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
-                        : null
+                            <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
+                            : null
                     }
                     renderItem={({ item }) => renderItem(
                         item,
@@ -316,6 +317,8 @@ export class MyRideListWHeader extends RideList {
                         this.uc, this.tc
                     )}
                     keyExtractor={item => item.id}
+                    onEndReached={() => this.props.onEndReached()}
+                    onEndReachedThreshold={this.props.onEndReachedThreshold}
                 />
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}
@@ -342,7 +345,7 @@ const styles = StyleSheet.create({
         backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
-        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 40 : 25
+        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
     },
 
     flatList: {
@@ -471,16 +474,14 @@ const styles = StyleSheet.create({
     },
 
     nearbyUsersCard: {
-        backgroundColor: '#808080',
-        borderRadius: 25,
         marginVertical: 2,
         marginHorizontal: 0,
-        minHeight: 40,
-        padding: 20
+        minHeight: 20,
+        padding: 10
     },
 
     nearbyUsersText: {
-        color: '#fff',
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
         textAlign: "center"
     }
 });
