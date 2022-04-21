@@ -426,124 +426,6 @@ export default class RideScreen extends React.Component {
             () => { }
         )
 
-<<<<<<< HEAD
-            },
-            {
-                id: '4', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                    <Text style={styles.optionValue}>{`${this.state.ride.avg_speed} km/h`}</Text>
-                </View>
-            },
-            {
-                id: '5', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                    <Text style={styles.optionValue}>{`${(this.state.ride.distance / 1000).toFixed(1)} km`}</Text>
-                </View>
-            },
-            {
-                id: '6', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
-                    <Text style={styles.optionValue}>{`${(this.state.ride.duration / 60).toFixed(1)} h`}</Text>
-                </View>
-            },
-            {
-                id: '7', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isDurModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>Watts/kg</Text>
-                        <Text style={styles.optionValue}>
-                            {
-                                this.state.ride.watts_kg == null ? '-' : this.state.ride.watts_kg / 10
-                            }
-                        </Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '8', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
-                    <Text style={styles.optionValue}>
-                        {groupType[this.state.ride.group_type]}
-                    </Text>
-                </View>
-            },
-            {
-                id: '9', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-                    <Text style={styles.optionValue}>{i18n.t(this.state.ride.bike_type)}</Text>
-                </View>
-            },
-            {
-                id: '10', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-                    <Text style={styles.optionValue}>
-                        {`${months[new Date(this.state.ride.date).getMonth()]} ${new Date(this.state.ride.date).getDate()}`}
-                    </Text>
-                </View>
-            },
-            {
-                id: '11', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-                    <Text style={styles.optionValue}>
-                        {`${getTime(new Date(this.state.ride.date).getHours(), new Date(this.state.ride.date).getMinutes())}`}
-                    </Text>
-                </View>
-            },
-            {
-                id: '12', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t('author')}</Text>
-                    <Text style={styles.optionValue}>{this.state.ride.author}</Text>
-                </View>
-            },
-            {
-                id: '13', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
-                    <Text style={styles.optionValue}>{`${(this.state.ride.from_me / 1000).toFixed(1)} km`}</Text>
-                </View>
-            },
-            {
-                id: '14', component: <View
-                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '15', component: <View
-                    style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                    <Text style={styles.optionTitle}>
-                        {this.state.ride.comment}
-                    </Text>
-                    <Text style={styles.optionValue}></Text>
-                </View>
-            },
-            {
-                id: '16', component: <TouchableNativeFeedback
-                    onPress={() => {
-                        Clipboard.setString(`https://cyqler.com/internal-test-api/share?id=${this.state.ride.id}`),
-                            showMessage({ message: i18n.t("cpToClipboard"), type: "info" })
-                    }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
-                        <Text style={styles.optionValue}></Text>
-                    </View>
-                </TouchableNativeFeedback>
-=======
         const downloadedFile = await downloadResumable.downloadAsync()
         if (downloadedFile.status == 200) {
             const shareResult = await Sharing.shareAsync(downloadedFile.uri, {
@@ -555,7 +437,6 @@ export default class RideScreen extends React.Component {
             alert("Download failed.")
         }
     }
->>>>>>> development
 
     handleGetParticipants() {
         getRideParticipants({ id: this.props.route.params.rideId })
