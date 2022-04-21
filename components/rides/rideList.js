@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback } from 'react-native'
+import {
+    StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback,
+    Appearance as Appr, Alert
+} from 'react-native'
 import JoinRideBtn from '../buttons/joinRideButton'
 import Header from '../headers/headerWIcon'
 import PointIcon from '../../icons/point'
@@ -12,12 +15,15 @@ import RoadBikeIcon from '../../icons/roadBike'
 import MTBBikeIcon from '../../icons/mtbBike'
 import GravelBikeIcon from '../../icons/gravelBike'
 import TouringBikeIcon from '../../icons/touringBike'
+import Medal from "../../icons/medal"
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch';
 import Bicycler from "../../icons/bicycler";
 import * as Device from 'expo-device';
+import UnitConverter from '../../utils/UnitConverter';
+import TimeConverter from '../../utils/TimeConverter';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -45,21 +51,26 @@ const getBikeTypeIcon = (type) => {
     }
 }
 
-const renderItem = (item, onPress, onLongPress, onJoinPress) => (
-    <TouchableNativeFeedback
+const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
+    let award
+    if (item.author_rides > 10
+        && item.author_rides <= 50) award = <Medal width={13} height={14} fill={"#CD7F32"} />
+    if (item.author_rides >= 51
+        && item.author_rides <= 100) award = <Medal width={13} height={14} fill={"#C0C0C0"} />
+    if (item.author_rides >= 101) award = <Medal width={13} height={14} fill={"#D4AF37"} />
+    return <TouchableNativeFeedback
         onPress={() => { onPress() }}
         onLongPress={() => { onLongPress() }}
         background={TouchableNativeFeedback.Ripple('#707070', true)}>
         <View style={styles.item}>
             <Image
                 style={styles.rideRoutePic}
-                //source={item.mapImg ? { uri: item.mapImg } : require("../../icons/freeRideThumb.png")}
                 source={{ uri: item.mapImg }}
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
                     <PointIcon style={styles.icon} />
-                    {' '}{(item.from_me / 1000).toFixed(1)} km
+                    {' '}{uc.convert("distance", item.from_me)} {uc.getUnitTitle("distance")}
                 </Text>
                 <Text style={styles.text}>
                     <CalendarIcon style={styles.icon} />
@@ -67,7 +78,9 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
                 </Text>
                 <Text style={styles.text}>
                     <ClockIcon style={styles.icon} />
-                    {' '}{`${getTime(new Date(item.date).getHours(), new Date(item.date).getMinutes())}`}
+                    {' '}
+                    {`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
+                        + ` ${tc.getDayPart()}`}
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
@@ -79,11 +92,11 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
                     <DistanceIcon style={styles.icon} />
-                    {' '}{(item.distance / 1000).toFixed(1)} km
+                    {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
                 </Text>
                 <Text style={styles.text}>
                     <SpeedIcon style={styles.icon} />
-                    {' '}{item.avg_speed} km/h
+                    {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
                 </Text>
                 <Text style={styles.text}>
                     <DurationIcon style={styles.icon} />
@@ -109,26 +122,48 @@ const renderItem = (item, onPress, onLongPress, onJoinPress) => (
             }
             <View style={styles.rideAuthorView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: 0.5,
+                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>
                     {
-                        item.author ? 
+                        item.author ?
                             `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
-                        : null
+                            : null
                     }
+                </Text>
+                {award}
+            </View>
+            <View style={styles.viewsView}>
+                <View style={{
+                    backgroundColor: "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: 0.5,
+                    borderTopStartRadius: 25
+                }}></View>
+                <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
+                    {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
             </View>
         </View>
     </TouchableNativeFeedback>
-)
+}
 
 const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems:"center" }}>
+    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>
         <Bicycler style={{ width: 100, height: 152 }} />
-        <Text style={{ textAlign: 'center', textAlignVertical: "center", opacity: 0.5 }}>{i18n.t("noRidesFound")}</Text>
+        <Text style={{
+            textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
+            color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+        }}>{i18n.t("noRidesFound")}</Text>
+    </View>
+)
+
+const ListHeaderItem = ({ nearbyUsers }) => (
+    <View style={styles.nearbyUsersCard}>
+        <Text style={styles.nearbyUsersText}>
+            {i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}
+        </Text>
     </View>
 )
 
@@ -140,7 +175,9 @@ export class RideList extends React.Component {
         this.state = { rides: [], refreshing: false }
     }
 
-    componentDidMount() {
+    async componentDidMount() {
+        this.uc = await new UnitConverter.init()
+        this.tc = await new TimeConverter.init()
         this.setState({ rides: this.props.rides, refreshing: false })
     }
 
@@ -193,6 +230,11 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
+                    ListHeaderComponent={
+                        this.props.nearbyUsers > 0 ?
+                            <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
+                            : null
+                    }
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
@@ -204,7 +246,8 @@ export class RideList extends React.Component {
                                 })
                         },
                         () => { },
-                        (rideId) => this.handleJoinRide(rideId)
+                        (rideId) => this.handleJoinRide(rideId),
+                        this.uc, this.tc
                     )}
                     ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
@@ -228,16 +271,20 @@ export class MyRideListWHeader extends RideList {
     }
 
     handleRideDelete() {
-        deleteRide(this.state.rideToManageId)
-            .then(() => {
-                let newRideList = this.state.rides
-                    .filter(ride => ride.id !== this.state.rideToManageId)
-                this.props.onDelRide(newRideList)
-            })
-            .catch(err => {
-                console.log(err)
-                alert(err.message)
-            })
+        if (this.state.rideToManage.participants <= 1) {
+            deleteRide(this.state.rideToManage.id)
+                .then(() => {
+                    let newRideList = this.state.rides
+                        .filter(ride => ride.id !== this.state.rideToManage.id)
+                    this.props.onDelRide(newRideList)
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                })
+        } else {
+            Alert.alert(i18n.t("info"), i18n.t("rideWithParticipantsDeleteInfo"))
+        }
     }
 
     render() {
@@ -248,14 +295,10 @@ export class MyRideListWHeader extends RideList {
                         <View>
                             <Header title={this.props.title} navigation={this.navigation}
                                 icon={this.props.icon} passToPrevious={{ rideEdited: this.props.rideListUpd }} />
-                            <View style={{
-                                borderTopLeftRadius: 20,
-                                borderTopRightRadius: 20,
-                                backgroundColor: '#E6E6E6',
-                            }}>
+                            <View style={styles.toggleSwitchView}>
                                 <ToggleSwitch isEnabled={this.props.pastRides}
                                     changeState={() => this.props.onPastRidesToggle()}
-                                    title={`${i18n.t("showPastRides")}`} />
+                                    title={`${i18n.t("showCompletedRides")}`} />
                             </View>
                         </View>
                     }
@@ -265,16 +308,22 @@ export class MyRideListWHeader extends RideList {
                         this.navigation.navigate('Ride', { rideId: item.id, parentScreen: this.props.parentScreen })
                     },
                         () => {
-                            this.setState({ rideManageModalVisible: true, rideToManageId: item.id })
+                            this.setState({
+                                rideManageModalVisible: true,
+                                rideToManage: { id: item.id, participants: item.participants }
+                            })
                         },
-                        (rideId) => this.handleJoinRide(rideId)
+                        (rideId) => this.handleJoinRide(rideId),
+                        this.uc, this.tc
                     )}
                     keyExtractor={item => item.id}
+                    onEndReached={() => this.props.onEndReached()}
+                    onEndReachedThreshold={this.props.onEndReachedThreshold}
                 />
                 <ManageRideModal
                     visible={this.state.rideManageModalVisible}
                     onCopy={() => {
-                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManageId })
+                        this.navigation.navigate('NewRide', { copyRideId: this.state.rideToManage.id })
                         this.setState({ rideManageModalVisible: false })
                     }}
                     onDelete={() => {
@@ -293,14 +342,16 @@ export class MyRideListWHeader extends RideList {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#E6E6E6',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
-        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 40 : 25
+        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
     },
 
     flatList: {
-        backgroundColor: '#E6E6E6',
+        height: '100%',
+        width: '100%',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20
     },
@@ -381,8 +432,17 @@ const styles = StyleSheet.create({
     },
 
     rideAuthorView: {
+        flexDirection: "row",
         position: 'absolute',
         left: 0,
+        bottom: 104,
+        zIndex: 3,
+    },
+
+    viewsView: {
+        flexDirection: "row",
+        position: 'absolute',
+        right: 0,
         bottom: 104,
         zIndex: 3,
     },
@@ -405,5 +465,23 @@ const styles = StyleSheet.create({
         width: 35,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+
+    toggleSwitchView: {
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#2A2A2A",
+    },
+
+    nearbyUsersCard: {
+        marginVertical: 2,
+        marginHorizontal: 0,
+        minHeight: 20,
+        padding: 10
+    },
+
+    nearbyUsersText: {
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
+        textAlign: "center"
     }
 });

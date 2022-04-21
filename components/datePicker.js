@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text, Appearance as Appr } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import i18n from "../i18n";
 import * as Device from 'expo-device';
@@ -45,7 +45,13 @@ export default class DatePicker extends React.Component {
                 <View style={{ alignItems: "center", marginTop: "15%" }}>
                     {
                         Device.manufacturer === "Apple" ?
-                            <Button title={i18n.t("submit")} onPress={() => this.iphoneSubmit()} />
+                            <Button
+                                style={{
+                                    backgroundColor:
+                                        Appr.getColorScheme() === "light" ? "#589F6F" : "#3c6b4b"
+                                }}
+                                title={i18n.t("submit")}
+                                onPress={() => this.iphoneSubmit()} />
                             : null
                     }
                 </View>
@@ -60,7 +66,7 @@ const styles = StyleSheet.create({
         top: 0,
         width: '100%',
         height: '100%',
-        backgroundColor: '#589F6F',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         flexDirection: 'column',
     },
 

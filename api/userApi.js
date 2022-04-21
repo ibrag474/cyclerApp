@@ -14,6 +14,43 @@ export function getPreferences() {
     return promise
 }
 
+export function getUserCountInArea(lat, lon) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('user/nearby', {
+            params: {
+                lat: lat,
+                lon: lon
+            }
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
+export function getUserPublicProfile(userid) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('user/profile', {
+            params: {
+                userid: userid
+            }
+        })
+            .then(res => {
+                resolve(res.data.user)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
 export function updatePreferences(data) {
     let promise = new Promise((resolve, reject) => {
         API.put('user/settings', data)

@@ -1,5 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView } from 'react-native';
+import {
+    StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
+    Appearance as Appr
+} from 'react-native';
 import Header from '../../headers/smallHeader.js';
 import Button from '../../buttons/button';
 import SendIcon from '../../../icons/send';
@@ -32,13 +35,14 @@ const getTime = (date) => {
 }
 
 const renderItem = (item, index) => {
-    return <View style={{
-        backgroundColor: index == 0 ? '#fff' : (index % 2 ? '#f1f1f1' : '#fff')
-    }}>
+    return <View style={
+        index == 0 ? styles.unequalOptionBackground :
+            (index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground)
+    }>
         <View style={styles.commentContainer}>
-            <Text style={{ fontSize: 12 }}>{item.author}</Text>
-            <Text>{item.comment}</Text>
-            <Text style={{ fontSize: 12 }}>{getTime(item.post_date)}</Text>
+            <Text style={styles.commentText}>{item.author}</Text>
+            <Text style={styles.commentText}>{item.comment}</Text>
+            <Text style={styles.commentText}>{getTime(item.post_date)}</Text>
         </View>
     </View>
 }
@@ -66,7 +70,7 @@ export default class CommentsScreen extends React.Component {
                     this.setState({ mute: res.mute_disqus })
                 })
                 .catch(err => {
-                    if(err.code == "notMember") {
+                    if (err.code == "notMember") {
                         this.setState({ mute: !this.state.mute })
                         this.setState({ refreshing: false })
                     }
@@ -136,7 +140,7 @@ export default class CommentsScreen extends React.Component {
     }
 
     render() {
-        return <KeyboardAvoidingView 
+        return <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             style={styles.container}>
             <FlatList
@@ -148,7 +152,7 @@ export default class CommentsScreen extends React.Component {
                         <View style={{
                             borderTopLeftRadius: 20,
                             borderTopRightRadius: 20,
-                            backgroundColor: '#f1f1f1',
+                            backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#1A1A1A",
                             marginTop: -26
                         }}>
                             <ToggleSwitch isEnabled={this.state.mute}
@@ -169,6 +173,7 @@ export default class CommentsScreen extends React.Component {
                     style={styles.textInput}
                     onChangeText={(text) => { this.setState({ newComment: text }) }}
                     placeholder={i18n.t("addComments")}
+                    placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                     multiline={true}
                     value={this.state.newComment}
                 />
@@ -179,9 +184,14 @@ export default class CommentsScreen extends React.Component {
                             width: 30,
                             alignItems: 'center',
                             justifyContent: 'center',
+                            backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
                         }} fill={"#589F6F"} />
                     }
-                    style={{ width: "15%", backgroundColor: "#f1f1f1", borderRadius: 0 }}
+                    style={{
+                        width: "15%",
+                        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+                        borderRadius: 0
+                    }}
                     onPress={() => this.postComment()}
                 />
             </View>
@@ -200,23 +210,38 @@ const styles = StyleSheet.create({
     addCommentContainer: {
         width: "100%",
         flexDirection: 'row',
-        backgroundColor: "#f1f1f1"
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
     },
 
     textInput: {
         width: "85%",
         minHeight: Device.manufacturer === "Apple" && Device.deviceYearClass >= 2017 ? 80 : 50,
-        backgroundColor: "#f1f1f1",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
         paddingVertical: 0,
         paddingHorizontal: 20,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
     flatList: {
         borderTopLeftRadius: 20,
-        borderTopRightRadius: 20
+        borderTopRightRadius: 20,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
     commentContainer: {
-        padding: 15
-    }
+        padding: 15,
+    },
+
+    commentText: {
+        fontSize: 12,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+    },
+
+    unequalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#2A2A2A",
+    },
+
+    equalOptionBackground: {
+        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#1a1a1a",
+    },
 });

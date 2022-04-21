@@ -2,11 +2,12 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.01.20",
+    "version": "2022.04.21",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "cyqler",
     "primaryColor": "#589F6F",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -25,9 +26,20 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "13",
+      "buildNumber": "32",
+      "usesAppleSignIn": true,
       "infoPlist": {
-        "NSUserActivityTypes": [ "INSendMessageIntent", "INStartCallIntent" ]
+        "NSUserActivityTypes": [
+          "INSendMessageIntent",
+          "INStartCallIntent"
+        ],
+        "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "entitlements": {
+        "com.apple.developer.icloud-services": ["CloudKit"],
+        "com.apple.developer.icloud-container-environment": "Production",
+        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
       }
     },
     "android": {
@@ -36,7 +48,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 52,
+      "versionCode": 69,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -52,7 +64,10 @@
         }
       ],
       "googleServicesFile": "./google-services.json",
-      "userInterfaceStyle": "light"
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

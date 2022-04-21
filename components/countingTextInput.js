@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, TextInput, Text } from 'react-native'
+import { View, TextInput, Text, StyleSheet, Appearance as Appr } from 'react-native'
 
 export default class CountingTextInput extends React.Component {
     constructor(props) {
@@ -25,19 +25,29 @@ export default class CountingTextInput extends React.Component {
                 <TextInput
                     ref={this.props.setTextInputRef}
                     style={this.props.style}
+                    placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                     onChangeText={(text) => {
                         if (text.length <= this.props.limit)
                             this.props.onChangeText(text)
                     }}
-                    maxLength={ this.props.limit }
+                    maxLength={this.props.limit}
                     placeholder={this.props.placeholder}
                     defaultValue={this.props.defaultValue}
                     multiline={this.props.multiline ? this.props.multiline : false}
                 />
-                <Text style={{ width: "95.5%", textAlign: "right", opacity: 0.5 }}>
+                <Text style={styles.charCounterText}>
                     {this.state.length}/{this.props.limit}
                 </Text>
             </View>
         )
     }
 }
+
+const styles = StyleSheet.create({
+    charCounterText: {
+        width: "95.5%",
+        textAlign: "right",
+        opacity: 0.5,
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+    }
+})

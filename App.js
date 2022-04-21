@@ -23,12 +23,13 @@ import ImageViewerScreen from './components/screens/imageViewerScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
 import NewRideNotificationSettingsScreen from './components/screens/settings/newRideNotificationSettingsScreen';
 import MapScreen from './components/screens/map/mapScreen';
-import AccountScreen from './components/screens/settings/accountScreen';
+import MyAccountScreen from './components/screens/settings/myAccountScreen';
+import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
-import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
 import { navigationRef } from './RootNavigation';
+import amp from "./utils/analyticsAmplitude"
 
 const Stack = createStackNavigator();
 
@@ -65,28 +66,32 @@ export default class App extends React.Component {
       handleNotification: async () => ({
         shouldShowAlert: true,
         shouldPlaySound: false,
-        shouldSetBadge: false,
+        shouldSetBadge: true,
       }),
     });
-    locationPermission()
     notificationsPermission()
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
-      if (!value) this.setState({
-        appIsReady: true,
-        initialRouteName: "GetStarted"
-      })
-      else this.setState({
-        appIsReady: true,
-        initialRouteName: "Home"
-      })
+      if (!value) {
+        amp.track("NOT_LOGGED_IN_USER_ENTERED")
+        this.setState({
+          appIsReady: true,
+          initialRouteName: "GetStarted"
+        })
+      } else {
+        amp.track("LOGGED_IN_USER_ENTERED")
+        this.setState({
+          appIsReady: true,
+          initialRouteName: "Home"
+        })
+      }
     })
     // notification click handling
     const subscription = Notifications.addNotificationResponseReceivedListener(response => {
       const data = response.notification.request.content.data;
       Linking.openURL(data.url)
       subscription.remove()
-    });
+    })
   }
 
   render() {
@@ -120,20 +125,11 @@ export default class App extends React.Component {
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
+          <Stack.Screen name="MyAccount" component={MyAccountScreen} />
           <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
-  }
-}
-
-const locationPermission = async () => {
-  let permission = await Location.getForegroundPermissionsAsync()
-  if (permission.status !== 'granted') {
-    let { status } = await Location.requestForegroundPermissionsAsync()
-    if (status !== 'granted') {
-      //locationPermission()
-    }
   }
 }
 
@@ -173,17 +169,29 @@ const setDefaultPreferences = async () => {
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }
 
-  const settingsFilter = await AsyncStorage.getItem('settings')
-  if (settingsFilter == null) {
-    AsyncStorage.setItem('settings', JSON.stringify({
-      onlyMyRides: false,
-      onlyFriendRides: false,
-      bikeType: 'road',
-      groupType: 'A',
-      avgSpd: 20,
-      preferedDistLow: 0,
-      preferedDistHigh: 100,
-    }))
+  let settings = JSON.parse(await AsyncStorage.getItem('settings'))
+  if (settings != null) {
+    if (!settings.hasOwnProperty("onlyMyRides")) settings.onlyMyRides = false
+    if (!settings.hasOwnProperty("onlyFriendRides")) settings.onlyFriendRides = false
+    if (!settings.hasOwnProperty("bikeType")) settings.bikeType = 'road'
+    if (!settings.hasOwnProperty("groupType")) settings.groupType = 'A'
+    if (!settings.hasOwnProperty("avgSpd")) settings.avgSpd = 20
+    if (!settings.hasOwnProperty("preferedDistLow")) settings.preferedDistLow = 0
+    if (!settings.hasOwnProperty("preferedDistHigh")) settings.preferedDistHigh = 100
+    if (!settings.hasOwnProperty("measureSystem")) settings.measureSystem = "metric"
+    if (!settings.hasOwnProperty("use24Hour")) settings.use24Hour = true
+  } else {
+    settings = {}
+    settings.onlyMyRides = false
+    settings.onlyFriendRides = false
+    settings.bikeType = 'road'
+    settings.groupType = 'A'
+    settings.avgSpd = 20
+    settings.preferedDistLow = 0
+    settings.preferedDistHigh = 100
+    settings.measureSystem = "metric"
+    settings.use24Hour = true
   }
 
+  AsyncStorage.setItem('settings', JSON.stringify(settings))
 }
