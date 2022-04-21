@@ -54,6 +54,25 @@ export function getRide({ coords, id }) {
     return promise
 }
 
+export function getRideParticipants({ id }) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('rides/ride/participants', {
+            params: {
+                id: id
+            }
+        })
+            .then(async res => {
+                resolve(res.data.ride.participants)
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
+
 export function getMyStravaRide({ coords, id }) {
     let promise = new Promise((resolve, reject) => {
         API.get('rides/strava-ride', {
