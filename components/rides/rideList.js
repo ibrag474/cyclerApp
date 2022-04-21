@@ -122,8 +122,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
             }
             <View style={styles.rideAuthorView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: 0.5,
+                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>

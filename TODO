@@ -1,3 +1,4 @@
 To run in production update DB:
     Upload data,
     Add foreign keys to and user_roles
+    Add highlight column to rides
