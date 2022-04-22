@@ -55,7 +55,8 @@ export default class MapScreen extends React.Component {
   }
 
   handleMessage(data) {
-    this.navigation.navigate(this.props.route.params.screen, { startPoint: data })
+    if (!this.props.route.params.readOnly)
+      this.navigation.navigate(this.props.route.params.screen, { startPoint: data })
   }
 
   render() {
