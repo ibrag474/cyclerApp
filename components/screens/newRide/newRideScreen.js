@@ -163,7 +163,9 @@ export default class NewRideScreen extends React.Component {
             })
             this.props.route.params.startPoint = false
         }
-        if (this.props.route.params.stravaRideId != this.state.stravaRideId) {
+        if (this.props.route.params.stravaRideId != undefined
+            && this.props.route.params.stravaRideId != this.state.stravaRideId) {
+            console.log(this.props.route.params.stravaRideId)
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
