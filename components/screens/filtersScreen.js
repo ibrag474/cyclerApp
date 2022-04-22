@@ -78,7 +78,7 @@ export default class Filters extends React.Component {
 
     async resetFilter() {
         const dateLow = new Date(), dateHigh = new Date()
-        dateHigh.setDate(dateLow.getDate() + 7)
+        dateHigh.setDate(dateLow.getDate() + 60)
         this.updatePrefs({
             onlyMyRides: false,
             onlyFriendRides: false,
