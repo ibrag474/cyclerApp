@@ -110,6 +110,7 @@ export default class HomeScreen extends React.Component {
                     rides={this.state.rides}
                     nearbyUsers={this.state.nearbyUsers}
                     onEndReached={() => {
+                        // needs improvement - creates double request if rides % 10 is 0 and there are 10 rides in db
                         if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
                         // else means no more upcomming, let's load past rides
                     }}

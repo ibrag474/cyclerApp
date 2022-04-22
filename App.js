@@ -143,7 +143,7 @@ const notificationsPermission = async () => {
 const setDefaultPreferences = async () => {
   const ridesFilter = await AsyncStorage.getItem('rides_filter')
   const dateLow = new Date(), dateHigh = new Date()
-  dateHigh.setDate(dateLow.getDate() + 9)
+  dateHigh.setDate(dateLow.getDate() + 60)
   if (ridesFilter == null) {
     AsyncStorage.setItem('rides_filter', JSON.stringify({
       onlyMyRides: false,
