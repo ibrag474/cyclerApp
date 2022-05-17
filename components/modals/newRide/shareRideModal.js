@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
         right: "10%",
         elevation: 5,
         width: '80%',
-        height: 230,
         backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         borderRadius: 7,
     },
@@ -81,6 +80,7 @@ const styles = StyleSheet.create({
 
     questionText: {
         marginVertical: 20,
+        paddingHorizontal: 20,
         textAlign: "center",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
@@ -94,6 +94,7 @@ const styles = StyleSheet.create({
         width: 80,
         height: 40,
         backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+        marginBottom: 10
     },
 
     space: {
