@@ -149,6 +149,8 @@ export default {
     editRideBtn: "Redaguoti",
     submit: "Pateikti",
     confirm: "Patvirtinti",
+    share: "Pasidalinti",
+    later: "Vėliau",
     edit: "Redaguoti",
     delete: "Ištrinti",
     cancel: "Atšaukti",
@@ -165,6 +167,8 @@ export default {
     rejectedPermission: "Nesuteiktas leidimas",
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
     kad surasti aplinkui vykstančius važiavimus.",
+    shareRideModalTitle: "Pasidalinkite savo važiavimu",
+    shareRideModalText: "Ar norite pasidalinti savo važiavimu socialiniuose tinkluose?",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti pokalbyje gali tik dalyviai.",
@@ -177,7 +181,6 @@ export default {
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
-    shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą",
 
     updateRequired: "Reikia atnaujinti",

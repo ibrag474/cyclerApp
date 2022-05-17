@@ -3,6 +3,7 @@ import { StyleSheet, View, Text, Appearance as Appr, Share } from 'react-native'
 import CloseableModal from '../CloseableModal'
 import { BASE_URL } from '@env'
 import Button from '../../buttons/button'
+import i18n from 'i18n-js'
 
 export default class RideDistanceModal extends React.Component {
     constructor(props) {
@@ -12,15 +13,13 @@ export default class RideDistanceModal extends React.Component {
     render() {
         let modalView = <View style={styles.modalView}>
             <View style={styles.modalHeader}>
-                <Text style={styles.title}>Share your ride</Text>
+                <Text style={styles.title}>{i18n.t("shareRideModalTitle")}</Text>
             </View>
-            <Text style={styles.questionText}>
-                Would you like to share your ride on social networks?
-            </Text>
+            <Text style={styles.questionText}>{i18n.t("shareRideModalText")}</Text>
             <View style={{ flexDirection: "column", alignItems: "center" }}>
                 <Button
                     style={[styles.button, { marginBottom: 10 }]}
-                    title={"Share"}
+                    title={i18n.t("share")}
                     onPress={async () => {
                         let share
                         Platform.OS === "ios" ?
@@ -36,7 +35,7 @@ export default class RideDistanceModal extends React.Component {
                         fontSize: 14,
                         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
                     }}
-                    title={"Later"}
+                    title={i18n.t("later")}
                     onPress={() => { this.props.onClose() }} />
             </View>
         </View>

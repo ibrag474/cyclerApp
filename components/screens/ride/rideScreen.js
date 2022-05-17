@@ -223,7 +223,7 @@ const renderItems = (context, navigation, ride, uc, tc, permissions) => {
             >
                 <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                    <Text style={styles.optionTitle}>{i18n.t('shareLink')}</Text>
+                    <Text style={styles.optionTitle}>{i18n.t('share')}</Text>
                     <Text style={styles.optionValue}>{'>'}</Text>
                 </View>
             </TouchableNativeFeedback>

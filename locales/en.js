@@ -149,6 +149,8 @@ export default {
     editRideBtn: "Save ride",
     submit: "Submit",
     confirm: "Confirm",
+    share: "Share",
+    later: "Later",
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
@@ -165,6 +167,8 @@ export default {
     rejectedPermission: "Permission rejected",
     rejectedLocationPermission: "The app absolutely needs your location \
     to find the nearby rides for you.",
+    shareRideModalTitle: "Share your ride",
+    shareRideModalText: "Would you like to share your ride on social networks?",
     getPrefsErr: "Failed to get your preferences.",
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can chat.",
@@ -177,7 +181,6 @@ export default {
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
-    shareLink: "Share link",
     resetFilter: "Reset filter",
 
     updateRequired: "Update required",
