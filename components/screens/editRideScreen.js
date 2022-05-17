@@ -84,7 +84,7 @@ export default class EditRideScreen extends NewRideScreen {
                     })
                 })
                 .catch(err => {
-                    this.setState({ isCreateBtnClicked: true })
+                    this.setState({ isCreateBtnClicked: false })
                     console.log(err)
                     if (err.code === "startTooFar") {
                         Alert.alert(i18n.t("error"), i18n.t("startTooFarErr"))

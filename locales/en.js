@@ -17,7 +17,7 @@ export default {
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
-    freeRide: "Free ride",
+    freeRide: "Routeless ride",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',

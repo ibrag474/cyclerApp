@@ -84,10 +84,13 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
-                {getBikeTypeIcon(item.bike_type)}
-                <Text style={styles.participantsText}>
-                    {item.participants}
-                </Text>
+                <View style={styles.participantCountView}>
+                    {getBikeTypeIcon(item.bike_type)}
+                    <Text style={styles.participantsText}>
+                        {item.participants}
+                    </Text>
+                </View>
+                <Text style={styles.bikeTypeText}>{item.bike_type.toUpperCase()}</Text>
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
@@ -289,7 +292,7 @@ export class MyRideListWHeader extends RideList {
 
     render() {
         return (
-            <View style={styles.container} style={{ paddingTop: 0 }}>
+            <View style={[styles.container, { paddingTop: 0 }]}>
                 <FlatList
                     ListHeaderComponent={
                         <View>
@@ -384,9 +387,16 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+        flexDirection: "column",
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    participantCountView: {
         flexDirection: "row",
         alignItems: 'center',
         justifyContent: 'center',
+        marginBottom: -10
     },
 
     itemRight: {
@@ -404,6 +414,11 @@ const styles = StyleSheet.create({
     participantsText: {
         color: '#757575',
         fontSize: 45,
+    },
+
+    bikeTypeText: {
+        color: "#fff",
+
     },
 
     joinBtnView: {
