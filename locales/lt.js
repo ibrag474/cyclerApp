@@ -168,7 +168,7 @@ export default {
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
     kad surasti aplinkui vykstančius važiavimus.",
     shareRideModalTitle: "Pasidalinkite savo važiavimu",
-    shareRideModalText: "Pasidalinkite savo važiavimu socialiniuose tinkluose, kad prisijungtų Jūsų draugai",
+    shareRideModalText: "Pasidalinkite savo važiavimu su draugais socialiniuose tinkluose",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti pokalbyje gali tik dalyviai.",

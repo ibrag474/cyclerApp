@@ -168,7 +168,7 @@ export default {
     rejectedLocationPermission: "The app absolutely needs your location \
     to find the nearby rides for you.",
     shareRideModalTitle: "Share your ride",
-    shareRideModalText: "Share your ride on social networks, so your friends can join it",
+    shareRideModalText: "Share your rides with friends on the social networks",
     getPrefsErr: "Failed to get your preferences.",
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can chat.",
