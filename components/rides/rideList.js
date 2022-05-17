@@ -26,8 +26,11 @@ import UnitConverter from '../../utils/UnitConverter';
 import TimeConverter from '../../utils/TimeConverter';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
-i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
-i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+    i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+    i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
+
+const weekDays = [i18n.t("mon"), i18n.t("tue"), i18n.t("wed"),
+    i18n.t("thu"), i18n.t("fri"), i18n.t("sat"), i18n.t("sun")]
 
 const getTime = (hours, minutes) => {
     let timeString = ''
@@ -74,7 +77,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
                 <Text style={styles.text}>
                     <CalendarIcon style={styles.icon} />
-                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
+                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
+                    {weekDays[new Date(item.date).getDay()]}
                 </Text>
                 <Text style={styles.text}>
                     <ClockIcon style={styles.icon} />
@@ -90,7 +94,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                         {item.participants}
                     </Text>
                 </View>
-                <Text style={styles.bikeTypeText}>{item.bike_type.toUpperCase()}</Text>
+                <Text style={styles.bikeTypeText}>{i18n.t(item.bike_type)}</Text>
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>

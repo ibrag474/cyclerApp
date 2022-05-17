@@ -137,6 +137,13 @@ export default {
     oct: "Oct",
     nov: "Nov",
     dec: "Dec",
+    mon: "Mon",
+    tue: "Tue",
+    wed: "Wed",
+    thu: "Thu",
+    fri: "Fri",
+    sat: "Sat",
+    sun: "Sun",
 
     createRideBtn: "Create Ride",
     editRideBtn: "Save ride",

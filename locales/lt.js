@@ -137,6 +137,13 @@ export default {
     oct: "Spa",
     nov: "Lap",
     dec: "Gruo",
+    mon: "Pir",
+    tue: "Ant",
+    wed: "Tre",
+    thu: "Ket",
+    fri: "Pen",
+    sat: "Šeš",
+    sun: "Sek",
 
     createRideBtn: "Sukurti",
     editRideBtn: "Redaguoti",
