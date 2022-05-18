@@ -189,4 +189,9 @@ export default {
     grant: "Grant",
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
+
+    openSettingsModalTitle: "Open settings",
+    openSettingsModalText: 
+        "Go to settings to allow autostart, notifications and turn off battery saver restrictions",
+    openSettingsModalBtn: "Open settings"
 };

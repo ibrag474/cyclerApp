@@ -5,7 +5,7 @@ import { BASE_URL } from '@env'
 import Button from '../../buttons/button'
 import i18n from 'i18n-js'
 
-export default class RideDistanceModal extends React.Component {
+export default class ShareRideModal extends React.Component {
     constructor(props) {
         super(props)
     }

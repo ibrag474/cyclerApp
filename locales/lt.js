@@ -189,4 +189,9 @@ export default {
     grant: "Suteikti",
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
+
+    openSettingsModalTitle: "Open settings",
+    openSettingsModalText: 
+        "Go to settings to allow autostart, notifications and turn off battery saver restrictions",
+    openSettingsModalBtn: "Open settings"
 };

@@ -16,6 +16,8 @@ import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
 import jwtDecode from "jwt-decode"
+import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -32,7 +34,7 @@ export default class LoginScreen extends React.Component {
         this.loginGoogle = this.loginGoogle.bind(this);
         this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
-        this.state = { btnDisabled: false }
+        this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
     }
 
     async registerPushToken() {
@@ -48,7 +50,13 @@ export default class LoginScreen extends React.Component {
             .then(async () => {
                 await SecureStore.setItemAsync("accessToken", res.accessToken)
                 this.registerPushToken()
-                this.navigation.replace('Home')
+                const openAppSettingsModalShown =
+                    await AsyncStorage.getItem("openAppSettingsModalShown")
+                if (openAppSettingsModalShown == null) {
+                    this.setState({ isOpenAppSettingsModalVisible: true })
+                } else {
+                    this.navigation.replace('Home')
+                }
             }).catch(() => {
                 logout(res.token).catch(() => { })
                 alert('Login failed. Failed to store token.')
@@ -249,6 +257,14 @@ export default class LoginScreen extends React.Component {
                         </View>
                     }}
                     keyExtractor={item => item.id}
+                />
+                <OpenAppSettingsModal
+                    visible={this.state.isOpenAppSettingsModalVisible}
+                    onClose={async () => {
+                        this.setState({ isOpenAppSettingsModalVisible: false })
+                        await AsyncStorage.setItem("openAppSettingsModalShown", JSON.stringify(true))
+                        this.navigation.replace('Home')
+                    }}
                 />
             </View>
         );
