@@ -17,14 +17,18 @@ export default class OpenAppSettingsModal extends React.Component {
             <View style={styles.modalHeader}>
                 <Text style={styles.title}>{i18n.t("openSettingsModalTitle")}</Text>
             </View>
-            <Text style={styles.questionText}>{i18n.t("openSettingsModalText")}</Text>
+            <Text style={styles.questionText}>
+                { Platform.OS === 'ios' ? i18n.t("openSettingsModalIosText")
+                : i18n.t("openSettingsModalAndroidText") }
+            </Text>
             <View style={{ flexDirection: "column", alignItems: "center" }}>
                 <Button
                     style={[styles.button, { marginBottom: 10 }]}
                     title={i18n.t("openSettingsModalBtn")}
                     onPress={async () => {
                         if (Platform.OS === 'ios') {
-                            Linking.openURL("app-settings:");
+                            Linking.openURL("app-settings:")
+                            this.props.onClose()
                         } else {
                             const pkg = Constants.manifest.releaseChannel
                                 ? Constants.manifest.android.package
@@ -95,6 +99,7 @@ const styles = StyleSheet.create({
     },
 
     button: {
+        width: 180,
         height: 40,
         backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#3c6b4b",
     },

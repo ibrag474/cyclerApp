@@ -190,8 +190,10 @@ export default {
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
 
-    openSettingsModalTitle: "Open settings",
-    openSettingsModalText: 
-        "Go to settings to allow autostart, notifications and turn off battery saver restrictions",
-    openSettingsModalBtn: "Open settings"
+    openSettingsModalTitle: "Leisti pranešimus",
+    openSettingsModalIosText: 
+        "Įjunkite pranešimus Cyqler programai įrenginio nustatymuose",
+    openSettingsModalAndroidText:
+        "Įjunkite pranešimus, automatinį paleidimą ir išjunkite baterijos optimizavimą Cyqler programai įrenginio nustatymuose",
+    openSettingsModalBtn: "Atidaryti nustatymus"
 };

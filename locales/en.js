@@ -190,8 +190,10 @@ export default {
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
 
-    openSettingsModalTitle: "Open settings",
-    openSettingsModalText: 
-        "Go to settings to allow autostart, notifications and turn off battery saver restrictions",
+    openSettingsModalTitle: "Allow notifications",
+    openSettingsModalIosText: 
+        "Turn on notifications for the Cyqler app in the device settings",
+    openSettingsModalAndroidText: 
+        "Turn on notifications, autostart and turn off battery optimization for the Cyqler app in the device settings",
     openSettingsModalBtn: "Open settings"
 };
