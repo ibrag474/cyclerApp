@@ -101,7 +101,7 @@ export default class CommentsScreen extends React.Component {
             })
             .catch(err => {
                 this.setState({ refreshing: false })
-                alert(i18n.t("getCommentsErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getCommentsErr"))
             })
     }
 
@@ -129,11 +129,11 @@ export default class CommentsScreen extends React.Component {
                 })
                 .catch(err => {
                     if (err.code == "notMember") {
-                        alert(i18n.t("discussionNotMember"))
+                        Alert.alert(i18n.t("info"), i18n.t("discussionNotMember"))
                     } else if (err.code == "ridePast") {
-                        alert(i18n.t("discussionRidePast"))
+                        Alert.alert(i18n.t("info"), i18n.t("discussionRidePast"))
                     } else {
-                        alert(err.message)
+                        Alert.alert(i18n.t("error"), err.message)
                     }
                 })
         }

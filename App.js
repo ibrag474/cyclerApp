@@ -15,8 +15,6 @@ import RideCommentsScreen from './components/screens/ride/commentsScreen';
 import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
-import GuestHomeScreen from './components/screens/guest/homeScreen';
-import GuestRideScreen from './components/screens/guest/rideScreen';
 import LoginScreen from './components/screens/login/loginScreen';
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
@@ -107,14 +105,12 @@ export default class App extends React.Component {
           }}
         >
           <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="GuestHome" component={GuestHomeScreen} />
           <Stack.Screen name="Messages" component={MessagesScreen} />
           <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
           <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
           <Stack.Screen name="Ride" component={RideScreen} />
-          <Stack.Screen name="GuestRide" component={GuestRideScreen} />
           <Stack.Screen name="RideComments" component={RideCommentsScreen} />
           <Stack.Screen name="MyRides" component={MyRidesScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />

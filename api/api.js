@@ -1,9 +1,11 @@
 import axios from 'axios'
+import { Alert } from 'react-native'
 import * as SecureStore from 'expo-secure-store';
 import * as RootNavigation from '../RootNavigation.js';
 import Constants from "expo-constants"
 import { BASE_URL } from '@env'
 import { promptToUpdate } from '../utils/promptToUpdate'
+import i18n from "../i18n";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL.toString()
@@ -21,7 +23,9 @@ axiosInstance.interceptors.response.use(function (response) {
 }, async function (error) {
   if (error.response.status == 401) {
     const originalRequest = error.config;
-    if (error.response.data.error.tokenType === "ACCESS" && !originalRequest._retry) {
+    if (error.response.data.error.tokenType === "ACCESS"
+      && !error.response.data.error.old_client
+      && !originalRequest._retry) {
       return await renewAccessToken(originalRequest)
     } else if (error.response.data.error.old_client) {
       promptToUpdate()
@@ -43,13 +47,13 @@ async function renewAccessToken(originalRequest) {
       }
     }).catch((err) => {
       console.log(err)
-      alert("Failed to get new access token.")
+      Alert.alert(i18n.t("info"), i18n.t("relogin"))
       handleExpiredRefreshToken()
     })
     await SecureStore.setItemAsync("accessToken", accessTokenRes.data.success.token)
       .catch(accessTokenErr => {
         console.log(accessTokenErr)
-        alert("Failed to store new access token.")
+        Alert.alert(i18n.t("error"), i18n.t("loginErr"))
       })
     originalRequest.headers.token = accessTokenRes.data.success.token
     return axiosInstance.request(originalRequest)
@@ -68,7 +72,7 @@ async function handleExpiredRefreshToken() {
     })
   } catch (e) {
     console.error(e)
-    alert("Failed to delete your outdated refresh token.")
+    Alert.alert(i18n.t("error"), i18n.t("loginErr"))
   }
 }
 

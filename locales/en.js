@@ -17,7 +17,7 @@ export default {
     importFrom: "Import route...",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
-    freeRide: "Free ride",
+    freeRide: "Routeless ride",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
@@ -36,7 +36,7 @@ export default {
     startTime: "Start time",
     picture: "Picture",
     startPoint: "Start point",
-    getGpx: "Get GPX",
+    getGpx: "Download GPX",
     getParticipants: "Get participant list",
     author: "Author",
     rideName: "Ride name",
@@ -102,10 +102,9 @@ export default {
     getStarted: "Get Started",
     startJourney: "Start your journey",
     plan: "Plan a bike ride, create your own ride or join other groups",
-    login: "Prisijungti",
+    login: "Join",
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
-    loginGuest: "Continue as guest",
     footerText: ["By continuing, you agree with our", 
     ". Learn how we process your data in our"],
     footerTextTerms: "Terms of Use",
@@ -137,11 +136,20 @@ export default {
     oct: "Oct",
     nov: "Nov",
     dec: "Dec",
+    mon: "Mon",
+    tue: "Tue",
+    wed: "Wed",
+    thu: "Thu",
+    fri: "Fri",
+    sat: "Sat",
+    sun: "Sun",
 
     createRideBtn: "Create Ride",
     editRideBtn: "Save ride",
     submit: "Submit",
     confirm: "Confirm",
+    share: "Share",
+    later: "Later",
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
@@ -158,6 +166,12 @@ export default {
     rejectedPermission: "Permission rejected",
     rejectedLocationPermission: "The app absolutely needs your location \
     to find the nearby rides for you.",
+    shareRideModalTitle: "Share your ride",
+    shareRideModalText: "Share your rides with friends on the social networks",
+    relogin: "Login is out of date, please login again.",
+    loginErr: "Login failed, please login again.",
+    loginCanceled: "Login canceled.",
+    downloadErr: "Download failed.",
     getPrefsErr: "Failed to get your preferences.",
     getCommentsErr: "Failed to to load comments.",
     discussionNotMember: "Only ride participants can chat.",
@@ -170,7 +184,6 @@ export default {
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",
-    shareLink: "Share link",
     resetFilter: "Reset filter",
 
     updateRequired: "Update required",
@@ -179,4 +192,11 @@ export default {
     grant: "Grant",
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
+
+    openSettingsModalTitle: "Allow notifications",
+    openSettingsModalIosText: 
+        "Turn on notifications for the Cyqler app in the device settings",
+    openSettingsModalAndroidText: 
+        "Turn on notifications, autostart and turn off battery optimization for the Cyqler app in the device settings",
+    openSettingsModalBtn: "Open settings"
 };

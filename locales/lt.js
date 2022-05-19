@@ -17,7 +17,7 @@ export default {
     importFrom: "Įkelti maršrutą...",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
-    freeRide: "Laisvasis važiavimas",
+    freeRide: "Be maršruto",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
@@ -137,11 +137,20 @@ export default {
     oct: "Spa",
     nov: "Lap",
     dec: "Gruo",
+    mon: "Pir",
+    tue: "Ant",
+    wed: "Tre",
+    thu: "Ket",
+    fri: "Pen",
+    sat: "Šeš",
+    sun: "Sek",
 
     createRideBtn: "Sukurti",
     editRideBtn: "Redaguoti",
     submit: "Pateikti",
     confirm: "Patvirtinti",
+    share: "Pasidalinti",
+    later: "Vėliau",
     edit: "Redaguoti",
     delete: "Ištrinti",
     cancel: "Atšaukti",
@@ -158,6 +167,8 @@ export default {
     rejectedPermission: "Nesuteiktas leidimas",
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
     kad surasti aplinkui vykstančius važiavimus.",
+    shareRideModalTitle: "Pasidalinkite savo važiavimu",
+    shareRideModalText: "Pasidalinkite savo važiavimu su draugais socialiniuose tinkluose",
     getPrefsErr: "Nepavyko gauti Jūsų nustatymų.",
     getCommentsErr: "Nepavyko atsisiųsti komentarų.",
     discussionNotMember: "Dalyvauti pokalbyje gali tik dalyviai.",
@@ -170,7 +181,6 @@ export default {
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
-    shareLink: "Pasidalinti nuoroda",
     resetFilter: "Ištrinti filtrą",
 
     updateRequired: "Reikia atnaujinti",
@@ -179,4 +189,11 @@ export default {
     grant: "Suteikti",
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
+
+    openSettingsModalTitle: "Leisti pranešimus",
+    openSettingsModalIosText: 
+        "Įjunkite pranešimus Cyqler programai įrenginio nustatymuose",
+    openSettingsModalAndroidText:
+        "Įjunkite pranešimus, automatinį paleidimą ir išjunkite baterijos optimizavimą Cyqler programai įrenginio nustatymuose",
+    openSettingsModalBtn: "Atidaryti nustatymus"
 };

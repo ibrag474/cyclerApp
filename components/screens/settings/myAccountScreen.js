@@ -48,7 +48,7 @@ export default class MyAccount extends React.Component {
                 this.navigation.replace("GetStarted")
             })
             .catch(err => {
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 
@@ -60,7 +60,7 @@ export default class MyAccount extends React.Component {
                 )
             })
             .catch(err => {
-                alert(i18n.t("error"))
+                Alert.alert(i18n.t("error"), i18n.t("error"))
             })
     }
 

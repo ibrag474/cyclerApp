@@ -18,6 +18,7 @@ import RideSourceModal from '../../modals/newRide/rideSourceModal';
 import SelectionListModal from '../../modals/newRide/selectionListModal';
 import RideDistanceModal from '../../modals/newRide/rideDistanceModal';
 import ConfirmationModal from '../../modals/confirmationModal';
+import ShareRideModal from '../../modals/newRide/shareRideModal'
 import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CountingTextInput from '../../countingTextInput';
@@ -100,6 +101,7 @@ export default class NewRideScreen extends React.Component {
             isSpeedSetManually: false,
             isCreateBtnClicked: false,
             isAdvancedOptionsVisible: false,
+            isRideShareModalVisible: false,
             importFinished: false,
             submitBtnTitle: i18n.t("createRideBtn"),
             routeImportStatus: ''
@@ -147,7 +149,7 @@ export default class NewRideScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             this.setState({ isRideSourceModalVisible: true })
@@ -249,7 +251,10 @@ export default class NewRideScreen extends React.Component {
             state.lon = coords.longitude
             postRide(state)
                 .then(res => {
-                    this.navigation.navigate('Home', { refresh: true })
+                    this.setState({ 
+                        newRideId: res.newRideId,
+                        isRideShareModalVisible: true 
+                    })
                 })
                 .catch(err => {
                     this.setState({ isCreateBtnClicked: false })
@@ -860,6 +865,14 @@ export default class NewRideScreen extends React.Component {
                         isRideDatePickerVisible: true
                     })
                 }} />
+            <ShareRideModal 
+                visible={this.state.isRideShareModalVisible}
+                onClose={() => {
+                    this.setState({ isRideShareModalVisible: false })
+                    this.navigation.navigate('Home', { refresh: true })
+                }}
+                newRideId={this.state.newRideId}
+            />
         </KeyboardAvoidingView>
     }
 }

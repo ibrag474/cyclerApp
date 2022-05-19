@@ -26,8 +26,11 @@ import UnitConverter from '../../utils/UnitConverter';
 import TimeConverter from '../../utils/TimeConverter';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
-i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
-i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+    i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+    i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
+
+const weekDays = [i18n.t("mon"), i18n.t("tue"), i18n.t("wed"),
+    i18n.t("thu"), i18n.t("fri"), i18n.t("sat"), i18n.t("sun")]
 
 const getTime = (hours, minutes) => {
     let timeString = ''
@@ -74,7 +77,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
                 <Text style={styles.text}>
                     <CalendarIcon style={styles.icon} />
-                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()}`}
+                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
+                    {weekDays[new Date(item.date).getDay()]}
                 </Text>
                 <Text style={styles.text}>
                     <ClockIcon style={styles.icon} />
@@ -84,10 +88,13 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
-                {getBikeTypeIcon(item.bike_type)}
-                <Text style={styles.participantsText}>
-                    {item.participants}
-                </Text>
+                <View style={styles.participantCountView}>
+                    {getBikeTypeIcon(item.bike_type)}
+                    <Text style={styles.participantsText}>
+                        {item.participants}
+                    </Text>
+                </View>
+                <Text style={styles.bikeTypeText}>{i18n.t(item.bike_type)}</Text>
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
@@ -201,7 +208,7 @@ export class RideList extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             leaveRide(rides[index].id)
@@ -213,7 +220,7 @@ export class RideList extends React.Component {
                 .catch(err => {
                     console.log(err)
                     if (err.code == "ridePast") {
-                        alert(err.message)
+                        Alert.alert(i18n.t("error"), err.message)
                     }
                 })
         }
@@ -280,7 +287,7 @@ export class MyRideListWHeader extends RideList {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             Alert.alert(i18n.t("info"), i18n.t("rideWithParticipantsDeleteInfo"))
@@ -289,7 +296,7 @@ export class MyRideListWHeader extends RideList {
 
     render() {
         return (
-            <View style={styles.container} style={{ paddingTop: 0 }}>
+            <View style={[styles.container, { paddingTop: 0 }]}>
                 <FlatList
                     ListHeaderComponent={
                         <View>
@@ -384,9 +391,16 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+        flexDirection: "column",
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    participantCountView: {
         flexDirection: "row",
         alignItems: 'center',
         justifyContent: 'center',
+        marginBottom: -10
     },
 
     itemRight: {
@@ -404,6 +418,11 @@ const styles = StyleSheet.create({
     participantsText: {
         color: '#757575',
         fontSize: 45,
+    },
+
+    bikeTypeText: {
+        color: "#fff",
+
     },
 
     joinBtnView: {

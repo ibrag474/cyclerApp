@@ -15,8 +15,11 @@ export function promptToUpdate() {
         i18n.t("updateRequired"),
         i18n.t("pleaseUpdate"),
         [{
-          text: i18n.t("update"),
-          onPress: () => linkToAppListingOnStore()
+            text: i18n.t("update"),
+            onPress: () => {
+                promptToUpdate()
+                linkToAppListingOnStore()
+            }
         }]
     )
 }

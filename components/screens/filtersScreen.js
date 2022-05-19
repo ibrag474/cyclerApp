@@ -165,7 +165,7 @@ export default class Filters extends React.Component {
                 {
                     id: '2', component: <Slider
                         min={5}
-                        max={100}
+                        max={400}
                         step={5}
                         defaultValue={this.state.prefs.maxStartDist}
                         onValueChanged={(value) => {
