@@ -149,7 +149,7 @@ export default class NewRideScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             this.setState({ isRideSourceModalVisible: true })

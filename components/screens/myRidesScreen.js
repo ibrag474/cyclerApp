@@ -54,7 +54,7 @@ export default class MyRides extends React.Component {
     async loadMyRides(loadMore) {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
-                alert(i18n.t("getLocationErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
             })
         getMyRides(coords, this.state.pastRides, loadMore ? this.state.rides.length : 0)
             .then(res => {
@@ -66,7 +66,7 @@ export default class MyRides extends React.Component {
             })
             .catch(err => {
                 console.log(err)
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 

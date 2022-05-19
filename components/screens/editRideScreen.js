@@ -19,7 +19,7 @@ export default class EditRideScreen extends NewRideScreen {
         })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
-                alert(i18n.t("getLocationErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
             })
 
 
@@ -32,7 +32,7 @@ export default class EditRideScreen extends NewRideScreen {
             })
             .catch(err => {
                 console.log(err)
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 

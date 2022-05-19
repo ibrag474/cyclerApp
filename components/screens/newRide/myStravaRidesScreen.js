@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    Appearance as Appr
+    Appearance as Appr, Alert
 } from 'react-native';
 import Header from '../../headers/headerWIcon';
 import i18n from "../../../i18n";
@@ -58,7 +58,7 @@ export default class MyStravaRideScreen extends React.Component {
                     this.navigation.goBack()
                 })
         } else {
-            alert(data.error)
+            Alert.alert(i18n.t("error"), data.error)
             this.navigation.goBack()
         }
     }
@@ -66,7 +66,7 @@ export default class MyStravaRideScreen extends React.Component {
     async load() {
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
-                alert(i18n.t("getLocationErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
             })
         getMyStravaRides(coords)
             .then(res => {
@@ -78,7 +78,7 @@ export default class MyStravaRideScreen extends React.Component {
                     this.authorizeToStrava()
                 } else {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 }
             })
     }

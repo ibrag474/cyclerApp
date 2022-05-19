@@ -208,7 +208,7 @@ export class RideList extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             leaveRide(rides[index].id)
@@ -220,7 +220,7 @@ export class RideList extends React.Component {
                 .catch(err => {
                     console.log(err)
                     if (err.code == "ridePast") {
-                        alert(err.message)
+                        Alert.alert(i18n.t("error"), err.message)
                     }
                 })
         }
@@ -287,7 +287,7 @@ export class MyRideListWHeader extends RideList {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             Alert.alert(i18n.t("info"), i18n.t("rideWithParticipantsDeleteInfo"))

@@ -36,7 +36,7 @@ export default class Account extends React.Component {
                 this.setState({ user: res, loaded: true })
             })
             .catch(err => {
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
-    Linking, Platform, Appearance as Appr
+    Linking, Platform, Appearance as Appr, Alert
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as Facebook from 'expo-facebook';
@@ -59,7 +59,7 @@ export default class LoginScreen extends React.Component {
                 }
             }).catch(() => {
                 logout(res.token).catch(() => { })
-                alert('Login failed. Failed to store token.')
+                Alert.alert(i18n.t("error"), i18n.t("loginErr"))
                 this.setState({ btnDisabled: false })
             })
     }
@@ -83,11 +83,11 @@ export default class LoginScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                     this.setState({ btnDisabled: false })
                 })
         } else {
-            alert('Login failed.')
+            Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
             this.setState({ btnDisabled: false })
         }
     }
@@ -117,17 +117,17 @@ export default class LoginScreen extends React.Component {
                     })
                     .catch(err => {
                         console.log(err)
-                        alert(err.message)
+                        Alert.alert(i18n.t("error"), err.message)
                         this.setState({ btnDisabled: false })
                     })
             } else {
                 // type === 'cancel'
-                alert('Canceled');
+                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
                 this.setState({ btnDisabled: false })
             }
         } catch (err) {
             console.log(err)
-            alert(`Facebook Login Error: ${err.message}`);
+            Alert.alert(i18n.t("error"), `Facebook Login Error: ${err.message}`);
             this.setState({ btnDisabled: false })
         }
     }
@@ -148,15 +148,15 @@ export default class LoginScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                     this.setState({ btnDisabled: false })
                 })
         } catch (e) {
             this.setState({ btnDisabled: false })
             if (e.code === 'ERR_CANCELED') {
-                alert('Canceled');
+                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
             } else {
-                alert(e.code)
+                Alert.alert(i18n.t("error"), e.code)
             }
         }
     }

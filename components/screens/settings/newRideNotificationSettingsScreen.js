@@ -75,7 +75,7 @@ export default class NewRideNoticationSettings extends React.Component {
                 }
             })
             .catch(() => {
-                alert(i18n.t("getPrefsErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getPrefsErr"))
                 this.props.navigation.goBack()
             })
     }
@@ -102,7 +102,7 @@ export default class NewRideNoticationSettings extends React.Component {
         if (this.state.prefsChanged) {
             updatePreferences({ prefs: this.state.prefs })
                 .catch(err => {
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         }
     }

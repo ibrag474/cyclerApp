@@ -2,7 +2,7 @@ import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
     ImageBackground, Clipboard, BackHandler, Linking,
-    Appearance as Appr, Share, Platform
+    Appearance as Appr, Share, Platform, Alert
 } from 'react-native'
 import * as Location from 'expo-location'
 import BackBtn from '../../buttons/backButton'
@@ -366,7 +366,7 @@ export default class RideScreen extends React.Component {
         this.setState({ rideLoaded: false })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
-                alert(i18n.t("getLocationErr"))
+                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
             })
         getRide({ coords: coords, id: this.props.route.params.rideId })
             .then(res => {
@@ -380,7 +380,7 @@ export default class RideScreen extends React.Component {
             })
             .catch(err => {
                 console.log(err)
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 
@@ -393,7 +393,7 @@ export default class RideScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         } else {
             leaveRide(this.state.ride.id)
@@ -402,7 +402,7 @@ export default class RideScreen extends React.Component {
                 })
                 .catch(err => {
                     console.log(err)
-                    alert(err.message)
+                    Alert.alert(i18n.t("error"), err.message)
                 })
         }
     }
@@ -434,7 +434,7 @@ export default class RideScreen extends React.Component {
             })
             FileSystem.deleteAsync(downloadedFile.uri, { idempotent: true })
         } else {
-            alert("Download failed.")
+            Alert.alert(i18n.t("error"), i18n.t("downloadErr"))
         }
     }
 
@@ -454,7 +454,7 @@ export default class RideScreen extends React.Component {
                 FileSystem.deleteAsync(fileUri, { idempotent: true })
             })
             .catch(err => {
-                alert(err.message)
+                Alert.alert(i18n.t("error"), err.message)
             })
     }
 
