@@ -27,6 +27,7 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
       "buildNumber": "35",
+      "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
         "NSUserActivityTypes": [

@@ -35,6 +35,7 @@ let rideCommentInputRef = null
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
+        this.keyboardDidHideListener = null
         this.handleRideDate = this.handleRideDate.bind(this)
         this.handleRideTime = this.handleRideTime.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
@@ -62,7 +63,7 @@ export default class NewRideScreen extends React.Component {
                 source_url: null,
                 participant_limit: "16",
                 watts_kg: null,
-                visibility: 'a' // cyqler://app/ride/YYruPWO7IkT
+                visibility: 'a'
             },
             changes: [],
             bikeTypes: [
@@ -112,7 +113,7 @@ export default class NewRideScreen extends React.Component {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
         this.setState({ ucInit: true })
-        Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
+        this.keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
         this.updatePrefs({
@@ -206,7 +207,8 @@ export default class NewRideScreen extends React.Component {
     }
 
     componentWillUnmount() {
-        Keyboard.removeListener("keyboardDidHide", this.handleKeyboardHide)
+        this.keyboardDidHideListener.remove()
+        //Keyboard.removeListener("keyboardDidHide", this.handleKeyboardHide)
     }
 
     handleKeyboardHide() {
