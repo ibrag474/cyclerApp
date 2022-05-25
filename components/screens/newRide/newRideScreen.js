@@ -208,7 +208,6 @@ export default class NewRideScreen extends React.Component {
 
     componentWillUnmount() {
         this.keyboardDidHideListener.remove()
-        //Keyboard.removeListener("keyboardDidHide", this.handleKeyboardHide)
     }
 
     handleKeyboardHide() {
