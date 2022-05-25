@@ -57,7 +57,7 @@ export default class HomeScreen extends React.Component {
                             })
                             .catch(err => {
                                 console.log(err)
-                                alert(i18n.t("getLocationErr"))
+                                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
                                 resolve(false)
                             })
                     })
