@@ -27,7 +27,7 @@ export default class MyStravaRideScreen extends React.Component {
     }
 
     async authorizeToStrava() {
-        let redirectUrl = AuthSession.getRedirectUrl();
+        let redirectUrl = AuthSession.makeRedirectUri();
         let result = await AuthSession.startAsync({
             authUrl:
                 `https://www.strava.com/oauth/authorize?`

@@ -1,0 +1,69 @@
+import * as React from 'react';
+import * as Google from 'expo-auth-session/providers/google';
+import {
+    StyleSheet, View, Text, TouchableNativeFeedback,
+    Appearance as Appr, Alert
+} from 'react-native';
+import i18n from "../../../i18n";
+import { loginWithGoogle } from '../../../api/authApi';
+import amp from "../../../utils/analyticsAmplitude"
+import { ResponseType } from 'expo-auth-session';
+
+export default function LoginWithGoogle({ handleTokens }) {
+    const [request, response, promptAsync] = Google.useAuthRequest({
+        responseType: ResponseType.IdToken,
+        scopes: ['profile', 'email'],
+        androidClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+        iosClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+        expoClientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com'
+    });
+
+    React.useEffect(() => {
+        if (response?.type === 'success') {
+            const { id_token } = response.params;
+            loginWithGoogle(id_token)
+                .then(res => {
+                    amp.track('LOGGED_IN_WITH_GOOGLE')
+                    handleTokens(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                    Alert.alert(i18n.t("error"), err.message)
+                    this.setState({ btnDisabled: false })
+                })
+        } else if (response?.type === 'error') {
+            Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
+        }
+    }, [response]);
+
+    return (
+        <TouchableNativeFeedback
+            disabled={!request}
+            onPress={() => { promptAsync() }}
+        >
+            <View style={styles.button}>
+                <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+            </View>
+        </TouchableNativeFeedback>
+    );
+}
+
+const styles = StyleSheet.create({
+    button: {
+        flexDirection: 'row',
+        width: '80%',
+        height: 50,
+        borderRadius: 25,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
+        marginTop: 10,
+        marginBottom: 10,
+    },
+
+    buttonTitle: {
+        color: '#fff',
+        fontSize: 16,
+        textAlign: 'center',
+        marginTop: 13,
+        width: '100%'
+    },
+});
