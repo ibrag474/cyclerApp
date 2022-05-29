@@ -7,11 +7,9 @@ import {
 import i18n from "../../../i18n";
 import { loginWithGoogle } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
-import { ResponseType } from 'expo-auth-session';
 
 export default function LoginWithGoogle({ handleTokens }) {
-    const [request, response, promptAsync] = Google.useAuthRequest({
-        responseType: ResponseType.IdToken,
+    const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
         scopes: ['profile', 'email'],
         androidClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
         iosClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
