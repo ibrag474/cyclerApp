@@ -1,11 +1,13 @@
 import React from 'react';
 import {
-    StyleSheet, View, Text, FlatList,
+    StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
     Linking, Platform, Appearance as Appr, Alert
 } from 'react-native';
 import i18n from "../../../i18n";
+import * as Facebook from 'expo-facebook';
+import * as Google from 'expo-google-app-auth';
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, logout, registerPushToken }
+import { loginWithFacebook, loginWithGoogle, loginWithApple, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
@@ -16,8 +18,6 @@ import amp from "../../../utils/analyticsAmplitude"
 import jwtDecode from "jwt-decode"
 import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import LoginWithGoogle from './loginWithGoogle';
-import LoginWithFacebook from './loginWithFacebook';
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -30,6 +30,8 @@ export default class LoginScreen extends React.Component {
         super(props)
         this.navigation = this.props.navigation;
         this.amp = null
+        this.loginFb = this.loginFb.bind(this);
+        this.loginGoogle = this.loginGoogle.bind(this);
         this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
         this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
@@ -60,6 +62,74 @@ export default class LoginScreen extends React.Component {
                 Alert.alert(i18n.t("error"), i18n.t("loginErr"))
                 this.setState({ btnDisabled: false })
             })
+    }
+
+    async loginGoogle() {
+        this.setState({ btnDisabled: true })
+        const config = {
+            scopes: ['profile', 'email'],
+            androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+            androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
+            clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
+        }
+        const { type, idToken } = await Google.logInAsync(config);
+        if (type === 'success') {
+            loginWithGoogle(idToken)
+                .then(res => {
+                    amp.track('LOGGED_IN_WITH_GOOGLE')
+                    this.handleTokens(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                    Alert.alert(i18n.t("error"), err.message)
+                    this.setState({ btnDisabled: false })
+                })
+        } else {
+            Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
+            this.setState({ btnDisabled: false })
+        }
+    }
+
+    async loginFb() {
+        this.setState({ btnDisabled: true })
+        try {
+            await Facebook.initializeAsync({
+                appId: "3337751372997808"
+            });
+            const {
+                type,
+                token,
+                expirationDate,
+                permissions,
+                declinedPermissions,
+            } = await Facebook.logInWithReadPermissionsAsync({
+                permissions: ['public_profile', 'email'],
+            });
+            if (type === 'success') {
+                // Get the user's name using Facebook's Graph API
+                //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
+                loginWithFacebook(token)
+                    .then(res => {
+                        amp.track('LOGGED_IN_WITH_FACEBOOK')
+                        this.handleTokens(res)
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        Alert.alert(i18n.t("error"), err.message)
+                        this.setState({ btnDisabled: false })
+                    })
+            } else {
+                // type === 'cancel'
+                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
+                this.setState({ btnDisabled: false })
+            }
+        } catch (err) {
+            console.log(err)
+            Alert.alert(i18n.t("error"), `Facebook Login Error: ${err.message}`);
+            this.setState({ btnDisabled: false })
+        }
     }
 
     async loginApple() {
@@ -94,10 +164,24 @@ export default class LoginScreen extends React.Component {
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: <TouchableNativeFeedback
+                    disabled={this.state.btnDisabled}
+                    onPress={() => { this.loginFb() }}
+                >
+                    <View style={styles.button}>
+                        <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)}/>
+                id: '2', component: <TouchableNativeFeedback
+                    disabled={this.state.btnDisabled}
+                    onPress={() => { this.loginGoogle() }}
+                >
+                    <View style={styles.button}>
+                        <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+                    </View>
+                </TouchableNativeFeedback>
             },
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
