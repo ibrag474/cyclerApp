@@ -24,8 +24,8 @@ export default class NewRideNotificationFetch {
                                     )
                                 },
                                 trigger: {
-                                    hour: 18,
-                                    minute: 30,
+                                    hour: 19,
+                                    minute: 0,
                                     repeats: false
                                 },
                             });
