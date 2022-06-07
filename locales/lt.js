@@ -195,5 +195,8 @@ export default {
         "Įjunkite pranešimus Cyqler programai įrenginio nustatymuose",
     openSettingsModalAndroidText:
         "Įjunkite pranešimus, automatinį paleidimą ir išjunkite baterijos optimizavimą Cyqler programai įrenginio nustatymuose",
-    openSettingsModalBtn: "Atidaryti nustatymus"
+    openSettingsModalBtn: "Atidaryti nustatymus",
+
+    newRideLocalNotifTitle: "Nauji važiavimai netoliese",
+    newRideLocalNotifBody: "Naujų, tinkamų jums važiavimų: %{newRides}. Peržiūrėkite ir prisijunkite!"
 };

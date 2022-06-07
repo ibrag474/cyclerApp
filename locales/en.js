@@ -198,5 +198,8 @@ export default {
         "Turn on notifications for the Cyqler app in the device settings",
     openSettingsModalAndroidText: 
         "Turn on notifications, autostart and turn off battery optimization for the Cyqler app in the device settings",
-    openSettingsModalBtn: "Open settings"
+    openSettingsModalBtn: "Open settings",
+
+    newRideLocalNotifTitle: "New rides nearby",
+    newRideLocalNotifBody: "%{newRides} new rides have been created that fit you. Pick up and join!",
 };
