@@ -33,7 +33,7 @@ export default class LoginScreen extends React.Component {
         this.loginFb = this.loginFb.bind(this);
         this.loginGoogle = this.loginGoogle.bind(this);
         this.loginApple = this.loginApple.bind(this);
-        this.handleTokens = this.handleTokens.bind(this);
+        this.handleLogin = this.handleLogin.bind(this);
         this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
     }
 
@@ -43,7 +43,7 @@ export default class LoginScreen extends React.Component {
             .catch((err) => console.error(err))
     }
 
-    async handleTokens(res) {
+    async handleLogin(res) {
         const userid = jwtDecode(res.refreshToken).userid
         amp.setUserIdAsync(userid)
         SecureStore.setItemAsync("refreshToken", res.refreshToken)
@@ -79,7 +79,7 @@ export default class LoginScreen extends React.Component {
             loginWithGoogle(idToken)
                 .then(res => {
                     amp.track('LOGGED_IN_WITH_GOOGLE')
-                    this.handleTokens(res)
+                    this.handleLogin(res)
                 })
                 .catch(err => {
                     console.log(err)
@@ -113,7 +113,7 @@ export default class LoginScreen extends React.Component {
                 loginWithFacebook(token)
                     .then(res => {
                         amp.track('LOGGED_IN_WITH_FACEBOOK')
-                        this.handleTokens(res)
+                        this.handleLogin(res)
                     })
                     .catch(err => {
                         console.log(err)
@@ -144,7 +144,7 @@ export default class LoginScreen extends React.Component {
             loginWithApple(credential.identityToken, credential.fullName)
                 .then(res => {
                     amp.track('LOGGED_IN_WITH_APPLE')
-                    this.handleTokens(res)
+                    this.handleLogin(res)
                 })
                 .catch(err => {
                     console.log(err)
