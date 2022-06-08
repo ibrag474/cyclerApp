@@ -8,6 +8,10 @@ import i18n from '../../i18n'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import locationPermission from '../../utils/locationPermission'
 import getNearbyUserNumber from '../../utils/usersInAreaCounter'
+import NewRideNotificationFetch from '../../utils/NewRidesNotificationFetch';
+
+const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
+newRideNotificationFetch.registerBackgroundFetchAsync()
 
 export default class HomeScreen extends React.Component {
     constructor(props) {

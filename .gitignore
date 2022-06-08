@@ -4,3 +4,5 @@ node_modules
 .env.test
 .env.prod
 TODO
+credentials.json
+*.jks
