@@ -2,11 +2,13 @@ import * as React from 'react';
 import { StyleSheet, View, Dimensions, Appearance as Appr } from 'react-native';
 import WebView from 'react-native-webview';
 import BackBtn from '../../buttons/backButton';
+import Button from '../../buttons/btnWithIcon';
 import MapHtml from './map'
+import CheckIcon from '../../../icons/check'
 
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
-const INJECTED_JAVASCRIPT = (lat, lng, tpoints) => (`
+const INJECTED_JAVASCRIPT = (lat, lng, tpoints, readOnly) => (`
   var mymap = L.map('mapid', {attributionControl: false, zoomControl: false}).setView([${lat}, ${lng}], 13);
   var tpoints = [${tpoints}];
   if (tpoints.length > 4) {
@@ -42,10 +44,29 @@ const INJECTED_JAVASCRIPT = (lat, lng, tpoints) => (`
   zoomOffset: -1,
   accessToken: 'pk.eyJ1IjoiaWJyYWc0NzQiLCJhIjoiY2ttMmJ0Y2R6NDR4dzJ1bnd5YnFldHllMSJ9.75ta8RQLbadHp97GqhZahQ'
   }).addTo(mymap);
-  L.marker([${lat}, ${lng}], {icon: greenIcon}).addTo(mymap);
   mymap.on('click', function(ev) {
-    window.ReactNativeWebView.postMessage(JSON.stringify(ev.latlng));
+    //window.ReactNativeWebView.postMessage(JSON.stringify(ev.latlng));
   });
+
+  var markerLocation = mymap.getCenter();
+  var marker = L.marker(
+    [markerLocation.lat, markerLocation.lng],
+    {icon: greenIcon}
+  ).addTo(mymap);
+  if (${!readOnly}) {
+    mymap.on('zoomend', (e) => {
+      mymap.flyTo({
+        center: markerLocation,
+      });
+      window.ReactNativeWebView.postMessage(JSON.stringify(markerLocation));
+    });
+  
+    mymap.on('move', (e) => {
+      markerLocation = mymap.getCenter();
+      marker.setLatLng(markerLocation);
+      window.ReactNativeWebView.postMessage(JSON.stringify(markerLocation));
+    });
+  }
 `);
 
 export default class MapScreen extends React.Component {
@@ -54,15 +75,22 @@ export default class MapScreen extends React.Component {
     this.navigation = this.props.navigation
   }
 
-  handleMessage(data) {
-    if (!this.props.route.params.readOnly)
-      this.navigation.navigate(this.props.route.params.screen, { startPoint: data })
-  }
-
   render() {
     return (
       <View style={{ height: "100%" }}>
         <BackBtn onPress={() => this.navigation.goBack()} />
+        {
+          !this.props.route.params.readOnly ?
+            <Button
+              onPress={() => {
+                this.navigation.navigate(
+                  this.props.route.params.screen,
+                  { startPoint: this.state.startPoint }
+                )
+              }}
+              icon={<CheckIcon style={styles.checkIcon} fill={"#fff"} />}
+              style={styles.confirmBtn} /> : null
+        }
         <View style={styles.container}>
           <WebView
             style={styles.map}
@@ -71,11 +99,13 @@ export default class MapScreen extends React.Component {
               INJECTED_JAVASCRIPT(
                 this.props.route.params.start_lat,
                 this.props.route.params.start_lng,
-                this.props.route.params.trackpoints
+                this.props.route.params.trackpoints,
+                this.props.route.params.readOnly,
               )
             }
             onMessage={(message) => {
-              this.handleMessage(JSON.parse(message.nativeEvent.data))
+              const mapCenter = JSON.parse(message.nativeEvent.data)
+              this.setState({ startPoint: { lat: mapCenter.lat, lng: mapCenter.lng } })
             }}
           />
         </View>
@@ -95,4 +125,19 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width,
     height: Dimensions.get('window').height,
   },
+  confirmBtn: {
+    position: 'absolute',
+    borderRadius: 5,
+    width: 36,
+    height: 36,
+    zIndex: 1,
+    marginTop: 52,
+    right: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkIcon: {
+    width: 32,
+    height: 32
+  }
 });
