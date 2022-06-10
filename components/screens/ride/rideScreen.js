@@ -22,6 +22,7 @@ import Constants from "expo-constants"
 import * as Sharing from "expo-sharing"
 import { BASE_URL } from '@env'
 import jwtDecode from "jwt-decode"
+import amp from '../../../utils/analyticsAmplitude'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -215,8 +216,16 @@ const renderItems = (context, navigation, ride, uc, tc, permissions) => {
         {
             id: '16', component: <TouchableNativeFeedback
                 onPress={() => {
+                    amp.track('RIDE_SHARE_CLICKED')
                     Platform.OS === "ios" ?
-                        Share.share({ url: `${BASE_URL}share?id=${ride.id}` }) :
+                        Share.share({
+                            url: `${BASE_URL}share?id=${ride.id}`,
+                            message: i18n.t("shareRideMessage",
+                                {
+                                    date: `${months[new Date(ride.date).getMonth()]}`
+                                        + ` ${new Date(ride.date).getDate()}`
+                                })
+                        }) :
                         Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
                 }}
                 background={TouchableNativeFeedback.Ripple('#707070', true)}

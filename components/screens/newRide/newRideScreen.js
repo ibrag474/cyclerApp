@@ -24,6 +24,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import CountingTextInput from '../../countingTextInput';
 import UnitConverter from '../../../utils/UnitConverter';
 import TimeConverter from '../../../utils/TimeConverter';
+import amp from '../../../utils/analyticsAmplitude';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -242,6 +243,7 @@ export default class NewRideScreen extends React.Component {
 
     async handlePostRide() {
         if (!this.state.isCreateBtnClicked) {
+            amp.track('POST_NEW_RIDE_CLICKED')
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
                 .catch(err => {

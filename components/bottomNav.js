@@ -9,6 +9,7 @@ import SettingsIcon from '../icons/settings';
 import LoginIcon from '../icons/login'
 import MessageIcon from '../icons/message';
 import * as Device from 'expo-device';
+import amp from "../utils/analyticsAmplitude"
 
 const BottomNav = ({ navigation, parentScreen, guest }) => {
     return (
@@ -16,27 +17,30 @@ const BottomNav = ({ navigation, parentScreen, guest }) => {
             <MenuBtn
                 icon ={<PlusIcon style={styles.icon} fill={"#fff"} />}
                 title={i18n.t("newRideTitle")}
-                onPress={() =>
+                onPress={() => {
+                    amp.track('NAV_NEW_RIDE_CLICKED')
                     navigation.navigate('NewRide', {})
-                }
+                }}
                 disabled={guest}
             />
             <MenuBtn
                 icon={<FilterIcon style={styles.icon} />}
                 title={i18n.t("filterTitle")}
-                onPress={() =>
+                onPress={() => {
+                    amp.track('NAV_FILTERS_CLICKED')
                     navigation.navigate('Filters', { 
                         parentScreen: parentScreen ? 
                             parentScreen : "Home"
                     })
-                }
+                }}
             />
             <MenuBtn
                 icon={<MyIcon style={styles.icon} />}
                 title={i18n.t('myRidesTitle')}
-                onPress={() =>
+                onPress={() => {
+                    amp.track('NAV_MY_RIDES_CLICKED')
                     navigation.navigate('MyRides', {})
-                }
+                }}
                 disabled={guest}
             />
             {
@@ -52,9 +56,10 @@ const BottomNav = ({ navigation, parentScreen, guest }) => {
                     <MenuBtn
                         icon={<SettingsIcon style={styles.icon} />}
                         title={i18n.t('settingsTitleShort')}
-                        onPress={() =>
+                        onPress={() => {
+                            amp.track('NAV_SETTINGS_CLICKED')
                             navigation.navigate('Settings', {})
-                        }
+                        }}
                     />
             }
             {/*<MenuBtn
