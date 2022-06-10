@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { StyleSheet, View, Dimensions, Appearance as Appr } from 'react-native';
+import * as Device from 'expo-device';
 import WebView from 'react-native-webview';
 import BackBtn from '../../buttons/backButton';
-import Button from '../../buttons/btnWithIcon';
+import Button from '../../buttons/button';
 import MapHtml from './map'
-import CheckIcon from '../../../icons/check'
+import i18n from '../../../i18n';
 
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
@@ -79,18 +80,19 @@ export default class MapScreen extends React.Component {
     return (
       <View style={{ height: "100%" }}>
         <BackBtn onPress={() => this.navigation.goBack()} />
-        {
-          !this.props.route.params.readOnly ?
-            <Button
-              onPress={() => {
-                this.navigation.navigate(
-                  this.props.route.params.screen,
-                  { startPoint: this.state.startPoint }
-                )
-              }}
-              icon={<CheckIcon style={styles.checkIcon} fill={"#fff"} />}
-              style={styles.confirmBtn} /> : null
-        }
+        <View style={styles.buttonContainer}>
+          {
+            !this.props.route.params.readOnly ?
+              <Button
+                onPress={() => {
+                  this.navigation.navigate(
+                    this.props.route.params.screen,
+                    { startPoint: this.state.startPoint }
+                  )
+                }}
+                title={i18n.t("done")} /> : null
+          }
+        </View>
         <View style={styles.container}>
           <WebView
             style={styles.map}
@@ -125,14 +127,12 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width,
     height: Dimensions.get('window').height,
   },
-  confirmBtn: {
+  buttonContainer: {
     position: 'absolute',
-    borderRadius: 5,
-    width: 36,
-    height: 36,
     zIndex: 1,
-    marginTop: 52,
-    right: 32,
+    bottom: Device.manufacturer == "Apple" ? 30 : 20,
+    height: 50,
+    width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -19,11 +19,12 @@ import Medal from "../../icons/medal"
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
-import ToggleSwitch from '../switch';
-import Bicycler from "../../icons/bicycler";
-import * as Device from 'expo-device';
-import UnitConverter from '../../utils/UnitConverter';
-import TimeConverter from '../../utils/TimeConverter';
+import ToggleSwitch from '../switch'
+import Bicycler from "../../icons/bicycler"
+import * as Device from 'expo-device'
+import UnitConverter from '../../utils/UnitConverter'
+import TimeConverter from '../../utils/TimeConverter'
+import amp from '../../utils/analyticsAmplitude'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
     i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -245,6 +246,7 @@ export class RideList extends React.Component {
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
+                            amp.track('HOME_RIDE_CARD_CLICKED')
                             this.navigation.navigate(
                                 this.props.rideScreen,
                                 {

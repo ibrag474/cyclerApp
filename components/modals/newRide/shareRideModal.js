@@ -3,7 +3,8 @@ import { StyleSheet, View, Text, Appearance as Appr, Share } from 'react-native'
 import CloseableModal from '../CloseableModal'
 import { BASE_URL } from '@env'
 import Button from '../../buttons/button'
-import i18n from 'i18n-js'
+import i18n from '../../../i18n'
+import amp from '../../../utils/analyticsAmplitude'
 
 export default class ShareRideModal extends React.Component {
     constructor(props) {
@@ -22,11 +23,21 @@ export default class ShareRideModal extends React.Component {
                     title={i18n.t("share")}
                     onPress={async () => {
                         let share
+                        amp.track('SHARE_NEW_RIDE_CLICKED')
                         Platform.OS === "ios" ?
-                            share = await Share.share({ url: `${BASE_URL}share?id=${this.props.newRideId}` }) :
-                            share = await Share.share({ message: `${BASE_URL}share?id=${this.props.newRideId}` })
-                            if (share.action === "sharedAction")
-                                this.props.onClose()
+                            share = await Share.share({
+                                url: `${BASE_URL}share?id=${this.props.newRideId}`,
+                                message: i18n.t("shareRideMessage",
+                                    {
+                                        date: `${months[new Date(ride.date).getMonth()]}`
+                                            + ` ${new Date(ride.date).getDate()}`
+                                    })
+                            }) :
+                            share = await Share.share({
+                                message: `${BASE_URL}share?id=${this.props.newRideId}`
+                            })
+                        if (share.action === "sharedAction")
+                            this.props.onClose()
                     }} />
                 <Button
                     style={styles.laterBtn}
