@@ -99,10 +99,12 @@ const styles = StyleSheet.create({
     },
 
     textInput: {
-        width: "100%",
-        paddingVertical: 12,
+        width: "90%",
+        paddingTop: 12,
         paddingHorizontal: 16,
-        marginBottom: 8,
+        marginBottom: 20,
+        borderColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
+        borderBottomWidth: 1,
         textAlign: "center",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },

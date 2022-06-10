@@ -227,7 +227,7 @@ export default class Filters extends React.Component {
                         onValueChanged={(low, high) => this.updatePrefs({ preferedDistLow: low, preferedDistHigh: high })}
                     />
                 },
-                {
+                /*{
                     id: '8', component: <TouchableNativeFeedback
                         onPress={() => { this.setState({ isRideDateLowPickerVisible: true }) }}
                         background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -239,7 +239,7 @@ export default class Filters extends React.Component {
                                 `${months[rideDateHigh.getMonth()]} ${rideDateHigh.getDate()}`}</Text>
                         </View>
                     </TouchableNativeFeedback>
-                },
+                },*/
                 {
                     id: '9', component: <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>

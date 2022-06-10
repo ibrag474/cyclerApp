@@ -3,9 +3,8 @@ import { StyleSheet, View, Text, Appearance as Appr, Linking } from 'react-nativ
 import Constants from 'expo-constants'
 import { startActivityAsync, ActivityAction } from 'expo-intent-launcher'
 import CloseableModal from './CloseableModal'
-import { BASE_URL } from '@env'
 import Button from '../buttons/button'
-import i18n from 'i18n-js'
+import i18n from '../../i18n'
 
 export default class OpenAppSettingsModal extends React.Component {
     constructor(props) {

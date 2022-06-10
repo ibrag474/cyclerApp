@@ -1,4 +1,12 @@
-To run in production update DB:
-    Upload data,
-    Add foreign keys to and user_roles
-    Add highlight column to rides
+саммари, что поправить
+- кнопка на карте V
+- тест сообщения о шаринге V
+- поля для ввода на всплывашках везде V
+- убрать даты в фильтре V
+- переименовать первое поле в фильтре V
+И еще! Поставь плиз счетчики (ивенты для Амплитуда) на кнопки
+- New ride + внутри раздела на Create и Share V
+- Filters V
+- My Ride V
+- Settings V
+- Клик на карточку на главном экране (не кнопка, а просто карточка с деталямипоездки) + внутри Share V
