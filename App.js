@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
 import { navigationRef } from './RootNavigation';
+import * as StatusBar from 'expo-status-bar';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -61,6 +62,9 @@ export default class App extends React.Component {
   };
 
   async componentDidMount() {
+    StatusBar.setStatusBarTranslucent(true)
+    StatusBar.setStatusBarBackgroundColor("transparent")
+    StatusBar.setStatusBarStyle("auto")
     Notifications.setNotificationHandler({
       handleNotification: async () => ({
         shouldShowAlert: true,
@@ -75,7 +79,7 @@ export default class App extends React.Component {
         amp.track("NOT_LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
-          initialRouteName: "GetStarted"
+          initialRouteName: "Home" //"GetStarted"
         })
       } else {
         amp.track("LOGGED_IN_USER_ENTERED")

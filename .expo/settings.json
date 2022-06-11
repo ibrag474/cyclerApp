@@ -1,10 +1,10 @@
 {
-  "hostType": "tunnel",
+  "scheme": null,
+  "hostType": "lan",
   "lanType": "ip",
+  "devClient": true,
   "dev": true,
   "minify": false,
-  "urlRandomness": "wy-qne",
-  "https": false,
-  "scheme": null,
-  "devClient": false
+  "urlRandomness": null,
+  "https": false
 }
