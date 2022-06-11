@@ -5,19 +5,14 @@
     "version": "2022.06.12",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "scheme": "cyqler",
-    "primaryColor": "#589F6F",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "notification": {
-      "icon": "./assets/notification-icon.png"
-    },
     "updates": {
-      "enabled": false
+      "fallbackToCacheTimeout": 0
     },
     "assetBundlePatterns": [
       "**/*"
