@@ -10,26 +10,26 @@ export function init() {
         return
     }
 
-    /*ampInstance = Amplitude.getInstance()
-    ampInstance.init(apiKey)*/
+    ampInstance = Amplitude.getInstance()
+    ampInstance.init(apiKey)
     isInitialized = true
 }
 
 export function setUserId(userid) {
-    /*init()
+    init()
     const identify = new Identify()
     identify.set("id", userid)
-    ampInstance.identify(identify)*/
+    ampInstance.identify(identify)
 }
 
 export function track(event, options) {
-    /*init()
+    init()
 
     if (options) {
         ampInstance.logEvent(event, options)
     } else {
         ampInstance.logEvent(event)
-    }*/
+    }
 }
 
 export default {
