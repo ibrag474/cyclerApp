@@ -4,6 +4,10 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
+import * as Linking from 'expo-linking';
+import { navigationRef } from './RootNavigation';
+import * as StatusBar from 'expo-status-bar';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -24,9 +28,7 @@ import MapScreen from './components/screens/map/mapScreen';
 import MyAccountScreen from './components/screens/settings/myAccountScreen';
 import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
-import * as Notifications from 'expo-notifications';
-import * as Linking from 'expo-linking';
-import { navigationRef } from './RootNavigation';
+
 import amp from "./utils/analyticsAmplitude"
 
 const Stack = createStackNavigator();
@@ -60,6 +62,9 @@ export default class App extends React.Component {
   };
 
   async componentDidMount() {
+    StatusBar.setStatusBarTranslucent(true)
+    StatusBar.setStatusBarBackgroundColor("transparent")
+    StatusBar.setStatusBarStyle("auto")
     Notifications.setNotificationHandler({
       handleNotification: async () => ({
         shouldShowAlert: true,

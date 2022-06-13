@@ -492,6 +492,7 @@ export default class RideScreen extends React.Component {
                                     start_lat: this.state.ride.start_lat,
                                     start_lng: this.state.ride.start_lon,
                                     screen: "Ride",
+                                    readOnly: true
                                 })
                             }
                         }}
