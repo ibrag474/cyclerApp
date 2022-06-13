@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as Facebook from 'expo-auth-session/providers/facebook';
-import { ResponseType } from 'expo-auth-session';
+import { ResponseType, makeRedirectUri } from 'expo-auth-session';
 import {
     StyleSheet, View, Text, TouchableNativeFeedback,
     Appearance as Appr, Alert
@@ -14,6 +14,9 @@ export default function LoginWithFacebook({ handleTokens }) {
     const [request, response, promptAsync] = Facebook.useAuthRequest({
         clientId: '3337751372997808',
         responseType: ResponseType.Token,
+        redirectUri: makeRedirectUri({ useProxy: true })
+    }, {
+        useProxy: true
     });
 
     React.useEffect(() => {
