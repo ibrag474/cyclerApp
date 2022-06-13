@@ -79,7 +79,7 @@ export default class App extends React.Component {
         amp.track("NOT_LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
-          initialRouteName: "Home" //"GetStarted"
+          initialRouteName: "GetStarted"
         })
       } else {
         amp.track("LOGGED_IN_USER_ENTERED")

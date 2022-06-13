@@ -11,5 +11,7 @@
 - Settings V
 - Клик на карточку на главном экране (не кнопка, а просто карточка с деталямипоездки) + внутри Share V
 
-- fix bug in map when opened by clicking on map in ride screen
-- move to react native amplitude lib
+- fix bug in map when opened by clicking on map in ride screen V
+- move to react native amplitude lib V
+- Test deep linking
+- Uncomment amplitude
