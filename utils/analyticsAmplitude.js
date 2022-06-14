@@ -1,35 +1,32 @@
-import { Amplitude, Identify } from '@amplitude/react-native'
+import * as Amplitude from 'expo-analytics-amplitude'
 import { AMPLITUDE_API_KEY } from '@env'
 
-let isInitialized = false, ampInstance = null
+let isInitialized = false
 const apiKey = AMPLITUDE_API_KEY
 
-
-export function init() {
+export async function init() {
     if (isInitialized || !apiKey) {
         return
     }
 
-    /*ampInstance = Amplitude.getInstance()
-    ampInstance.init(apiKey)*/
+    await Amplitude.initializeAsync(apiKey)
     isInitialized = true
 }
 
-export function setUserId(userid) {
-    /*init()
-    const identify = new Identify()
-    identify.set("id", userid)
-    ampInstance.identify(identify)*/
+export async function setUserId(userid) {
+    await init()
+
+    Amplitude.setUserIdAsync(userid)
 }
 
-export function track(event, options) {
-    /*init()
+export async function track(event, options) {
+    await init()
 
     if (options) {
-        ampInstance.logEvent(event, options)
+        Amplitude.logEventWithPropertiesAsync(event, options)
     } else {
-        ampInstance.logEvent(event)
-    }*/
+        Amplitude.logEventAsync(event)
+    }
 }
 
 export default {
