@@ -1,5 +1,6 @@
 import * as React from 'react';
 import * as Google from 'expo-auth-session/providers/google';
+import { makeRedirectUri } from 'expo-auth-session';
 import {
     StyleSheet, View, Text, TouchableNativeFeedback,
     Appearance as Appr, Alert
@@ -7,13 +8,25 @@ import {
 import i18n from "../../../i18n";
 import { loginWithGoogle } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
+import Constants from 'expo-constants';
 
 export default function LoginWithGoogle({ handleTokens }) {
     const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
         scopes: ['profile', 'email'],
-        androidClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+        androidClientId: '85425270951-i0640192mc784c9ql5c89064vdu2pd2s.apps.googleusercontent.com',
         iosClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
-        expoClientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com'
+        expoClientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com',
+        redirectUri: Platform.select({
+            // iOS handles redirectUri perfectly fine on it's own
+            ios: undefined,
+            // Due to Expo's bug, we need to manually encode the redirectUri
+            // https://github.com/expo/expo/issues/12044
+            android: makeRedirectUri({
+              // intent filter set up in app.config.js
+              // must be the same as "package name" in Google Cloud Console
+              native: `${Constants.manifest?.android?.package}.gauth://`,
+            }),
+          }),
     });
 
     React.useEffect(() => {
