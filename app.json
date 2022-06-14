@@ -2,7 +2,8 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "version": "2022.06.12",
+    "scheme": "cyqler",
+    "version": "2022.06.13",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -21,7 +22,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "44",
+      "buildNumber": "45",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
@@ -48,7 +49,7 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 80,
+      "versionCode": 81,
       "intentFilters": [
         {
           "action": "VIEW",

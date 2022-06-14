@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-    StyleSheet, View, Text, FlatList,
+    StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
     Linking, Platform, Appearance as Appr, Alert
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, logout, registerPushToken }
+import { loginWithApple, loginWithFacebook, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
@@ -18,6 +18,8 @@ import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
+import { osName } from 'expo-device'
+import * as Facebook from 'expo-facebook';
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -91,13 +93,63 @@ export default class LoginScreen extends React.Component {
         }
     }
 
+    async loginFb() {
+        this.setState({ btnDisabled: true })
+        try {
+            await Facebook.initializeAsync({
+                appId: "3337751372997808"
+            });
+            const {
+                type,
+                token,
+                expirationDate,
+                permissions,
+                declinedPermissions,
+            } = await Facebook.logInWithReadPermissionsAsync({
+                permissions: ['public_profile', 'email'],
+            });
+            if (type === 'success') {
+                // Get the user's name using Facebook's Graph API
+                //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
+                loginWithFacebook(token)
+                    .then(res => {
+                        amp.track('LOGGED_IN_WITH_FACEBOOK')
+                        this.handleTokens(res)
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        Alert.alert(i18n.t("error"), err.message)
+                        this.setState({ btnDisabled: false })
+                    })
+            } else {
+                // type === 'cancel'
+                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
+                this.setState({ btnDisabled: false })
+            }
+        } catch (err) {
+            console.log(err)
+            Alert.alert(i18n.t("error"), `Facebook Login Error: ${err.message}`);
+            this.setState({ btnDisabled: false })
+        }
+    }
+
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: osName !== "Android" ?
+                    <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                    :
+                    <TouchableNativeFeedback
+                        disabled={this.state.btnDisabled}
+                        onPress={() => { this.loginFb() }}
+                    >
+                        <View style={styles.button}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)}/>
+                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
             },
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
