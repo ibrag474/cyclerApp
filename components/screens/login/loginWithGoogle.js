@@ -1,5 +1,6 @@
 import * as React from 'react';
 import * as Google from 'expo-auth-session/providers/google';
+import { makeRedirectUri } from 'expo-auth-session';
 import {
     StyleSheet, View, Text, TouchableNativeFeedback,
     Appearance as Appr, Alert
@@ -7,6 +8,7 @@ import {
 import i18n from "../../../i18n";
 import { loginWithGoogle } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
+import Constants from 'expo-constants';
 
 export default function LoginWithGoogle({ handleTokens }) {
     const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
