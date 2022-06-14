@@ -34,9 +34,13 @@
         "CFBundleAllowMixedLocalizations": true
       },
       "entitlements": {
-        "com.apple.developer.icloud-services": ["CloudKit"],
+        "com.apple.developer.icloud-services": [
+          "CloudKit"
+        ],
         "com.apple.developer.icloud-container-environment": "Production",
-        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.com.cyqler.cyqler"
+        ]
       }
     },
     "android": {
@@ -52,6 +56,18 @@
           "data": [
             {
               "scheme": "cyqler"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "com.cyqler.cyqler.gauth"
             }
           ],
           "category": [
@@ -84,9 +100,6 @@
         "wasm",
         "svg"
       ]
-    },
-    "facebookScheme": "fb3337751372997808",
-    "facebookAppId": "3337751372997808",
-    "facebookDisplayName": "Cyqler"
+    }
   }
 }
