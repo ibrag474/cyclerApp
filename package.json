@@ -16,7 +16,7 @@
     "@react-navigation/native": "^6.0.8",
     "@react-navigation/stack": "^6.1.1",
     "axios": "^0.26.1",
-    "expo": "^44.0.0",
+    "expo": "~44.0.0",
     "expo-analytics-amplitude": "~11.1.0",
     "expo-apple-authentication": "~4.1.0",
     "expo-auth-session": "~3.5.0",
