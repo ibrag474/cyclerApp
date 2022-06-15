@@ -3,7 +3,7 @@
     "name": "Cyqler",
     "slug": "cyqler",
     "scheme": "cyqler",
-    "version": "2022.06.14",
+    "version": "2022.06.15",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -49,7 +49,7 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 82,
+      "versionCode": 83,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -103,6 +103,6 @@
     }
   },
   "facebookScheme": "fb3337751372997808",
-    "facebookAppId": "3337751372997808",
-    "facebookDisplayName": "Cyqler"
+  "facebookAppId": "3337751372997808",
+  "facebookDisplayName": "Cyqler"
 }

@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, loginWithFacebook, logout, registerPushToken }
+import { loginWithApple, loginWithFacebook, loginWithGoogle, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle } from 'react-native-svg';
@@ -20,6 +20,7 @@ import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
 import { osName } from 'expo-device'
 import * as Facebook from 'expo-facebook';
+import * as Google from 'expo-google-app-auth';
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -133,6 +134,33 @@ export default class LoginScreen extends React.Component {
         }
     }
 
+    async loginGoogle() {
+        this.setState({ btnDisabled: true })
+        const config = {
+            scopes: ['profile', 'email'],
+            androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+            androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
+            clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
+        }
+        const { type, idToken } = await Google.logInAsync(config);
+        if (type === 'success') {
+            loginWithGoogle(idToken)
+                .then(res => {
+                    this.handleTokens(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                    this.setState({ btnDisabled: false })
+                })
+        } else {
+            alert('Login failed.')
+            this.setState({ btnDisabled: false })
+        }
+    }
+
     render() {
         let optionsList = [
             {
@@ -149,7 +177,17 @@ export default class LoginScreen extends React.Component {
                     </TouchableNativeFeedback>
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
+                id: '2', component: osName !== "Android" ?
+                    <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
+                    :
+                    <TouchableNativeFeedback
+                        disabled={this.state.btnDisabled}
+                        onPress={() => { this.loginGoogle() }}
+                    >
+                        <View style={styles.button}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
             },
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
