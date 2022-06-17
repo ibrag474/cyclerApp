@@ -6,6 +6,10 @@ import Button from '../../buttons/button'
 import i18n from '../../../i18n'
 import amp from '../../../utils/analyticsAmplitude'
 
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+
 export default class ShareRideModal extends React.Component {
     constructor(props) {
         super(props)
@@ -29,8 +33,8 @@ export default class ShareRideModal extends React.Component {
                                 url: `${BASE_URL}share?id=${this.props.newRideId}`,
                                 message: i18n.t("shareRideMessage",
                                     {
-                                        date: `${months[new Date(ride.date).getMonth()]}`
-                                            + ` ${new Date(ride.date).getDate()}`
+                                        date: `${months[new Date(this.props.date).getMonth()]}`
+                                            + ` ${new Date(this.props.date).getDate()}`
                                     })
                             }) :
                             share = await Share.share({

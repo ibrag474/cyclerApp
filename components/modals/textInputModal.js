@@ -3,6 +3,7 @@ import Button from '../buttons/button';
 import { StyleSheet, View, Text, TextInput, Appearance as Appr } from 'react-native';
 import CloseableModal from './CloseableModal';
 import i18n from "../../i18n";
+import { osName } from 'expo-device';
 
 export default class TextInputModal extends React.Component {
     constructor(props) {
@@ -100,8 +101,9 @@ const styles = StyleSheet.create({
 
     textInput: {
         width: "90%",
-        paddingTop: 12,
-        paddingHorizontal: 16,
+        paddingBottom: 5,
+        paddingHorizontal: osName === "iOS" ? 16 : 0,
+        marginTop: osName === "iOS" ? 18 : 12,
         marginBottom: 20,
         borderColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
         borderBottomWidth: 1,
