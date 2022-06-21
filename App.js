@@ -8,6 +8,7 @@ import * as Notifications from 'expo-notifications';
 import * as Linking from 'expo-linking';
 import { navigationRef } from './RootNavigation';
 import * as StatusBar from 'expo-status-bar';
+import { osName } from 'expo-device';
 
 import MessagesScreen from './components/screens/messagesScreen';
 import FiltersScreen from './components/screens/filtersScreen';
@@ -62,8 +63,10 @@ export default class App extends React.Component {
   };
 
   async componentDidMount() {
-    StatusBar.setStatusBarTranslucent(true)
-    StatusBar.setStatusBarBackgroundColor("transparent")
+    if (osName == "Android") {
+      StatusBar.setStatusBarTranslucent(true)
+      StatusBar.setStatusBarBackgroundColor("transparent")
+    }
     StatusBar.setStatusBarStyle("auto")
     Notifications.setNotificationHandler({
       handleNotification: async () => ({

@@ -2,18 +2,18 @@
   "expo": {
     "name": "Cyqler",
     "slug": "cyqler",
-    "scheme": "cyqler",
-    "version": "2022.06.15",
+    "version": "2022.06.18",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "enabled": false
     },
     "assetBundlePatterns": [
       "**/*"
@@ -22,7 +22,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "46",
+      "buildNumber": "53",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
@@ -31,43 +31,28 @@
           "INStartCallIntent"
         ],
         "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
+        "NSUserTrackingUsageDescription": "The data will be used to improve the user experience",
         "CFBundleAllowMixedLocalizations": true
       },
       "entitlements": {
-        "com.apple.developer.icloud-services": [
-          "CloudKit"
-        ],
+        "com.apple.developer.icloud-services": ["CloudKit"],
         "com.apple.developer.icloud-container-environment": "Production",
-        "com.apple.developer.icloud-container-identifiers": [
-          "iCloud.com.cyqler.cyqler"
-        ]
+        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 81,
+      "versionCode": 80,
       "intentFilters": [
         {
           "action": "VIEW",
           "data": [
             {
               "scheme": "cyqler"
-            }
-          ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
-        },
-        {
-          "action": "VIEW",
-          "data": [
-            {
-              "scheme": "com.cyqler.cyqler.gauth"
             }
           ],
           "category": [
@@ -100,9 +85,14 @@
         "wasm",
         "svg"
       ]
-    }
-  },
-  "facebookScheme": "fb3337751372997808",
+    },
+    "facebookScheme": "fb3337751372997808",
     "facebookAppId": "3337751372997808",
-    "facebookDisplayName": "Cyqler"
+    "facebookDisplayName": "Cyqler",
+    "extra": {
+      "eas": {
+        "projectId": "29c91afa-3b20-4709-aec6-b150df116ac1"
+      }
+    }
+  }
 }
