@@ -1,25 +1,31 @@
-import { Amplitude, Identify } from '@amplitude/react-native'
+import { Amplitude } from '@amplitude/react-native'
 import { AMPLITUDE_API_KEY } from '@env'
+
+import { requestTrackingPermissionsAsync, getTrackingPermissionsAsync } from 'expo-tracking-transparency';
 
 let isInitialized = false, ampInstance = null
 const apiKey = AMPLITUDE_API_KEY
 
 
-export function init() {
+export async function init() {
+    const { granted, canAskAgain } = await getTrackingPermissionsAsync();
     if (isInitialized || !apiKey) {
         return
     }
+    function start() {
+        ampInstance = Amplitude.getInstance()
+        ampInstance.init(apiKey)
+        isInitialized = true
+    }
+    if (granted) {
+        start()
+    } else if (canAskAgain) {
+        const { status } = await requestTrackingPermissionsAsync();
+        if (status === "granted") {
+            start()
+        }
+    }
 
-    ampInstance = Amplitude.getInstance()
-    ampInstance.init(apiKey)
-    isInitialized = true
-}
-
-export function setUserId(userid) {
-    init()
-    const identify = new Identify()
-    identify.set("id", userid)
-    ampInstance.identify(identify)
 }
 
 export function track(event, options) {
@@ -34,6 +40,5 @@ export function track(event, options) {
 
 export default {
     init,
-    setUserId,
     track
 }
