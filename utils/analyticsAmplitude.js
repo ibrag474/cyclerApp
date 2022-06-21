@@ -28,8 +28,8 @@ export async function init() {
 
 }
 
-export function track(event, options) {
-    init()
+export async function track(event, options) {
+    await init()
 
     if (options) {
         ampInstance.logEvent(event, options)
