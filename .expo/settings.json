@@ -5,6 +5,6 @@
   "minify": false,
   "urlRandomness": "zv-5s7",
   "https": false,
-  "scheme": null,
-  "devClient": false
+  "devClient": true,
+  "scheme": null
 }

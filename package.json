@@ -1,4 +1,5 @@
 {
+  "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start --dev-client",
     "android": "expo run:android",
@@ -20,6 +21,7 @@
     "expo-auth-session": "~3.6.1",
     "expo-background-fetch": "~10.2.0",
     "expo-constants": "~13.1.1",
+    "expo-dev-client": "~1.0.0",
     "expo-device": "~4.2.0",
     "expo-document-picker": "~10.2.1",
     "expo-facebook": "~12.2.0",
@@ -62,7 +64,5 @@
   "devDependencies": {
     "@babel/core": "~7.17.8"
   },
-  "private": true,
-  "name": "cyclerApp",
-  "version": "1.0.0"
+  "private": true
 }
