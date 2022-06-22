@@ -74,6 +74,12 @@ export default class MapScreen extends React.Component {
   constructor(props) {
     super(props)
     this.navigation = this.props.navigation
+    this.state = {
+      startPoint: {
+        lat: this.props.route.params.start_lat,
+        lng: this.props.route.params.start_lng
+      }
+    }
   }
 
   render() {

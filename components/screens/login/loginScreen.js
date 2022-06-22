@@ -42,7 +42,6 @@ export default class LoginScreen extends React.Component {
     }
 
     async handleTokens(res) {
-        const userid = jwtDecode(res.refreshToken).userid
         SecureStore.setItemAsync("refreshToken", res.refreshToken)
             .then(async () => {
                 await SecureStore.setItemAsync("accessToken", res.accessToken)
