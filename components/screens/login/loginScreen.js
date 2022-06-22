@@ -18,12 +18,9 @@ import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
-<<<<<<< HEAD
 import { osName } from 'expo-device'
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-=======
->>>>>>> development
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -95,7 +92,6 @@ export default class LoginScreen extends React.Component {
         }
     }
 
-<<<<<<< HEAD
     async loginFb() {
         this.setState({ btnDisabled: true })
         try {
@@ -163,12 +159,19 @@ export default class LoginScreen extends React.Component {
         }
     }
 
-=======
->>>>>>> development
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: osName !== "Android" ? <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                    :
+                    <TouchableNativeFeedback
+                        disabled={this.state.btnDisabled}
+                        onPress={() => { this.loginFb() }}
+                    >
+                        <View style={styles.button}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
             },
             {
                 id: '2', component: osName !== "Android" ?
