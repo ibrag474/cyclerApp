@@ -875,6 +875,7 @@ export default class NewRideScreen extends React.Component {
                     this.navigation.navigate('Home', { refresh: true })
                 }}
                 newRideId={this.state.newRideId}
+                date={this.state.ride.date}
             />
         </KeyboardAvoidingView>
     }

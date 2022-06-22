@@ -1,22 +1,31 @@
-import * as Amplitude from 'expo-analytics-amplitude'
+import { Amplitude } from '@amplitude/react-native'
 import { AMPLITUDE_API_KEY } from '@env'
 
-let isInitialized = false
+import { requestTrackingPermissionsAsync, getTrackingPermissionsAsync } from 'expo-tracking-transparency';
+
+let isInitialized = false, ampInstance = null
 const apiKey = AMPLITUDE_API_KEY
 
+
 export async function init() {
+    const { granted, canAskAgain } = await getTrackingPermissionsAsync();
     if (isInitialized || !apiKey) {
         return
     }
+    function start() {
+        ampInstance = Amplitude.getInstance()
+        ampInstance.init(apiKey)
+        isInitialized = true
+    }
+    if (granted) {
+        start()
+    } else if (canAskAgain) {
+        const { status } = await requestTrackingPermissionsAsync();
+        if (status === "granted") {
+            start()
+        }
+    }
 
-    await Amplitude.initializeAsync(apiKey)
-    isInitialized = true
-}
-
-export async function setUserId(userid) {
-    await init()
-
-    Amplitude.setUserIdAsync(userid)
 }
 
 export async function track(event, options) {
@@ -25,12 +34,11 @@ export async function track(event, options) {
     if (options) {
         Amplitude.logEventWithPropertiesAsync(event, options)
     } else {
-        Amplitude.logEventAsync(event)
+        ampInstance.logEvent(event)
     }
 }
 
 export default {
     init,
-    setUserId,
     track
 }

@@ -3,10 +3,10 @@
     "name": "Cyqler",
     "slug": "cyqler",
     "scheme": "cyqler",
-    "version": "2022.06.15",
+    "version": "2022.06.18",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -23,7 +23,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "45",
+      "buildNumber": "53",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
@@ -32,25 +32,22 @@
           "INStartCallIntent"
         ],
         "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
+        "NSUserTrackingUsageDescription": "The data will be used to improve the user experience",
         "CFBundleAllowMixedLocalizations": true
       },
       "entitlements": {
-        "com.apple.developer.icloud-services": [
-          "CloudKit"
-        ],
+        "com.apple.developer.icloud-services": ["CloudKit"],
         "com.apple.developer.icloud-container-environment": "Production",
-        "com.apple.developer.icloud-container-identifiers": [
-          "iCloud.com.cyqler.cyqler"
-        ]
+        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 83,
+      "versionCode": 80,
       "intentFilters": [
         {
           "action": "VIEW",
