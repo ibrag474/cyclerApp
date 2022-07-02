@@ -51,13 +51,14 @@ const styles = StyleSheet.create({
         width: '80%',
         height: 50,
         borderRadius: 25,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
+        borderColor: "#589F6F",
+        borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
     },
 
     buttonTitle: {
-        color: '#fff',
         fontSize: 16,
         textAlign: 'center',
         marginTop: 13,

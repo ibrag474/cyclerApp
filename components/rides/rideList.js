@@ -11,10 +11,6 @@ import ClockIcon from '../../icons/clock'
 import DistanceIcon from '../../icons/distance'
 import SpeedIcon from '../../icons/speed'
 import DurationIcon from '../../icons/duration'
-import RoadBikeIcon from '../../icons/roadBike'
-import MTBBikeIcon from '../../icons/mtbBike'
-import GravelBikeIcon from '../../icons/gravelBike'
-import TouringBikeIcon from '../../icons/touringBike'
 import Medal from "../../icons/medal"
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
@@ -42,19 +38,6 @@ const getTime = (hours, minutes) => {
     return timeString
 }
 
-const getBikeTypeIcon = (type) => {
-    switch (type) {
-        case "road":
-            return <RoadBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case "mtb":
-            return <MTBBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case "gravel":
-            return <GravelBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-        case "touring":
-            return <TouringBikeIcon style={styles.bikeTypeIcon} fill={'#fff'} />
-    }
-}
-
 const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
     let award
     if (item.author_rides > 10
@@ -73,31 +56,12 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
-                    <PointIcon style={styles.icon} />
-                    {' '}{uc.convert("distance", item.from_me)} {uc.getUnitTitle("distance")}
-                </Text>
-                <Text style={styles.text}>
                     <CalendarIcon style={styles.icon} />
                     {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
                     {weekDays[new Date(item.date).getDay()]}
-                </Text>
-                <Text style={styles.text}>
-                    <ClockIcon style={styles.icon} />
-                    {' '}
-                    {`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
+                    {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
                         + ` ${tc.getDayPart()}`}
                 </Text>
-            </View>
-            <View style={styles.itemMiddle}>
-                <View style={styles.participantCountView}>
-                    {getBikeTypeIcon(item.bike_type)}
-                    <Text style={styles.participantsText}>
-                        {item.participants}
-                    </Text>
-                </View>
-                <Text style={styles.bikeTypeText}>{i18n.t(item.bike_type)}</Text>
-            </View>
-            <View style={styles.itemRight}>
                 <Text style={styles.text}>
                     <DistanceIcon style={styles.icon} />
                     {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
@@ -106,42 +70,34 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                     <SpeedIcon style={styles.icon} />
                     {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
                 </Text>
+            </View>
+            <View style={styles.itemMiddle}>
+                
+            </View>
+            <View style={styles.itemRight}>
                 <Text style={styles.text}>
-                    <DurationIcon style={styles.icon} />
-                    {' '}{(item.duration / 60).toFixed(1)} h
+                    {i18n.t(item.bike_type)}
+                </Text>
+                <Text style={styles.text}>
+                    #medium
+                </Text>
+                <Text style={styles.text}>
+                    #networking
                 </Text>
             </View>
             <View style={styles.joinBtnView}>
                 <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
             </View>
-            {
-                item.title.length > 0 ?
-                    <View style={styles.rideTitleView}>
-                        <View style={{
-                            backgroundColor: "#2C2C2C", position: "absolute",
-                            width: "100%", height: "100%", opacity: 0.5,
-                            borderTopStartRadius: 25, borderTopEndRadius: 25
-                        }}></View>
-                        <Text style={styles.rideTitleText}>
-                            {item.title.substring(0, 35)}{item.title.length > 35 ? '...' : ''}
-                        </Text>
-                    </View>
-                    : null
-            }
-            <View style={styles.rideAuthorView}>
+            <View style={styles.rideTitleView}>
                 <View style={{
-                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
-                    borderTopEndRadius: 25
+                    backgroundColor: "#2C2C2C", position: "absolute",
+                    width: "100%", height: "100%", opacity: 0.5,
+                    borderTopStartRadius: 10, borderTopEndRadius: 10
                 }}></View>
-                <Text style={styles.rideAuthorText}>
-                    {
-                        item.author ?
-                            `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
-                            : null
-                    }
+                <Text style={styles.rideTitleText}>
+                    {item.title.substring(0, 35)}{item.title.length > 35 ? '...' : ''}
                 </Text>
-                {award}
+                <Text style={styles.participantsText}>{item.participants}</Text>
             </View>
             <View style={styles.viewsView}>
                 <View style={{
@@ -367,7 +323,7 @@ const styles = StyleSheet.create({
 
     item: {
         backgroundColor: '#2C2C2C',
-        borderRadius: 25,
+        borderRadius: 10,
         marginVertical: 2,
         marginHorizontal: 0,
         height: 274,
@@ -376,8 +332,8 @@ const styles = StyleSheet.create({
     rideRoutePic: {
         height: '62%',
         width: '100%',
-        borderTopLeftRadius: 25,
-        borderTopRightRadius: 25,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
     },
 
     itemLeft: {
@@ -398,16 +354,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
 
-    participantCountView: {
-        flexDirection: "row",
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginBottom: -10
-    },
-
     itemRight: {
         position: 'absolute',
-        right: 20,
+        right: 50,
         bottom: 0,
         height: '32%'
     },
@@ -415,16 +364,6 @@ const styles = StyleSheet.create({
     text: {
         fontSize: 16,
         color: '#fff'
-    },
-
-    participantsText: {
-        color: '#757575',
-        fontSize: 45,
-    },
-
-    bikeTypeText: {
-        color: "#fff",
-
     },
 
     joinBtnView: {
@@ -443,21 +382,23 @@ const styles = StyleSheet.create({
         right: 0,
         top: 0,
         alignItems: 'center',
-        justifyContent: 'center',
         zIndex: 3,
+        height: 40,
+        flexDirection: "row"
     },
 
     rideTitleText: {
         fontSize: 18,
-        color: '#fff'
+        color: '#fff',
+        paddingHorizontal: 20
     },
 
-    rideAuthorView: {
-        flexDirection: "row",
-        position: 'absolute',
-        left: 0,
-        bottom: 104,
-        zIndex: 3,
+    participantsText: {
+        position: "absolute",
+        right: 15,
+        color: '#fff',
+        fontSize: 18,
+        textAlign: "right"
     },
 
     viewsView: {
