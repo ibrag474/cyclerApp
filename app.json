@@ -23,7 +23,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "53",
+      "buildNumber": "57",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
@@ -36,9 +36,13 @@
         "CFBundleAllowMixedLocalizations": true
       },
       "entitlements": {
-        "com.apple.developer.icloud-services": ["CloudKit"],
+        "com.apple.developer.icloud-services": [
+          "CloudKit"
+        ],
         "com.apple.developer.icloud-container-environment": "Production",
-        "com.apple.developer.icloud-container-identifiers": ["iCloud.com.cyqler.cyqler"] 
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.com.cyqler.cyqler"
+        ]
       }
     },
     "android": {
@@ -106,6 +110,15 @@
       "eas": {
         "projectId": "29c91afa-3b20-4709-aec6-b150df116ac1"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-document-picker",
+        {
+          "appleTeamId": "647PCDM796",
+          "iCloudContainerEnvironment": "Production"
+        }
+      ]
+    ]
   }
 }

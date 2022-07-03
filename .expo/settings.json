@@ -1,10 +1,10 @@
 {
-  "hostType": "lan",
+  "hostType": "tunnel",
   "lanType": "ip",
   "dev": true,
   "minify": false,
   "urlRandomness": "zv-5s7",
   "https": false,
   "devClient": true,
-  "scheme": null
+  "scheme": "exp+cyqler"
 }
