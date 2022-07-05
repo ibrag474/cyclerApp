@@ -22,7 +22,6 @@ export async function init() {
             ampInstance.init(apiKey)
             isInitialized = true
         }
-        console.log(canAskAgain)
 
         if (granted) {
             start()
