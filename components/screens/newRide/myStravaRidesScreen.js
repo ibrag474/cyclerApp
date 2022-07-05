@@ -27,12 +27,11 @@ export default class MyStravaRideScreen extends React.Component {
     }
 
     async authorizeToStrava() {
-        let redirectUrl = AuthSession.makeRedirectUri();
         let result = await AuthSession.startAsync({
             authUrl:
                 `https://www.strava.com/oauth/authorize?`
                 + `client_id=${STRAVA_CLIENT_ID}`
-                + `&redirect_uri=${encodeURIComponent(redirectUrl)}`
+                + `&redirect_uri=https://auth.expo.io/@ibrag474/cyqler`
                 + `&response_type=${RESPONSE_TYPE}`
                 + `&scope=${SCOPE}`,
             showInRecents: true

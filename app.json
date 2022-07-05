@@ -6,7 +6,7 @@
     "version": "2022.06.18",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -106,11 +106,6 @@
     "facebookScheme": "fb3337751372997808",
     "facebookAppId": "3337751372997808",
     "facebookDisplayName": "Cyqler",
-    "extra": {
-      "eas": {
-        "projectId": "29c91afa-3b20-4709-aec6-b150df116ac1"
-      }
-    },
     "plugins": [
       [
         "expo-document-picker",
