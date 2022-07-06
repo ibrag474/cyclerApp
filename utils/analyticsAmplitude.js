@@ -5,22 +5,49 @@ let isInitialized = false
 const apiKey = AMPLITUDE_API_KEY
 
 export async function init() {
-    if (isInitialized || !apiKey) {
-        return
-    }
+    const promise = await new Promise(async (resolve, reject) => {
+        const { granted, canAskAgain } = await getTrackingPermissionsAsync();
+        if (isInitialized) {
+            resolve()
+            return
+        } else if (!apiKey) {
+            reject()
+            return
+        }
+        function start() {
+            ampInstance = Amplitude.getInstance()
+            ampInstance.init(apiKey)
+            isInitialized = true
+        }
 
-    await Amplitude.initializeAsync(apiKey)
-    isInitialized = true
+        if (granted) {
+            start()
+            resolve()
+        } else if (canAskAgain) {
+            const { status } = await requestTrackingPermissionsAsync();
+            if (status === "granted") {
+                start()
+                resolve()
+            } else {
+                reject()
+            }
+        }
+    })
+    return promise
 }
 
 export async function track(event, options) {
-    await init()
-
-    if (options) {
-        Amplitude.logEventWithPropertiesAsync(event, options)
-    } else {
-        Amplitude.logEventAsync(event)
-    }
+    init()
+        .then(() => {
+            if (isInitialized) {
+                if (options) {
+                    ampInstance.logEvent(event, options)
+                } else {
+                    ampInstance.logEvent(event)
+                }
+            }
+        })
+        .catch(err => { console.log(err) })
 }
 
 export default {
