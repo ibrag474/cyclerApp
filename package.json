@@ -23,7 +23,6 @@
     "expo-constants": "~13.1.1",
     "expo-dev-client": "~1.0.0",
     "expo-device": "~4.2.0",
-    "expo-document-picker": "~10.2.1",
     "expo-facebook": "~12.2.0",
     "expo-file-system": "~14.0.0",
     "expo-google-app-auth": "^8.1.7",
@@ -31,7 +30,7 @@
     "expo-linking": "~3.1.0",
     "expo-localization": "~13.0.0",
     "expo-location": "~14.2.2",
-    "expo-notifications": "~0.15.2",
+    "expo-notifications": "~0.15.4",
     "expo-random": "~12.2.0",
     "expo-secure-store": "~11.2.0",
     "expo-sharing": "~10.2.0",
@@ -59,7 +58,8 @@
     "react-native-web": "~0.17.7",
     "react-native-webview": "11.18.1",
     "react-xml-parser": "^1.1.8",
-    "rn-range-slider": "^2.1.1"
+    "rn-range-slider": "^2.1.1",
+    "expo-document-picker": "~10.2.1"
   },
   "devDependencies": {
     "@babel/core": "~7.17.8"
