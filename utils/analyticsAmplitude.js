@@ -1,5 +1,7 @@
-import * as Amplitude from 'expo-analytics-amplitude'
+import { Amplitude } from '@amplitude/react-native'
 import { AMPLITUDE_API_KEY } from '@env'
+import { requestTrackingPermissionsAsync, getTrackingPermissionsAsync } 
+    from 'expo-tracking-transparency'
 
 let isInitialized = false
 const apiKey = AMPLITUDE_API_KEY
