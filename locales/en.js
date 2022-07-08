@@ -14,7 +14,7 @@ export default {
     changeStartCoordsPositive: "Select new start point",
     changeStartCoordsNegative: "Leave current",
 
-    importFrom: "Import route...",
+    selectRoute: "Select route",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
     freeRide: "Routeless ride",
@@ -22,7 +22,7 @@ export default {
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
     advancedOptions: "Advanced options",
-    startPoint: 'Start point',
+    startPlace: 'Start place',
     avgSpeed: "Average speed",
     defaultAvgSpeed: "Default average speed",
     distance: "Distance",

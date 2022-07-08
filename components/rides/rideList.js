@@ -53,18 +53,18 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
             />
             <View style={styles.itemLeft}>
                 <Text style={styles.text}>
-                    <CalendarIcon style={styles.icon} />
+                    <CalendarIcon fill="#fff" style={styles.icon} />
                     {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
                     {weekDays[new Date(item.date).getDay()]}
                     {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
                         + ` ${tc.getDayPart()}`}
                 </Text>
                 <Text style={styles.text}>
-                    <DistanceIcon style={styles.icon} />
+                    <DistanceIcon fill="#fff" style={styles.icon} />
                     {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
                 </Text>
                 <Text style={styles.text}>
-                    <SpeedIcon style={styles.icon} />
+                    <SpeedIcon fill="#fff" style={styles.icon} />
                     {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
                 </Text>
             </View>
