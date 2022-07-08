@@ -3,21 +3,18 @@ import {
     StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback,
     Appearance as Appr, Alert
 } from 'react-native'
-import JoinRideBtn from '../buttons/joinRideButton'
+import JoinRideBtn from '../buttons/newRideButton'
 import Header from '../headers/headerWIcon'
-import PointIcon from '../../icons/point'
+import ParticipantsIcon from "../../icons/participants"
 import CalendarIcon from '../../icons/calendar'
-import ClockIcon from '../../icons/clock'
 import DistanceIcon from '../../icons/distance'
 import SpeedIcon from '../../icons/speed'
-import DurationIcon from '../../icons/duration'
 import Medal from "../../icons/medal"
 import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch'
 import Bicycler from "../../icons/bicycler"
-import * as Device from 'expo-device'
 import UnitConverter from '../../utils/UnitConverter'
 import TimeConverter from '../../utils/TimeConverter'
 import amp from '../../utils/analyticsAmplitude'
@@ -72,7 +69,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 </Text>
             </View>
             <View style={styles.itemMiddle}>
-                
+
             </View>
             <View style={styles.itemRight}>
                 <Text style={styles.text}>
@@ -97,12 +94,17 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 <Text style={styles.rideTitleText}>
                     {item.title.substring(0, 35)}{item.title.length > 35 ? '...' : ''}
                 </Text>
-                <Text style={styles.participantsText}>{item.participants}</Text>
+                <View style={styles.participantsView}>
+                    <ParticipantsIcon fill="#fff" style={{ width: 23, height: 23 }} />
+                    <Text style={styles.participantsText}>
+                        {item.participants}
+                    </Text>
+                </View>
             </View>
             <View style={styles.viewsView}>
                 <View style={{
                     backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: 0.5,
+                    width: "100%", height: "100%", opacity: 0.5,
                     borderTopStartRadius: 25
                 }}></View>
                 <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
@@ -120,14 +122,6 @@ const ListEmptyComponent = () => (
             textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
             color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
         }}>{i18n.t("noRidesFound")}</Text>
-    </View>
-)
-
-const ListHeaderItem = ({ nearbyUsers }) => (
-    <View style={styles.nearbyUsersCard}>
-        <Text style={styles.nearbyUsersText}>
-            {i18n.t("nearbyUsersNumber", { nearbyUsers: nearbyUsers })}
-        </Text>
     </View>
 )
 
@@ -194,11 +188,6 @@ export class RideList extends React.Component {
                         this.props.onRefresh()
                     }}
                     refreshing={this.state.refreshing}
-                    ListHeaderComponent={
-                        this.props.nearbyUsers > 0 ?
-                            <ListHeaderItem nearbyUsers={this.props.nearbyUsers} />
-                            : null
-                    }
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
@@ -310,7 +299,6 @@ const styles = StyleSheet.create({
         backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
-        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
     },
 
     flatList: {
@@ -324,9 +312,10 @@ const styles = StyleSheet.create({
     item: {
         backgroundColor: '#2C2C2C',
         borderRadius: 10,
-        marginVertical: 2,
-        marginHorizontal: 0,
+        marginVertical: 5,
+        marginHorizontal: 10,
         height: 274,
+        elevation: 2
     },
 
     rideRoutePic: {
@@ -393,9 +382,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20
     },
 
-    participantsText: {
+    participantsView: {
         position: "absolute",
         right: 15,
+        flexDirection: "row"
+    },
+
+    participantsText: {
         color: '#fff',
         fontSize: 18,
         textAlign: "right"
@@ -434,16 +427,4 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 20,
         backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#2A2A2A",
     },
-
-    nearbyUsersCard: {
-        marginVertical: 2,
-        marginHorizontal: 0,
-        minHeight: 20,
-        padding: 10
-    },
-
-    nearbyUsersText: {
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
-        textAlign: "center"
-    }
 });

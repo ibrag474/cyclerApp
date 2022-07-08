@@ -54,7 +54,7 @@ const BottomNav = ({ navigation, parentScreen, guest }) => {
                     />
                 :
                     <MenuBtn
-                        icon={<SettingsIcon style={styles.icon} />}
+                        icon={<SettingsIcon style={styles.icon} fill={"#fff"} />}
                         title={i18n.t('settingsTitleShort')}
                         onPress={() => {
                             amp.track('NAV_SETTINGS_CLICKED')
