@@ -52,9 +52,10 @@ const SpeedBtn = ({ speed, onPress }) => {
             borderColor: color,
             borderWidth: 1,
             width: 80,
-            height: 40,
-            marginVertical: 5,
-            marginHorizontal: 8
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0
         }}
         textStyle={{ color: color }}
     />
@@ -69,9 +70,10 @@ const BikeTypeBtn = ({ title, onPress }) => (
             borderColor: "#000",
             borderWidth: 1,
             width: 112,
-            height: 40,
-            marginVertical: 5,
-            marginHorizontal: 8
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0
         }}
         textStyle={{ color: "#000" }}
     />
@@ -129,28 +131,7 @@ export default class NewRideScreen extends React.Component {
             ucInit: false,
             //UI states
             isImportFromBtnHidden: false,
-            isAvgSpdModalVisible: false,
-            isDistModalVisible: false,
-            isDurModalVisible: false,
-            isRideSourceModalVisible: false,
-            isChangeStartCoordsVisible: false,
-            isRideDatePickerVisible: false,
-            isRideTimePickerVisible: false,
-            isRideTitleModalVisible: false,
-            isRideGroupTypeModalVisible: false,
-            isRideBikeTypeModalVisible: false,
-            isRideCommentModalVisible: false,
-            isRideDistSliderModalVisible: false,
-            isRideVisibilityTypeModalVisible: false,
-            isTrackPointsAdded: false,
-            isDurationSetManually: false,
-            isSpeedSetManually: false,
-            isCreateBtnClicked: false,
-            isAdvancedOptionsVisible: false,
-            isRideShareModalVisible: false,
-            importFinished: false,
-            submitBtnTitle: i18n.t("createRideBtn"),
-            routeImportStatus: ''
+            page: 1
         }
     }
 
@@ -431,128 +412,148 @@ export default class NewRideScreen extends React.Component {
         const rideDate = new Date(this.state.ride.date == null ? this.defDate : this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
         if (this.state.ucInit) {
-            return <KeyboardAvoidingView
+            if (this.state.page == 1) {
+                return <KeyboardAvoidingView
+                    behavior={Platform.OS === "ios" ? "padding" : "height"}
+                    style={styles.container}>
+                    <Header navigation={this.navigation} title={i18n.t("newRideTitle")} />
+                    <View style={styles.inputsView}>
+                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                            <View style={styles.inputContainer}>
+                                <MapIcon fill={"#000"} height={25} width={25} />
+                                <Text style={[styles.text, styles.placeholder]}>
+                                    {i18n.t("selectRoute")}
+                                </Text>
+                                <ArrowIcon
+                                    fill={"#000"}
+                                    height={25}
+                                    width={25}
+                                    style={{
+                                        marginTop: 2,
+                                        transform: [{ rotate: "-90deg" }]
+                                    }} />
+                            </View>
+                        </TouchableNativeFeedback>
+                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                            <View style={styles.inputContainer}>
+                                <PointIcon fill={"#000"} height={25} width={25} />
+                                <Text style={[styles.text, styles.placeholder]}>
+                                    {i18n.t("startPlace")}
+                                </Text>
+                                <ArrowIcon
+                                    fill={"#000"}
+                                    height={25}
+                                    width={25}
+                                    style={{
+                                        marginTop: 2,
+                                        transform: [{ rotate: "-90deg" }]
+                                    }} />
+                            </View>
+                        </TouchableNativeFeedback>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%", marginRight: 7 }]}>
+                                    <DistanceIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, { width: "47%" }]}>
+                                        {i18n.t("distance")}
+                                    </Text>
+                                    <Text style={[styles.value, styles.placeholder]}>
+                                        {`${this.uc.convert("distance", this.state.ride.distance)}`
+                                            + ` ${this.uc.getUnitTitle("distance")}`}
+                                    </Text>
+                                </View>
+                            </TouchableNativeFeedback>
+                            <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%" }]}>
+                                    <DurationIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, { width: "47%" }]}>
+                                        {i18n.t("duration")}
+                                    </Text>
+                                    <Text style={[styles.value, styles.placeholder]}>
+                                        {this.state.ride.duration} h
+                                    </Text>
+                                </View>
+                            </TouchableNativeFeedback>
+                        </View>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%", marginRight: 7 }]}>
+                                    <CalendarIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, styles.placeholder, { width: "47%" }]}>
+                                        {i18n.t("date")}
+                                    </Text>
+                                </View>
+                            </TouchableNativeFeedback>
+                            <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%" }]}>
+                                    <ClockIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, styles.placeholder, { width: "47%" }]}>
+                                        {i18n.t("startTime")}
+                                    </Text>
+                                </View>
+                            </TouchableNativeFeedback>
+                        </View>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                            <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                Ride speed {this.uc.getUnitTitle("speed")}:
+                            </Text>
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <SpeedBtn speed="15" onPress={() => { }} />
+                            <SpeedBtn speed="18" onPress={() => { }} />
+                            <SpeedBtn speed="21" onPress={() => { }} />
+                            <SpeedBtn speed="24" onPress={() => { }} />
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <SpeedBtn speed="27" onPress={() => { }} />
+                            <SpeedBtn speed="30" onPress={() => { }} />
+                            <SpeedBtn speed="33" onPress={() => { }} />
+                            <SpeedBtn speed=">35" onPress={() => { }} />
+                        </View>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                            <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                Bike type:
+                            </Text>
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <BikeTypeBtn title="Road" onPress={() => { }} />
+                            <BikeTypeBtn title="Gravel" onPress={() => { }} />
+                            <BikeTypeBtn title="MTB" onPress={() => { }} />
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <BikeTypeBtn title="Touring" onPress={() => { }} />
+                            <BikeTypeBtn title="E-Touring" onPress={() => { }} />
+                            <BikeTypeBtn title="E-MTB" onPress={() => { }} />
+                        </View>
+                        <Button
+                            onPress={() => { this.setState({ page: 2 }) }}
+                            title={i18n.t("next")}
+                            style={styles.nextBtn}
+                        />
+                    </View>
+                </KeyboardAvoidingView>
+            } else if (this.state.page == 2) {
+
+            } return <KeyboardAvoidingView
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
                 style={styles.container}>
                 <Header navigation={this.navigation} title={i18n.t("newRideTitle")} />
                 <View style={styles.inputsView}>
-                    <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                        <View style={styles.inputContainer}>
-                            <MapIcon fill={"#000"} height={30} width={30} />
-                            <Text style={[styles.text, styles.placeholder]}>
-                                {i18n.t("selectRoute")}
-                            </Text>
-                            <ArrowIcon
-                                fill={"#000"}
-                                height={25}
-                                width={25}
-                                style={{
-                                    marginTop: 2,
-                                    transform: [{ rotate: "-90deg" }]
-                                }} />
-                        </View>
-                    </TouchableNativeFeedback>
-                    <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                        <View style={styles.inputContainer}>
-                            <PointIcon fill={"#000"} height={30} width={30} />
-                            <Text style={[styles.text, styles.placeholder]}>
-                                {i18n.t("startPlace")}
-                            </Text>
-                            <ArrowIcon
-                                fill={"#000"}
-                                height={25}
-                                width={25}
-                                style={{
-                                    marginTop: 2,
-                                    transform: [{ rotate: "-90deg" }]
-                                }} />
-                        </View>
-                    </TouchableNativeFeedback>
-                    <View style={{ flexDirection: "row", width: "90%" }}>
-                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                            <View style={[
-                                styles.inputContainer,
-                                { width: "49%", marginRight: 7 }]}>
-                                <DistanceIcon fill={"#000"} height={30} width={30} />
-                                <Text style={[styles.text, { width: "47%" }]}>
-                                    {i18n.t("distance")}
-                                </Text>
-                                <Text style={[styles.value, styles.placeholder]}>
-                                    {`${this.uc.convert("distance", this.state.ride.distance)}`
-                                        + ` ${this.uc.getUnitTitle("distance")}`}
-                                </Text>
-                            </View>
-                        </TouchableNativeFeedback>
-                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                            <View style={[
-                                styles.inputContainer,
-                                { width: "49%" }]}>
-                                <DurationIcon fill={"#000"} height={30} width={30} />
-                                <Text style={[styles.text, { width: "47%" }]}>
-                                    {i18n.t("duration")}
-                                </Text>
-                                <Text style={[styles.value, styles.placeholder]}>
-                                    {this.state.ride.duration} h
-                                </Text>
-                            </View>
-                        </TouchableNativeFeedback>
-                    </View>
-                    <View style={{ flexDirection: "row", width: "90%" }}>
-                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                            <View style={[
-                                styles.inputContainer,
-                                { width: "49%", marginRight: 7 }]}>
-                                <CalendarIcon fill={"#000"} height={30} width={30} />
-                                <Text style={[styles.text, styles.placeholder, { width: "47%" }]}>
-                                    {i18n.t("date")}
-                                </Text>
-                            </View>
-                        </TouchableNativeFeedback>
-                        <TouchableNativeFeedback onPress={() => alert('Pressed!')}>
-                            <View style={[
-                                styles.inputContainer,
-                                { width: "49%" }]}>
-                                <ClockIcon fill={"#000"} height={30} width={30} />
-                                <Text style={[styles.text, styles.placeholder, { width: "47%" }]}>
-                                    {i18n.t("startTime")}
-                                </Text>
-                            </View>
-                        </TouchableNativeFeedback>
-                    </View>
-                    <View style={{ flexDirection: "row", width: "90%" }}>
-                        <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
-                        <Text style={[styles.headText, { marginLeft: 5 }]}>
-                            Ride speed {this.uc.getUnitTitle("speed")}:
-                        </Text>
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <SpeedBtn speed="15" onPress={() => { }} />
-                        <SpeedBtn speed="18" onPress={() => { }} />
-                        <SpeedBtn speed="21" onPress={() => { }} />
-                        <SpeedBtn speed="24" onPress={() => { }} />
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <SpeedBtn speed="27" onPress={() => { }} />
-                        <SpeedBtn speed="30" onPress={() => { }} />
-                        <SpeedBtn speed="33" onPress={() => { }} />
-                        <SpeedBtn speed=">35" onPress={() => { }} />
-                    </View>
-                    <View style={{ flexDirection: "row", width: "90%" }}>
-                        <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
-                        <Text style={[styles.headText, { marginLeft: 5 }]}>
-                            Bike type:
-                        </Text>
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <BikeTypeBtn title="Road" onPress={() => { }} />
-                        <BikeTypeBtn title="Gravel" onPress={() => { }} />
-                        <BikeTypeBtn title="MTB" onPress={() => { }} />
-                    </View>
-                    <View style={{ flexDirection: "row" }}>
-                        <BikeTypeBtn title="Touring" onPress={() => { }} />
-                        <BikeTypeBtn title="E-Touring" onPress={() => { }} />
-                        <BikeTypeBtn title="E-MTB" onPress={() => { }} />
-                    </View>
+                    <Button
+                        onPress={() => { }}
+                        title={i18n.t("save")}
+                        style={styles.nextBtn}
+                    />
                 </View>
             </KeyboardAvoidingView>
         } else {
@@ -570,20 +571,21 @@ const styles = StyleSheet.create({
     },
 
     inputsView: {
-        marginTop: 20,
+        height: "100%",
+        paddingTop: 20,
         alignItems: "center"
     },
 
     inputContainer: {
         width: "90%",
-        height: 60,
+        height: 40,
         flexDirection: "row",
         borderColor: "#000",
         borderWidth: 1,
         borderRadius: 10,
-        paddingTop: 15,
+        paddingTop: 5,
         paddingLeft: 5,
-        marginVertical: 5
+        marginVertical: 3
     },
 
     headText: {
@@ -594,7 +596,7 @@ const styles = StyleSheet.create({
     },
 
     text: {
-        width: "81%",
+        width: "83%",
         marginTop: 5,
         marginLeft: 10,
     },
@@ -606,6 +608,11 @@ const styles = StyleSheet.create({
     value: {
         position: "absolute",
         right: 5,
-        top: 20,
+        top: 10,
+    },
+
+    nextBtn: {
+        position: "absolute",
+        bottom: "22%"
     }
 });

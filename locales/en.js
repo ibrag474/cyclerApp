@@ -153,6 +153,7 @@ export default {
     createRideBtn: "Create Ride",
     editRideBtn: "Save ride",
     submit: "Submit",
+    save: "Save",
     confirm: "Confirm",
     done: "Done",
     share: "Share",
@@ -166,6 +167,7 @@ export default {
     no: "No",
     signout: "Sign out",
     exitBtn: "Exit",
+    next: "Next",
 
     error: "Error",
     info: "Information",

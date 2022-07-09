@@ -153,6 +153,7 @@ export default {
     createRideBtn: "Sukurti",
     editRideBtn: "Redaguoti",
     submit: "Pateikti",
+    save: "Išsaugoti",
     confirm: "Patvirtinti",
     done: "Atlikta",
     share: "Pasidalinti",
@@ -166,6 +167,7 @@ export default {
     no: "Ne",
     signout: "Atsijungti",
     exitBtn: "Išeiti",
+    next: "Tęsti",
 
     error: "Klaida",
     info: "Information",
