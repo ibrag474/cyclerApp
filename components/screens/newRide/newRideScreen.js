@@ -34,10 +34,16 @@ import CalendarIcon from "../../../icons/calendar"
 import SpeedIcon from "../../../icons/speed"
 import BikeIcon from "../../../icons/bikeMinimalistic"
 import Button from "../../buttons/button"
+import EditIcon from "../../../icons/edit"
+import CommentsIcon from "../../../icons/comments"
+import ParticpantsIcon from "../../../icons/participants"
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
+
+let rideNameInputRef = null
+let rideCommentInputRef = null
 
 const SpeedBtn = ({ speed, onPress }) => {
     let color = ""
@@ -51,11 +57,13 @@ const SpeedBtn = ({ speed, onPress }) => {
             backgroundColor: "none",
             borderColor: color,
             borderWidth: 1,
-            width: 80,
+            width: "20%",
             height: 35,
             marginVertical: 3,
             marginHorizontal: 8,
-            elevation: 0
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
         }}
         textStyle={{ color: color }}
     />
@@ -69,13 +77,35 @@ const BikeTypeBtn = ({ title, onPress }) => (
             backgroundColor: "none",
             borderColor: "#000",
             borderWidth: 1,
-            width: 112,
+            width: "29%",
             height: 35,
             marginVertical: 3,
             marginHorizontal: 8,
-            elevation: 0
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
         }}
         textStyle={{ color: "#000" }}
+    />
+)
+
+const ColorBtn = ({ color, title, onPress }) => (
+    <Button
+        onPress={() => { onPress() }}
+        title={title}
+        style={{
+            backgroundColor: "none",
+            borderColor: color,
+            borderWidth: 1,
+            width: "auto",
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
+        }}
+        textStyle={{ color: color }}
     />
 )
 
@@ -507,30 +537,30 @@ export default class NewRideScreen extends React.Component {
                                 Ride speed {this.uc.getUnitTitle("speed")}:
                             </Text>
                         </View>
-                        <View style={{ flexDirection: "row" }}>
-                            <SpeedBtn speed="15" onPress={() => { }} />
-                            <SpeedBtn speed="18" onPress={() => { }} />
-                            <SpeedBtn speed="21" onPress={() => { }} />
-                            <SpeedBtn speed="24" onPress={() => { }} />
+                        <View style={styles.optionBtnContainer}>
+                            <SpeedBtn speed={this.uc.convert("speed", 15)} onPress={() => { }} />
+                            <SpeedBtn speed={this.uc.convert("speed", 18)} onPress={() => { }} />
+                            <SpeedBtn speed={this.uc.convert("speed", 21)} onPress={() => { }} />
+                            <SpeedBtn speed={this.uc.convert("speed", 24)} onPress={() => { }} />
                         </View>
-                        <View style={{ flexDirection: "row" }}>
-                            <SpeedBtn speed="27" onPress={() => { }} />
-                            <SpeedBtn speed="30" onPress={() => { }} />
-                            <SpeedBtn speed="33" onPress={() => { }} />
-                            <SpeedBtn speed=">35" onPress={() => { }} />
+                        <View style={styles.optionBtnContainer}>
+                            <SpeedBtn speed={this.uc.convert("speed", 27)} onPress={() => { }} />
+                            <SpeedBtn speed={this.uc.convert("speed", 30)} onPress={() => { }} />
+                            <SpeedBtn speed={this.uc.convert("speed", 33)} onPress={() => { }} />
+                            <SpeedBtn speed={`>${this.uc.convert("speed", 35)}`} onPress={() => { }} />
                         </View>
                         <View style={{ flexDirection: "row", width: "90%" }}>
                             <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                             <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                Bike type:
+                                {i18n.t("prefBikeType")}:
                             </Text>
                         </View>
-                        <View style={{ flexDirection: "row" }}>
+                        <View style={styles.optionBtnContainer}>
                             <BikeTypeBtn title="Road" onPress={() => { }} />
                             <BikeTypeBtn title="Gravel" onPress={() => { }} />
                             <BikeTypeBtn title="MTB" onPress={() => { }} />
                         </View>
-                        <View style={{ flexDirection: "row" }}>
+                        <View style={styles.optionBtnContainer}>
                             <BikeTypeBtn title="Touring" onPress={() => { }} />
                             <BikeTypeBtn title="E-Touring" onPress={() => { }} />
                             <BikeTypeBtn title="E-MTB" onPress={() => { }} />
@@ -543,19 +573,87 @@ export default class NewRideScreen extends React.Component {
                     </View>
                 </KeyboardAvoidingView>
             } else if (this.state.page == 2) {
-
-            } return <KeyboardAvoidingView
-                behavior={Platform.OS === "ios" ? "padding" : "height"}
-                style={styles.container}>
-                <Header navigation={this.navigation} title={i18n.t("newRideTitle")} />
-                <View style={styles.inputsView}>
-                    <Button
-                        onPress={() => { }}
-                        title={i18n.t("save")}
-                        style={styles.nextBtn}
-                    />
-                </View>
-            </KeyboardAvoidingView>
+                return <KeyboardAvoidingView
+                    behavior={Platform.OS === "ios" ? "padding" : "height"}
+                    style={styles.container}>
+                    <Header navigation={this.navigation} title={i18n.t("newRideTitle")} />
+                    <View style={styles.inputsView}>
+                        <View style={styles.inputContainer}>
+                            <EditIcon fill={"#000"} height={25} width={25} />
+                            <TextInput
+                                onChangeText={(title) => { this.updatePrefs({ title: title }) }}
+                                placeholder={i18n.t("rideName")}
+                                defaultValue={this.state.ride.title}
+                                setTextInputRef={(ref) => { rideNameInputRef = ref }}
+                                limit={150}
+                                style={styles.textInput}
+                            />
+                        </View>
+                        <View style={[styles.inputContainer, { height: "20%", paddingTop: 10 }]}>
+                            <CommentsIcon fill={"#000"} height={25} width={25} />
+                            <TextInput
+                                ref={(ref) => rideCommentInputRef = ref}
+                                style={[styles.textInput, { height: "100%", textAlignVertical: "top" }]}
+                                onChangeText={(text) => {
+                                    this.updatePrefs({ comment: text })
+                                }}
+                                limit={2000}
+                                placeholder={i18n.t("commentsNDetails")}
+                                defaultValue={this.state.ride.comment}
+                                multiline={true} />
+                        </View>
+                        <View style={styles.inputContainer}>
+                            <ParticpantsIcon fill={"#000"} height={25} width={25} />
+                            <Text style={[styles.text, { width: "47%" }]}>
+                                {i18n.t("participant_limit")}
+                            </Text>
+                            <TextInput
+                                ref={(ref) => rideNameInputRef = ref}
+                                style={[
+                                    styles.textInput, styles.value,
+                                    { textAlign: "right", marginTop: -4, width: "100%" }
+                                ]}
+                                keyboardType='numeric'
+                                onChangeText={
+                                    (text) => this.updatePrefs({ participant_limit: text })
+                                }
+                                defaultValue={this.state.ride.participant_limit}
+                            />
+                        </View>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                            <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                Ride difficulty:
+                            </Text>
+                        </View>
+                        <View style={styles.optionBtnContainer}>
+                            <ColorBtn color={"#589D6F"} title="#easy" onPress={() => { }} />
+                            <ColorBtn color={"#1d53f5"} title="#medium" onPress={() => { }} />
+                            <ColorBtn color={"#fa0f0f"} title="#hard" onPress={() => { }} />
+                        </View>
+                        <View style={{ flexDirection: "row", width: "90%" }}>
+                            <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                            <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                Ride type:
+                            </Text>
+                        </View>
+                        <View style={styles.optionBtnContainer}>
+                            <ColorBtn color={"#000"} title="#coffeeride" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#networking" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#training" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#seeing" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#travel" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#leisure" onPress={() => { }} />
+                            <ColorBtn color={"#000"} title="#sport" onPress={() => { }} />
+                        </View>
+                        <Button
+                            onPress={() => { }}
+                            title={i18n.t("save")}
+                            style={styles.nextBtn}
+                        />
+                    </View>
+                </KeyboardAvoidingView>
+            }
         } else {
             return null
         }
@@ -601,6 +699,13 @@ const styles = StyleSheet.create({
         marginLeft: 10,
     },
 
+    textInput: {
+        width: "90%",
+        marginTop: 0,
+        marginLeft: 10,
+        height: 27,
+    },
+
     placeholder: {
         opacity: 0.5
     },
@@ -612,7 +717,13 @@ const styles = StyleSheet.create({
     },
 
     nextBtn: {
-        position: "absolute",
-        bottom: "22%"
+        marginTop: "10%"
+    },
+
+    optionBtnContainer: {
+        flexDirection: "row",
+        width: "90%",
+        flexWrap: "wrap",
+        justifyContent: "center"
     }
 });
