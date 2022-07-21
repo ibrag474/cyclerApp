@@ -12,6 +12,7 @@ const BackButton = ({ onPress }) => {
 const styles = StyleSheet.create({
     // ...
     appButtonContainer: {
+        position: "absolute",
         zIndex: 1,
         width: 60,
         height: 60,

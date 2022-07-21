@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
 
     title: {
         marginTop: Device.manufacturer == "Apple" ? appleTitleTop : 46,
-        marginLeft: 10,
+        marginLeft: 80,
         fontSize: 34,
     }
 });
