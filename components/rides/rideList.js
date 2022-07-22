@@ -1,8 +1,9 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, Image, TouchableNativeFeedback,
-    Appearance as Appr, Alert
+    Appearance as Appr, Alert, ScrollView
 } from 'react-native'
+import TextTicker from 'react-native-text-ticker'
 import JoinRideBtn from '../buttons/newRideButton'
 import Header from '../headers/headerWIcon'
 import ParticipantsIcon from "../../icons/participants"
@@ -34,6 +35,18 @@ const getTime = (hours, minutes) => {
     timeString += minutes
     return timeString
 }
+
+const rideDifficulty = [
+    {},
+    { title: "#easy", color: "#589D6F" },
+    { title: "#medium", color: "#1d53f5" },
+    { title: "#hard", color: "#fa0f0f" }
+]
+
+const rideTypes = [
+    "", "#coffeeride", "#networking", "#training", "#seeing", "#travel",
+    "#leisure", "#sport"
+]
 
 const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
     let award
@@ -75,12 +88,21 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 <Text style={styles.text}>
                     {i18n.t(item.bike_type)}
                 </Text>
-                <Text style={styles.text}>
-                    #medium
+                <Text style={[styles.text, { color: rideDifficulty[item.difficulty].color }]}>
+                    {rideDifficulty[item.difficulty].title}
                 </Text>
-                <Text style={styles.text}>
-                    #networking
-                </Text>
+                <View style={{ width: 80 }}>
+                    <TextTicker
+                        style={{ fontSize: 16, color: "#fff" }}
+                        duration={7000}
+                        loop
+                        bounce
+                        repeatSpacer={100}
+                        marqueeDelay={1000}
+                    >
+                        {item.ride_type.map(rt => `${rideTypes[rt]} `)}
+                    </TextTicker>
+                </View>
             </View>
             <View style={styles.joinBtnView}>
                 <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
@@ -111,8 +133,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                     {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
             </View>
-        </View>
-    </TouchableNativeFeedback>
+        </View >
+    </TouchableNativeFeedback >
 }
 
 const ListEmptyComponent = () => (
