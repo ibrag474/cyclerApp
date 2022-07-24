@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, Text } from "react-native";
+import { StyleSheet, TouchableOpacity,  } from "react-native";
 
-const Button = ({ onPress, icon, style, textStyle }) => {
+const Button = ({ onPress, icon, style }) => {
     return <TouchableOpacity onPress={onPress} style={[styles.appButtonContainer, style]}>
         {icon}
     </TouchableOpacity >
@@ -16,11 +16,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         backgroundColor: '#589D6F',
         borderRadius: 25
-    },
-    appButtonText: {
-        fontSize: 16,
-        color: "#fff",
-        fontWeight: "normal",
     }
 });
 

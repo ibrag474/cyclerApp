@@ -12,11 +12,11 @@ const BackButton = ({ onPress }) => {
 const styles = StyleSheet.create({
     // ...
     appButtonContainer: {
-        position: 'absolute',
+        position: "absolute",
         zIndex: 1,
         width: 60,
         height: 60,
-        marginTop: 42,
+        marginTop: 40,
         marginStart: 20,
         alignItems: 'center',
         justifyContent: 'center',

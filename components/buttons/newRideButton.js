@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import PlusIcon from '../../icons/plus_bold';
 import CheckIcon from '../../icons/check'
-const JoinRideButton = ({ onPress, member }) => {
+const NewRideButton = ({ onPress, member }) => {
     return <TouchableOpacity 
         onPress={onPress} 
         style={[styles.appButtonContainer, {backgroundColor: member ? '#fff' : '#589D6F'}]}>
@@ -15,12 +15,12 @@ const JoinRideButton = ({ onPress, member }) => {
 const styles = StyleSheet.create({
     // ...
     appButtonContainer: {
-        width: 50,
-        height: 50,
+        width: 40,
+        height: 40,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#589D6F',
-        borderRadius: 25
+        borderRadius: 20
     },
     appButtonText: {
         fontSize: 14,
@@ -31,11 +31,11 @@ const styles = StyleSheet.create({
     },
 
     icon: {
-        height: 34,
-        width: 34,
+        height: 20,
+        width: 20,
         alignItems: 'center',
         justifyContent: 'center',
     }
 });
 
-export default JoinRideButton
+export default NewRideButton
