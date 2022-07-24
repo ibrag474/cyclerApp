@@ -121,8 +121,10 @@ export default {
     all: "Visi",
     road: "Plentinis",
     mtb: "MTB",
+    eMtb: "E-MTB",
     gravel: "Gravel",
     touring: "Touring",
+    eTouring: "E-Touring",
 
     metric: "Metrinė",
     imperial: "Imperinė",

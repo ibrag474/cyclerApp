@@ -121,8 +121,10 @@ export default {
     all: "All",
     road: "Road",
     mtb: "MTB",
+    emtb: "E-MTB",
     gravel: "Gravel",
     touring: "Touring",
+    etouring: "E-Touring",
 
     metric: "Metric",
     imperial: "Imperial",
