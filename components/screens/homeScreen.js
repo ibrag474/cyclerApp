@@ -2,7 +2,7 @@ import React from 'react'
 import { StyleSheet, View, Animated, ScrollView, Appearance as Appr, Text } from 'react-native'
 import BottomNav from '../bottomNav'
 import { RideList } from '../rides/rideList'
-import { nearbyRides } from '../../api/ridesApi'
+import { nearbyRides, getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
 import * as Device from 'expo-device'
 import i18n from '../../i18n'
@@ -151,6 +151,14 @@ export default class HomeScreen extends React.Component {
                 this.setState({ loading: false })
                 console.log(err)
             })
+        getMyRides(this.state.coords, false, 0)
+            .then(res => {
+                this.setState({ myrides: res })
+            })
+            .catch(err => {
+                console.log(err)
+                Alert.alert(i18n.t("error"), err.message)
+            })
     }
 
     render() {
@@ -205,7 +213,7 @@ export default class HomeScreen extends React.Component {
                             onRefresh={this.loadNearbyRides}
                             refreshing={this.state.loading}
                             navigation={this.navigation}
-                            rides={this.state.rides}
+                            rides={this.state.myrides}
                             onEndReached={() => {
                                 // needs improvement - creates double request if rides % 10 is 0 and there are 10 rides in db
                                 if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)

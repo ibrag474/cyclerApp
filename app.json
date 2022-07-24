@@ -3,7 +3,7 @@
     "name": "Cyqler",
     "slug": "cyqler",
     "scheme": "cyqler",
-    "version": "2022.06.18",
+    "version": "2022.07.24",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -23,7 +23,7 @@
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "57",
+      "buildNumber": "61",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {
