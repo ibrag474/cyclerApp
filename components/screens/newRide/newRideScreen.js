@@ -81,7 +81,7 @@ const SpeedBtn = ({ speed, onPress, selected }) => {
             paddingVertical: 2,
             paddingHorizontal: 10
         }}
-        textStyle={{ color: color, fontWeight: selected ? "bold" : "regular" }}
+        textStyle={{ color: color, fontWeight: selected ? "bold" : "normal" }}
     />
 }
 
@@ -101,7 +101,7 @@ const BikeTypeBtn = ({ title, onPress, selected }) => (
             paddingVertical: 2,
             paddingHorizontal: 10
         }}
-        textStyle={{ color: "#000", fontWeight: selected ? "bold" : "regular" }}
+        textStyle={{ color: "#000", fontWeight: selected ? "bold" : "normal" }}
     />
 )
 
@@ -121,7 +121,7 @@ const ColorBtn = ({ color, title, onPress, selected }) => (
             paddingVertical: 2,
             paddingHorizontal: 10
         }}
-        textStyle={{ color: color, fontWeight: selected ? "bold" : "regular" }}
+        textStyle={{ color: color, fontWeight: selected ? "bold" : "normal" }}
     />
 )
 
