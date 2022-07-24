@@ -55,7 +55,12 @@ class UnitConverter {
     }
 
     convert(key, value) {
-        return (value / metricToAny[this.measureSys][key]).toFixed(1)
+        const converted = (value / metricToAny[this.measureSys][key])
+        if (Number.isInteger(converted)) {
+            return converted
+        } else {
+            return converted.toFixed(1)
+        }
     }
 
 }

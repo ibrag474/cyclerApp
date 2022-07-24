@@ -1,14 +1,20 @@
 import React from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, View, Animated, ScrollView, Appearance as Appr, Text } from 'react-native'
 import BottomNav from '../bottomNav'
 import { RideList } from '../rides/rideList'
-import { nearbyRides } from '../../api/ridesApi'
+import { nearbyRides, getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
+import * as Device from 'expo-device'
 import i18n from '../../i18n'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import locationPermission from '../../utils/locationPermission'
 import getNearbyUserNumber from '../../utils/usersInAreaCounter'
-import NewRideNotificationFetch from '../../utils/NewRidesNotificationFetch';
+import NewRideNotificationFetch from '../../utils/NewRidesNotificationFetch'
+import SectionDropdownBtn from '../buttons/sectionDropdownBtn'
+import NewRideButton from '../buttons/newRideButton'
+import amp from "../../utils/analyticsAmplitude"
+import Button from "../buttons/btnWithIcon"
+import SettingsIcon from "../../icons/settings"
 
 const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
 newRideNotificationFetch.registerBackgroundFetchAsync()
@@ -19,13 +25,58 @@ export default class HomeScreen extends React.Component {
         this.navigation = this.props.navigation
         this.loadNearbyUsers = this.loadNearbyUsers.bind(this)
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
-        this.state = { rides: [], coords: {}, loading: false, nearbyUsers: 0 }
+        this.state = {
+            rides: [],
+            coords: {},
+            loading: false,
+            nearbyUsers: 0,
+            myRidesAnimation: new Animated.Value(1),
+            recommendedRidesAnimation: new Animated.Value(1),
+            isRecommendedRidesVisible: true,
+            isMyRidesVisible: true
+        }
     }
 
     async componentDidMount() {
         if (await this.getUserLocation()) {
             this.loadNearbyUsers()
             this.loadNearbyRides()
+        }
+    }
+
+    toggleMyRides() {
+        if (!this.state.isMyRidesVisible) {
+            Animated.timing(this.state.myRidesAnimation, {
+                toValue: 1,
+                duration: 500,
+                useNativeDriver: false
+            }).start()
+            this.setState({ isMyRidesVisible: true })
+        } else {
+            Animated.timing(this.state.myRidesAnimation, {
+                toValue: 0,
+                duration: 500,
+                useNativeDriver: false
+            }).start()
+            this.setState({ isMyRidesVisible: false })
+        }
+    }
+
+    toggleRecommendedRides() {
+        if (!this.state.isRecommendedRidesVisible) {
+            Animated.timing(this.state.recommendedRidesAnimation, {
+                toValue: 1,
+                duration: 500,
+                useNativeDriver: false
+            }).start()
+            this.setState({ isRecommendedRidesVisible: true })
+        } else {
+            Animated.timing(this.state.recommendedRidesAnimation, {
+                toValue: 0,
+                duration: 500,
+                useNativeDriver: false
+            }).start()
+            this.setState({ isRecommendedRidesVisible: false })
         }
     }
 
@@ -100,28 +151,105 @@ export default class HomeScreen extends React.Component {
                 this.setState({ loading: false })
                 console.log(err)
             })
+        getMyRides(this.state.coords, false, 0)
+            .then(res => {
+                this.setState({ myrides: res })
+            })
+            .catch(err => {
+                console.log(err)
+                Alert.alert(i18n.t("error"), err.message)
+            })
     }
 
     render() {
+        const myRidesHeightInterpolate
+            = this.state.myRidesAnimation.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, this.state.rides.length * 284],
+            })
+        const recommendedRidesHeightInterpolate
+            = this.state.recommendedRidesAnimation.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, this.state.rides.length * 284],
+            })
+
+        const myRidesAnimatedStyles = {
+            height: myRidesHeightInterpolate,
+        }
+
+        const recommendedRidesAnimatedStyles = {
+            height: recommendedRidesHeightInterpolate,
+        }
+
         return (
             <View style={styles.container}>
-                <RideList
-                    parentScreen={"Home"}
-                    rideScreen={"Ride"}
-                    onRefresh={this.loadNearbyRides}
-                    refreshing={this.state.loading}
-                    navigation={this.navigation}
-                    rides={this.state.rides}
-                    nearbyUsers={this.state.nearbyUsers}
-                    onEndReached={() => {
-                        // needs improvement - creates double request if rides % 10 is 0 and there are 10 rides in db
-                        if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
-                        // else means no more upcomming, let's load past rides
-                    }}
-                    onEndReachedThreshold={1.5}
-                />
+                <ScrollView>
+                    <View style={styles.header}>
+                        <Button
+                            icon={<SettingsIcon fill={"#000"}
+                                style={{ width: 37, height: 37 }} />}
+                            onPress={() => { }}
+                            style={{ width: 37, height: 37, backgroundColor: "none" }} />
+                        <Text style={styles.nearbyUsersText}>
+                            {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
+                        </Text>
+                        <NewRideButton onPress={() => {
+                            amp.track('NAV_NEW_RIDE_CLICKED')
+                            this.navigation.navigate('NewRide', {})
+                        }} />
+                    </View>
+                    <SectionDropdownBtn
+                        title={"My active rides"}
+                        onClick={() => { this.toggleMyRides() }}
+                        arrowDirection={this.state.isMyRidesVisible} />
+                    <Animated.View style={[{
+                        width: "100%"
+                    },
+                        myRidesAnimatedStyles
+                    ]}>
+                        <RideList
+                            parentScreen={"Home"}
+                            rideScreen={"Ride"}
+                            onRefresh={this.loadNearbyRides}
+                            refreshing={this.state.loading}
+                            navigation={this.navigation}
+                            rides={this.state.myrides}
+                            onEndReached={() => {
+                                // needs improvement - creates double request if rides % 10 is 0 and there are 10 rides in db
+                                if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                                // else means no more upcomming, let's load past rides
+                            }}
+                            onEndReachedThreshold={1.5}
+                        />
+                    </Animated.View>
+                    <SectionDropdownBtn
+                        title={"Recomended rides nearby"}
+                        onClick={() => { this.toggleRecommendedRides() }}
+                        arrowDirection={this.state.isRecommendedRidesVisible} />
+                    <Animated.View style={[{
+                        width: "100%",
+                    },
+                        recommendedRidesAnimatedStyles
+                    ]}>
+                        <RideList
+                            parentScreen={"Home"}
+                            rideScreen={"Ride"}
+                            onRefresh={this.loadNearbyRides}
+                            refreshing={this.state.loading}
+                            navigation={this.navigation}
+                            rides={this.state.rides}
+                            nearbyUsers={this.state.nearbyUsers}
+                            onEndReached={() => {
+                                // needs improvement - creates double request if rides % 10 is 0 and there are 10 rides in db
+                                if (this.state.rides.length % 10 == 0) this.loadNearbyRides(true)
+                                // else means no more upcomming, let's load past rides
+                            }}
+                            onEndReachedThreshold={1.5}
+                        />
+                    </Animated.View>
+                </ScrollView>
                 <BottomNav navigation={this.navigation} />
-            </View>
+            </View >
         );
     }
 }
@@ -131,6 +259,29 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#E6E6E6',
         height: '100%',
-        width: '100%'
+        width: '100%',
+        paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
+    },
+
+    section: {
+        flex: 1,
+        width: "100%",
+        marginTop: 20
+    },
+
+    header: {
+        flexDirection: "row",
+        marginTop: 10,
+        marginHorizontal: 0,
+        minHeight: 20,
+        padding: 10
+    },
+
+    nearbyUsersText: {
+        width: "81%",
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
+        marginTop: 5,
+        fontSize: 18,
+        textAlign: "center"
     }
 })

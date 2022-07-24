@@ -1,10 +1,10 @@
 import React from 'react';
 import {
     StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
-    TouchableNativeFeedback, Alert, Keyboard, Appearance as Appr
+    TouchableNativeFeedback, TouchableWithoutFeedback, Alert, Keyboard, Appearance as Appr
 } from 'react-native';
 import Slider from '../../sliders/slider';
-import Header from '../../headers/headerWBtn';
+import Header from '../../headers/smallHeader';
 import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
@@ -19,19 +19,111 @@ import SelectionListModal from '../../modals/newRide/selectionListModal';
 import RideDistanceModal from '../../modals/newRide/rideDistanceModal';
 import ConfirmationModal from '../../modals/confirmationModal';
 import ShareRideModal from '../../modals/newRide/shareRideModal'
-import BikeIcon from '../../../icons/bikeMinimalistic';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CountingTextInput from '../../countingTextInput';
 import UnitConverter from '../../../utils/UnitConverter';
 import TimeConverter from '../../../utils/TimeConverter';
 import amp from '../../../utils/analyticsAmplitude';
+import MapIcon from "../../../icons/map"
+import ArrowIcon from "../../../icons/arrowDown"
+import PointIcon from "../../../icons/point"
+import DistanceIcon from "../../../icons/distance"
+import ClockIcon from "../../../icons/clock"
+import DurationIcon from "../../../icons/duration"
+import CalendarIcon from "../../../icons/calendar"
+import SpeedIcon from "../../../icons/speed"
+import BikeIcon from "../../../icons/bikeMinimalistic"
+import Button from "../../buttons/button"
+import EditIcon from "../../../icons/edit"
+import CommentsIcon from "../../../icons/comments"
+import ParticpantsIcon from "../../../icons/participants"
+import * as Device from 'expo-device';
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
 i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 
-let rideNameInputRef = null
-let rideCommentInputRef = null
+const rideTypes = {
+    coffeeRide: 1,
+    networking: 2,
+    training: 3,
+    seeing: 4,
+    travel: 5,
+    leisure: 6,
+    sport: 7,
+}
+
+const sourceTitle = {
+    strava: "Strava",
+    gpx: "GPX",
+    free: i18n.t("freeRide")
+}
+
+let textInputRef = null
+
+const SpeedBtn = ({ speed, onPress, selected }) => {
+    let color = ""
+    if (speed < 22) color = "#589D6F"
+    else if (speed < 31) color = "#1d53f5"
+    else color = "#fa0f0f"
+    return <Button
+        onPress={() => { onPress() }}
+        title={speed}
+        style={{
+            backgroundColor: "none",
+            borderColor: color,
+            borderWidth: selected ? 3 : 1,
+            width: "20%",
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
+        }}
+        textStyle={{ color: color, fontWeight: selected ? "bold" : "regular" }}
+    />
+}
+
+const BikeTypeBtn = ({ title, onPress, selected }) => (
+    <Button
+        onPress={() => { onPress() }}
+        title={title}
+        style={{
+            backgroundColor: "none",
+            borderColor: "#000",
+            borderWidth: selected ? 3 : 1,
+            width: "29%",
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
+        }}
+        textStyle={{ color: "#000", fontWeight: selected ? "bold" : "regular" }}
+    />
+)
+
+const ColorBtn = ({ color, title, onPress, selected }) => (
+    <Button
+        onPress={() => { onPress() }}
+        title={title}
+        style={{
+            backgroundColor: "none",
+            borderColor: color,
+            borderWidth: selected ? 3 : 1,
+            width: "auto",
+            height: 35,
+            marginVertical: 3,
+            marginHorizontal: 8,
+            elevation: 0,
+            paddingVertical: 2,
+            paddingHorizontal: 10
+        }}
+        textStyle={{ color: color, fontWeight: selected ? "bold" : "regular" }}
+    />
+)
 
 export default class NewRideScreen extends React.Component {
     constructor(props) {
@@ -49,8 +141,10 @@ export default class NewRideScreen extends React.Component {
         this.state = {
             stravaRideId: null,
             ride: {
-                bike_type: 'road',
+                bike_type: '',
                 group_type: 'A',
+                ride_type: [],
+                difficulty: 0,
                 avg_speed: '0',
                 distance: '0',
                 duration: '0',
@@ -85,28 +179,11 @@ export default class NewRideScreen extends React.Component {
             ucInit: false,
             //UI states
             isImportFromBtnHidden: false,
-            isAvgSpdModalVisible: false,
-            isDistModalVisible: false,
-            isDurModalVisible: false,
             isRideSourceModalVisible: false,
-            isChangeStartCoordsVisible: false,
             isRideDatePickerVisible: false,
             isRideTimePickerVisible: false,
-            isRideTitleModalVisible: false,
-            isRideGroupTypeModalVisible: false,
-            isRideBikeTypeModalVisible: false,
-            isRideCommentModalVisible: false,
-            isRideDistSliderModalVisible: false,
-            isRideVisibilityTypeModalVisible: false,
-            isTrackPointsAdded: false,
-            isDurationSetManually: false,
-            isSpeedSetManually: false,
-            isCreateBtnClicked: false,
-            isAdvancedOptionsVisible: false,
             isRideShareModalVisible: false,
-            importFinished: false,
-            submitBtnTitle: i18n.t("createRideBtn"),
-            routeImportStatus: ''
+            page: 1
         }
     }
 
@@ -153,8 +230,6 @@ export default class NewRideScreen extends React.Component {
                     console.log(err)
                     Alert.alert(i18n.t("error"), err.message)
                 })
-        } else {
-            this.setState({ isRideSourceModalVisible: true })
         }
     }
 
@@ -211,11 +286,6 @@ export default class NewRideScreen extends React.Component {
         this.keyboardDidHideListener.remove()
     }
 
-    handleKeyboardHide() {
-        rideNameInputRef.blur()
-        rideCommentInputRef.blur()
-    }
-
     updatePrefs(items) {
         let newState = this.state.ride
         let changes = this.state.changes
@@ -254,9 +324,9 @@ export default class NewRideScreen extends React.Component {
             state.lon = coords.longitude
             postRide(state)
                 .then(res => {
-                    this.setState({ 
+                    this.setState({
                         newRideId: res.newRideId,
-                        isRideShareModalVisible: true 
+                        isRideShareModalVisible: true
                     })
                 })
                 .catch(err => {
@@ -322,7 +392,7 @@ export default class NewRideScreen extends React.Component {
     async handleImportFrom(selection) {
         switch (selection) {
             case 'strava':
-                this.setState({ isRideSourceModalVisible: false, })
+                this.setState({ isRideSourceModalVisible: false })
                 this.navigation.navigate('MyStravaRides', {})
                 break;
             case 'gpx':
@@ -383,501 +453,369 @@ export default class NewRideScreen extends React.Component {
         })
     }
 
+    handleRideTypeSelect(type) {
+        let rideTypesState = this.state.ride.ride_type
+        if (!rideTypesState.includes(rideTypes[type])) {
+            if (rideTypesState.length >= 3) {
+                rideTypesState.shift()
+            }
+            rideTypesState.push(rideTypes[type])
+        } else {
+            rideTypesState = rideTypesState.filter(rt => rt != rideTypes[type])
+        }
+        this.updatePrefs({ ride_type: rideTypesState })
+    }
+
+    handleBackClick() {
+        if (this.state.page == 1) {
+            this.navigation.goBack()
+        } else {
+            this.setState({ page: 1 })
+        }
+    }
+
     render() {
         const rideDate = new Date(this.state.ride.date == null ? this.defDate : this.state.ride.date);
         const rideTime = new Date(this.state.ride.date).toLocaleTimeString().split(':');
-        let optionsList = []
         if (this.state.ucInit) {
-            optionsList = [
-                {
-                    id: '2', component: <View
-                        style={{ flexDirection: 'row', width: '100%', height: 70 }}>
-                        <CountingTextInput
-                            style={styles.textInput}
-                            setTextInputRef={(ref) => { rideNameInputRef = ref }}
-                            onChangeText={(text) => { this.updatePrefs({ title: text }) }}
-                            placeholder={i18n.t("addRideName")}
-                            limit={150}
-                            defaultValue={this.state.ride.title}
-                        />
-                    </View>
-                },
-                {
-                    id: '3', component: <TouchableNativeFeedback
-                        onPress={() => {
-                            this.openMap()
-                        }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("startPoint")}</Text>
-                            <Text style={styles.optionValue}>
-                                {this.state.ride.start_lat !== null ? `${this.state.ride.start_lat} | ${this.state.ride.start_lon} >` : ''}
-                            </Text>
-                        </View>
-                    </TouchableNativeFeedback>
-
-                },
-                {
-                    id: '4', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isRideDatePickerVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("date")}</Text>
-                            <Text style={styles.optionValue}>
-                                {
-                                    this.state.ride.date !== null ?
-                                        `${months[rideDate.getMonth()]} ${rideDate.getDate()}`
-                                        :
-                                        '–'
-                                }
-                            </Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '5', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isRideTimePickerVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("startTime")}</Text>
-                            <Text style={styles.optionValue}>
-                                {
-                                    this.state.ride.date !== null ?
-                                        `${this.tc.getHour(rideTime[0])}:${rideTime[1]}`
-                                        + ` ${this.tc.getDayPart()}`
-                                        :
-                                        '–'
-                                }
-                            </Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '6', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isAvgSpdModalVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("avgSpeed")}</Text>
-                            <Text style={styles.optionValue}>{
-                                `${this.uc.convert("speed", this.state.ride.avg_speed)}`
-                                + ` ${this.uc.getUnitTitle("speed")}`
-                            }</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '7', component: <Slider
-                        min={10}
-                        max={60}
-                        step={1}
-                        defaultValue={this.state.ride.avg_speed}
-                        onValueChanged={(value) => {
-                            this.updatePrefs({ avg_speed: value });
-                            this.autoDurationOrSpeedSet('spd', value);
-                            this.setState({ isSpeedSetManually: true });
-                        }}
-                    />
-                },
-                {
-                    id: '8', component: <TouchableNativeFeedback
-                        onPress={() => {
-                            if (this.state.ride.source === "free")
-                                this.setState({ isDistModalVisible: true })
-                        }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("distance")}</Text>
-                            <Text style={styles.optionValue}>{
-                                `${this.uc.convert("distance", this.state.ride.distance)}`
-                                + ` ${this.uc.getUnitTitle("distance")}`
-                            }</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '9', component: <Slider
-                        min={0}
-                        max={500000}
-                        step={5000}
-                        disabled={this.state.ride.source !== "free"}
-                        defaultValue={this.state.ride.distance}
-                        onValueChanged={(value) => {
-                            this.updatePrefs({ distance: value })
-                        }}
-                    />
-                },
-                {
-                    id: '10', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isDurModalVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("duration")}</Text>
-                            <Text style={styles.optionValue}>{`${(this.state.ride.duration / 60).toFixed(1)} h`}</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '11', component: <Slider
-                        min={0}
-                        max={1440}
-                        step={30}
-                        defaultValue={this.state.ride.duration}
-                        onValueChanged={(value) => {
-                            this.updatePrefs({ duration: value });
-                            this.autoDurationOrSpeedSet('dur', value);
-                            this.setState({ isDurationSetManually: true });
-                        }}
-                    />
-                },
-                /*{
-                    id: '12', component: <SelectionList
-                        title={i18n.t("groupType")}
-                        defaultValue={this.state.ride.group_type}
-                        items={this.state.groupTypes}
-                        updateSelection={(itemValue) => { this.updatePrefs({ group_type: itemValue }) }} />
-                },*/
-                {
-                    id: '12', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isRideGroupTypeModalVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("groupType")}</Text>
-                            <Text style={styles.optionValue}>{
-                                this.state.groupTypes.find(gt => gt.value == this.state.ride.group_type).label
-                            }</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '13', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isRideBikeTypeModalVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("prefBikeType")}</Text>
-                            <Text style={styles.optionValue}>{
-                                this.state.bikeTypes.find(bt => bt.value == this.state.ride.bike_type).label
-                            }</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                /*{
-                    id: '13', component: <SelectionList
-                        title={i18n.t("prefBikeType")}
-                        defaultValue={this.state.ride.bike_type}
-                        items={this.state.bikeTypes}
-                        updateSelection={(itemValue) => { this.updatePrefs({ bike_type: itemValue }) }} />
-                },*/
-                {
-                    id: '14', component: <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("comments")}</Text>
-                        <Text style={styles.optionValue}></Text>
-                    </View>
-                },
-                {
-                    id: '15', component: <View
-                        style={{ flexDirection: 'row', width: '100%', minHeight: 50 }}>
-                        <CountingTextInput
-                            style={styles.textInput}
-                            setTextInputRef={(ref) => { rideCommentInputRef = ref }}
-                            onChangeText={(text) => { this.updatePrefs({ comment: text }) }}
-                            placeholder={i18n.t("addComments")}
-                            limit={2000}
-                            multiline={true}
-                            defaultValue={this.state.ride.comment}
-                        />
-                    </View>
-                },
-                {
-                    id: '16', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isAdvancedOptionsVisible: !this.state.isAdvancedOptionsVisible }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("advancedOptions")}</Text>
-                            <Text style={styles.optionValue}></Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                }
-            ]
-
-            if (!this.state.isImportFromBtnHidden) {
-                optionsList.unshift({
-                    id: '1', component: <TouchableNativeFeedback
-                        onPress={() => { this.setState({ isRideSourceModalVisible: true }) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("importFrom")}</Text>
-                            <Text style={styles.optionValue}>{
-                                this.state.routeImportStatus
-                            }</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                })
-            }
-
-            if (this.state.isAdvancedOptionsVisible) {
-                optionsList.push({
-                    id: '17', component: <TouchableNativeFeedback
-                        onPress={() => { }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>Watts/kg</Text>
-                            <Text style={styles.optionValue}>
-                                {
-                                    this.state.ride.watts_kg == null ? '-' : this.state.ride.watts_kg / 10
-                                }
-                            </Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                    {
-                        id: '18', component: <Slider
-                            min={9}
-                            max={50}
-                            step={1}
-                            defaultValue={this.state.ride.watts_kg}
-                            onValueChanged={(value) => {
-                                this.updatePrefs({ watts_kg: value > 9 ? value : null })
-                            }}
-                        />
-                    },
-                    {
-                        id: '19', component: <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("participant_limit")}</Text>
-                            <Text style={styles.optionValue}></Text>
-                        </View>
-                    },
-                    {
-                        id: '20', component: <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <TextInput
-                                style={styles.textInput}
-                                onChangeText={(text) => { this.updatePrefs({ participant_limit: text }) }}
-                                placeholder={i18n.t("participant_limit")}
-                                placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
-                                keyboardType="numeric"
-                                defaultValue={this.state.ride.participant_limit}
-                            />
-                        </View>
-                    },
-                    {
-                        id: '21', component: <TouchableNativeFeedback
-                            onPress={() => { this.setState({ isRideVisibilityTypeModalVisible: true }) }}
-                            background={TouchableNativeFeedback.Ripple('#707070', true)}
-                        >
-                            <View
-                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                                <Text style={styles.optionTitle}>{i18n.t("visibility")}</Text>
-                                <Text style={styles.optionValue}>
+            if (this.state.page == 1) {
+                return <TouchableWithoutFeedback
+                    onPress={() => {
+                        textInputRef.blur()
+                        Keyboard.dismiss()
+                    }}>
+                    <KeyboardAvoidingView
+                        behavior={Platform.OS === "ios" ? "padding" : "height"}
+                        style={styles.container}>
+                        <Header onBack={() => this.handleBackClick()}
+                            title={i18n.t("newRideTitle")} />
+                        <View style={styles.inputsView}>
+                            <TouchableNativeFeedback onPress={() => {
+                                if (!this.state.isImportFromBtnHidden)
+                                    this.setState({ isRideSourceModalVisible: true })
+                            }}>
+                                <View style={styles.inputContainer}>
+                                    <MapIcon fill={"#000"} height={25} width={25} />
+                                    <TextInput style={[styles.text]}
+                                        placeholder={i18n.t("selectRoute")}
+                                        value={sourceTitle[this.state.ride.source]}
+                                        editable={false}
+                                        pointerEvents="none"
+                                    />
                                     {
-                                        this.state.visibilityTypes.find(
-                                            v => v.value == this.state.ride.visibility
-                                        ).label
+                                        !this.state.isImportFromBtnHidden ?
+                                            <ArrowIcon
+                                                fill={"#000"}
+                                                height={25}
+                                                width={25}
+                                                style={{
+                                                    marginTop: 2,
+                                                    transform: [{ rotate: "-90deg" }]
+                                                }} /> : null
                                     }
+                                </View>
+                            </TouchableNativeFeedback>
+                            <TouchableNativeFeedback onPress={() => this.openMap()}>
+                                <View style={styles.inputContainer}>
+                                    <PointIcon fill={"#000"} height={25} width={25} />
+                                    <TextInput style={[styles.text]}
+                                        placeholder={i18n.t("startPlace")}
+                                        editable={false}
+                                        pointerEvents="none"
+                                        value={
+                                            this.state.ride.start_lat != null ?
+                                                `${this.state.ride.start_lat} | ${this.state.ride.start_lon}`
+                                                : ''
+                                        }
+                                    />
+                                    <ArrowIcon
+                                        fill={"#000"}
+                                        height={25}
+                                        width={25}
+                                        style={{
+                                            marginTop: 2,
+                                            transform: [{ rotate: "-90deg" }]
+                                        }} />
+                                </View>
+                            </TouchableNativeFeedback>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%", marginRight: 7 }]}>
+                                    <DistanceIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, { width: "47%", marginTop: 4 }]}>
+                                        {i18n.t("distance")}
+                                    </Text>
+                                    <TextInput style={[styles.value, { width: "100%" }]}
+                                        ref={(ref) => textInputRef = ref}
+                                        keyboardType={"numeric"}
+                                        textAlign={"right"}
+                                        onChangeText={(text) => { this.setState({ tmp: text * 1000 }) }}
+                                        onBlur={() => { this.updatePrefs({ distance: this.state.tmp }); textInputRef.clear() }}
+                                        placeholder={`${this.uc.convert("distance", this.state.ride.distance)}`
+                                            + ` ${this.uc.getUnitTitle("distance")}`} />
+
+                                </View>
+                                <View style={[
+                                    styles.inputContainer,
+                                    { width: "49%" }]}>
+                                    <DurationIcon fill={"#000"} height={25} width={25} />
+                                    <Text style={[styles.text, { width: "47%", marginTop: 4 }]}>
+                                        {i18n.t("duration")}
+                                    </Text>
+                                    <TextInput style={[styles.value, { width: "100%" }]}
+                                        ref={(ref) => textInputRef = ref}
+                                        placeholder={`${(this.state.ride.duration / 60).toFixed(1)} h`}
+                                        keyboardType={"numeric"}
+                                        textAlign={"right"}
+                                        onChangeText={
+                                            (text) => this.setState({ tmp: text })
+                                        }
+                                        onBlur={() => {
+                                            this.updatePrefs({ duration: this.state.tmp * 60 });
+                                            textInputRef.clear()
+                                        }}
+                                    />
+                                </View>
+                            </View>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <TouchableNativeFeedback
+                                    onPress={() => this.setState({ isRideDatePickerVisible: true })}>
+                                    <View style={[
+                                        styles.inputContainer,
+                                        { width: "49%", marginRight: 7 }]}>
+                                        <CalendarIcon fill={"#000"} height={25} width={25} />
+                                        <TextInput style={[styles.text, { width: "47%" }]}
+                                            ref={(ref) => textInputRef = ref}
+                                            placeholder={i18n.t("date")} editable={false}
+                                            value={`${months[rideDate.getMonth()]} ${rideDate.getDate()}`}
+                                        />
+                                    </View>
+                                </TouchableNativeFeedback>
+                                <TouchableNativeFeedback
+                                    onPress={() => this.setState({ isRideTimePickerVisible: true })}>
+                                    <View style={[
+                                        styles.inputContainer,
+                                        { width: "49%" }]}>
+                                        <ClockIcon fill={"#000"} height={25} width={25} />
+                                        <TextInput style={[styles.text, { width: "47%" }]}
+                                            ref={(ref) => textInputRef = ref}
+                                            placeholder={i18n.t("startTime")}
+                                            value={`${this.tc.getHour(rideTime[0])}:${rideTime[1]}`
+                                                + ` ${this.tc.getDayPart()}`}
+                                            editable={false}
+                                            pointerEvents="none" />
+                                    </View>
+                                </TouchableNativeFeedback>
+                            </View>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                                <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                    Ride speed {this.uc.getUnitTitle("speed")}:
                                 </Text>
                             </View>
-                        </TouchableNativeFeedback>
-                    })
-            }
-        }
-
-        return <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            style={styles.container}>
-            <FlatList
-                ListHeaderComponent={<Header title={this.state.submitBtnTitle} navigation={this.navigation}
-                    icon={<BikeIcon style={styles.headerIcon} fill={"#fff"} />} onPress={this.handlePostRide} />}
-                style={styles.flatList}
-                data={optionsList}
-                removeClippedSubviews={false}
-                renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={[{
-                        borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20
-                    }, styles.unequalOptionBackground]}>
-                        {item.component}
-                    </View> :
-                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
-                            {item.component}
+                            <View style={styles.optionBtnContainer}>
+                                <SpeedBtn speed={this.uc.convert("speed", 15)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 15 })}
+                                    selected={this.state.ride.avg_speed == 15} />
+                                <SpeedBtn speed={this.uc.convert("speed", 18)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 18 })}
+                                    selected={this.state.ride.avg_speed == 18} />
+                                <SpeedBtn speed={this.uc.convert("speed", 21)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 21 })}
+                                    selected={this.state.ride.avg_speed == 21} />
+                                <SpeedBtn speed={this.uc.convert("speed", 24)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 24 })}
+                                    selected={this.state.ride.avg_speed == 24} />
+                            </View>
+                            <View style={styles.optionBtnContainer}>
+                                <SpeedBtn speed={this.uc.convert("speed", 27)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 27 })}
+                                    selected={this.state.ride.avg_speed == 27} />
+                                <SpeedBtn speed={this.uc.convert("speed", 30)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 30 })}
+                                    selected={this.state.ride.avg_speed == 30} />
+                                <SpeedBtn speed={this.uc.convert("speed", 33)}
+                                    onPress={() => this.updatePrefs({ avg_speed: 33 })}
+                                    selected={this.state.ride.avg_speed == 33} />
+                                <SpeedBtn speed={`>${this.uc.convert("speed", 35)}`}
+                                    onPress={() => this.updatePrefs({ avg_speed: 35 })}
+                                    selected={this.state.ride.avg_speed == 35} />
+                            </View>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                                <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                    {i18n.t("prefBikeType")}:
+                                </Text>
+                            </View>
+                            <View style={styles.optionBtnContainer}>
+                                <BikeTypeBtn title="Road"
+                                    onPress={() => this.updatePrefs({ bike_type: "road" })}
+                                    selected={this.state.ride.bike_type == "road"} />
+                                <BikeTypeBtn title="Gravel"
+                                    onPress={() => this.updatePrefs({ bike_type: "gravel" })}
+                                    selected={this.state.ride.bike_type == "gravel"} />
+                                <BikeTypeBtn title="MTB"
+                                    onPress={() => this.updatePrefs({ bike_type: "mtb" })}
+                                    selected={this.state.ride.bike_type == "mtb"} />
+                            </View>
+                            <View style={styles.optionBtnContainer}>
+                                <BikeTypeBtn title="Touring"
+                                    onPress={() => this.updatePrefs({ bike_type: "touring" })}
+                                    selected={this.state.ride.bike_type == "touring"} />
+                                <BikeTypeBtn title="E-Touring"
+                                    onPress={() => this.updatePrefs({ bike_type: "eTouring" })}
+                                    selected={this.state.ride.bike_type == "eTouring"} />
+                                <BikeTypeBtn title="E-MTB"
+                                    onPress={() => this.updatePrefs({ bike_type: "eMtb" })}
+                                    selected={this.state.ride.bike_type == "eMtb"} />
+                            </View>
+                            <Button
+                                onPress={() => { this.setState({ page: 2 }) }}
+                                title={i18n.t("next")}
+                                style={styles.nextBtn}
+                            />
                         </View>
-                }}
-                keyExtractor={item => item.id}
-            />
-            {
-                this.state.ucInit ? <TextInputModal
-                    type={"numeric"}
-                    visible={this.state.isAvgSpdModalVisible}
-                    defaultValue={this.uc.convert("speed", this.state.ride.avg_speed).toString()}
-                    onSubmit={(value) => {
-                        if (value >= 10) {
-                            this.updatePrefs({
-                                avg_speed: Math.round(this.uc.convertToMetric("speed", value))
-                            });
-                            this.autoDurationOrSpeedSet('spd', value);
-                            this.setState({ isAvgSpdModalVisible: false, isSpeedSetManually: true });
-                        }
-                    }}
-                    onClose={() => { this.setState({ isAvgSpdModalVisible: false }) }}
-                    title={i18n.t("avgSpeed")}
-                /> : null
+                        <RideSourceModal
+                            visible={this.state.isRideSourceModalVisible}
+                            onSubmit={(value) => {
+                                this.handleImportFrom(value)
+                            }}
+                            onClose={() => { this.setState({ isRideSourceModalVisible: false }) }}
+                        />
+                        <DatePicker
+                            visible={this.state.isRideDatePickerVisible}
+                            mode={"date"}
+                            value={rideDate}
+                            minimumDate={this.defDate}
+                            onChange={(date) => { this.handleRideDate(date) }}
+                        />
+                        <DatePicker
+                            visible={this.state.isRideTimePickerVisible}
+                            mode={"time"}
+                            value={rideDate}
+                            onChange={(date) => { this.handleRideTime(date) }}
+                        />
+                    </KeyboardAvoidingView>
+                </TouchableWithoutFeedback>
+            } else if (this.state.page == 2) {
+                return <TouchableWithoutFeedback
+                    onPress={() => Keyboard.dismiss()}>
+                    <KeyboardAvoidingView
+                        behavior={Platform.OS === "ios" ? "padding" : "height"}
+                        style={styles.container}>
+                        <Header onBack={() => this.handleBackClick()}
+                            title={i18n.t("newRideTitle")} />
+                        <View style={styles.inputsView}>
+                            <View style={styles.inputContainer}>
+                                <EditIcon fill={"#000"} height={25} width={25} />
+                                <TextInput
+                                    onChangeText={(title) => { this.updatePrefs({ title: title }) }}
+                                    placeholder={i18n.t("rideName")}
+                                    defaultValue={this.state.ride.title}
+                                    setTextInputRef={(ref) => { textInputRef = ref }}
+                                    limit={150}
+                                    style={styles.textInput}
+                                />
+                            </View>
+                            <View style={[styles.inputContainer, { height: "20%", paddingTop: 10 }]}>
+                                <CommentsIcon fill={"#000"} height={25} width={25} />
+                                <TextInput
+                                    ref={(ref) => textInputRef = ref}
+                                    style={[styles.textInput, { height: "100%", textAlignVertical: "top" }]}
+                                    onChangeText={(text) => {
+                                        this.updatePrefs({ comment: text })
+                                    }}
+                                    limit={2000}
+                                    placeholder={i18n.t("commentsNDetails")}
+                                    defaultValue={this.state.ride.comment}
+                                    multiline={true} />
+                            </View>
+                            <View style={styles.inputContainer}>
+                                <ParticpantsIcon fill={"#000"} height={25} width={25} />
+                                <Text style={[styles.text, { width: "47%", marginTop: 4 }]}>
+                                    {i18n.t("participant_limit")}
+                                </Text>
+                                <TextInput
+                                    ref={(ref) => textInputRef = ref}
+                                    style={[
+                                        styles.value,
+                                        { textAlign: "right", width: "100%" }
+                                    ]}
+                                    keyboardType='numeric'
+                                    onChangeText={
+                                        (text) => this.updatePrefs({ participant_limit: text })
+                                    }
+                                    defaultValue={this.state.ride.participant_limit}
+                                />
+                            </View>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                                <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                    Ride difficulty:
+                                </Text>
+                            </View>
+                            <View style={styles.optionBtnContainer}>
+                                <ColorBtn color={"#589D6F"} title="#easy"
+                                    onPress={() => { this.updatePrefs({ difficulty: 1 }) }}
+                                    selected={this.state.ride.difficulty == 1} />
+                                <ColorBtn color={"#1d53f5"} title="#medium"
+                                    onPress={() => { this.updatePrefs({ difficulty: 2 }) }}
+                                    selected={this.state.ride.difficulty == 2} />
+                                <ColorBtn color={"#fa0f0f"} title="#hard"
+                                    onPress={() => { this.updatePrefs({ difficulty: 3 }) }}
+                                    selected={this.state.ride.difficulty == 3} />
+                            </View>
+                            <View style={{ flexDirection: "row", width: "90%" }}>
+                                <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
+                                <Text style={[styles.headText, { marginLeft: 5 }]}>
+                                    Ride type:
+                                </Text>
+                            </View>
+                            <View style={styles.optionBtnContainer}>
+                                <ColorBtn color={"#000"} title="#coffeeride"
+                                    onPress={() => { this.handleRideTypeSelect("coffeeRide") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.coffeeRide)} />
+                                <ColorBtn color={"#000"} title="#networking"
+                                    onPress={() => { this.handleRideTypeSelect("networking") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.networking)} />
+                                <ColorBtn color={"#000"} title="#training"
+                                    onPress={() => { this.handleRideTypeSelect("training") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.training)} />
+                                <ColorBtn color={"#000"} title="#seeing"
+                                    onPress={() => { this.handleRideTypeSelect("seeing") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.seeing)} />
+                                <ColorBtn color={"#000"} title="#travel"
+                                    onPress={() => { this.handleRideTypeSelect("travel") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.travel)} />
+                                <ColorBtn color={"#000"} title="#leisure"
+                                    onPress={() => { this.handleRideTypeSelect("leisure") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.leisure)} />
+                                <ColorBtn color={"#000"} title="#sport"
+                                    onPress={() => { this.handleRideTypeSelect("sport") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.sport)} />
+                            </View>
+                            <Button
+                                onPress={() => { this.handlePostRide() }}
+                                title={i18n.t("save")}
+                                style={styles.nextBtn}
+                            />
+                        </View>
+                        <ShareRideModal
+                            visible={this.state.isRideShareModalVisible}
+                            onClose={() => {
+                                this.setState({ isRideShareModalVisible: false })
+                                this.navigation.navigate('Home', { refresh: true })
+                            }}
+                            newRideId={this.state.newRideId}
+                            date={this.state.ride.date}
+                        />
+                    </KeyboardAvoidingView>
+                </TouchableWithoutFeedback>
             }
-            {
-                this.state.ucInit ? <TextInputModal
-                    type={"numeric"}
-                    visible={this.state.isDistModalVisible}
-                    defaultValue={this.uc.convert("distance", this.state.ride.distance / 1000).toString()}
-                    onSubmit={(value) => {
-                        this.updatePrefs({ distance: this.uc.convertToMetric("distance", value * 1000) });
-                        this.setState({ isDistModalVisible: false });
-                    }}
-                    onClose={() => { this.setState({ isDistModalVisible: false }) }}
-                    title={i18n.t("distance")}
-                /> : null
-            }
-            <TextInputModal
-                type={"numeric"}
-                visible={this.state.isDurModalVisible}
-                defaultValue={(this.state.ride.duration / 60).toString()}
-                onSubmit={(value) => {
-                    this.updatePrefs({ duration: (value * 60) });
-                    this.autoDurationOrSpeedSet('dur', value);
-                    this.setState({ isDurModalVisible: false, isDurationSetManually: true });
-                }}
-                onClose={() => { this.setState({ isDurModalVisible: false }) }}
-                title={i18n.t("duration")}
-            />
-            <RideSourceModal
-                visible={this.state.isRideSourceModalVisible}
-                onSubmit={(value) => {
-                    this.handleImportFrom(value)
-                }}
-                onClose={() => { this.setState({ isRideSourceModalVisible: false }) }}
-            />
-            <DatePicker
-                visible={this.state.isRideDatePickerVisible}
-                mode={"date"}
-                value={rideDate}
-                minimumDate={this.defDate}
-                onChange={(date) => { this.handleRideDate(date) }}
-            />
-            <DatePicker
-                visible={this.state.isRideTimePickerVisible}
-                mode={"time"}
-                value={rideDate}
-                onChange={(date) => { this.handleRideTime(date) }}
-            />
-            <ConfirmationModal
-                visible={this.state.isChangeStartCoordsVisible}
-                title={i18n.t("changeStartCoordsModalTitle")}
-                onSubmit={() => {
-                    this.setState({ isChangeStartCoordsVisible: false })
-                    this.openMap()
-                }}
-                closeBtn={this.state.ride.source !== "free"}
-                submitBtnTitle={i18n.t("changeStartCoordsPositive")}
-                closeBtnTitle={i18n.t("changeStartCoordsNegative")}
-                onClose={() => {
-                    this.setState({ isChangeStartCoordsVisible: false })
-                }}
-            />
-            <TextInputModal
-                type={"default"}
-                visible={this.state.isRideTitleModalVisible}
-                defaultValue={this.state.ride.title}
-                placeholder={i18n.t("addRideName")}
-                onSubmit={(value) => {
-                    this.updatePrefs({ title: value.substring(0, 150) });
-                    this.setState({
-                        isRideTitleModalVisible: false,
-                        isRideBikeTypeModalVisible: true
-                    });
-                }}
-                closeBtn={false}
-                onClose={() => {
-                    this.setState({ isRideTitleModalVisible: false });
-                }}
-                title={i18n.t("addRideName")}
-            />
-            <SelectionListModal
-                visible={this.state.isRideGroupTypeModalVisible}
-                title={i18n.t("groupType")}
-                options={this.state.groupTypes}
-                onClose={() => this.setState({ isRideGroupTypeModalVisible: false })}
-                onSubmit={(value) => {
-                    this.updatePrefs({ group_type: value })
-                    this.setState({
-                        isRideGroupTypeModalVisible: false
-                    })
-                }} />
-            <SelectionListModal
-                visible={this.state.isRideBikeTypeModalVisible}
-                title={i18n.t("prefBikeType")}
-                options={this.state.bikeTypes}
-                onClose={() => this.setState({ isRideBikeTypeModalVisible: false })}
-                onSubmit={(value) => {
-                    this.updatePrefs({ bike_type: value })
-                    this.setState({
-                        isRideBikeTypeModalVisible: false,
-                        isChangeStartCoordsVisible: !this.state.importFinished,
-                        importFinished: true
-                    })
-                }} />
-            <SelectionListModal
-                visible={this.state.isRideVisibilityTypeModalVisible}
-                title={i18n.t("visibility")}
-                options={this.state.visibilityTypes}
-                onClose={() => this.setState({ isRideVisibilityTypeModalVisible: false })}
-                onSubmit={(value) => {
-                    this.updatePrefs({ visibility: value })
-                    this.setState({
-                        isRideVisibilityTypeModalVisible: false,
-                    })
-                }} />
-            <RideDistanceModal
-                visible={this.state.isRideDistSliderModalVisible}
-                title={i18n.t("distance")}
-                defaultValue={this.state.ride.distance}
-                onClose={() => this.setState({ isRideDistSliderModalVisible: false })}
-                onSubmit={(value) => {
-                    this.updatePrefs({ distance: value })
-                    this.setState({
-                        isRideDistSliderModalVisible: false,
-                        isRideDatePickerVisible: true
-                    })
-                }} />
-            <ShareRideModal 
-                visible={this.state.isRideShareModalVisible}
-                onClose={() => {
-                    this.setState({ isRideShareModalVisible: false })
-                    this.navigation.navigate('Home', { refresh: true })
-                }}
-                newRideId={this.state.newRideId}
-                date={this.state.ride.date}
-            />
-        </KeyboardAvoidingView>
+        } else {
+            return null
+        }
     }
 }
 
@@ -886,52 +824,66 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#fff',
         borderTopLeftRadius: 20,
-        borderTopRightRadius: 20
-    },
-
-    flatList: {
-        borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
     },
 
-    unequalOptionBackground: {
-        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
+    inputsView: {
+        height: "100%",
+        paddingTop: 20,
+        alignItems: "center"
     },
 
-    equalOptionBackground: {
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
+    inputContainer: {
+        width: "90%",
+        height: 40,
+        flexDirection: "row",
+        borderColor: "#000",
+        borderWidth: 1,
+        borderRadius: 10,
+        paddingTop: 5,
+        paddingLeft: 5,
+        marginVertical: 3
     },
 
-    optionTitle: {
-        fontSize: 16,
-        top: 13,
-        left: 20,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+    headText: {
+        fontSize: 20,
+        marginVertical: 5,
+        width: "90%",
+        textAlign: "left"
     },
 
-    optionValue: {
-        position: 'absolute',
-        top: 13,
-        right: 20,
-        fontSize: 16,
-        fontWeight: '200',
-        opacity: 0.5,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+    text: {
+        width: "83%",
+        marginTop: -4,
+        marginLeft: 10,
+        color: "#000"
     },
 
     textInput: {
-        width: "100%",
-        borderRadius: 5,
-        paddingVertical: 10,
-        paddingHorizontal: 20,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+        width: "90%",
+        marginTop: 0,
+        marginLeft: 10,
+        height: 27,
     },
 
-    headerIcon: {
-        height: 109,
-        width: 109,
-        alignItems: 'center',
-        justifyContent: 'center',
+    placeholder: {
+        opacity: 0.3
+    },
+
+    value: {
+        position: "absolute",
+        right: 5,
+        top: Device.brand === "Apple" ? 10 : 5,
+    },
+
+    nextBtn: {
+        marginTop: "10%"
+    },
+
+    optionBtnContainer: {
+        flexDirection: "row",
+        width: "90%",
+        flexWrap: "wrap",
+        justifyContent: "center"
     }
 });

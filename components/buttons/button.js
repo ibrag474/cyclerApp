@@ -15,7 +15,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#589D6F',
-        borderRadius: 25
+        borderRadius: 15,
+        elevation: 2
     },
     appButtonText: {
         fontSize: 16,

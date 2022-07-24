@@ -1,22 +1,30 @@
-import React from 'react';
+import React from 'react'
 import {
     StyleSheet, View, Text, TouchableNativeFeedback, BackHandler, Alert,
-    Appearance as Appr
-} from 'react-native';
-import i18n from "../../../i18n";
-import Svg, { Circle } from 'react-native-svg';
-import Bicycler from '../../../icons/bicycler'
+    Appearance as Appr, Image
+} from 'react-native'
+import i18n from "../../../i18n"
+import Svg, { Rect } from "react-native-svg"
 
-const colorScheme = Appr.getColorScheme()
-const svgCircleColors = {
-    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
-    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
-}
+const titles = [
+    i18n.t("regPage1Header"),
+    i18n.t("regPage2Header"),
+    i18n.t("regPage3Header"),
+    i18n.t("regPage4Header")
+]
+
+const texts = [
+    i18n.t("regPage1Text"),
+    i18n.t("regPage2Text"),
+    i18n.t("regPage3Text"),
+    i18n.t("regPage4Text")
+]
 
 export default class GetStartedScreen extends React.Component {
     constructor(props) {
         super(props)
-        this.navigation = this.props.navigation;
+        this.navigation = this.props.navigation
+        this.state = { page: 1 }
     }
 
     componentDidMount() {
@@ -40,25 +48,67 @@ export default class GetStartedScreen extends React.Component {
         return true;
     }
 
+    nextPage() {
+        if (this.state.page < 4) {
+            this.setState({ page: this.state.page + 1 })
+        } else {
+            this.navigation.replace('Login')
+        }
+    }
+
     render() {
         return (
             <View style={styles.container}>
                 <View style={styles.header}>
-                    <Svg style={styles.circle}>
-                        <Circle
-                            cx="50"
-                            cy="100"
-                            r="300"
-                            stroke={svgCircleColors.stroke}
-                            strokeWidth="2px"
-                            fill={svgCircleColors.fill} />
-                    </Svg>
-                    <Bicycler style={styles.headerIcon} />
-                    <Text style={styles.headerTitle}>{i18n.t("startJourney")}</Text>
-                    <Text style={styles.headerText}>{i18n.t("plan")}</Text>
+                    <Image
+                        source={require('../../../icons/image1.png')}
+                        style={{ height: "100%" }}
+                    />
                 </View>
+                <Text style={styles.headerTitle}>
+                    {titles[this.state.page-1]}
+                </Text>
+                <Text style={styles.headerText}>{texts[this.state.page-1]}</Text>
+                <Svg height="30px" width="80%" viewBox="0 0 450 80">
+                    <Rect
+                        x="0"
+                        y="2"
+                        width="100"
+                        height="25"
+                        stroke="#589F6F"
+                        strokeWidth="5"
+                        fill={this.state.page == 1 ? "#589F6F" : "#FFF"}
+                    />
+                    <Rect
+                        x="120"
+                        y="2"
+                        width="100"
+                        height="25"
+                        stroke="#589F6F"
+                        strokeWidth="5"
+                        fill={this.state.page == 2 ? "#589F6F" : "#FFF"}
+                    />
+                    <Rect
+                        x="240"
+                        y="2"
+                        width="100"
+                        height="25"
+                        stroke="#589F6F"
+                        strokeWidth="5"
+                        fill={this.state.page == 3 ? "#589F6F" : "#FFF"}
+                    />
+                    <Rect
+                        x="360"
+                        y="2"
+                        width="100"
+                        height="25"
+                        stroke="#589F6F"
+                        strokeWidth="5"
+                        fill={this.state.page == 4 ? "#589F6F" : "#FFF"}
+                    />
+                </Svg>
                 <TouchableNativeFeedback
-                    onPress={() => { this.navigation.replace('Login') }}
+                    onPress={() => { this.nextPage() }}
                 >
                     <View style={styles.button}>
                         <Text style={styles.buttonTitle}>{i18n.t("getStarted").toUpperCase()}</Text>
@@ -72,7 +122,7 @@ export default class GetStartedScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
         height: '100%',
         width: '100%',
         alignItems: "center"
@@ -80,8 +130,8 @@ const styles = StyleSheet.create({
 
     header: {
         width: '100%',
-        height: "80%",
-        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
+        height: "50%",
+        backgroundColor: "#2c5238",
         alignItems: "center"
     },
 
@@ -92,24 +142,20 @@ const styles = StyleSheet.create({
     },
 
     headerTitle: {
-        position: 'absolute',
         width: '80%',
         textAlign: 'center',
-        fontSize: 42,
+        fontSize: 27,
         fontWeight: 'bold',
-        color: '#fff',
-        bottom: 130,
-        textShadowColor: '#000',
-        textShadowOffset: { width: 0, height: 1 },
-        textShadowRadius: 10
+        color: '#589F6F',
+        marginVertical: "8%"
     },
 
     headerText: {
-        position: 'absolute',
         width: '80%',
         textAlign: 'center',
-        color: '#fff',
-        bottom: 50,
+        fontSize: 20,
+        color: '#000',
+        marginBottom: "6%"
     },
 
     footerText: {
@@ -137,28 +183,15 @@ const styles = StyleSheet.create({
         width: '80%',
         height: 50,
         borderRadius: 25,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#2a2a2a",
-        marginTop: 10,
-        marginBottom: 10,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
+        marginTop: "3%"
     },
 
     buttonTitle: {
-        color: Appr.getColorScheme() === "light" ? "#589F6F" : "#fff",
+        color: Appr.getColorScheme() === "light" ? "#fff" : "#fff",
         fontSize: 16,
         textAlign: 'center',
         marginTop: 13,
         width: '100%'
-    },
-
-    listElement: {
-        width: '100%',
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-
-    circle: {
-        position: 'absolute',
-        right: '5%',
-        zIndex: -1,
-    },
+    }
 });

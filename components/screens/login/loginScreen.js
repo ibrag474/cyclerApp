@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    StyleSheet, View, Text, FlatList, TouchableNativeFeedback,
+    StyleSheet, View, Text, FlatList, Image,
     Linking, Platform, Appearance as Appr, Alert
 } from 'react-native';
 import i18n from "../../../i18n";
@@ -13,7 +13,6 @@ import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
-import jwtDecode from "jwt-decode"
 import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
@@ -216,18 +215,12 @@ export default class LoginScreen extends React.Component {
                 <FlatList
                     ListHeaderComponent={
                         <View style={styles.header}>
-                            <Svg style={styles.circle}>
-                                <Circle
-                                    cx="50"
-                                    cy="100"
-                                    r="300"
-                                    stroke={svgCircleColors.stroke}
-                                    strokeWidth="2px"
-                                    fill={svgCircleColors.fill} />
-                            </Svg>
-                            <Bicycler style={styles.headerIcon} />
+                            <Image
+                                source={require('../../../icons/image1.png')}
+                                style={{ height: "80%" }}
+                            />
                             <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
-                            <View style={styles.radiusMaker}></View>
+
                         </View>
                     }
                     ListFooterComponent={
@@ -287,8 +280,8 @@ const styles = StyleSheet.create({
 
     header: {
         width: '100%',
-        height: 400,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2c5238",
+        height: 425,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
         alignItems: "center"
     },
 
@@ -304,11 +297,8 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 34,
         fontWeight: 'bold',
-        color: '#fff',
-        bottom: 50,
-        textShadowColor: '#000',
-        textShadowOffset: { width: 0, height: 1 },
-        textShadowRadius: 10
+        color: '#589F6F',
+        bottom: 15,
     },
 
     footerText: {
@@ -327,25 +317,17 @@ const styles = StyleSheet.create({
         textDecorationLine: "underline"
     },
 
-    radiusMaker: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 22,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-    },
-
     button: {
         flexDirection: 'row',
         width: '80%',
         height: 50,
         borderRadius: 25,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
+        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
+        borderColor: "#589F6F",
+        borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+
     },
 
     buttonTitle: {
