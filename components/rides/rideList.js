@@ -88,8 +88,8 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 <Text style={styles.text}>
                     {i18n.t(item.bike_type)}
                 </Text>
-                <Text style={[styles.text, { color: rideDifficulty[item.difficulty].color }]}>
-                    {rideDifficulty[item.difficulty].title}
+                <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
+                    {rideDifficulty[item.difficulty]?.title}
                 </Text>
                 <View style={{ width: 80 }}>
                     <TextTicker
@@ -100,7 +100,7 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                         repeatSpacer={100}
                         marqueeDelay={1000}
                     >
-                        {item.ride_type.map(rt => `${rideTypes[rt]} `)}
+                        {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
                     </TextTicker>
                 </View>
             </View>
