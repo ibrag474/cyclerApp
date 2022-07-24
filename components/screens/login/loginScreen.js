@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
-    Linking, Platform, Appearance as Appr, Alert
+    Linking, Platform, Appearance as Appr, Alert, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
     },
 
     buttonTitle: {
-        color: '#fff',
+        color: '#000',
         fontSize: 16,
         textAlign: 'center',
         marginTop: 13,
