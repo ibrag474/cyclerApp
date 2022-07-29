@@ -189,14 +189,15 @@ export default class HomeScreen extends React.Component {
                             icon={<SettingsIcon fill={"#000"}
                                 style={{ width: 37, height: 37 }} />}
                             onPress={() => { }}
-                            style={{ width: 37, height: 37, backgroundColor: "none" }} />
+                            style={styles.settingsBtn} />
                         <Text style={styles.nearbyUsersText}>
                             {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                         </Text>
                         <NewRideButton onPress={() => {
                             amp.track('NAV_NEW_RIDE_CLICKED')
                             this.navigation.navigate('NewRide', {})
-                        }} />
+                        }}
+                            style={{ position: "absolute", top: 5, right: 10 }} />
                     </View>
                     <SectionDropdownBtn
                         title={"My active rides"}
@@ -270,17 +271,25 @@ const styles = StyleSheet.create({
     },
 
     header: {
-        flexDirection: "row",
-        marginTop: 10,
-        marginHorizontal: 0,
-        minHeight: 20,
-        padding: 10
+        minHeight: 50,
+        marginTop: 10
+    },
+
+    settingsBtn: {
+        position: "absolute",
+        top: 5,
+        left: 10,
+        width: 37, 
+        height: 37, 
+        backgroundColor: "none"
     },
 
     nearbyUsersText: {
-        width: "81%",
+        position: "absolute",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
-        marginTop: 5,
+        top: 10,
+        left: 0,
+        right: 0,
         fontSize: 18,
         textAlign: "center"
     }

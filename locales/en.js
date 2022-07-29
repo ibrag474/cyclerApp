@@ -58,7 +58,7 @@ export default {
     rideManageModalTitle: 'Ride Management',
     qRideManage: 'What do you want to do?',
     seenBy: "Seen by",
-    nearbyUsersNumber: "There are %{nearbyUsers} users in your area",
+    nearbyUsersNumber: "%{nearbyUsers} users in your area",
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",

@@ -26,19 +26,21 @@ const Header = ({ navigation, title, onBack }) => {
 
 }
 
-const appleTitleTop = Device.deviceYearClass >= 2017 ? 49 : 46
+const appleTitleTop = Device.deviceYearClass >= 2017 ? 51 : 48
+const appleHeaderTop = Device.deviceYearClass >= 2017 ? 10 : 0
 
 const styles = StyleSheet.create({
     container: {
         height: 100,
         width: '100%',
         flexDirection: 'row',
+        marginTop: Device.manufacturer >= "Apple" ? appleHeaderTop : 0 
     },
 
     title: {
-        marginTop: Device.manufacturer == "Apple" ? appleTitleTop : 46,
+        marginTop: Device.manufacturer == "Apple" ? appleTitleTop : 48,
         marginLeft: 80,
-        fontSize: 34,
+        fontSize: 30,
     }
 });
 

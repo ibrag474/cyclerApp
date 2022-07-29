@@ -2,10 +2,10 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity, Text } from "react-native";
 import PlusIcon from '../../icons/plus_bold';
 import CheckIcon from '../../icons/check'
-const NewRideButton = ({ onPress, member }) => {
+const NewRideButton = ({ onPress, member, style }) => {
     return <TouchableOpacity 
         onPress={onPress} 
-        style={[styles.appButtonContainer, {backgroundColor: member ? '#fff' : '#589D6F'}]}>
+        style={[styles.appButtonContainer, style, {backgroundColor: member ? '#fff' : '#589D6F'}]}>
         {
             member ? <CheckIcon style={styles.icon} fill={"#589D6F"} /> : <PlusIcon style={styles.icon} fill={"#fff"} />
         }
