@@ -1,5 +1,5 @@
 import ArrowDown from '../../icons/arrowDown'
-import { View, Text, TouchableWithoutFeedback } from "react-native"
+import { View, Text, TouchableWithoutFeedback, Appearance as Appr } from "react-native"
 
 const sectionDropdownBtn = ({ title, onClick, arrowDirection }) => (
     <TouchableWithoutFeedback onPress={() => { onClick() }}>
@@ -9,9 +9,12 @@ const sectionDropdownBtn = ({ title, onClick, arrowDirection }) => (
             marginHorizontal: 10,
             marginVertical: 10
         }}>
-            <Text style={{ fontSize: 20 }}>{title}</Text>
+            <Text style={{ 
+                fontSize: 20,
+                color: Appr.getColorScheme() === "light" ? "#000" : "#FFF",
+            }}>{title}</Text>
             <ArrowDown
-                fill="#000"
+                fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
                 style={{
                     marginLeft: 10,
                     height: 25,

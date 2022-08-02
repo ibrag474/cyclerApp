@@ -186,7 +186,8 @@ export default class HomeScreen extends React.Component {
                 <ScrollView>
                     <View style={styles.header}>
                         <Button
-                            icon={<SettingsIcon fill={"#000"}
+                            icon={<SettingsIcon 
+                                fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
                                 style={{ width: 37, height: 37 }} />}
                             onPress={() => { }}
                             style={styles.settingsBtn} />
@@ -258,7 +259,7 @@ export default class HomeScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#E6E6E6',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         height: '100%',
         width: '100%',
         paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20

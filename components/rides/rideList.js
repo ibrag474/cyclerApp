@@ -48,7 +48,7 @@ const rideTypes = [
     "#leisure", "#sport"
 ]
 
-const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
+const renderItem = (item, onPress, onLongPress, uc, tc) => {
     let award
     if (item.author_rides > 10
         && item.author_rides <= 50) award = <Medal width={13} height={14} fill={"#CD7F32"} />
@@ -103,9 +103,6 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                         {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
                     </TextTicker>
                 </View>
-            </View>
-            <View style={styles.joinBtnView}>
-                <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
             </View>
             <View style={styles.rideTitleView}>
                 <View style={{
@@ -222,7 +219,6 @@ export class RideList extends React.Component {
                                 })
                         },
                         () => { },
-                        (rideId) => this.handleJoinRide(rideId),
                         this.uc, this.tc
                     )}
                     ListEmptyComponent={<ListEmptyComponent />}
@@ -289,7 +285,6 @@ export class MyRideListWHeader extends RideList {
                                 rideToManage: { id: item.id, participants: item.participants }
                             })
                         },
-                        (rideId) => this.handleJoinRide(rideId),
                         this.uc, this.tc
                     )}
                     keyExtractor={item => item.id}
@@ -318,7 +313,6 @@ export class MyRideListWHeader extends RideList {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
     },
@@ -326,7 +320,6 @@ const styles = StyleSheet.create({
     flatList: {
         height: '100%',
         width: '100%',
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20
     },
@@ -349,9 +342,9 @@ const styles = StyleSheet.create({
 
     itemLeft: {
         position: 'absolute',
-        left: 30,
+        left: 25,
         bottom: 0,
-        height: '32%'
+        height: '30%'
     },
 
     itemMiddle: {
@@ -367,9 +360,9 @@ const styles = StyleSheet.create({
 
     itemRight: {
         position: 'absolute',
-        right: 50,
+        right: 25,
         bottom: 0,
-        height: '32%'
+        height: '30%'
     },
 
     text: {

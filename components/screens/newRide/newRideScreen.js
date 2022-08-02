@@ -494,10 +494,7 @@ export default class NewRideScreen extends React.Component {
                                 if (!this.state.isImportFromBtnHidden)
                                     this.setState({ isRideSourceModalVisible: true })
                             }}>
-                                <View style={[
-                                    styles.inputContainer,
-                                    { marginTop: Dimensions.get('window').height * 0.2 - 120 }
-                                ]}>
+                                <View style={styles.inputContainer}>
                                     <MapIcon fill={"#000"} height={25} width={25} />
                                     <TextInput style={[styles.text]}
                                         value={
@@ -612,10 +609,7 @@ export default class NewRideScreen extends React.Component {
                                     </View>
                                 </TouchableNativeFeedback>
                             </View>
-                            <View style={{
-                                flexDirection: "row",
-                                marginTop: Dimensions.get('window').height * 0.2 - 130
-                            }}>
+                            <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     Ride speed {this.uc.getUnitTitle("speed")}:
@@ -649,10 +643,7 @@ export default class NewRideScreen extends React.Component {
                                     onPress={() => this.updatePrefs({ avg_speed: 35 })}
                                     selected={this.state.ride.avg_speed == 35} />
                             </View>
-                            <View style={{
-                                flexDirection: "row",
-                                marginTop: Dimensions.get('window').height * 0.2 - 130
-                            }}>
+                            <View style={{flexDirection: "row" }}>
                                 <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     {i18n.t("prefBikeType")}:
@@ -759,10 +750,7 @@ export default class NewRideScreen extends React.Component {
                                     defaultValue={this.state.ride.participant_limit}
                                 />
                             </View>
-                            <View style={{
-                                flexDirection: "row",
-                                marginTop: Dimensions.get('window').height * 0.2 - 130
-                            }}>
+                            <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     Ride difficulty:
@@ -779,10 +767,7 @@ export default class NewRideScreen extends React.Component {
                                     onPress={() => { this.updatePrefs({ difficulty: 3 }) }}
                                     selected={this.state.ride.difficulty == 3} />
                             </View>
-                            <View style={{
-                                flexDirection: "row",
-                                marginTop: Dimensions.get('window').height * 0.2 - 130
-                            }}>
+                            <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     Ride type:
@@ -894,7 +879,7 @@ const styles = StyleSheet.create({
 
     nextBtn: {
         width: "100%",
-        marginTop: "10%"
+        marginTop: Dimensions.get('window').height * 0.7 - 420
     },
 
     optionBtnContainer: {
