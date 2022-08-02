@@ -1,16 +1,20 @@
 import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    ImageBackground, Clipboard, BackHandler, Linking,
+    Image, Clipboard, BackHandler, Linking,
     Appearance as Appr, Share, Platform, Alert
 } from 'react-native'
 import * as Location from 'expo-location'
-import BackBtn from '../../buttons/backButton'
+import Header from '../../headers/smallHeader';
 import SendIcon from '../../../icons/send'
 import i18n from "../../../i18n"
 import { getRide, getRideParticipants, joinRide, leaveRide }
     from "../../../api/ridesApi"
 import Button from '../../buttons/button'
+import DistanceIcon from "../../../icons/distance"
+import SpeedIcon from "../../../icons/speed"
+import BikeIcon from "../../../icons/bikeMinimalistic"
+import DurationIcon from "../../../icons/duration"
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message"
 import { deepEqual } from '../../../utils/objectComparison'
@@ -26,7 +30,10 @@ import amp from '../../../utils/analyticsAmplitude'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
-i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
+
+const weekDays = [i18n.t("sun"), i18n.t("mon"), i18n.t("tue"), i18n.t("wed"),
+i18n.t("thu"), i18n.t("fri"), i18n.t("sat")]
 
 const groupType = {
     M: i18n.t("man"),
@@ -468,15 +475,11 @@ export default class RideScreen extends React.Component {
     }
 
     render() {
-        let list = this.state.rideLoaded ?
-            renderItems(this, this.navigation, this.state.ride, this.uc, this.tc, this.state.permissions)
-            : []
-        return <View style={styles.container}>
-            <FlatList
-                ListHeaderComponent={<View style={styles.headerContainer}>
-                    <BackBtn onPress={() => {
-                        this.onBackPressed()
-                    }} />
+        if (this.state.rideLoaded) {
+            return <View style={styles.container}>
+                <Header onBack={() => this.navigation.goBack()}
+                    title={this.state.ride.title} />
+                <View style={styles.contentContainer}>
                     <TouchableNativeFeedback
                         onPress={() => {
                             if (this.state.ride.source === "gpx") {
@@ -497,48 +500,92 @@ export default class RideScreen extends React.Component {
                             }
                         }}
                     >
-                        <ImageBackground
-                            source={{ uri: this.state.ride.mapImg }}
-                            style={{
-                                flex: 1, resizeMode: 'cover', justifyContent: 'center',
-                                alignItems: 'center', paddingTop: 100
-                            }}>
-                            <View style={styles.buttonContainer}>
-                                <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
-                                {
-                                    this.state.ride.editable ?
-                                        <Button
-                                            style={{ marginLeft: 10 }}
-                                            onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
-                                            title={i18n.t('edit')} />
-                                        : null
-                                }
-                            </View>
-                        </ImageBackground>
-                    </TouchableNativeFeedback>
-
-                    <View style={styles.radiusMaker}></View>
-                </View>
-                }
-                style={styles.flatList}
-                data={list}
-                renderItem={({ item, index }) => {
-                    return index == 0 ? <View style={[{
-                        borderTopLeftRadius: 20,
-                        borderTopRightRadius: 20
-                    }, styles.unequalOptionBackground]}>
-                        {item.component}
-                    </View> :
-                        <View style={index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground}>
-                            {item.component}
+                        <View style={{ width: "100%", height: 260 }}>
+                            <Image
+                                source={{ uri: this.state.ride.mapImg }}
+                                style={{
+                                    flex: 1, resizeMode: 'cover', justifyContent: 'center',
+                                    alignItems: 'center', width: "100%", height: 260
+                                }}>
+                            </Image>
                         </View>
-                }}
-                keyExtractor={item => item.id}
-            />
-            <FlashMessage style={styles.flashMessage} />
-        </View>
+                    </TouchableNativeFeedback>
+                    <Text style={styles.dateText}>
+                        {`${months[new Date(this.state.ride.date).getMonth()]}`
+                            + ` ${new Date(this.state.ride.date).getDate()} `}
+                        {weekDays[new Date(this.state.ride.date).getDay()]}
+                        {` ${getTime(this.tc.getHour(new Date(this.state.ride.date).getHours()),
+                            new Date(this.state.ride.date).getMinutes())}`
+                            + ` ${this.tc.getDayPart()}`}
+
+                    </Text>
+                    <View style={styles.shadowedContainer}>
+                        <View style={{ flexDirection: "row" }}>
+                            <View style={styles.paramTextContainer}>
+                                <DistanceIcon fill={"#000"} height={25} width={25} />
+                                <Text style={styles.paramText}>
+                                    {`${this.uc.convert("distance", this.state.ride.distance)}`
+                                        + ` ${this.uc.getUnitTitle("distance")}`}</Text>
+                            </View>
+                            <View style={styles.paramTextContainer}>
+                                <BikeIcon fill={"#000"} height={25} width={25} />
+                                <Text style={styles.paramText}>
+                                    {i18n.t(this.state.ride.bike_type)}
+                                </Text>
+                            </View>
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <View style={styles.paramTextContainer}>
+                                <SpeedIcon fill={"#000"} height={25} width={25} />
+                                <Text style={styles.paramText}>
+                                    {`${this.uc.convert("speed", this.state.ride.avg_speed)}`
+                                        + ` ${this.uc.getUnitTitle("speed")}`}</Text>
+                            </View>
+                            <View style={styles.paramTextContainer}>
+                                <DurationIcon fill={"#000"} height={20} width={20} />
+                                <Text style={styles.paramText}>
+                                    {`${(this.state.ride.duration / 60).toFixed(1)} h`}
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={[styles.shadowedContainer, { marginTop: 30 }]}>
+                        <TouchableNativeFeedback
+                            onPress={() => {
+                                this.navigation.navigate("Account", { userid: this.state.ride.user_id })
+                            }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                                <Text>{`${this.state.ride.author}`}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
+                    </View>
+                </View>
+                <FlashMessage style={styles.flashMessage} />
+            </View>
+        } else {
+            return <View style={styles.container}></View>
+        }
     }
 }
+
+/*
+
+<View style={styles.buttonContainer}>
+                    <Button onPress={this.handleJLButton} title={this.state.jLBtnTitle} />
+                    {
+                        this.state.ride.editable ?
+                            <Button
+                                style={{ marginLeft: 10 }}
+                                onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
+                                title={i18n.t('edit')} />
+                            : null
+                    }
+                </View>
+
+*/
 
 const styles = StyleSheet.create({
     container: {
@@ -548,79 +595,53 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 20
     },
 
-    headerContainer: {
-        backgroundColor: '#589F6F',
-        height: 265,
-        width: '100%',
-        flexDirection: 'row',
-        marginBottom: -26,
+    contentContainer: {
+        height: "100%",
+        paddingTop: 20,
+        alignItems: "center",
+        marginHorizontal: 20
+    },
+
+    dateText: {
+        fontSize: 20,
+        marginVertical: 15,
+        width: "100%",
+        textAlign: "center"
+    },
+
+    shadowedContainer: {
+        width: "100%",
+        alignItems: "center",
+        padding: 10,
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 1
+        },
+        shadowRadius: 8,
+        shadowOpacity: 0.3,
+        backgroundColor: "#fff",
+        borderRadius: 15
+    },
+
+    paramTextContainer: {
+        flexDirection: "row",
+        //justifyContent: "center",
+        width: "50%",
+        paddingVertical: 10,
+        paddingStart: 30
+    },
+
+    paramText: {
+        fontSize: 18,
+        marginStart: 10
     },
 
     buttonContainer: {
         flexDirection: 'row',
     },
 
-    flatList: {
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
-    },
-
-    title: {
-        position: 'absolute',
-        top: 168,
-        left: 0,
-        right: 0,
-        color: '#fff',
-        fontWeight: 'bold',
-        fontSize: 34,
-        textAlign: 'center',
-        textShadowColor: '#000',
-        textShadowOffset: { width: 0, height: 1 },
-        textShadowRadius: 10
-    },
-
-    unequalOptionBackground: {
-        backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
-    },
-
-    equalOptionBackground: {
-        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
-    },
-
-    optionTitle: {
-        fontSize: 16,
-        marginTop: 13,
-        marginBottom: 13,
-        paddingLeft: 20,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
-    },
-
-    optionValue: {
-        position: 'absolute',
-        top: 13,
-        right: 20,
-        fontSize: 16,
-        fontWeight: '200',
-        opacity: 0.5,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
-    },
-
-    textInput: {
-        width: "100%",
-        borderRadius: 5,
-        paddingVertical: 0,
-        paddingHorizontal: 20,
-    },
-
     flashMessage: {
         backgroundColor: "#333333"
-    },
-
-    chatIcon: {
-        height: 25,
-        width: 25,
-        alignItems: 'center',
-        justifyContent: 'center',
     }
 });
