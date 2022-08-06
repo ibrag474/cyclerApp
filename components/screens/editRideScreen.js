@@ -45,6 +45,7 @@ export default class EditRideScreen extends NewRideScreen {
                 else if (change === "start_lon") change = "startPoint"
                 else if (change === "title") change = "rideName"
                 else if (change === "group_type") change = "groupType"
+                else if (change === "ride_type") change = "rideType"
                 else if (change === "bike_type") change = "prefBikeType"
                 else if (change === "comment") change = "comments"
                 msg += `- ${i18n.t(change)}\n `

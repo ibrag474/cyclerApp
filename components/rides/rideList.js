@@ -64,44 +64,46 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
                 style={styles.rideRoutePic}
                 source={{ uri: item.mapImg }}
             />
-            <View style={styles.itemLeft}>
-                <Text style={styles.text}>
-                    <CalendarIcon fill="#fff" style={styles.icon} />
-                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
-                    {weekDays[new Date(item.date).getDay()]}
-                    {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
-                        + ` ${tc.getDayPart()}`}
-                </Text>
-                <Text style={styles.text}>
-                    <DistanceIcon fill="#fff" style={styles.icon} />
-                    {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
-                </Text>
-                <Text style={styles.text}>
-                    <SpeedIcon fill="#fff" style={styles.icon} />
-                    {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
-                </Text>
-            </View>
-            <View style={styles.itemMiddle}>
+            <View style={styles.details}>
+                <View style={styles.itemLeft}>
+                    <Text style={styles.text}>
+                        <CalendarIcon fill="#fff" style={styles.icon} />
+                        {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
+                        {weekDays[new Date(item.date).getDay()]}
+                        {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
+                            + ` ${tc.getDayPart()}`}
+                    </Text>
+                    <Text style={styles.text}>
+                        <DistanceIcon fill="#fff" style={styles.icon} />
+                        {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
+                    </Text>
+                    <Text style={styles.text}>
+                        <SpeedIcon fill="#fff" style={styles.icon} />
+                        {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
+                    </Text>
+                </View>
+                <View style={styles.itemMiddle}>
 
-            </View>
-            <View style={styles.itemRight}>
-                <Text style={styles.text}>
-                    {i18n.t(item.bike_type)}
-                </Text>
-                <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
-                    {rideDifficulty[item.difficulty]?.title}
-                </Text>
-                <View style={{ width: 80 }}>
-                    <TextTicker
-                        style={{ fontSize: 16, color: "#fff" }}
-                        duration={7000}
-                        loop
-                        bounce
-                        repeatSpacer={100}
-                        marqueeDelay={1000}
-                    >
-                        {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
-                    </TextTicker>
+                </View>
+                <View style={styles.itemRight}>
+                    <Text style={styles.text}>
+                        {i18n.t(item.bike_type)}
+                    </Text>
+                    <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
+                        {rideDifficulty[item.difficulty]?.title}
+                    </Text>
+                    <View style={{ width: 80 }}>
+                        <TextTicker
+                            style={{ fontSize: 16, color: "#fff" }}
+                            duration={7000}
+                            loop
+                            bounce
+                            repeatSpacer={100}
+                            marqueeDelay={1000}
+                        >
+                            {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
+                        </TextTicker>
+                    </View>
                 </View>
             </View>
             <View style={styles.rideTitleView}>
@@ -325,6 +327,7 @@ const styles = StyleSheet.create({
     },
 
     item: {
+        flexDirection: "column",
         backgroundColor: '#2C2C2C',
         borderRadius: 10,
         marginVertical: 5,
@@ -340,29 +343,24 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 10,
     },
 
+    details: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "38%"
+    },
+
     itemLeft: {
-        position: 'absolute',
-        left: 25,
-        bottom: 0,
-        height: '30%'
+
     },
 
     itemMiddle: {
-        position: 'absolute',
-        height: '32%',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        flexDirection: "column",
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: "30%"
     },
 
     itemRight: {
-        position: 'absolute',
-        right: 25,
-        bottom: 0,
-        height: '30%'
+
     },
 
     text: {

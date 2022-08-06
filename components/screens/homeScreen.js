@@ -188,8 +188,11 @@ export default class HomeScreen extends React.Component {
                         <Button
                             icon={<SettingsIcon 
                                 fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                                style={{ width: 37, height: 37 }} />}
-                            onPress={() => { }}
+                                style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
+                            onPress={() => {
+                                amp.track('NAV_SETTINGS_CLICKED')
+                                this.navigation.navigate('Settings', {})
+                            }}
                             style={styles.settingsBtn} />
                         <Text style={styles.nearbyUsersText}>
                             {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
@@ -278,8 +281,6 @@ const styles = StyleSheet.create({
 
     settingsBtn: {
         position: "absolute",
-        top: 5,
-        left: 10,
         width: 37, 
         height: 37, 
         backgroundColor: "none"
@@ -289,8 +290,8 @@ const styles = StyleSheet.create({
         position: "absolute",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
         top: 10,
-        left: 0,
-        right: 0,
+        left: 50,
+        right: 50,
         fontSize: 18,
         textAlign: "center"
     }

@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     // ...
     appButtonContainer: {
         width: 150,
-        height: 50,
+        height: 40,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#589D6F',

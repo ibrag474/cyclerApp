@@ -1,20 +1,21 @@
 import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    Image, Clipboard, BackHandler, Linking,
-    Appearance as Appr, Share, Platform, Alert
+    Image, Clipboard, BackHandler, Linking, Dimensions,
+    Appearance as Appr, Share, Platform, Alert, ScrollView
 } from 'react-native'
 import * as Location from 'expo-location'
 import Header from '../../headers/smallHeader';
 import SendIcon from '../../../icons/send'
 import i18n from "../../../i18n"
-import { getRide, getRideParticipants, joinRide, leaveRide }
+import { getRide, getRideParticipants, joinRide, leaveRide, deleteRide }
     from "../../../api/ridesApi"
 import Button from '../../buttons/button'
 import DistanceIcon from "../../../icons/distance"
 import SpeedIcon from "../../../icons/speed"
 import BikeIcon from "../../../icons/bikeMinimalistic"
 import DurationIcon from "../../../icons/duration"
+import ParticipantsIcon from "../../../icons/participants"
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message"
 import { deepEqual } from '../../../utils/objectComparison'
@@ -41,6 +42,16 @@ const groupType = {
     A: i18n.t("all")
 }
 
+const rideType = [
+    "#coffeeRide",
+    "#networking",
+    "#training",
+    "#seeing",
+    "#travel",
+    "#leisure",
+    "#sport",
+]
+
 const getTime = (hours, minutes) => {
     let timeString = ''
     if (hours < 10) timeString += '0'
@@ -49,6 +60,48 @@ const getTime = (hours, minutes) => {
     timeString += minutes
     return timeString
 }
+
+const Difficulty = ({ difficulty }) => {
+    let text = ""
+    if (difficulty == 1) text = "#easy"
+    else if (difficulty == 2) text = "#medium"
+    else if (difficulty == 3) text = "#hard"
+    const level = [
+        { text: "#easy", color: "#589D6F" },
+        { text: "#medium", color: "#1d53f5" },
+        { text: "#hard", color: "#fa0f0f" }
+    ]
+    return <View style={[{
+        height: 35,
+        width: "auto",
+        borderColor: level[difficulty - 1].color,
+        borderWidth: 1,
+        borderRadius: 17,
+        paddingHorizontal: 15,
+        justifyContent: "center",
+        marginHorizontal: 10,
+    }, styles.shadow]}>
+        <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
+            {level[difficulty - 1].text}
+        </Text>
+    </View>
+}
+
+const RideType = ({ children }) => (
+    <View
+        style={[{
+            borderColor: "#000",
+            borderWidth: 1,
+            borderRadius: 20,
+            width: "auto",
+            height: 35,
+            paddingHorizontal: 15,
+            justifyContent: "center",
+            marginHorizontal: 5
+        }, styles.shadow]}>
+        <Text style={{ fontSize: 18 }}>{children}</Text>
+    </View>
+)
 
 const renderItems = (context, navigation, ride, uc, tc, permissions) => {
     let items = [
@@ -404,6 +457,8 @@ export default class RideScreen extends React.Component {
         if (this.state.ride.status !== 'p') {
             joinRide(this.state.ride.id)
                 .then(() => {
+                    let participants = this.state.ride.participants
+                    participants.push({})
                     this.setState({ jLBtnTitle: i18n.t("leaveRide") })
                     this.updatePrefs({ status: 'p' })
                 })
@@ -474,19 +529,64 @@ export default class RideScreen extends React.Component {
             })
     }
 
+    handleRideDelete() {
+        if (this.state.ride.participants.length <= 1) {
+            deleteRide(this.state.ride.id)
+                .then(() => {
+                    this.navigation.navigate("Home", { rideEdited: true })
+                })
+                .catch(err => {
+                    console.log(err)
+                    Alert.alert(i18n.t("error"), err.message)
+                })
+        } else {
+            Alert.alert(i18n.t("info"), i18n.t("rideWithParticipantsDeleteInfo"))
+        }
+    }
+
     render() {
         if (this.state.rideLoaded) {
             return <View style={styles.container}>
                 <Header onBack={() => this.navigation.goBack()}
-                    title={this.state.ride.title} />
+                    title={this.state.ride.title}
+                    options={
+                        <View>
+                            <Button
+                                style={styles.shadow}
+                                textStyle={{ color: "#000" }}
+                                title={i18n.t("leaveRide")}
+                                onPress={() => this.handleJLButton()} />
+                            {
+                                this.state.ride.editable ?
+                                    <Button
+                                        style={styles.shadow}
+                                        textStyle={{ color: "#000" }}
+                                        onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
+                                        title={i18n.t('edit')} />
+                                    : null
+                            }
+                            {
+                                this.state.ride.editable ?
+                                    <Button
+                                        style={styles.shadow}
+                                        textStyle={{ color: "#000" }}
+                                        onPress={() => this.handleRideDelete()}
+                                        title={i18n.t('delete')} />
+                                    : null
+                            }
+                        </View>
+                    }
+                />
                 <View style={styles.contentContainer}>
                     <TouchableNativeFeedback
                         onPress={() => {
                             if (this.state.ride.source === "gpx") {
-                                this.navigation.navigate('ImageViewer', {
-                                    source: { uri: this.state.ride.mapImg },
-                                    imageWidth: 1280,
-                                    imageHeight: 720
+                                this.navigation.navigate("Map", {
+                                    start_lat: this.state.ride.start_lat,
+                                    start_lng: this.state.ride.start_lon,
+                                    trackpoints: this.state.ride.trackpoints,
+                                    readOnly: true,
+                                    screen: "Ride",
                                 })
                             } else if (this.state.ride.source === "strava") {
                                 Linking.openURL(this.state.ride.source_url)
@@ -500,12 +600,16 @@ export default class RideScreen extends React.Component {
                             }
                         }}
                     >
-                        <View style={{ width: "100%", height: 260 }}>
+                        <View style={[
+                            { width: "100%", height: "20%", minHeight: 130 },
+                            styles.shadow
+                        ]}>
                             <Image
                                 source={{ uri: this.state.ride.mapImg }}
                                 style={{
                                     flex: 1, resizeMode: 'cover', justifyContent: 'center',
-                                    alignItems: 'center', width: "100%", height: 260
+                                    alignItems: 'center', width: "100%", height: "20%",
+                                    minHeight: 130
                                 }}>
                             </Image>
                         </View>
@@ -549,7 +653,20 @@ export default class RideScreen extends React.Component {
                             </View>
                         </View>
                     </View>
-                    <View style={[styles.shadowedContainer, { marginTop: 30 }]}>
+                    <ScrollView horizontal style={[{ flexGrow: 0 }, styles.tagsView]}>
+                        <Difficulty difficulty={this.state.ride.difficulty} />
+                        {
+                            this.state.ride.ride_type.map(t => (
+                                <RideType>{rideType[t - 1]}</RideType>
+                            ))
+                        }
+                    </ScrollView>
+                    <ScrollView style={styles.rideDescriptionView}>
+                        <Text style={styles.rideDescription}>
+                            {this.state.ride.comment}
+                        </Text>
+                    </ScrollView>
+                    <View style={[styles.shadowedContainer, styles.authorView]}>
                         <TouchableNativeFeedback
                             onPress={() => {
                                 this.navigation.navigate("Account", { userid: this.state.ride.user_id })
@@ -557,10 +674,71 @@ export default class RideScreen extends React.Component {
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
                         >
                             <View
-                                style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                                <Text>{`${this.state.ride.author}`}</Text>
+                                style={styles.authorViewLeft}>
+                                <Text style={{
+                                    textDecorationLine: "underline",
+                                    fontSize: 18
+                                }}>
+                                    {`${this.state.ride.author}`}
+                                </Text>
                             </View>
                         </TouchableNativeFeedback>
+                        <TouchableNativeFeedback
+                            onPress={() => {
+                                this.navigation.navigate("Account", { userid: this.state.ride.user_id })
+                            }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View
+                                style={styles.authorViewRight}>
+                                <ParticipantsIcon fill="#000" style={{ width: 23, height: 23 }} />
+                                <Text style={{
+                                    textDecorationLine: "underline",
+                                    fontSize: 18,
+                                    marginStart: 5
+                                }}>
+                                    {this.state.ride.participants.length}
+                                </Text>
+                            </View>
+                        </TouchableNativeFeedback>
+                    </View>
+                    <View style={styles.btnView}>
+                        <Button
+                            title={i18n.t('discussion')}
+                            onPress={() => {
+                                this.navigation.navigate(
+                                    'RideComments',
+                                    { rideId: this.state.ride.id }
+                                )
+                            }}
+                            style={styles.leftButton}
+                            textStyle={{ color: "#589D6F", fontWeight: "bold" }}
+                        />
+                        {
+                            this.state.ride.status == 'p' ?
+                                <Button
+                                    title={i18n.t("share")}
+                                    onPress={() => {
+                                        amp.track('RIDE_SHARE_CLICKED')
+                                        Platform.OS === "ios" ?
+                                            Share.share({
+                                                url: `${BASE_URL}share?id=${ride.id}`,
+                                                message: i18n.t("shareRideMessage",
+                                                    {
+                                                        date: `${months[new Date(ride.date).getMonth()]}`
+                                                            + ` ${new Date(ride.date).getDate()}`
+                                                    })
+                                            }) :
+                                            Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
+                                    }}
+                                    style={styles.rightButton}
+                                />
+                                :
+                                <Button
+                                    style={styles.rightButton}
+                                    title={i18n.t("joinRide")}
+                                    onPress={() => this.handleJLButton()} />
+                        }
                     </View>
                 </View>
                 <FlashMessage style={styles.flashMessage} />
@@ -591,8 +769,6 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#fff',
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20
     },
 
     contentContainer: {
@@ -603,10 +779,15 @@ const styles = StyleSheet.create({
     },
 
     dateText: {
-        fontSize: 20,
+        fontSize: 18,
         marginVertical: 15,
         width: "100%",
         textAlign: "center"
+    },
+
+    tagsView: {
+        flexDirection: "row",
+        marginVertical: Dimensions.get('window').height * 0.1 - 60
     },
 
     shadowedContainer: {
@@ -621,20 +802,81 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         shadowOpacity: 0.3,
         backgroundColor: "#fff",
-        borderRadius: 15
+        borderRadius: 15,
+        elevation: 3
+    },
+
+    shadow: {
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 1
+        },
+        shadowRadius: 3,
+        shadowOpacity: 0.3,
+        backgroundColor: "#fff",
+        elevation: 1
+    },
+
+    authorView: {
+        flexDirection: "row",
+        height: 50,
+        width: "100%"
+    },
+
+    authorViewLeft: {
+        flexDirection: "row",
+        position: "absolute",
+        left: 30
+    },
+
+    authorViewRight: {
+        flexDirection: "row",
+        position: "absolute",
+        right: 30
+    },
+
+    btnView: {
+        width: "100%",
+        height: 50,
+        marginTop: Dimensions.get('window').height * 0.3 - 181
+    },
+
+    leftButton: {
+        position: "absolute",
+        left: 30,
+        backgroundColor: "#fff",
+        borderColor: "#589D6F",
+        borderWidth: 1
+    },
+
+    rightButton: {
+        position: "absolute",
+        right: 30
     },
 
     paramTextContainer: {
         flexDirection: "row",
         //justifyContent: "center",
         width: "50%",
-        paddingVertical: 10,
+        paddingVertical: 5,
         paddingStart: 30
     },
 
     paramText: {
         fontSize: 18,
         marginStart: 10
+    },
+
+    rideDescriptionView: {
+        flexGrow: 0,
+        marginTop: Dimensions.get('window').height * 0.1 - 70,
+        width: "100%",
+        height: "15%",
+    },
+
+    rideDescription: {
+        fontSize: 16
     },
 
     buttonContainer: {

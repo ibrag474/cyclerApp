@@ -93,7 +93,7 @@ const BikeTypeBtn = ({ title, onPress, selected }) => (
         style={{
             backgroundColor: selected ? "#000" : "#fff",
             borderColor: "#000",
-            borderWidth: selected ? 3 : 1,
+            borderWidth: 1,
             width: "28%",
             height: 35,
             marginVertical: 3,
@@ -113,7 +113,7 @@ const ColorBtn = ({ color, title, onPress, selected }) => (
         style={{
             backgroundColor: selected ? color : "#fff",
             borderColor: color,
-            borderWidth: selected ? 3 : 1,
+            borderWidth: 1,
             width: "auto",
             height: 35,
             marginVertical: 3,
@@ -350,8 +350,7 @@ export default class NewRideScreen extends React.Component {
                 if (type === "success") {
                     this.setState({
                         routeImportStatus: i18n.t("importStatusLoading"),
-                        isRideSourceModalVisible: false,
-                        isRideDatePickerVisible: true
+                        isRideSourceModalVisible: false
                     })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
@@ -405,8 +404,7 @@ export default class NewRideScreen extends React.Component {
                         Alert.alert(i18n.t("getLocationErr"))
                     })
                 this.setState({
-                    isRideSourceModalVisible: false,
-                    isRideDistSliderModalVisible: true
+                    isRideSourceModalVisible: false
                 })
                 this.updatePrefs({
                     start_lat: coords.latitude.toFixed(5),
@@ -836,6 +834,7 @@ const styles = StyleSheet.create({
     },
 
     inputContainer: {
+        width: "100%",
         height: 40,
         flexDirection: "row",
         borderColor: "#000",

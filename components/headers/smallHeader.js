@@ -2,6 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View, Appearance as Appr } from 'react-native';
 import BackBtn from '../buttons/backButton'
 import * as Device from 'expo-device';
+import TextTicker from 'react-native-text-ticker'
+import Button from '../buttons/button'
 
 const colorScheme = Appr.getColorScheme()
 
@@ -10,7 +12,9 @@ const svgCircleColors = {
     stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
 }
 
-const Header = ({ navigation, title, onBack }) => {
+const Header = ({ navigation, title, onBack, options }) => {
+    const [isOptionsVisible, setOptionsVisible] = React.useState(false)
+
     return <View>
         <View style={styles.container}>
             <BackBtn onPress={() => {
@@ -20,7 +24,37 @@ const Header = ({ navigation, title, onBack }) => {
                     onBack()
                 }
             }} />
-            <Text style={styles.title}>{title}</Text>
+            <View style={styles.titleView}>
+                <TextTicker
+                    style={{ fontSize: 30 }}
+                    duration={7000}
+                    loop
+                    bounce
+                    repeatSpacer={100}
+                    marqueeDelay={1000}
+                >
+                    {title}
+                </TextTicker>
+            </View>
+            {
+                options != null ?
+                    <Button
+                        onPress={() => setOptionsVisible(!isOptionsVisible)}
+                        title={"..."}
+                        style={styles.optionsBtn}
+                        textStyle={{ color: "#000", marginBottom: 10 }}
+                    />
+                    :
+                    null
+            }
+            {
+                isOptionsVisible ?
+                    <View style={styles.optionsView}>
+                        {options}
+                    </View>
+                    : null
+            }
+
         </View>
     </View>
 
@@ -34,13 +68,30 @@ const styles = StyleSheet.create({
         height: 100,
         width: '100%',
         flexDirection: 'row',
-        marginTop: Device.manufacturer >= "Apple" ? appleHeaderTop : 0 
+        marginTop: Device.manufacturer >= "Apple" ? appleHeaderTop : 0
     },
 
-    title: {
+    titleView: {
         marginTop: Device.manufacturer == "Apple" ? appleTitleTop : 48,
+        width: "66%",
         marginLeft: 80,
-        fontSize: 30,
+    },
+
+    optionsBtn: {
+        marginTop: Device.manufacturer == "Apple" ? appleTitleTop + 4 : 52,
+        marginStart: 5,
+        width: 36,
+        height: 36,
+        backgroundColor: "#fff",
+        borderColor: "#000",
+        borderWidth: 1
+    },
+
+    optionsView: {
+        position: "absolute",
+        top: Device.manufacturer == "Apple" ? appleTitleTop + 44 : 92,
+        right: 20,
+        zIndex: 3
     }
 });
 
