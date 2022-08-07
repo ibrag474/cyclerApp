@@ -1,8 +1,10 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity,  } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 
 const Button = ({ onPress, icon, style }) => {
-    return <TouchableOpacity onPress={onPress} style={[styles.appButtonContainer, style]}>
+    return <TouchableOpacity
+        onPress={onPress} style={[styles.appButtonContainer, style]}
+    >
         {icon}
     </TouchableOpacity >
 }

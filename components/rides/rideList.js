@@ -48,7 +48,7 @@ const rideTypes = [
     "#leisure", "#sport"
 ]
 
-const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
+const renderItem = (item, onPress, onLongPress, uc, tc) => {
     let award
     if (item.author_rides > 10
         && item.author_rides <= 50) award = <Medal width={13} height={14} fill={"#CD7F32"} />
@@ -64,48 +64,47 @@ const renderItem = (item, onPress, onLongPress, onJoinPress, uc, tc) => {
                 style={styles.rideRoutePic}
                 source={{ uri: item.mapImg }}
             />
-            <View style={styles.itemLeft}>
-                <Text style={styles.text}>
-                    <CalendarIcon fill="#fff" style={styles.icon} />
-                    {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
-                    {weekDays[new Date(item.date).getDay()]}
-                    {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
-                        + ` ${tc.getDayPart()}`}
-                </Text>
-                <Text style={styles.text}>
-                    <DistanceIcon fill="#fff" style={styles.icon} />
-                    {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
-                </Text>
-                <Text style={styles.text}>
-                    <SpeedIcon fill="#fff" style={styles.icon} />
-                    {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
-                </Text>
-            </View>
-            <View style={styles.itemMiddle}>
-
-            </View>
-            <View style={styles.itemRight}>
-                <Text style={styles.text}>
-                    {i18n.t(item.bike_type)}
-                </Text>
-                <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
-                    {rideDifficulty[item.difficulty]?.title}
-                </Text>
-                <View style={{ width: 80 }}>
-                    <TextTicker
-                        style={{ fontSize: 16, color: "#fff" }}
-                        duration={7000}
-                        loop
-                        bounce
-                        repeatSpacer={100}
-                        marqueeDelay={1000}
-                    >
-                        {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
-                    </TextTicker>
+            <View style={styles.details}>
+                <View style={styles.itemLeft}>
+                    <Text style={styles.text}>
+                        <CalendarIcon fill="#fff" style={styles.icon} />
+                        {' '}{`${months[new Date(item.date).getMonth()]} ${new Date(item.date).getDate()} `}
+                        {weekDays[new Date(item.date).getDay()]}
+                        {' '}{`${getTime(tc.getHour(new Date(item.date).getHours()), new Date(item.date).getMinutes())}`
+                            + ` ${tc.getDayPart()}`}
+                    </Text>
+                    <Text style={styles.text}>
+                        <DistanceIcon fill="#fff" style={styles.icon} />
+                        {' '}{uc.convert("distance", item.distance)} {uc.getUnitTitle("distance")}
+                    </Text>
+                    <Text style={styles.text}>
+                        <SpeedIcon fill="#fff" style={styles.icon} />
+                        {' '}{uc.convert("speed", item.avg_speed)} {uc.getUnitTitle("speed")}
+                    </Text>
                 </View>
-            </View>
-            <View style={styles.joinBtnView}>
-                <JoinRideBtn onPress={() => onJoinPress(item.id)} member={item.member} />
+                <View style={styles.itemMiddle}>
+
+                </View>
+                <View style={styles.itemRight}>
+                    <Text style={styles.text}>
+                        {i18n.t(item.bike_type)}
+                    </Text>
+                    <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
+                        {rideDifficulty[item.difficulty]?.title}
+                    </Text>
+                    <View style={{ width: 80 }}>
+                        <TextTicker
+                            style={{ fontSize: 16, color: "#fff" }}
+                            duration={7000}
+                            loop
+                            bounce
+                            repeatSpacer={100}
+                            marqueeDelay={1000}
+                        >
+                            {item.ride_type?.map(rt => `${rideTypes[rt]} `)}
+                        </TextTicker>
+                    </View>
+                </View>
             </View>
             <View style={styles.rideTitleView}>
                 <View style={{
@@ -222,7 +221,6 @@ export class RideList extends React.Component {
                                 })
                         },
                         () => { },
-                        (rideId) => this.handleJoinRide(rideId),
                         this.uc, this.tc
                     )}
                     ListEmptyComponent={<ListEmptyComponent />}
@@ -289,7 +287,6 @@ export class MyRideListWHeader extends RideList {
                                 rideToManage: { id: item.id, participants: item.participants }
                             })
                         },
-                        (rideId) => this.handleJoinRide(rideId),
                         this.uc, this.tc
                     )}
                     keyExtractor={item => item.id}
@@ -318,7 +315,6 @@ export class MyRideListWHeader extends RideList {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         height: '100%',
         width: '100%',
     },
@@ -326,12 +322,12 @@ const styles = StyleSheet.create({
     flatList: {
         height: '100%',
         width: '100%',
-        backgroundColor: Appr.getColorScheme() === "light" ? "#E6E6E6" : "#1a1a1a",
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20
     },
 
     item: {
+        flexDirection: "column",
         backgroundColor: '#2C2C2C',
         borderRadius: 10,
         marginVertical: 5,
@@ -347,29 +343,24 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 10,
     },
 
+    details: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "38%"
+    },
+
     itemLeft: {
-        position: 'absolute',
-        left: 30,
-        bottom: 0,
-        height: '32%'
+
     },
 
     itemMiddle: {
-        position: 'absolute',
-        height: '32%',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        flexDirection: "column",
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: "30%"
     },
 
     itemRight: {
-        position: 'absolute',
-        right: 50,
-        bottom: 0,
-        height: '32%'
+
     },
 
     text: {

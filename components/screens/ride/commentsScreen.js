@@ -172,7 +172,7 @@ export default class CommentsScreen extends React.Component {
                 <TextInput
                     style={styles.textInput}
                     onChangeText={(text) => { this.setState({ newComment: text }) }}
-                    placeholder={i18n.t("addComments")}
+                    placeholder={i18n.t("writeMsg")}
                     placeholderTextColor={Appr.getColorScheme() === "light" ? "#000" : "#c4c4c4"}
                     multiline={true}
                     value={this.state.newComment}
