@@ -1,6 +1,5 @@
 import React from 'react'
 import { StyleSheet, View, Animated, ScrollView, Appearance as Appr, Text } from 'react-native'
-import BottomNav from '../bottomNav'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
@@ -186,17 +185,22 @@ export default class HomeScreen extends React.Component {
                 <ScrollView>
                     <View style={styles.header}>
                         <Button
-                            icon={<SettingsIcon fill={"#000"}
-                                style={{ width: 37, height: 37 }} />}
-                            onPress={() => { }}
-                            style={{ width: 37, height: 37, backgroundColor: "none" }} />
+                            icon={<SettingsIcon 
+                                fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                                style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
+                            onPress={() => {
+                                amp.track('NAV_SETTINGS_CLICKED')
+                                this.navigation.navigate('Settings', {})
+                            }}
+                            style={styles.settingsBtn} />
                         <Text style={styles.nearbyUsersText}>
                             {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                         </Text>
                         <NewRideButton onPress={() => {
                             amp.track('NAV_NEW_RIDE_CLICKED')
                             this.navigation.navigate('NewRide', {})
-                        }} />
+                        }}
+                            style={{ position: "absolute", top: 5, right: 10 }} />
                     </View>
                     <SectionDropdownBtn
                         title={"My active rides"}
@@ -248,7 +252,6 @@ export default class HomeScreen extends React.Component {
                         />
                     </Animated.View>
                 </ScrollView>
-                <BottomNav navigation={this.navigation} />
             </View >
         );
     }
@@ -257,7 +260,7 @@ export default class HomeScreen extends React.Component {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#E6E6E6',
+        backgroundColor: Appr.getColorScheme() === "light" ? "#fff" : "#1a1a1a",
         height: '100%',
         width: '100%',
         paddingTop: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 35 : 20
@@ -270,17 +273,24 @@ const styles = StyleSheet.create({
     },
 
     header: {
-        flexDirection: "row",
-        marginTop: 10,
-        marginHorizontal: 0,
-        minHeight: 20,
-        padding: 10
+        minHeight: 50,
+        marginTop: 10
+    },
+
+    settingsBtn: {
+        position: "absolute",
+        top: "-5%",
+        width: 37, 
+        height: 37, 
+        backgroundColor: "none"
     },
 
     nearbyUsersText: {
-        width: "81%",
+        position: "absolute",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
-        marginTop: 5,
+        top: 10,
+        left: 50,
+        right: 50,
         fontSize: 18,
         textAlign: "center"
     }

@@ -29,6 +29,7 @@ export default {
     defaultDistance: "Numatytasis atstumas",
     duration: "Trukmė",
     groupType: "Grupės tipas",
+    rideType: "Važiavimo tipas",
     defaultGroupType: "Numatytasis grupės tipas",
     prefBikeType: "Dviračių tipas",
     defaultPrefBikeType: "Numatytasis dviračių tipas",
@@ -59,6 +60,7 @@ export default {
     qRideManage: 'Ką norėtumėtę padaryti?',
     seenBy: "Matė",
     nearbyUsersNumber: "Naudotojų Jūsų regione – %{nearbyUsers}",
+    writeMsg: "Rašykite žinutę",
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
