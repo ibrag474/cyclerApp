@@ -870,7 +870,7 @@ const styles = StyleSheet.create({
 
     rideDescriptionView: {
         flexGrow: 0,
-        marginTop: Dimensions.get('window').height * 0.1 - 70,
+        marginTop: Dimensions.get('window').height * 0.01 - 12,
         width: "100%",
         height: "15%",
     },

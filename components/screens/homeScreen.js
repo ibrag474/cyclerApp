@@ -1,6 +1,5 @@
 import React from 'react'
 import { StyleSheet, View, Animated, ScrollView, Appearance as Appr, Text } from 'react-native'
-import BottomNav from '../bottomNav'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
@@ -253,7 +252,6 @@ export default class HomeScreen extends React.Component {
                         />
                     </Animated.View>
                 </ScrollView>
-                <BottomNav navigation={this.navigation} />
             </View >
         );
     }
@@ -281,6 +279,7 @@ const styles = StyleSheet.create({
 
     settingsBtn: {
         position: "absolute",
+        top: "-5%",
         width: 37, 
         height: 37, 
         backgroundColor: "none"
