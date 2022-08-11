@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
         top: "-5%",
         width: 37, 
         height: 37, 
-        backgroundColor: "none"
+        backgroundColor: "rgba(0, 0, 0, 0)"
     },
 
     nearbyUsersText: {
