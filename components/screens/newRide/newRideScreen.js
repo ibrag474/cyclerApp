@@ -1,12 +1,10 @@
 import React from 'react';
 import {
-    StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
+    StyleSheet, View, Text, TextInput, KeyboardAvoidingView,
     TouchableNativeFeedback, TouchableWithoutFeedback, Alert, Keyboard, Appearance as Appr,
     Dimensions
 } from 'react-native';
-import Slider from '../../sliders/slider';
 import Header from '../../headers/smallHeader';
-import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
 import { getMyStravaRide, postRide, getRide } from '../../../api/ridesApi';
@@ -16,12 +14,8 @@ import * as FileSystem from 'expo-file-system';
 import XMLParser from 'react-xml-parser';
 import haversine from '../../../utils/haversine';
 import RideSourceModal from '../../modals/newRide/rideSourceModal';
-import SelectionListModal from '../../modals/newRide/selectionListModal';
-import RideDistanceModal from '../../modals/newRide/rideDistanceModal';
-import ConfirmationModal from '../../modals/confirmationModal';
 import ShareRideModal from '../../modals/newRide/shareRideModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import CountingTextInput from '../../countingTextInput';
 import UnitConverter from '../../../utils/UnitConverter';
 import TimeConverter from '../../../utils/TimeConverter';
 import amp from '../../../utils/analyticsAmplitude';
@@ -60,7 +54,8 @@ const sourceTitle = {
     free: i18n.t("freeRide")
 }
 
-let textInputRef = null
+let textInputRef = null, distanceTextInputRef = null,
+    durationTextInputRef = null
 
 const SpeedBtn = ({ speed, onPress, selected }) => {
     let color = ""
@@ -417,8 +412,12 @@ export default class NewRideScreen extends React.Component {
 
     handleRideDate(date) {
         if (date) {
+            const modifiedDate 
+                = this.state.ride.date == null ? this.defDate : this.state.ride.date
+            modifiedDate.setMonth(date.getMonth())
+            modifiedDate.setDate(date.getDate())
             this.setState({ isRideDatePickerVisible: false })
-            this.updatePrefs({ date: date })
+            this.updatePrefs({ date: modifiedDate })
         } else {
             this.setState({ isRideDatePickerVisible: false })
         }
@@ -544,14 +543,14 @@ export default class NewRideScreen extends React.Component {
                                         {i18n.t("distance")}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
-                                        ref={(ref) => textInputRef = ref}
+                                        ref={(ref) => distanceTextInputRef = ref}
                                         keyboardType={"numeric"}
                                         textAlign={"right"}
+                                        onFocus={() => { distanceTextInputRef.clear() }}
                                         onChangeText={(text) => { this.setState({ tmp: text * 1000 }) }}
-                                        onBlur={() => { this.updatePrefs({ distance: this.state.tmp }); textInputRef.clear() }}
-                                        placeholder={`${this.uc.convert("distance", this.state.ride.distance)}`
-                                            + ` ${this.uc.getUnitTitle("distance")}`}
-                                        placeholderTextColor="#000" />
+                                        onBlur={() => { this.updatePrefs({ distance: this.state.tmp }) }}
+                                        defaultValue={`${this.uc.convert("distance", this.state.ride.distance)}`
+                                            + ` ${this.uc.getUnitTitle("distance")}`} />
 
                                 </View>
                                 <View style={[
@@ -562,9 +561,8 @@ export default class NewRideScreen extends React.Component {
                                         {i18n.t("duration")}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
-                                        ref={(ref) => textInputRef = ref}
-                                        placeholder={`${(this.state.ride.duration / 60).toFixed(1)} h`}
-                                        placeholderTextColor="#000"
+                                        ref={(ref) => durationTextInputRef = ref}
+                                        onFocus={() => { durationTextInputRef.clear() }}
                                         keyboardType={"numeric"}
                                         textAlign={"right"}
                                         onChangeText={
@@ -572,8 +570,8 @@ export default class NewRideScreen extends React.Component {
                                         }
                                         onBlur={() => {
                                             this.updatePrefs({ duration: this.state.tmp * 60 });
-                                            textInputRef.clear()
                                         }}
+                                        defaultValue={`${(this.state.ride.duration / 60).toFixed(1)} h`}
                                     />
                                 </View>
                             </View>
@@ -588,6 +586,7 @@ export default class NewRideScreen extends React.Component {
                                             ref={(ref) => textInputRef = ref}
                                             placeholder={i18n.t("date")} editable={false}
                                             value={`${months[rideDate.getMonth()]} ${rideDate.getDate()}`}
+                                            pointerEvents="none"
                                         />
                                     </View>
                                 </TouchableNativeFeedback>
