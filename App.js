@@ -29,6 +29,7 @@ import MapScreen from './components/screens/map/mapScreen';
 import MyAccountScreen from './components/screens/settings/myAccountScreen';
 import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
+import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -131,6 +132,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Account" component={AccountScreen} />
           <Stack.Screen name="MyAccount" component={MyAccountScreen} />
           <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
+          <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )

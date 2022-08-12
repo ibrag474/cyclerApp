@@ -92,7 +92,7 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
                     <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
                         {rideDifficulty[item.difficulty]?.title}
                     </Text>
-                    <View style={{ width: 80 }}>
+                    <View style={{ width: 100 }}>
                         <TextTicker
                             style={{ fontSize: 16, color: "#fff" }}
                             duration={7000}
@@ -109,7 +109,7 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
             <View style={styles.rideTitleView}>
                 <View style={{
                     backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", opacity: 0.5,
+                    width: "100%", height: "100%", opacity: 0.7,
                     borderTopStartRadius: 10, borderTopEndRadius: 10
                 }}></View>
                 <Text style={styles.rideTitleText}>
@@ -121,6 +121,21 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
                         {item.participants}
                     </Text>
                 </View>
+            </View>
+            <View style={styles.rideAuthorView}>
+                <View style={{
+                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
+                    borderTopEndRadius: 25
+                }}></View>
+                <Text style={styles.rideAuthorText}>
+                    {
+                        item.author ?
+                            `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
+                            : null
+                    }
+                </Text>
+                {award}
             </View>
             <View style={styles.viewsView}>
                 <View style={{
@@ -332,12 +347,12 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         marginVertical: 5,
         marginHorizontal: 10,
-        height: 274,
+        height: 264,
         elevation: 2
     },
 
     rideRoutePic: {
-        height: '62%',
+        height: 170,
         width: '100%',
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
@@ -346,17 +361,16 @@ const styles = StyleSheet.create({
     details: {
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
         width: "100%",
-        height: "38%"
+        height: 94
     },
 
     itemLeft: {
-
+        marginLeft: 23,
+        width: "60%"
     },
 
     itemMiddle: {
-        width: "30%"
     },
 
     itemRight: {
@@ -385,7 +399,7 @@ const styles = StyleSheet.create({
         top: 0,
         alignItems: 'center',
         zIndex: 3,
-        height: 40,
+        height: 35,
         flexDirection: "row"
     },
 
@@ -411,7 +425,15 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         position: 'absolute',
         right: 0,
-        bottom: 104,
+        bottom: 94,
+        zIndex: 3,
+    },
+
+    rideAuthorView: {
+        flexDirection: "row",
+        position: 'absolute',
+        left: 0,
+        bottom: 94,
         zIndex: 3,
     },
 

@@ -8,7 +8,8 @@ export default {
     settingsTitleShort: "Settings",
 
     selRideSource: "Select your route source",
-    selRideDateTime: "Set your ride date and start time",
+    selRideDate: "Set your ride date",
+    selRideTime: "Set start time",
     selRideDateTimeText: "Tap OK to proceed",
     changeStartCoordsModalTitle: "Override start point",
     changeStartCoordsPositive: "Select new start point",
@@ -53,7 +54,7 @@ export default {
     commentsNDetails: "Comments and details",
     maxStartDist: "Search diameter",
     allMyRides: "All Rides / My Rides",
-    participants: 'Participants',
+    youRideWith: 'You ride with...',
     joinRide: 'Join ride',
     leaveRide: 'Leave ride',
     rideManageModalTitle: 'Ride Management',

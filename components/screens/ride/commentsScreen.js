@@ -40,9 +40,8 @@ const renderItem = (item, index) => {
             (index % 2 ? styles.equalOptionBackground : styles.unequalOptionBackground)
     }>
         <View style={styles.commentContainer}>
-            <Text style={styles.commentText}>{item.author}</Text>
+            <Text style={styles.commentText}>{`${item.author} ${getTime(item.post_date)}`}</Text>
             <Text style={styles.commentText}>{item.comment}</Text>
-            <Text style={styles.commentText}>{getTime(item.post_date)}</Text>
         </View>
     </View>
 }
@@ -153,7 +152,6 @@ export default class CommentsScreen extends React.Component {
                             borderTopLeftRadius: 20,
                             borderTopRightRadius: 20,
                             backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#1A1A1A",
-                            marginTop: -26
                         }}>
                             <ToggleSwitch isEnabled={this.state.mute}
                                 changeState={this.handleMuteDisqusToggle}
@@ -190,7 +188,8 @@ export default class CommentsScreen extends React.Component {
                     style={{
                         width: "15%",
                         backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
-                        borderRadius: 0
+                        marginTop: Device.manufacturer === "Apple" && Device.deviceYearClass >= 2017 ? 10 : 7,
+                        elevation: 0
                     }}
                     onPress={() => this.postComment()}
                 />
@@ -217,7 +216,7 @@ const styles = StyleSheet.create({
         width: "85%",
         minHeight: Device.manufacturer === "Apple" && Device.deviceYearClass >= 2017 ? 80 : 50,
         backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#2A2A2A",
-        paddingVertical: 0,
+        paddingTop: Device.manufacturer === "Apple" && Device.deviceYearClass >= 2017 ? 10 : 0,
         paddingHorizontal: 20,
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },

@@ -8,7 +8,8 @@ export default {
     settingsTitleShort: "Nustatyti",
 
     selRideSource: "Pasirinkite maršruto šaltinį",
-    selRideDateTime: "Nustatykite važiavimo datą ir starto laiką",
+    selRideDate: "Nustatykite važiavimo datą",
+    selRideTime: "Nustatykite starto laiką",
     selRideDateTimeText: "Paspauskite OK, kad tęsti",
     changeStartCoordsModalTitle: "Pakeisti starto vietą",
     changeStartCoordsPositive: "Pasirinkti naują starto vietą",
@@ -53,7 +54,7 @@ export default {
     commentsNDetails: "Komentarai ir informacija",
     maxStartDist: "Paieškos skersmuo",
     allMyRides: "Visi / Mano važiavimai",
-    participants: 'Dalyviai',
+    youRideWith: 'Jus važiuojate su...',
     joinRide: 'Dalyvauti',
     leaveRide: 'Nedalyvauti',
     rideManageModalTitle: 'Važiavimo valdymas',

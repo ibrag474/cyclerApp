@@ -28,6 +28,7 @@ import * as Sharing from "expo-sharing"
 import { BASE_URL } from '@env'
 import jwtDecode from "jwt-decode"
 import amp from '../../../utils/analyticsAmplitude'
+import TextTicker from 'react-native-text-ticker'
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -62,46 +63,15 @@ const getTime = (hours, minutes) => {
 }
 
 const Difficulty = ({ difficulty }) => {
-    let text = ""
-    if (difficulty == 1) text = "#easy"
-    else if (difficulty == 2) text = "#medium"
-    else if (difficulty == 3) text = "#hard"
     const level = [
         { text: "#easy", color: "#589D6F" },
         { text: "#medium", color: "#1d53f5" },
         { text: "#hard", color: "#fa0f0f" }
     ]
-    return <View style={[{
-        height: 35,
-        width: "auto",
-        borderColor: level[difficulty - 1].color,
-        borderWidth: 1,
-        borderRadius: 17,
-        paddingHorizontal: 15,
-        justifyContent: "center",
-        marginHorizontal: 10,
-    }, styles.shadow]}>
-        <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
-            {level[difficulty - 1].text}
-        </Text>
-    </View>
+    return <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
+        {level[difficulty - 1].text}
+    </Text>
 }
-
-const RideType = ({ children }) => (
-    <View
-        style={[{
-            borderColor: "#000",
-            borderWidth: 1,
-            borderRadius: 20,
-            width: "auto",
-            height: 35,
-            paddingHorizontal: 15,
-            justifyContent: "center",
-            marginHorizontal: 5
-        }, styles.shadow]}>
-        <Text style={{ fontSize: 18 }}>{children}</Text>
-    </View>
-)
 
 const renderItems = (context, navigation, ride, uc, tc, permissions) => {
     let items = [
@@ -546,35 +516,44 @@ export default class RideScreen extends React.Component {
 
     render() {
         if (this.state.rideLoaded) {
+            let options = []
+            if (this.state.ride.editable
+                && this.state.ride.participants.length == 1) {
+            } else if (this.state.ride.status == 'p') {
+                options.push(
+                    <Button
+                        style={[ 
+                            { elevation: 0, borderRadius: 10, backgroundColor: "#f1f1f1" }
+                        ]}
+                        textStyle={{ color: "#000" }}
+                        title={i18n.t("leaveRide")}
+                        onPress={() => this.handleJLButton()} />
+                )
+            }
+            if (this.state.ride.editable) {
+                options.push(
+                    <Button
+                        style={[
+                            { elevation: 0, borderRadius: 10, backgroundColor: "#fff" },
+                            options.length == 0 ? { borderTopLeftRadius: 10, borderTopRightRadius: 10 } : null
+                        ]}
+                        textStyle={{ color: "#000" }}
+                        onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
+                        title={i18n.t('edit')} />,
+                    <Button
+                        style={[
+                            { borderRadius: 10, elevation: 0, backgroundColor: "#f1f1f1" }
+                        ]}
+                        textStyle={{ color: "#000" }}
+                        onPress={() => this.handleRideDelete()}
+                        title={i18n.t('delete')} />
+                )
+            }
             return <View style={styles.container}>
                 <Header onBack={() => this.navigation.goBack()}
                     title={this.state.ride.title}
                     options={
-                        <View>
-                            <Button
-                                style={styles.shadow}
-                                textStyle={{ color: "#000" }}
-                                title={i18n.t("leaveRide")}
-                                onPress={() => this.handleJLButton()} />
-                            {
-                                this.state.ride.editable ?
-                                    <Button
-                                        style={styles.shadow}
-                                        textStyle={{ color: "#000" }}
-                                        onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
-                                        title={i18n.t('edit')} />
-                                    : null
-                            }
-                            {
-                                this.state.ride.editable ?
-                                    <Button
-                                        style={styles.shadow}
-                                        textStyle={{ color: "#000" }}
-                                        onPress={() => this.handleRideDelete()}
-                                        title={i18n.t('delete')} />
-                                    : null
-                            }
-                        </View>
+                        options.length > 0 ? <View>{options.map(o => o)}</View> : null
                     }
                 />
                 <View style={styles.contentContainer}>
@@ -652,15 +631,23 @@ export default class RideScreen extends React.Component {
                                 </Text>
                             </View>
                         </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <View style={[styles.paramTextContainer, { width: "100%" }]}>
+                                <TextTicker
+                                    style={{ fontSize: 18 }}
+                                    duration={7000}
+                                    loop
+                                    bounce
+                                    repeatSpacer={100}
+                                    marqueeDelay={1000}
+                                >
+                                    <Difficulty difficulty={this.state.ride.difficulty} />
+                                    {' '}
+                                    {this.state.ride.ride_type?.map(rt => `${rideType[rt - 1]} `)}
+                                </TextTicker>
+                            </View>
+                        </View>
                     </View>
-                    <ScrollView horizontal style={[{ flexGrow: 0 }, styles.tagsView]}>
-                        <Difficulty difficulty={this.state.ride.difficulty} />
-                        {
-                            this.state.ride.ride_type.map(t => (
-                                <RideType>{rideType[t - 1]}</RideType>
-                            ))
-                        }
-                    </ScrollView>
                     <ScrollView style={styles.rideDescriptionView}>
                         <Text style={styles.rideDescription}>
                             {this.state.ride.comment}
@@ -685,7 +672,7 @@ export default class RideScreen extends React.Component {
                         </TouchableNativeFeedback>
                         <TouchableNativeFeedback
                             onPress={() => {
-                                this.navigation.navigate("Account", { userid: this.state.ride.user_id })
+                                this.navigation.navigate("RideParticpants", { rideId: this.state.ride.id })
                             }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
                         >
@@ -722,14 +709,14 @@ export default class RideScreen extends React.Component {
                                         amp.track('RIDE_SHARE_CLICKED')
                                         Platform.OS === "ios" ?
                                             Share.share({
-                                                url: `${BASE_URL}share?id=${ride.id}`,
+                                                url: `${BASE_URL}share?id=${this.state.ride.id}`,
                                                 message: i18n.t("shareRideMessage",
                                                     {
-                                                        date: `${months[new Date(ride.date).getMonth()]}`
-                                                            + ` ${new Date(ride.date).getDate()}`
+                                                        date: `${months[new Date(this.state.ride.date).getMonth()]}`
+                                                            + ` ${new Date(this.state.ride.date).getDate()}`
                                                     })
                                             }) :
-                                            Share.share({ message: `${BASE_URL}share?id=${ride.id}` })
+                                            Share.share({ message: `${BASE_URL}share?id=${this.state.ride.id}` })
                                     }}
                                     style={styles.rightButton}
                                 />
@@ -785,11 +772,6 @@ const styles = StyleSheet.create({
         textAlign: "center"
     },
 
-    tagsView: {
-        flexDirection: "row",
-        marginVertical: Dimensions.get('window').height * 0.1 - 60
-    },
-
     shadowedContainer: {
         width: "100%",
         alignItems: "center",
@@ -839,20 +821,21 @@ const styles = StyleSheet.create({
     btnView: {
         width: "100%",
         height: 50,
-        marginTop: Dimensions.get('window').height * 0.3 - 181
+        marginTop: Dimensions.get('window').height * 0.3 - 181,
+        flexDirection: "row",
+        justifyContent: "center"
     },
 
     leftButton: {
-        position: "absolute",
-        left: 30,
+        width: "40%",
         backgroundColor: "#fff",
         borderColor: "#589D6F",
-        borderWidth: 1
+        borderWidth: 1,
+        marginEnd: "10%"
     },
 
     rightButton: {
-        position: "absolute",
-        right: 30
+        width: "40%",
     },
 
     paramTextContainer: {
@@ -870,7 +853,7 @@ const styles = StyleSheet.create({
 
     rideDescriptionView: {
         flexGrow: 0,
-        marginTop: Dimensions.get('window').height * 0.01 - 12,
+        marginTop: Dimensions.get('window').height * 0.01,
         width: "100%",
         height: "15%",
     },

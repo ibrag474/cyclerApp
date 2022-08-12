@@ -182,26 +182,26 @@ export default class HomeScreen extends React.Component {
 
         return (
             <View style={styles.container}>
-                <ScrollView>
-                    <View style={styles.header}>
-                        <Button
-                            icon={<SettingsIcon 
-                                fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                                style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
-                            onPress={() => {
-                                amp.track('NAV_SETTINGS_CLICKED')
-                                this.navigation.navigate('Settings', {})
-                            }}
-                            style={styles.settingsBtn} />
-                        <Text style={styles.nearbyUsersText}>
-                            {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
-                        </Text>
-                        <NewRideButton onPress={() => {
-                            amp.track('NAV_NEW_RIDE_CLICKED')
-                            this.navigation.navigate('NewRide', {})
+                <View style={styles.header}>
+                    <Button
+                        icon={<SettingsIcon
+                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                            style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
+                        onPress={() => {
+                            amp.track('NAV_SETTINGS_CLICKED')
+                            this.navigation.navigate('Settings', {})
                         }}
-                            style={{ position: "absolute", top: 5, right: 10 }} />
-                    </View>
+                        style={styles.settingsBtn} />
+                    <Text style={styles.nearbyUsersText}>
+                        {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
+                    </Text>
+                    <NewRideButton onPress={() => {
+                        amp.track('NAV_NEW_RIDE_CLICKED')
+                        this.navigation.navigate('NewRide', {})
+                    }}
+                        style={{ position: "absolute", top: 5, right: 10 }} />
+                </View>
+                <ScrollView>
                     <SectionDropdownBtn
                         title={"My active rides"}
                         onClick={() => { this.toggleMyRides() }}
@@ -280,8 +280,8 @@ const styles = StyleSheet.create({
     settingsBtn: {
         position: "absolute",
         top: "-5%",
-        width: 37, 
-        height: 37, 
+        width: 37,
+        height: 37,
         backgroundColor: "none"
     },
 

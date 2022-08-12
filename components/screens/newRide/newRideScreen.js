@@ -135,6 +135,7 @@ export default class NewRideScreen extends React.Component {
         this.navigation = this.props.navigation
         this.defDate = new Date()
         this.state = {
+            screenTitle: i18n.t("newRideTitle"),
             stravaRideId: null,
             ride: {
                 bike_type: '',
@@ -199,7 +200,6 @@ export default class NewRideScreen extends React.Component {
         if (this.props.route.params.copyRideId) {
             this.setState({
                 isImportFromBtnHidden: true,
-                isRideDatePickerVisible: true,
                 routeImportStatus: 'V'
             })
             getRide({ coords: { latitude: 0, longitude: 0 }, id: this.props.route.params.copyRideId })
@@ -269,7 +269,6 @@ export default class NewRideScreen extends React.Component {
                         source_url: res.link
                     })
                     this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
-                    this.setState({ routeImportStatus: 'V', isRideDatePickerVisible: true })
                 })
                 .catch(err => {
                     this.setState({ routeImportStatus: 'X' })
@@ -485,7 +484,7 @@ export default class NewRideScreen extends React.Component {
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
                         style={styles.container}>
                         <Header onBack={() => this.handleBackClick()}
-                            title={i18n.t("newRideTitle")} />
+                            title={this.state.screenTitle} />
                         <View style={styles.inputsView}>
                             <TouchableNativeFeedback onPress={() => {
                                 if (!this.state.isImportFromBtnHidden)
