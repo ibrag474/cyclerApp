@@ -159,29 +159,10 @@ export default class LoginScreen extends React.Component {
     render() {
         let optionsList = [
             {
-                id: '1', component: osName !== "Android" ? <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
-                    :
-                    <TouchableNativeFeedback
-                        disabled={this.state.btnDisabled}
-                        onPress={() => { this.loginFb() }}
-                    >
-                        <View style={styles.button}>
-                            <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
-                        </View>
-                    </TouchableNativeFeedback>
+                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
             },
             {
-                id: '2', component: osName !== "Android" ?
-                    <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
-                    :
-                    <TouchableNativeFeedback
-                        disabled={this.state.btnDisabled}
-                        onPress={() => { this.loginGoogle() }}
-                    >
-                        <View style={styles.button}>
-                            <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
-                        </View>
-                    </TouchableNativeFeedback>
+                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
             },
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
