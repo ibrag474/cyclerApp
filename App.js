@@ -11,7 +11,6 @@ import * as StatusBar from 'expo-status-bar';
 import { osName } from 'expo-device';
 
 import MessagesScreen from './components/screens/messagesScreen';
-import FiltersScreen from './components/screens/filtersScreen';
 import NewRideScreen from './components/screens/newRide/newRideScreen';
 import MyStravaRidesScreen from './components/screens/newRide/myStravaRidesScreen';
 import EditRideScreen from './components/screens/editRideScreen';
@@ -24,7 +23,6 @@ import LoginScreen from './components/screens/login/loginScreen';
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
-import NewRideNotificationSettingsScreen from './components/screens/settings/newRideNotificationSettingsScreen';
 import MapScreen from './components/screens/map/mapScreen';
 import MyAccountScreen from './components/screens/settings/myAccountScreen';
 import AccountScreen from './components/screens/account/accountScreen';
@@ -116,7 +114,6 @@ export default class App extends React.Component {
         >
           <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Messages" component={MessagesScreen} />
-          <Stack.Screen name="Filters" component={FiltersScreen} />
           <Stack.Screen name="NewRide" component={NewRideScreen} />
           <Stack.Screen name="MyStravaRides" component={MyStravaRidesScreen} />
           <Stack.Screen name="EditRide" component={EditRideScreen} />
@@ -125,7 +122,6 @@ export default class App extends React.Component {
           <Stack.Screen name="MyRides" component={MyRidesScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
-          <Stack.Screen name="NewRideNotificationSettings" component={NewRideNotificationSettingsScreen} />
           <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />

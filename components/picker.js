@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View, Appearance as Appr } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Device from 'expo-device';
 
 export default class SelectionList extends React.Component {
@@ -11,7 +11,7 @@ export default class SelectionList extends React.Component {
     render() {
         return <View style={styles.container}>
             <Text style={styles.title}>{this.props.title}</Text>
-            <Picker
+            <DateTimePicker
                 selectedValue={this.props.defaultValue}
                 style={styles.picker}
                 itemStyle={{
@@ -28,7 +28,7 @@ export default class SelectionList extends React.Component {
                         return <Picker.Item key={index} label={item.label} value={item.value} />
                     })
                 }
-            </Picker>
+            </DateTimePicker>
         </View>
     }
 }
