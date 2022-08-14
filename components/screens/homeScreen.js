@@ -280,15 +280,9 @@ const styles = StyleSheet.create({
     settingsBtn: {
         position: "absolute",
         top: "-5%",
-<<<<<<< HEAD
         width: 37, 
         height: 37, 
         backgroundColor: "rgba(0, 0, 0, 0)"
-=======
-        width: 37,
-        height: 37,
-        backgroundColor: "none"
->>>>>>> development
     },
 
     nearbyUsersText: {
