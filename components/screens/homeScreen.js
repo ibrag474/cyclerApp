@@ -280,8 +280,8 @@ const styles = StyleSheet.create({
     settingsBtn: {
         position: "absolute",
         top: "-5%",
-        width: 37, 
-        height: 37, 
+        width: 37,
+        height: 37,
         backgroundColor: "rgba(0, 0, 0, 0)"
     },
 
