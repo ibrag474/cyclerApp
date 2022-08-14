@@ -11,7 +11,6 @@ import * as SecureStore from 'expo-secure-store';
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
-import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
@@ -32,7 +31,7 @@ export default class LoginScreen extends React.Component {
         this.amp = null
         this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
-        this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
+        this.state = { btnDisabled: false }
     }
 
     async registerPushToken() {
@@ -48,17 +47,11 @@ export default class LoginScreen extends React.Component {
                 this.registerPushToken()
                 const openAppSettingsModalShown =
                     await AsyncStorage.getItem("openAppSettingsModalShown")
-                if (openAppSettingsModalShown == null) {
-                    this.setState({ isOpenAppSettingsModalVisible: true })
+                if (Platform.OS == "android"
+                    && openAppSettingsModalShown == null) {
+                    this.navigation.replace('AllowNotification')
                 } else {
-                    const showAllowNotifScreen 
-                        = await AsyncStorage.getItem("showAllowNotificationReminder")
-                    if (Platform.OS == "android" 
-                        && showAllowNotifScreen === "true") {
-                        this.navigation.replace('AllowNotification')
-                    } else {
-                        this.navigation.replace('Home')
-                    }
+                    this.navigation.replace('Home')
                 }
             }).catch(() => {
                 logout(res.token).catch(() => { })
@@ -258,14 +251,6 @@ export default class LoginScreen extends React.Component {
                         </View>
                     }}
                     keyExtractor={item => item.id}
-                />
-                <OpenAppSettingsModal
-                    visible={this.state.isOpenAppSettingsModalVisible}
-                    onClose={async () => {
-                        this.setState({ isOpenAppSettingsModalVisible: false })
-                        await AsyncStorage.setItem("openAppSettingsModalShown", JSON.stringify(true))
-                        this.navigation.replace('Home')
-                    }}
                 />
             </View>
         );

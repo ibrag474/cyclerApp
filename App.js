@@ -177,10 +177,6 @@ const setDefaultPreferences = async () => {
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
   }*/
 
-  if (await AsyncStorage.getItem("showAllowNotificationReminder") == null) {
-    AsyncStorage.setItem('showAllowNotificationReminder', JSON.stringify(true))
-  }
-
   let settings = JSON.parse(await AsyncStorage.getItem('settings'))
   if (settings != null) {
     if (!settings.hasOwnProperty("onlyMyRides")) settings.onlyMyRides = false
