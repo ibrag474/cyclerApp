@@ -102,8 +102,8 @@ export default class AllowNotificationScreen extends React.Component {
                             )
                                 .then(async () => {
                                     await AsyncStorage.setItem(
-                                        'showAllowNotificationReminder',
-                                        JSON.stringify(false)
+                                        'openAppSettingsModalShown',
+                                        JSON.stringify(true)
                                     )
                                     this.navigation.replace("Home")
                                 })

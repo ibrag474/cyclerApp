@@ -1,20 +1,22 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
-    Linking, Platform, Appearance as Appr, Alert
+    Linking, Platform, Appearance as Appr, Alert, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, loginWithFacebook, logout, registerPushToken }
+import { loginWithApple, loginWithFacebook, loginWithGoogle, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
-import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
+import { osName } from 'expo-device'
+import * as Facebook from 'expo-facebook';
+import * as Google from 'expo-google-app-auth';
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -29,7 +31,7 @@ export default class LoginScreen extends React.Component {
         this.amp = null
         this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
-        this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
+        this.state = { btnDisabled: false }
     }
 
     async registerPushToken() {
@@ -45,17 +47,11 @@ export default class LoginScreen extends React.Component {
                 this.registerPushToken()
                 const openAppSettingsModalShown =
                     await AsyncStorage.getItem("openAppSettingsModalShown")
-                if (openAppSettingsModalShown == null) {
-                    this.setState({ isOpenAppSettingsModalVisible: true })
+                if (Platform.OS == "android"
+                    && openAppSettingsModalShown == null) {
+                    this.navigation.replace('AllowNotification')
                 } else {
-                    const showAllowNotifScreen 
-                        = await AsyncStorage.getItem("showAllowNotificationReminder")
-                    if (Platform.OS == "android" 
-                        && showAllowNotifScreen === "true") {
-                        this.navigation.replace('AllowNotification')
-                    } else {
-                        this.navigation.replace('Home')
-                    }
+                    this.navigation.replace('Home')
                 }
             }).catch(() => {
                 logout(res.token).catch(() => { })
@@ -93,13 +89,99 @@ export default class LoginScreen extends React.Component {
         }
     }
 
+    async loginFb() {
+        this.setState({ btnDisabled: true })
+        try {
+            await Facebook.initializeAsync({
+                appId: "3337751372997808"
+            });
+            const {
+                type,
+                token,
+                expirationDate,
+                permissions,
+                declinedPermissions,
+            } = await Facebook.logInWithReadPermissionsAsync({
+                permissions: ['public_profile', 'email'],
+            });
+            if (type === 'success') {
+                // Get the user's name using Facebook's Graph API
+                //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
+                loginWithFacebook(token)
+                    .then(res => {
+                        amp.track('LOGGED_IN_WITH_FACEBOOK')
+                        this.handleTokens(res)
+                    })
+                    .catch(err => {
+                        console.log(err)
+                        Alert.alert(i18n.t("error"), err.message)
+                        this.setState({ btnDisabled: false })
+                    })
+            } else {
+                // type === 'cancel'
+                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
+                this.setState({ btnDisabled: false })
+            }
+        } catch (err) {
+            console.log(err)
+            Alert.alert(i18n.t("error"), `Facebook Login Error: ${err.message}`);
+            this.setState({ btnDisabled: false })
+        }
+    }
+
+    async loginGoogle() {
+        this.setState({ btnDisabled: true })
+        const config = {
+            scopes: ['profile', 'email'],
+            androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
+            androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
+            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
+            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
+            clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
+        }
+        const { type, idToken } = await Google.logInAsync(config);
+        if (type === 'success') {
+            loginWithGoogle(idToken)
+                .then(res => {
+                    this.handleTokens(res)
+                })
+                .catch(err => {
+                    console.log(err)
+                    alert(err.message)
+                    this.setState({ btnDisabled: false })
+                })
+        } else {
+            alert('Login failed.')
+            this.setState({ btnDisabled: false })
+        }
+    }
+
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: osName !== "Android" ? <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                    :
+                    <TouchableNativeFeedback
+                        disabled={this.state.btnDisabled}
+                        onPress={() => { this.loginFb() }}
+                    >
+                        <View style={styles.button}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
+                id: '2', component: osName !== "Android" ?
+                    <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
+                    :
+                    <TouchableNativeFeedback
+                        disabled={this.state.btnDisabled}
+                        onPress={() => { this.loginGoogle() }}
+                    >
+                        <View style={styles.button}>
+                            <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
             },
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
@@ -170,14 +252,6 @@ export default class LoginScreen extends React.Component {
                     }}
                     keyExtractor={item => item.id}
                 />
-                <OpenAppSettingsModal
-                    visible={this.state.isOpenAppSettingsModalVisible}
-                    onClose={async () => {
-                        this.setState({ isOpenAppSettingsModalVisible: false })
-                        await AsyncStorage.setItem("openAppSettingsModalShown", JSON.stringify(true))
-                        this.navigation.replace('Home')
-                    }}
-                />
             </View>
         );
     }
@@ -247,7 +321,7 @@ const styles = StyleSheet.create({
     },
 
     buttonTitle: {
-        color: '#fff',
+        color: '#000',
         fontSize: 16,
         textAlign: 'center',
         marginTop: 13,
