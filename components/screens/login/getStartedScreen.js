@@ -5,6 +5,15 @@ import {
 } from 'react-native'
 import i18n from "../../../i18n"
 import Svg, { Rect } from "react-native-svg"
+import { Gesture, Directions, GestureDetector } from 'react-native-gesture-handler';
+
+const images = [
+    "",
+    require("../../../images/registration1.png"),
+    require("../../../images/registration2.png"),
+    require("../../../images/registration3.png"),
+    require("../../../images/registration4.png"),
+]
 
 const titles = [
     i18n.t("regPage1Header"),
@@ -24,6 +33,18 @@ export default class GetStartedScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
+        this.leftFlingGesture = Gesture.Fling()
+            .direction(Directions.LEFT)
+            .onEnd((e) => {
+                if (this.state.page < 4)
+                    this.setState({ page: this.state.page + 1 })
+            })
+        this.rightFlingGesture = Gesture.Fling()
+        .direction(Directions.RIGHT)
+        .onEnd((e) => {
+            if (this.state.page > 1)
+                this.setState({ page: this.state.page - 1 })
+        })
         this.state = { page: 1 }
     }
 
@@ -48,80 +69,75 @@ export default class GetStartedScreen extends React.Component {
         return true;
     }
 
-    nextPage() {
-        if (this.state.page < 4) {
-            this.setState({ page: this.state.page + 1 })
-        } else {
-            this.navigation.replace('Login')
-        }
-    }
-
     render() {
         return (
-            <View style={styles.container}>
-                <View style={styles.header}>
-                    <Image
-                        source={require('../../../icons/image1.png')}
-                        style={{ height: "100%" }}
-                    />
-                </View>
-                <Text style={styles.headerTitle}>
-                    {titles[this.state.page-1]}
-                </Text>
-                <Text style={styles.headerText}>{texts[this.state.page-1]}</Text>
-                <Svg height="30px" width="80%" viewBox="0 0 450 80">
-                    <Rect
-                        x="0"
-                        y="2"
-                        width="100"
-                        height="25"
-                        stroke="#589F6F"
-                        strokeWidth="5"
-                        fill={this.state.page == 1 ? "#589F6F" : "#FFF"}
-                    />
-                    <Rect
-                        x="120"
-                        y="2"
-                        width="100"
-                        height="25"
-                        stroke="#589F6F"
-                        strokeWidth="5"
-                        fill={this.state.page == 2 ? "#589F6F" : "#FFF"}
-                    />
-                    <Rect
-                        x="240"
-                        y="2"
-                        width="100"
-                        height="25"
-                        stroke="#589F6F"
-                        strokeWidth="5"
-                        fill={this.state.page == 3 ? "#589F6F" : "#FFF"}
-                    />
-                    <Rect
-                        x="360"
-                        y="2"
-                        width="100"
-                        height="25"
-                        stroke="#589F6F"
-                        strokeWidth="5"
-                        fill={this.state.page == 4 ? "#589F6F" : "#FFF"}
-                    />
-                </Svg>
-                <TouchableNativeFeedback
-                    onPress={() => { this.nextPage() }}
-                >
-                    <View style={styles.button}>
-                        <Text style={styles.buttonTitle}>{i18n.t("getStarted").toUpperCase()}</Text>
+            <GestureDetector gesture={this.rightFlingGesture}>
+                <GestureDetector gesture={this.leftFlingGesture}>
+                    <View style={styles.container}>
+                        <View style={styles.header}>
+                            <Image
+                                source={images[this.state.page]}
+                                style={{ height: "100%" }}
+                            />
+                        </View>
+                        <Text style={styles.headerTitle}>
+                            {titles[this.state.page - 1]}
+                        </Text>
+                        <Text style={styles.headerText}>{texts[this.state.page - 1]}</Text>
+                        <Svg height="30px" width="80%" viewBox="0 0 450 80">
+                            <Rect
+                                x="0"
+                                y="2"
+                                width="100"
+                                height="25"
+                                stroke="#589F6F"
+                                strokeWidth="5"
+                                fill={this.state.page == 1 ? "#589F6F" : "#FFF"}
+                            />
+                            <Rect
+                                x="120"
+                                y="2"
+                                width="100"
+                                height="25"
+                                stroke="#589F6F"
+                                strokeWidth="5"
+                                fill={this.state.page == 2 ? "#589F6F" : "#FFF"}
+                            />
+                            <Rect
+                                x="240"
+                                y="2"
+                                width="100"
+                                height="25"
+                                stroke="#589F6F"
+                                strokeWidth="5"
+                                fill={this.state.page == 3 ? "#589F6F" : "#FFF"}
+                            />
+                            <Rect
+                                x="360"
+                                y="2"
+                                width="100"
+                                height="25"
+                                stroke="#589F6F"
+                                strokeWidth="5"
+                                fill={this.state.page == 4 ? "#589F6F" : "#FFF"}
+                            />
+                        </Svg>
+                        <TouchableNativeFeedback
+                            onPress={() => { this.navigation.replace('Login') }}
+                        >
+                            <View style={styles.button}>
+                                <Text style={styles.buttonTitle}>{i18n.t("getStarted").toUpperCase()}</Text>
+                            </View>
+                        </TouchableNativeFeedback>
                     </View>
-                </TouchableNativeFeedback>
-            </View >
+                </GestureDetector>
+            </GestureDetector>
         );
     }
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
         height: '100%',
         width: '100%',

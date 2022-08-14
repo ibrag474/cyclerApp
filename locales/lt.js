@@ -104,13 +104,14 @@ export default {
 
     getStarted: "Pradėti",
     regPage1Header: "Nusibodo važinėti vienam?",    
-    regPage2Header: "Team up with others",
-    regPage3Header: "This app will adapt to you",
-    regPage4Header: "Meet new people and have fun!",
-    regPage1Text: "You're not alone.\nIt's a problem faced by millions of cyclists around the world",
-    regPage2Text: "Publish your rides so others can join. Or join rides that are already available in your area.",
-    regPage3Text: "The more your ride, the more accurate we match buddies to your level and interests",
-    regPage4Text: "Ride together, socialize, share your passion and be a part of global community",login: "Prisijungti",
+    regPage2Header: "Susiburkite su kitais",
+    regPage3Header: "Naudokitės partenriu parinkimu",
+    regPage4Header: "Ši programa prisitaikys prie Jūsų",
+    regPage1Text: "Jus ne vienas.\nSu šia problema susiduria milijonai dviratininkų visame pasaulyje",
+    regPage2Text: "Kurkite savo važiavimus, kad kiti galėtų prisijungti, arba prisijunkite prie jau esančių.",
+    regPage3Text: "Nurodykite savo pasiekiamumo laiką, fizinį lygį ir dviračių tipus, kad gautumėte tik tinkamus partnerius",
+    regPage4Text: "Kuo daugiau važiuosite, tuo tiksliau Jums parinksime partnerius pagal jūsų lygį ir pomėgius",
+    login: "Prisijungti",
     loginFB: "Tęsti su Facebook",
     loginGOO: "Tęsti su Google",
     loginGuest: "Tęsti kaip svečias",
@@ -173,6 +174,7 @@ export default {
     signout: "Atsijungti",
     exitBtn: "Išeiti",
     next: "Tęsti",
+    on:"Įj.",
 
     error: "Klaida",
     info: "Information",
@@ -204,12 +206,16 @@ export default {
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
 
-    openSettingsModalTitle: "Leisti pranešimus",
-    openSettingsModalIosText: 
-        "Įjunkite pranešimus Cyqler programai įrenginio nustatymuose",
-    openSettingsModalAndroidText:
-        "Įjunkite pranešimus, automatinį paleidimą ir išjunkite baterijos optimizavimą Cyqler programai įrenginio nustatymuose",
-    openSettingsModalBtn: "Atidaryti nustatymus",
+    openSettingsTitle: "Leiskite pranešimus, kad sužinotumėte kai:",
+    openSettingsText: 
+        "- sukuriami važiavimai\n"
+        + "- prisijungiama prie jūsų važiavimų\n"
+        + "- gaunate žinutes\n"
+        + "- jums surandami partneriai",
+    autostart: "Auto paleistis",
+    battery: "Baterija",
+    noRestrictions: "Neapribota",
+    openSettingsBtn: "Eiti į nustatymus",
 
     newRideLocalNotifTitle: "Nauji važiavimai netoliese",
     newRideLocalNotifBody: "Naujų, tinkamų jums važiavimų: %{newRides}. Peržiūrėkite ir prisijunkite!"

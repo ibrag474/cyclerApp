@@ -8,8 +8,6 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { loginWithApple, loginWithFacebook, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
-import Svg, { Circle } from 'react-native-svg';
-import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
@@ -50,7 +48,14 @@ export default class LoginScreen extends React.Component {
                 if (openAppSettingsModalShown == null) {
                     this.setState({ isOpenAppSettingsModalVisible: true })
                 } else {
-                    this.navigation.replace('Home')
+                    const showAllowNotifScreen 
+                        = await AsyncStorage.getItem("showAllowNotificationReminder")
+                    if (Platform.OS == "android" 
+                        && showAllowNotifScreen === "true") {
+                        this.navigation.replace('AllowNotification')
+                    } else {
+                        this.navigation.replace('Home')
+                    }
                 }
             }).catch(() => {
                 logout(res.token).catch(() => { })
@@ -127,8 +132,8 @@ export default class LoginScreen extends React.Component {
                     ListHeaderComponent={
                         <View style={styles.header}>
                             <Image
-                                source={require('../../../icons/image1.png')}
-                                style={{ height: "80%" }}
+                                source={require('../../../images/registration5.png')}
+                                style={{ height: "84%" }}
                             />
                             <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
 
@@ -191,7 +196,7 @@ const styles = StyleSheet.create({
 
     header: {
         width: '100%',
-        height: 425,
+        height: 520,
         backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
         alignItems: "center"
     },
@@ -216,7 +221,7 @@ const styles = StyleSheet.create({
         width: '100%',
         opacity: 0.5,
         textAlign: 'center',
-        marginTop: 10,
+        marginVertical: 20,
         paddingStart: 20,
         paddingEnd: 20,
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"

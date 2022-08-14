@@ -30,6 +30,7 @@ import MyAccountScreen from './components/screens/settings/myAccountScreen';
 import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
+import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -133,6 +134,7 @@ export default class App extends React.Component {
           <Stack.Screen name="MyAccount" component={MyAccountScreen} />
           <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
           <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
+          <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
@@ -150,7 +152,7 @@ const setDefaultPreferences = async () => {
   const ridesFilter = await AsyncStorage.getItem('rides_filter')
   const dateLow = new Date(), dateHigh = new Date()
   dateHigh.setDate(dateLow.getDate() + 60)
-  if (ridesFilter == null) {
+  //if (ridesFilter == null) {
     AsyncStorage.setItem('rides_filter', JSON.stringify({
       onlyMyRides: false,
       onlyFriendRides: false,
@@ -168,11 +170,15 @@ const setDefaultPreferences = async () => {
       wattsKgLow: null,
       wattsKgHigh: null
     }))
-  } else {
+  /*} else {
     let parsed = JSON.parse(ridesFilter)
     parsed.rideDateLow = dateLow
     parsed.rideDateHigh = dateHigh
     AsyncStorage.setItem('rides_filter', JSON.stringify(parsed))
+  }*/
+
+  if (await AsyncStorage.getItem("showAllowNotificationReminder") == null) {
+    AsyncStorage.setItem('showAllowNotificationReminder', JSON.stringify(true))
   }
 
   let settings = JSON.parse(await AsyncStorage.getItem('settings'))
