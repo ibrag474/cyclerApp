@@ -15,7 +15,7 @@ export default class EditRideScreen extends NewRideScreen {
         this.setState({
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,
-            submitBtnTitle: i18n.t("editRideBtn")
+            screenTitle: i18n.t("editRideBtn")
         })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {

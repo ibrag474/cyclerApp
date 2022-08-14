@@ -8,7 +8,8 @@ export default {
     settingsTitleShort: "Settings",
 
     selRideSource: "Select your route source",
-    selRideDateTime: "Set your ride date and start time",
+    selRideDate: "Set your ride date",
+    selRideTime: "Set start time",
     selRideDateTimeText: "Tap OK to proceed",
     changeStartCoordsModalTitle: "Override start point",
     changeStartCoordsPositive: "Select new start point",
@@ -53,7 +54,7 @@ export default {
     commentsNDetails: "Comments and details",
     maxStartDist: "Search diameter",
     allMyRides: "All Rides / My Rides",
-    participants: 'Participants',
+    youRideWith: 'You ride with...',
     joinRide: 'Join ride',
     leaveRide: 'Leave ride',
     rideManageModalTitle: 'Ride Management',
@@ -104,12 +105,12 @@ export default {
     getStarted: "Let's go",
     regPage1Header: "Bored of riding alone?",
     regPage2Header: "Team up with others",
-    regPage3Header: "This app will adapt to you",
-    regPage4Header: "Meet new people and have fun!",
+    regPage3Header: "Enable partner matching",
+    regPage4Header: "This app will adapt to you",
     regPage1Text: "You're not alone.\nIt's a problem faced by millions of cyclists around the world",
     regPage2Text: "Publish your rides so others can join. Or join rides that are already available in your area.",
-    regPage3Text: "The more your ride, the more accurate we match buddies to your level and interests",
-    regPage4Text: "Ride together, socialize, share your passion and be a part of global community",
+    regPage3Text: "Specify your time of availability,\nphysical level and bike types\nto receive relevant partners only",
+    regPage4Text: "The more you ride, the more\naccurate we match buddies\nto your level and interests",
     login: "Join",
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
@@ -172,6 +173,7 @@ export default {
     signout: "Sign out",
     exitBtn: "Exit",
     next: "Next",
+    on:"On",
 
     error: "Error",
     info: "Information",
@@ -207,12 +209,18 @@ export default {
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
 
-    openSettingsModalTitle: "Allow notifications",
-    openSettingsModalIosText: 
-        "Turn on notifications for the Cyqler app in the device settings",
-    openSettingsModalAndroidText: 
-        "Turn on notifications, autostart and turn off battery optimization for the Cyqler app in the device settings",
-    openSettingsModalBtn: "Open settings",
+    openSettingsTitle: "Allow notifications to get know:",
+    openSettingsText: 
+        "- when suitable rides are created\n"
+        + "- when people join your ride\n"
+        + "- when chat messages appear\n"
+        + "- when you matched with a partner",
+    autostart: "Autostart",
+    battery: "Battery",
+    autostart: "Auto start",
+    battery: "Battery",
+    noRestrictions: "No restrictions",
+    openSettingsBtn: "Go to settings",
 
     newRideLocalNotifTitle: "New rides nearby",
     newRideLocalNotifBody: "%{newRides} new rides have been created that fit you. Pick up and join!",
