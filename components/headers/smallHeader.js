@@ -59,7 +59,6 @@ const Header = ({ navigation, title, onBack, options }) => {
 }
 
 const appleTitleTop = Device.deviceYearClass >= 2017 ? 51 : 48
-const appleHeaderTop = Device.deviceYearClass >= 2017 ? 10 : 0
 
 const styles = StyleSheet.create({
     container: {
@@ -67,7 +66,6 @@ const styles = StyleSheet.create({
         height: "auto",
         width: '100%',
         flexDirection: 'row',
-        marginTop: Device.manufacturer >= "Apple" ? appleHeaderTop : 0
     },
 
     titleView: {
@@ -101,9 +99,9 @@ const styles = StyleSheet.create({
             width: 0,
             height: 1
         },
-        shadowRadius: 3,
+        shadowRadius: 8,
         shadowOpacity: 0.3,
-        elevation: 1
+        elevation: 15
     }
 });
 

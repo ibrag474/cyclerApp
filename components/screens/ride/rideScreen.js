@@ -46,11 +46,10 @@ const groupType = {
 const rideType = [
     "#coffeeRide",
     "#networking",
-    "#training",
+    "#tourism",
+    "#sporty",
     "#seeing",
-    "#travel",
-    "#leisure",
-    "#sport",
+    "#challenge",
 ]
 
 const getTime = (hours, minutes) => {
@@ -63,14 +62,18 @@ const getTime = (hours, minutes) => {
 }
 
 const Difficulty = ({ difficulty }) => {
-    const level = [
-        { text: "#easy", color: "#589D6F" },
-        { text: "#medium", color: "#1d53f5" },
-        { text: "#hard", color: "#fa0f0f" }
-    ]
-    return <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
-        {level[difficulty - 1].text}
-    </Text>
+    if (difficulty != null) {
+        const level = [
+            { text: "#easy", color: "#589D6F" },
+            { text: "#medium", color: "#1d53f5" },
+            { text: "#hard", color: "#fa0f0f" }
+        ]
+        return <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
+            {level[difficulty - 1].text}
+        </Text>
+    } else {
+        return null
+    }
 }
 
 const renderItems = (context, navigation, ride, uc, tc, permissions) => {
@@ -517,36 +520,41 @@ export default class RideScreen extends React.Component {
     render() {
         if (this.state.rideLoaded) {
             let options = []
-            if (this.state.ride.editable
-                && this.state.ride.participants.length == 1) {
-            } else if (this.state.ride.status == 'p') {
-                options.push(
-                    <Button
-                        style={[ 
-                            { elevation: 0, borderRadius: 10, backgroundColor: "#f1f1f1" }
-                        ]}
-                        textStyle={{ color: "#000" }}
-                        title={i18n.t("leaveRide")}
-                        onPress={() => this.handleJLButton()} />
-                )
-            }
             if (this.state.ride.editable) {
                 options.push(
                     <Button
                         style={[
-                            { elevation: 0, borderRadius: 10, backgroundColor: "#fff" },
-                            options.length == 0 ? { borderTopLeftRadius: 10, borderTopRightRadius: 10 } : null
+                            {
+                                elevation: 0, borderRadius: 0, borderTopLeftRadius: 10,
+                                borderTopRightRadius: 10, backgroundColor: "#f1f1f1"
+                            }
                         ]}
                         textStyle={{ color: "#000" }}
                         onPress={() => { this.navigation.navigate('EditRide', { rideId: this.state.ride.id }) }}
                         title={i18n.t('edit')} />,
                     <Button
                         style={[
-                            { borderRadius: 10, elevation: 0, backgroundColor: "#f1f1f1" }
+                            { borderRadius: 10, elevation: 0, backgroundColor: "#fff" }
                         ]}
                         textStyle={{ color: "#000" }}
                         onPress={() => this.handleRideDelete()}
                         title={i18n.t('delete')} />
+                )
+            }
+            if (this.state.ride.editable
+                && this.state.ride.participants.length == 1) {
+            } else if (this.state.ride.status == 'p') {
+                options.push(
+                    <Button
+                        style={[
+                            {
+                                elevation: 0, borderBottomLeftRadius: 10, borderBottomRightRadius: 10,
+                                backgroundColor: "#f1f1f1", borderRadius: 0
+                            }
+                        ]}
+                        textStyle={{ color: "#000" }}
+                        title={i18n.t("leaveRide")}
+                        onPress={() => this.handleJLButton()} />
                 )
             }
             return <View style={styles.container}>
