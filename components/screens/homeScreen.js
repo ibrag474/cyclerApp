@@ -1,5 +1,6 @@
 import React from 'react'
-import { StyleSheet, View, Animated, ScrollView, Appearance as Appr, Text } from 'react-native'
+import { StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text }
+    from 'react-native'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getMyRides } from '../../api/ridesApi'
 import * as Location from 'expo-location'
@@ -26,6 +27,7 @@ export default class HomeScreen extends React.Component {
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
         this.state = {
             rides: [],
+            myrides: [],
             coords: {},
             loading: false,
             nearbyUsers: 0,
@@ -164,7 +166,7 @@ export default class HomeScreen extends React.Component {
         const myRidesHeightInterpolate
             = this.state.myRidesAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0, this.state.rides.length * 284],
+                outputRange: [0, this.state.myrides.length * 284],
             })
         const recommendedRidesHeightInterpolate
             = this.state.recommendedRidesAnimation.interpolate({
@@ -201,7 +203,13 @@ export default class HomeScreen extends React.Component {
                     }}
                         style={{ position: "absolute", top: 5, right: 10 }} />
                 </View>
-                <ScrollView>
+                <ScrollView
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={this.state.loading}
+                            onRefresh={this.loadNearbyRides} />
+                    }
+                >
                     <SectionDropdownBtn
                         title={"My active rides"}
                         onClick={() => { this.toggleMyRides() }}
@@ -214,8 +222,6 @@ export default class HomeScreen extends React.Component {
                         <RideList
                             parentScreen={"Home"}
                             rideScreen={"Ride"}
-                            onRefresh={this.loadNearbyRides}
-                            refreshing={this.state.loading}
                             navigation={this.navigation}
                             rides={this.state.myrides}
                             onEndReached={() => {
@@ -238,8 +244,6 @@ export default class HomeScreen extends React.Component {
                         <RideList
                             parentScreen={"Home"}
                             rideScreen={"Ride"}
-                            onRefresh={this.loadNearbyRides}
-                            refreshing={this.state.loading}
                             navigation={this.navigation}
                             rides={this.state.rides}
                             nearbyUsers={this.state.nearbyUsers}

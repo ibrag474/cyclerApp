@@ -151,36 +151,24 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
     </TouchableNativeFeedback >
 }
 
-const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>
-        <Bicycler style={{ width: 100, height: 152 }} />
-        <Text style={{
-            textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
-            color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
-        }}>{i18n.t("noRidesFound")}</Text>
-    </View>
-)
-
 export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
         this.handleJoinRide = this.handleJoinRide.bind(this)
-        this.state = { rides: [], refreshing: false }
+        this.state = { rides: [] }
     }
 
     async componentDidMount() {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
-        this.setState({ rides: this.props.rides, refreshing: false })
+        this.setState({ rides: this.props.rides })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
-            this.setState({ rides: this.props.rides, refreshing: false })
-        } else if (this.props.refreshing != this.state.refreshing) {
-            this.setState({ refreshing: this.props.refreshing })
-        }
+            this.setState({ rides: this.props.rides })
+        } 
     }
 
     handleJoinRide(rideId) {
@@ -219,11 +207,6 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
-                    onRefresh={() => {
-                        this.setState({ refreshing: true })
-                        this.props.onRefresh()
-                    }}
-                    refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
@@ -238,7 +221,6 @@ export class RideList extends React.Component {
                         () => { },
                         this.uc, this.tc
                     )}
-                    ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                     onEndReached={() => this.props.onEndReached()}
                     onEndReachedThreshold={this.props.onEndReachedThreshold}

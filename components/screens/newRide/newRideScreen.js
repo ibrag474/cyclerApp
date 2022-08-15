@@ -41,11 +41,10 @@ i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 const rideTypes = {
     coffeeRide: 1,
     networking: 2,
-    training: 3,
-    seeing: 4,
-    travel: 5,
-    leisure: 6,
-    sport: 7,
+    touring: 3,
+    sporty: 4,
+    seeing: 5,
+    challenge: 6
 }
 
 const sourceTitle = {
@@ -134,7 +133,8 @@ export default class NewRideScreen extends React.Component {
         this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
         this.navigation = this.props.navigation
         this.defDate = new Date()
-        this.defDate.setHours(this.defDate.getHours() + 2)
+        this.defDate.setHours(this.defDate.getHours() + 1)
+        this.defDate.setMinutes(0)
         this.state = {
             screenTitle: i18n.t("newRideTitle"),
             stravaRideId: null,
@@ -777,21 +777,18 @@ export default class NewRideScreen extends React.Component {
                                 <ColorBtn color={"#000"} title="#networking"
                                     onPress={() => { this.handleRideTypeSelect("networking") }}
                                     selected={this.state.ride.ride_type.includes(rideTypes.networking)} />
-                                <ColorBtn color={"#000"} title="#training"
-                                    onPress={() => { this.handleRideTypeSelect("training") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.training)} />
+                                <ColorBtn color={"#000"} title="#tourism"
+                                    onPress={() => { this.handleRideTypeSelect("tourism") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.tourism)} />
+                                <ColorBtn color={"#000"} title="#sporty"
+                                    onPress={() => { this.handleRideTypeSelect("sporty") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.sporty)} />
                                 <ColorBtn color={"#000"} title="#seeing"
                                     onPress={() => { this.handleRideTypeSelect("seeing") }}
                                     selected={this.state.ride.ride_type.includes(rideTypes.seeing)} />
-                                <ColorBtn color={"#000"} title="#travel"
-                                    onPress={() => { this.handleRideTypeSelect("travel") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.travel)} />
-                                <ColorBtn color={"#000"} title="#leisure"
-                                    onPress={() => { this.handleRideTypeSelect("leisure") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.leisure)} />
-                                <ColorBtn color={"#000"} title="#sport"
-                                    onPress={() => { this.handleRideTypeSelect("sport") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.sport)} />
+                                <ColorBtn color={"#000"} title="#challenge"
+                                    onPress={() => { this.handleRideTypeSelect("challenge") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.challenge)} />
                             </View>
                             <Button
                                 onPress={() => { this.handlePostRide() }}
