@@ -62,7 +62,7 @@ const getTime = (hours, minutes) => {
 }
 
 const Difficulty = ({ difficulty }) => {
-    if (difficulty != null) {
+    if (difficulty > 0) {
         const level = [
             { text: "#easy", color: "#589D6F" },
             { text: "#medium", color: "#1d53f5" },
