@@ -3,7 +3,7 @@
     "name": "Cyqler",
     "slug": "cyqler",
     "scheme": "cyqler",
-    "version": "2022.08.07",
+    "version": "2022.08.15",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -51,7 +51,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 88,
+      "versionCode": 90,
       "intentFilters": [
         {
           "action": "VIEW",
