@@ -442,7 +442,7 @@ export default class RideScreen extends React.Component {
         } else {
             leaveRide(this.state.ride.id)
                 .then(() => {
-                    this.navigation.goBack()
+                    this.navigation.navigate(this.state.parentScreen, { rideEdited: true })
                 })
                 .catch(err => {
                     console.log(err)
