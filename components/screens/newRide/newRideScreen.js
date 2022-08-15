@@ -134,6 +134,7 @@ export default class NewRideScreen extends React.Component {
         this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
         this.navigation = this.props.navigation
         this.defDate = new Date()
+        this.defDate.setHours(this.defDate.getHours() + 2)
         this.state = {
             screenTitle: i18n.t("newRideTitle"),
             stravaRideId: null,
@@ -145,7 +146,7 @@ export default class NewRideScreen extends React.Component {
                 avg_speed: '0',
                 distance: '0',
                 duration: '0',
-                date: null,
+                date: this.defDate,
                 title: '',
                 comment: '',
                 start_lat: null,

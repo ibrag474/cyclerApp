@@ -15,7 +15,8 @@ const svgCircleColors = {
 const Header = ({ navigation, title, onBack, options }) => {
     const [isOptionsVisible, setOptionsVisible] = React.useState(false)
 
-    return <View style={styles.container}>
+    return [<View style={{ width: "100%", height: 100 }}></View>,
+    <View style={[styles.container, isOptionsVisible ? { zIndex: 3} : null]}>
         <BackBtn onPress={() => {
             if (navigation != undefined) {
                 navigation.goBack()
@@ -54,7 +55,7 @@ const Header = ({ navigation, title, onBack, options }) => {
                 : null
         }
 
-    </View>
+    </View>]
 }
 
 const appleTitleTop = Device.deviceYearClass >= 2017 ? 51 : 48
@@ -62,10 +63,10 @@ const appleHeaderTop = Device.deviceYearClass >= 2017 ? 10 : 0
 
 const styles = StyleSheet.create({
     container: {
-        height: 100,
+        position: "absolute",
+        height: "auto",
         width: '100%',
         flexDirection: 'row',
-        zIndex: 3,
         marginTop: Device.manufacturer >= "Apple" ? appleHeaderTop : 0
     },
 

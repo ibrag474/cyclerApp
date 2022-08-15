@@ -762,7 +762,8 @@ const styles = StyleSheet.create({
         height: "100%",
         paddingTop: 20,
         alignItems: "center",
-        marginHorizontal: 20
+        marginHorizontal: 20,
+        zIndex: 0
     },
 
     dateText: {
