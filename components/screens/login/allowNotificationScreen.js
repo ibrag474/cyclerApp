@@ -12,10 +12,14 @@ import * as Notifications from 'expo-notifications';
 const notificationsPermission = async (navigation) => {
     let permission = await Notifications.getPermissionsAsync()
     if (permission.status !== 'granted') {
-      let { status } = await Notifications.requestPermissionsAsync()
-      navigation.replace("AllowLocation")
+        let { status } = await Notifications.requestPermissionsAsync()
+        await AsyncStorage.setItem(
+            'openAppSettingsModalShown',
+            JSON.stringify(true)
+        )
+        navigation.replace("AllowLocation")
     }
-  }
+}
 
 export default class AllowNotificationScreen extends React.Component {
     constructor(props) {
@@ -108,23 +112,23 @@ export default class AllowNotificationScreen extends React.Component {
                         if (this.state.countDown == 0) {
                             if (Platform.OS === "android") {
                                 const pkg = Constants.manifest.releaseChannel
-                                ? Constants.manifest.android.package
-                                : 'host.exp.exponent'
-                            startActivityAsync(
-                                ActivityAction.APPLICATION_DETAILS_SETTINGS,
-                                { data: 'package:' + pkg }
-                            )
-                                .then(async () => {
-                                    await AsyncStorage.setItem(
-                                        'openAppSettingsModalShown',
-                                        JSON.stringify(true)
-                                    )
-                                    this.navigation.replace("AllowLocation")
-                                })
-                                .catch(e => console.error(e))
+                                    ? Constants.manifest.android.package
+                                    : 'host.exp.exponent'
+                                startActivityAsync(
+                                    ActivityAction.APPLICATION_DETAILS_SETTINGS,
+                                    { data: 'package:' + pkg }
+                                )
+                                    .then(async () => {
+                                        await AsyncStorage.setItem(
+                                            'openAppSettingsModalShown',
+                                            JSON.stringify(true)
+                                        )
+                                        this.navigation.replace("AllowLocation")
+                                    })
+                                    .catch(e => console.error(e))
                             } else if (Platform.OS === "ios") {
                                 notificationsPermission(this.navigation)
-                            }   
+                            }
                         }
                     }}
                 >
@@ -135,7 +139,7 @@ export default class AllowNotificationScreen extends React.Component {
                         ]}
                     >
                         <Text style={styles.buttonTitle}>
-                            { Platform.OS === "android" ? 
+                            {Platform.OS === "android" ?
                                 `${i18n.t("openSettingsBtn").toUpperCase()} `
                                 : `${i18n.t("allow").toUpperCase()} `
                             }
