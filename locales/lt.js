@@ -2,10 +2,11 @@ export default {
     newRideTitle: "Sukurti",
     editRideTitle: "Redaguoti",
     filterTitle: "Filtras",
-    myRidesTitle: "Mano",
+    myRidesTitle: "Mano būsimi pasivažinėjimai",
     settingsTitle: "Nustatymai",
     messagesTitle: "Pokalbiai",
     settingsTitleShort: "Nustatyti",
+    recomendedRides: "Rekomenduojami pasivažinėjimai",
 
     selRideSource: "Pasirinkite maršruto šaltinį",
     selRideDate: "Nustatykite važiavimo datą",

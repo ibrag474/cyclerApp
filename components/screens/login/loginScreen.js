@@ -37,7 +37,9 @@ export default class LoginScreen extends React.Component {
     }
 
     async registerPushToken() {
-        let token = await Notifications.getExpoPushTokenAsync()
+        let token = await Notifications.getExpoPushTokenAsync({
+            experienceId: "@ibrag474/cyqler"
+        }).catch(e => console.error(e))
         registerPushToken(token)
             .catch((err) => console.error(err))
     }

@@ -82,13 +82,13 @@ export default class App extends React.Component {
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) {
-        //amp.track("NOT_LOGGED_IN_USER_ENTERED")
+        amp.track("NOT_LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
           initialRouteName: "GetStarted"
         })
       } else {
-        //amp.track("LOGGED_IN_USER_ENTERED")
+        amp.track("LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
           initialRouteName: "Home"

@@ -6,7 +6,7 @@
     "version": "2022.08.15",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -19,11 +19,14 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "notification": {
+      "icon": "./assets/notification-icon.png"
+    },
     "ios": {
       "icon": "./assets/icon_ios.png",
       "supportsTablet": false,
       "bundleIdentifier": "com.cyqler.cyqler",
-      "buildNumber": "62",
+      "buildNumber": "68",
       "usesIcloudStorage": true,
       "usesAppleSignIn": true,
       "infoPlist": {

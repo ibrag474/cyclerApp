@@ -29,6 +29,13 @@
             {
               "client_id": "85425270951-0u0flrh1br3flnk6bubsol2oht87cjni.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "host.exp.exponent"
+              }
             }
           ]
         }
