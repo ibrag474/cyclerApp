@@ -2,10 +2,11 @@ export default {
     newRideTitle: "New Ride",
     editRideTitle: "Edit Ride",
     filterTitle: "Filters",
-    myRidesTitle: "My Rides",
+    myRidesTitle: "My future rides",
     settingsTitle: "Settings",
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
+    recomendedRides: "Recommended rides nearby",
 
     selRideDate: "Set your ride date",
     selRideTime: "Set start time",

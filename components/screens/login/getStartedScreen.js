@@ -40,11 +40,11 @@ export default class GetStartedScreen extends React.Component {
                     this.setState({ page: this.state.page + 1 })
             })
         this.rightFlingGesture = Gesture.Fling()
-        .direction(Directions.RIGHT)
-        .onEnd((e) => {
-            if (this.state.page > 1)
-                this.setState({ page: this.state.page - 1 })
-        })
+            .direction(Directions.RIGHT)
+            .onEnd((e) => {
+                if (this.state.page > 1)
+                    this.setState({ page: this.state.page - 1 })
+            })
         this.state = { page: 1 }
     }
 
@@ -128,10 +128,22 @@ export default class GetStartedScreen extends React.Component {
                             />
                         </Svg>
                         <TouchableNativeFeedback
-                            onPress={() => { this.navigation.replace('Login') }}
+                            onPress={() => {
+                                if (this.state.page < 4) {
+                                    this.setState({ page: this.state.page + 1 })
+                                } else {
+                                    this.navigation.replace('Login')
+                                }
+                            }}
                         >
                             <View style={styles.button}>
-                                <Text style={styles.buttonTitle}>{i18n.t("getStarted").toUpperCase()}</Text>
+                                <Text style={styles.buttonTitle}>
+                                    {
+                                        this.state.page < 4 ?
+                                            i18n.t("next").toUpperCase()
+                                            : i18n.t("getStarted").toUpperCase()
+                                    }
+                                </Text>
                             </View>
                         </TouchableNativeFeedback>
                     </View>

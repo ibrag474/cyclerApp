@@ -211,7 +211,7 @@ export default class HomeScreen extends React.Component {
                     }
                 >
                     <SectionDropdownBtn
-                        title={"My active rides"}
+                        title={i18n.t("myRidesTitle")}
                         onClick={() => { this.toggleMyRides() }}
                         arrowDirection={this.state.isMyRidesVisible} />
                     <Animated.View style={[{
@@ -233,7 +233,7 @@ export default class HomeScreen extends React.Component {
                         />
                     </Animated.View>
                     <SectionDropdownBtn
-                        title={"Recomended rides nearby"}
+                        title={i18n.t("recomendedRides")}
                         onClick={() => { this.toggleRecommendedRides() }}
                         arrowDirection={this.state.isRecommendedRidesVisible} />
                     <Animated.View style={[{

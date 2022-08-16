@@ -53,6 +53,7 @@ const sourceTitle = {
     free: i18n.t("noRoute")
 }
 
+
 let textInputRef = null, distanceTextInputRef = null,
     durationTextInputRef = null
 
@@ -120,6 +121,23 @@ const ColorBtn = ({ color, title, onPress, selected }) => (
     />
 )
 
+const closestSpeed = (speed) => {
+    let diff = null, index = null
+    const speeds = [ 15, 18, 21, 24, 27, 30, 33, 35]
+    speeds.forEach((sp, i) => {
+        if (diff == null) {
+            diff = Math.abs(speed - sp)
+            index = i
+        } else if (Math.abs(speed - sp) < diff) {
+            diff = Math.abs(speed - sp)
+            index = i
+        }
+    })
+    return speeds[index]
+}
+
+
+
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
@@ -139,11 +157,11 @@ export default class NewRideScreen extends React.Component {
             screenTitle: i18n.t("newRideTitle"),
             stravaRideId: null,
             ride: {
-                bike_type: '',
+                bike_type: 'road',
                 group_type: 'A',
                 ride_type: [],
-                difficulty: 0,
-                avg_speed: '0',
+                difficulty: 2,
+                avg_speed: 0,
                 distance: '0',
                 duration: '0',
                 date: this.defDate,
@@ -192,8 +210,9 @@ export default class NewRideScreen extends React.Component {
         this.keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
+        console.log(closestSpeed(prefs.avgSpd))
         this.updatePrefs({
-            avg_speed: prefs.avgSpd,
+            avg_speed: closestSpeed(prefs.avgSpd),
             bike_type: prefs.bikeType,
             group_type: prefs.groupType,
         })

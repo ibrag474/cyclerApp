@@ -4,7 +4,6 @@ import {
     Appearance as Appr, Alert, ScrollView
 } from 'react-native'
 import TextTicker from 'react-native-text-ticker'
-import JoinRideBtn from '../buttons/newRideButton'
 import Header from '../headers/headerWIcon'
 import ParticipantsIcon from "../../icons/participants"
 import CalendarIcon from '../../icons/calendar'
@@ -15,7 +14,6 @@ import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch'
-import Bicycler from "../../icons/bicycler"
 import UnitConverter from '../../utils/UnitConverter'
 import TimeConverter from '../../utils/TimeConverter'
 import amp from '../../utils/analyticsAmplitude'
@@ -44,8 +42,7 @@ const rideDifficulty = [
 ]
 
 const rideTypes = [
-    "", "#coffeeride", "#networking", "#training", "#seeing", "#travel",
-    "#leisure", "#sport"
+    "", "#coffeeRide", "#networking", "#tourism", "#sporty", "#seeing", "#challenge",
 ]
 
 const renderItem = (item, onPress, onLongPress, uc, tc) => {
