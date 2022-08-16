@@ -28,15 +28,25 @@ export default class RideSourceModal extends React.Component {
                 onDismiss={() => { this.props.onClose() }}>
                 <View style={styles.modalView}>
                     <View style={styles.modalHeader}>
-                        <Text style={styles.modalTitle}>{i18n.t("selRideSource")}</Text>
+                        <Text style={styles.modalTitle}>{i18n.t("selectRoute")}</Text>
                     </View>
+                    <TouchableNativeFeedback
+                        onPress={() => { this.props.onSubmit("free") }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={[styles.sourceSelectionView,
+                            styles.unequalOptionBackground,]}>
+                            <Text style={styles.optionTitle}>{i18n.t("iDontCare")}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
                     <TouchableNativeFeedback
                         onPress={() => { this.props.onSubmit("strava") }}
                         background={TouchableNativeFeedback.Ripple('#707070', true)}
                     >
                         <View style={[
                             styles.sourceSelectionView, ,
-                            styles.unequalOptionBackground,
+                            styles.equalOptionBackground,
                             { borderTopStartRadius: 0, borderTopEndRadius: 0 }
                         ]}>
                             <Text style={styles.optionTitle}>{i18n.t("importFromStrava")}</Text>
@@ -48,20 +58,11 @@ export default class RideSourceModal extends React.Component {
                     >
                         <View
                             style={[styles.sourceSelectionView,
-                            styles.equalOptionBackground]}>
+                            styles.unequalOptionBackground]}>
                             <Text style={styles.optionTitle}>{i18n.t("importFromGpx")}</Text>
                         </View>
                     </TouchableNativeFeedback>
-                    <TouchableNativeFeedback
-                        onPress={() => { this.props.onSubmit("free") }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={[styles.sourceSelectionView,
-                            styles.unequalOptionBackground,]}>
-                            <Text style={styles.optionTitle}>{i18n.t("freeRide")}</Text>
-                        </View>
-                    </TouchableNativeFeedback>
+                    
                 </View>
             </CloseableModal>
         )

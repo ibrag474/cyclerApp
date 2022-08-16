@@ -7,7 +7,6 @@ export default {
     messagesTitle: "Messages",
     settingsTitleShort: "Settings",
 
-    selRideSource: "Select your route source",
     selRideDate: "Set your ride date",
     selRideTime: "Set start time",
     selRideDateTimeText: "Tap OK to proceed",
@@ -18,7 +17,8 @@ export default {
     selectRoute: "Select route",
     importFromGpx: "Import a route from GPX",
     importFromStrava: "Import a route from Strava",
-    freeRide: "Routeless ride",
+    noRoute: "Without a route",
+    iDontCare: "I don't care",
     importStatusLoading: "Importing...",
     stravaRides: "Rides from Strava",
     previewMap: 'Preview map',
@@ -103,14 +103,14 @@ export default {
     promotions: "Promotions",
 
     getStarted: "Let's go",
-    regPage1Header: "Bored of riding alone?",
-    regPage2Header: "Team up with others",
-    regPage3Header: "Enable partner matching",
-    regPage4Header: "This app will adapt to you",
-    regPage1Text: "You're not alone.\nIt's a problem faced by millions of cyclists around the world",
-    regPage2Text: "Publish your rides so others can join. Or join rides that are already available in your area.",
-    regPage3Text: "Specify your time of availability,\nphysical level and bike types\nto receive relevant partners only",
-    regPage4Text: "The more you ride, the more\naccurate we match buddies\nto your level and interests",
+    regPage1Header: "What is Cyqler?",
+    regPage2Header: "Create rides",
+    regPage3Header: "Join others",
+    regPage4Header: "Chat",
+    regPage1Text: "App for planning group bike rides",
+    regPage2Text: "Publish your rides so others can join you",
+    regPage3Text: "Join rides that are available in your area",
+    regPage4Text: "Discuss ride details in the chat room",
     login: "Join",
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
@@ -177,10 +177,13 @@ export default {
 
     error: "Error",
     info: "Information",
+    allowLocation: "Allow geolocation",
+    geolocationPermissionDescription: "Your current location is needed to find rides in your area",
     getLocationErr: "Failed to get your location.",
     rejectedPermission: "Permission rejected",
-    rejectedLocationPermission: "The app absolutely needs your location \
-    to find the nearby rides for you.",
+    rejectedLocationPermission: "The app absolutely needs your location"
+        + " to find the nearby rides for you.",
+    askToGrantLocationInIosSettings: "Please allow location in app settings.",
     shareRideModalTitle: "Share your ride",
     shareRideModalText: "Share your rides with friends on the social networks",
     shareRideMessage: "Join me on my ride on %{date} at the link",
@@ -206,15 +209,12 @@ export default {
     pleaseUpdate: "You are using outdated app version. Please update.",
     update: "Update",
     grant: "Grant",
+    allow: "Allow",
     exitDialogTitle: "Exit",
     exitDialogMsg: "Do you want to exit?",
 
-    openSettingsTitle: "Allow notifications to get know:",
-    openSettingsText: 
-        "- when suitable rides are created\n"
-        + "- when people join your ride\n"
-        + "- when chat messages appear\n"
-        + "- when you matched with a partner",
+    openSettingsTitle: "Allow notifications",
+    openSettingsText: "Be aware of new rides and chat messsages",
     autostart: "Autostart",
     battery: "Battery",
     autostart: "Auto start",

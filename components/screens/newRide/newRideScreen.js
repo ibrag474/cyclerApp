@@ -50,7 +50,7 @@ const rideTypes = {
 const sourceTitle = {
     strava: "Strava",
     gpx: "GPX",
-    free: i18n.t("freeRide")
+    free: i18n.t("noRoute")
 }
 
 let textInputRef = null, distanceTextInputRef = null,

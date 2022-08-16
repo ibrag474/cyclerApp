@@ -68,7 +68,7 @@ const Difficulty = ({ difficulty }) => {
             { text: "#medium", color: "#1d53f5" },
             { text: "#hard", color: "#fa0f0f" }
         ]
-        return <Text style={{ fontSize: 18, color: level[difficulty - 1].color }}>
+        return <Text style={{ fontSize: 16, color: level[difficulty - 1].color }}>
             {level[difficulty - 1].text}
         </Text>
     } else {
@@ -610,7 +610,7 @@ export default class RideScreen extends React.Component {
                             + ` ${this.tc.getDayPart()}`}
 
                     </Text>
-                    <View style={styles.shadowedContainer}>
+                    <View style={[styles.shadowedContainer, { paddingHorizontal: 25 }]}>
                         <View style={{ flexDirection: "row" }}>
                             <View style={styles.paramTextContainer}>
                                 <DistanceIcon fill={"#000"} height={25} width={25} />
@@ -642,7 +642,7 @@ export default class RideScreen extends React.Component {
                         <View style={{ flexDirection: "row" }}>
                             <View style={[styles.paramTextContainer, { width: "100%" }]}>
                                 <TextTicker
-                                    style={{ fontSize: 18 }}
+                                    style={{ fontSize: 16 }}
                                     duration={7000}
                                     loop
                                     bounce
@@ -655,12 +655,19 @@ export default class RideScreen extends React.Component {
                                 </TextTicker>
                             </View>
                         </View>
+                        {
+                            this.state.ride.comment.length > 0 ?
+                                <View style={{ flexDirection: "row" }}>
+                                    <ScrollView style={styles.rideDescriptionView}>
+                                        <Text style={styles.rideDescription}>
+                                            {this.state.ride.comment}
+                                        </Text>
+                                    </ScrollView>
+                                </View>
+                                : null
+                        }
+
                     </View>
-                    <ScrollView style={styles.rideDescriptionView}>
-                        <Text style={styles.rideDescription}>
-                            {this.state.ride.comment}
-                        </Text>
-                    </ScrollView>
                     <View style={[styles.shadowedContainer, styles.authorView]}>
                         <TouchableNativeFeedback
                             onPress={() => {
@@ -810,9 +817,11 @@ const styles = StyleSheet.create({
     },
 
     authorView: {
+        position: "absolute",
         flexDirection: "row",
         height: 50,
-        width: "100%"
+        width: "100%",
+        bottom: "27%"
     },
 
     authorViewLeft: {
@@ -828,9 +837,10 @@ const styles = StyleSheet.create({
     },
 
     btnView: {
+        position: "absolute",
         width: "100%",
         height: 50,
-        marginTop: Dimensions.get('window').height * 0.3 - 181,
+        bottom: "17%",
         flexDirection: "row",
         justifyContent: "center"
     },
@@ -849,10 +859,9 @@ const styles = StyleSheet.create({
 
     paramTextContainer: {
         flexDirection: "row",
-        //justifyContent: "center",
         width: "50%",
         paddingVertical: 5,
-        paddingStart: 30
+        paddingStart: 0
     },
 
     paramText: {
@@ -862,9 +871,8 @@ const styles = StyleSheet.create({
 
     rideDescriptionView: {
         flexGrow: 0,
-        marginTop: Dimensions.get('window').height * 0.01,
         width: "100%",
-        height: "15%",
+        maxHeight: Dimensions.get('window').height * 0.45 - 205
     },
 
     rideDescription: {

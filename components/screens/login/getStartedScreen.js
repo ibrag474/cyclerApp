@@ -50,10 +50,15 @@ export default class GetStartedScreen extends React.Component {
 
     componentDidMount() {
         BackHandler.addEventListener('hardwareBackPress', this.handleBackButton);
+        this.navigation.addListener("beforeRemove", (e) => {
+            if (e.data.action.payload.name !== "Login")
+                e.preventDefault()
+        })
     }
 
     componentWillUnmount() {
         BackHandler.removeEventListener('hardwareBackPress', this.handleBackButton);
+        this.navigation.removeListener("beforeRemove")
     }
 
     handleBackButton() {
@@ -168,6 +173,7 @@ const styles = StyleSheet.create({
 
     headerText: {
         width: '80%',
+        height: "10%",
         textAlign: 'center',
         fontSize: 20,
         color: '#000',
@@ -198,7 +204,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '80%',
         height: 50,
-        borderRadius: 25,
+        borderRadius: 10,
         backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
         marginTop: "3%"
     },

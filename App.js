@@ -31,6 +31,7 @@ import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
 import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
+import AllowLocationScreen from "./components/screens/login/allowLocationScreen"
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -60,7 +61,7 @@ export default class App extends React.Component {
   }
 
   linking = {
-    prefixes: ["cyqler://app"],
+    prefixes: [Linking.createURL("app/")],
     config
   };
 
@@ -77,17 +78,17 @@ export default class App extends React.Component {
         shouldSetBadge: true,
       }),
     });
-    notificationsPermission()
+    
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) {
-        amp.track("NOT_LOGGED_IN_USER_ENTERED")
+        //amp.track("NOT_LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
           initialRouteName: "GetStarted"
         })
       } else {
-        amp.track("LOGGED_IN_USER_ENTERED")
+        //amp.track("LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
           initialRouteName: "Home"
@@ -95,9 +96,9 @@ export default class App extends React.Component {
       }
     })
     // notification click handling
-    const subscription = Notifications.addNotificationResponseReceivedListener(response => {
+    const subscription = Notifications.addNotificationResponseReceivedListener(async response => {
       const data = response.notification.request.content.data;
-      Linking.openURL(data.url)
+      await Linking.openURL(data.url).catch(e => console.error(e))
       subscription.remove()
     })
   }
@@ -109,7 +110,7 @@ export default class App extends React.Component {
     return (
       <NavigationContainer ref={navigationRef} linking={this.linking}>
         <Stack.Navigator
-          initialRouteName={this.state.initialRouteName}
+          initialRouteName={"Home"}
           screenOptions={{
             headerShown: false
           }}
@@ -135,16 +136,10 @@ export default class App extends React.Component {
           <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
           <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
           <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
+          <Stack.Screen name="AllowLocation" component={AllowLocationScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
-  }
-}
-
-const notificationsPermission = async () => {
-  let permission = await Notifications.getPermissionsAsync()
-  if (permission.status !== 'granted') {
-    let { status } = await Notifications.requestPermissionsAsync()
   }
 }
 
