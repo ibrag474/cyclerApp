@@ -110,7 +110,7 @@ export default class App extends React.Component {
     return (
       <NavigationContainer ref={navigationRef} linking={this.linking}>
         <Stack.Navigator
-          initialRouteName={"Home"}
+          initialRouteName={this.state.initialRouteName}
           screenOptions={{
             headerShown: false
           }}
