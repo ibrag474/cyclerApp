@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
     buttonTitle: {
         fontSize: 16,
         textAlign: 'center',
-        marginTop: 14,
+        marginTop: 13,
     },
 });

@@ -46,8 +46,7 @@ export default class LoginScreen extends React.Component {
                 this.registerPushToken()
                 const openAppSettingsModalShown =
                     await AsyncStorage.getItem("openAppSettingsModalShown")
-                if (Platform.OS == "android"
-                    && openAppSettingsModalShown == null) {
+                if (openAppSettingsModalShown == null) {
                     this.navigation.replace('AllowNotification')
                 } else {
                     this.navigation.replace('Home')

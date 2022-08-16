@@ -31,6 +31,7 @@ import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
 import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
+import AllowLocationScreen from "./components/screens/login/allowLocationScreen"
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -77,7 +78,7 @@ export default class App extends React.Component {
         shouldSetBadge: true,
       }),
     });
-    notificationsPermission()
+    
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) {
@@ -135,16 +136,10 @@ export default class App extends React.Component {
           <Stack.Screen name="LegalInfo" component={LegalInfoScreen} />
           <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
           <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
+          <Stack.Screen name="AllowLocation" component={AllowLocationScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
-  }
-}
-
-const notificationsPermission = async () => {
-  let permission = await Notifications.getPermissionsAsync()
-  if (permission.status !== 'granted') {
-    let { status } = await Notifications.requestPermissionsAsync()
   }
 }
 

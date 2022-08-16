@@ -1,12 +1,21 @@
 import React from 'react'
 import {
     StyleSheet, View, Text, TouchableNativeFeedback, BackHandler, Alert,
-    Appearance as Appr, Image
+    Appearance as Appr, Image, Platform
 } from 'react-native'
 import Constants from 'expo-constants'
 import { startActivityAsync, ActivityAction } from 'expo-intent-launcher'
 import i18n from "../../../i18n"
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import * as Notifications from 'expo-notifications';
+
+const notificationsPermission = async (navigation) => {
+    let permission = await Notifications.getPermissionsAsync()
+    if (permission.status !== 'granted') {
+      let { status } = await Notifications.requestPermissionsAsync()
+      navigation.replace("AllowLocation")
+    }
+  }
 
 export default class AllowNotificationScreen extends React.Component {
     constructor(props) {
@@ -57,43 +66,48 @@ export default class AllowNotificationScreen extends React.Component {
                 <Text style={styles.headerTitle}>
                     {i18n.t("openSettingsTitle")}
                 </Text>
-                <Text style={[styles.headerText, { marginBottom: 10 }]}>
+                <Text style={[styles.headerText, { textAlign: "center", marginBottom: 20 }]}>
                     {i18n.t("openSettingsText")}
                 </Text>
-                <View style={styles.instructionsView}>
-                    <View style={{ width: "50%" }}>
-                        <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
-                            1. {i18n.t("autostart")}
-                        </Text>
-                    </View>
-                    <View style={{ width: "50%" }}>
-                        <Text style={styles.instructionsValue}>{i18n.t("on").toUpperCase()}</Text>
-                    </View>
-                </View>
-                <View style={styles.instructionsView}>
-                    <View style={{ width: "50%" }}>
-                        <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
-                            2. {i18n.t("notifications")}
-                        </Text>
-                    </View>
-                    <View style={{ width: "50%" }}>
-                        <Text style={styles.instructionsValue}>{i18n.t("yes").toUpperCase()}</Text>
-                    </View>
-                </View>
-                <View style={styles.instructionsView}>
-                    <View style={{ width: "35%" }}>
-                        <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
-                            3. {i18n.t("battery")}
-                        </Text>
-                    </View>
-                    <View style={{ width: "65%" }}>
-                        <Text style={styles.instructionsValue}>{i18n.t("noRestrictions").toUpperCase()}</Text>
-                    </View>
-                </View>
+                {
+                    Platform.OS === "android" ? <View>
+                        <View style={styles.instructionsView}>
+                            <View style={{ width: "50%" }}>
+                                <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
+                                    1. {i18n.t("autostart")}
+                                </Text>
+                            </View>
+                            <View style={{ width: "50%" }}>
+                                <Text style={styles.instructionsValue}>{i18n.t("on").toUpperCase()}</Text>
+                            </View>
+                        </View>
+                        <View style={styles.instructionsView}>
+                            <View style={{ width: "50%" }}>
+                                <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
+                                    2. {i18n.t("notifications")}
+                                </Text>
+                            </View>
+                            <View style={{ width: "50%" }}>
+                                <Text style={styles.instructionsValue}>{i18n.t("yes").toUpperCase()}</Text>
+                            </View>
+                        </View>
+                        <View style={styles.instructionsView}>
+                            <View style={{ width: "35%" }}>
+                                <Text style={[styles.headerText, { width: "auto", fontWeight: "bold" }]}>
+                                    3. {i18n.t("battery")}
+                                </Text>
+                            </View>
+                            <View style={{ width: "65%" }}>
+                                <Text style={styles.instructionsValue}>{i18n.t("noRestrictions").toUpperCase()}</Text>
+                            </View>
+                        </View>
+                    </View> : <View></View>
+                }
                 <TouchableNativeFeedback
                     onPress={async () => {
                         if (this.state.countDown == 0) {
-                            const pkg = Constants.manifest.releaseChannel
+                            if (Platform.OS === "android") {
+                                const pkg = Constants.manifest.releaseChannel
                                 ? Constants.manifest.android.package
                                 : 'host.exp.exponent'
                             startActivityAsync(
@@ -105,9 +119,12 @@ export default class AllowNotificationScreen extends React.Component {
                                         'openAppSettingsModalShown',
                                         JSON.stringify(true)
                                     )
-                                    this.navigation.replace("Home")
+                                    this.navigation.replace("AllowLocation")
                                 })
                                 .catch(e => console.error(e))
+                            } else if (Platform.OS === "ios") {
+                                notificationsPermission(this.navigation)
+                            }   
                         }
                     }}
                 >
@@ -118,7 +135,10 @@ export default class AllowNotificationScreen extends React.Component {
                         ]}
                     >
                         <Text style={styles.buttonTitle}>
-                            {`${i18n.t("openSettingsBtn").toUpperCase()} `}
+                            { Platform.OS === "android" ? 
+                                `${i18n.t("openSettingsBtn").toUpperCase()} `
+                                : `${i18n.t("allow").toUpperCase()} `
+                            }
                             {this.state.countDown > 0 ? `(${this.state.countDown}s)` : null}
                         </Text>
                     </View>
@@ -169,7 +189,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         color: '#589F6F',
         marginTop: 20,
-        marginBottom: 5
+        marginBottom: 15
     },
 
     headerText: {
@@ -183,9 +203,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '80%',
         height: 50,
-        borderRadius: 15,
+        borderRadius: 10,
         backgroundColor: Appr.getColorScheme() === "light" ? "#589F6F" : "#2a2a2a",
-        marginTop: "3%"
+        marginTop: "10%"
     },
 
     buttonTitle: {

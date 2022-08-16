@@ -15,10 +15,11 @@ export default {
     changeStartCoordsPositive: "Pasirinkti naują starto vietą",
     changeStartCoordsNegative: "Palikti esamą",
 
-    selectRoute: "Pasirinkti maršrutą",
+    selectRoute: "Pasirinkite maršrutą",
     importFromGpx: "Įkelti maršrutą iš GPX",
     importFromStrava: "Įkelti maršrutą iš Strava",
-    freeRide: "Be maršruto",
+    noRoute: "Be maršruto",
+    iDontCare: "Nesvarbu",
     importStatusLoading: "Įkeliama...",
     stravaRides: "Maršrutai iš Strava",
     previewMap: 'Parodyti žemėlapyje',
@@ -103,14 +104,14 @@ export default {
     promotions: "Pasiūlymai",
 
     getStarted: "Pradėti",
-    regPage1Header: "Nusibodo važinėti vienam?",    
-    regPage2Header: "Susiburkite su kitais",
-    regPage3Header: "Naudokitės partenriu parinkimu",
-    regPage4Header: "Ši programa prisitaikys prie Jūsų",
-    regPage1Text: "Jus ne vienas.\nSu šia problema susiduria milijonai dviratininkų visame pasaulyje",
-    regPage2Text: "Kurkite savo važiavimus, kad kiti galėtų prisijungti, arba prisijunkite prie jau esančių.",
-    regPage3Text: "Nurodykite savo pasiekiamumo laiką, fizinį lygį ir dviračių tipus, kad gautumėte tik tinkamus partnerius",
-    regPage4Text: "Kuo daugiau važiuosite, tuo tiksliau Jums parinksime partnerius pagal jūsų lygį ir pomėgius",
+    regPage1Header: "Kas yra Cyqler?",    
+    regPage2Header: "Kurkite važiavimus",
+    regPage3Header: "Prisijunkite prie kitų",
+    regPage4Header: "Bendraukite",
+    regPage1Text: "Programa grupinių dviračių pasivažinėjimų planavimui",
+    regPage2Text: "Kurkite savo pasivažinėjimus, kad kiti galėtų prisijungti",
+    regPage3Text: "Prisijunkite prie pasivažinėjimų netoliese",
+    regPage4Text: "Derinkite pasivažinėjimų detales pokalbių kambary",
     login: "Prisijungti",
     loginFB: "Tęsti su Facebook",
     loginGOO: "Tęsti su Google",
@@ -178,10 +179,13 @@ export default {
 
     error: "Klaida",
     info: "Information",
+    allowLocation: "Leiskite geolokaciją",
+    geolocationPermissionDescription: "Jūsų geolokacija reikalinga, kad surastume pasivažinėjimus netoliese",
     getLocationErr: "Nepavyko nustatyti jūsų vietos.",
     rejectedPermission: "Nesuteiktas leidimas",
-    rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, \
-    kad surasti aplinkui vykstančius važiavimus.",
+    rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, "
+        + "kad surasti aplinkui vykstančius važiavimus.",
+    askToGrantLocationInIosSettings: "Leiskite gauti jūsų vietovę nustatymuose.",
     shareRideModalTitle: "Pasidalinkite savo važiavimu",
     shareRideModalText: "Pasidalinkite savo važiavimu su draugais socialiniuose tinkluose",
     shareRideMessage: "Prisijunkite prie kelionės su manimi %{date} d. per nuorodą",
@@ -203,15 +207,12 @@ export default {
     pleaseUpdate: "Jus naudojatės pasenusia programos versija. Prašome atnaujinti.",
     update: "Atnaujinti",
     grant: "Suteikti",
+    allow: "Leisti",
     exitDialogTitle: "Išeiti",
     exitDialogMsg: "Ar norite išeiti?",
 
-    openSettingsTitle: "Leiskite pranešimus, kad sužinotumėte kai:",
-    openSettingsText: 
-        "- sukuriami važiavimai\n"
-        + "- prisijungiama prie jūsų važiavimų\n"
-        + "- gaunate žinutes\n"
-        + "- jums surandami partneriai",
+    openSettingsTitle: "Leiskite pranešimus",
+    openSettingsText: "Būsite informuoti apie naujus pasivažinėjimus ir žinutes",
     autostart: "Auto paleistis",
     battery: "Baterija",
     noRestrictions: "Neapribota",

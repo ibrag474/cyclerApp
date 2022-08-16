@@ -173,6 +173,7 @@ const styles = StyleSheet.create({
 
     headerText: {
         width: '80%',
+        height: "10%",
         textAlign: 'center',
         fontSize: 20,
         color: '#000',

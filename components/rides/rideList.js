@@ -108,8 +108,8 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
             </View>
             <View style={styles.rideTitleView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", opacity: 0.7,
+                    backgroundColor: "#2d2d2d", position: "absolute",
+                    width: "100%", height: "100%", opacity: 0.85,
                     borderTopStartRadius: 10, borderTopEndRadius: 10
                 }}></View>
                 <Text style={styles.rideTitleText}>
@@ -124,8 +124,8 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
             </View>
             <View style={styles.rideAuthorView}>
                 <View style={{
-                    backgroundColor: item.highlight ? "#2d5239" : "#2C2C2C", position: "absolute",
-                    width: "110%", height: "100%", opacity: item.highlight ? 0.8 : 0.5,
+                    backgroundColor: item.highlight ? "#2d5239" : "#2d2d2d", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.95 : 0.85,
                     borderTopEndRadius: 25
                 }}></View>
                 <Text style={styles.rideAuthorText}>
@@ -139,15 +139,15 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
             </View>
             <View style={styles.viewsView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", opacity: 0.5,
+                    backgroundColor: "#2d2d2d", position: "absolute",
+                    width: "100%", height: "100%", opacity: 0.85,
                     borderTopStartRadius: 25
                 }}></View>
                 <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
                     {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
             </View>
-        </View >
+        </View>
     </TouchableNativeFeedback >
 }
 
@@ -325,11 +325,11 @@ const styles = StyleSheet.create({
 
     item: {
         flexDirection: "column",
-        backgroundColor: '#2C2C2C',
+        backgroundColor: '#3d3d3d',
         borderRadius: 10,
         marginVertical: 5,
         marginHorizontal: 10,
-        height: 264,
+        height: 254,
         elevation: 2
     },
 
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         width: "100%",
-        height: 94
+        height: 84
     },
 
     itemLeft: {
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         position: 'absolute',
         right: 0,
-        bottom: 94,
+        bottom: 84,
         zIndex: 3,
     },
 
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         position: 'absolute',
         left: 0,
-        bottom: 94,
+        bottom: 84,
         zIndex: 3,
     },
 
