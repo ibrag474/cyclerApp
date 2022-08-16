@@ -16,6 +16,9 @@ import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
+import { osName } from 'expo-device'
+import FacebookIcon from "../../../icons/facebook"
+import GoogleIcon from "../../../icons/google"
 
 const colorScheme = Appr.getColorScheme()
 const svgCircleColors = {
@@ -164,6 +167,7 @@ export default class LoginScreen extends React.Component {
                         onPress={() => { this.loginFb() }}
                     >
                         <View style={styles.button}>
+                            <FacebookIcon style={styles.icon} />
                             <Text style={styles.buttonTitle}>{i18n.t("loginFB").toUpperCase()}</Text>
                         </View>
                     </TouchableNativeFeedback>
@@ -177,6 +181,7 @@ export default class LoginScreen extends React.Component {
                         onPress={() => { this.loginGoogle() }}
                     >
                         <View style={styles.button}>
+                            <GoogleIcon style={styles.icon} />
                             <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
                         </View>
                     </TouchableNativeFeedback>
@@ -304,13 +309,26 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+        justifyContent: "center"
+    },
 
+    buttonTitle: {
+        fontSize: 16,
+        textAlign: 'center',
+        marginTop: 13,
     },
 
     listElement: {
         width: '100%',
         justifyContent: 'center',
         alignItems: 'center'
+    },
+
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
     },
 
 });

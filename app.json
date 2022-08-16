@@ -51,7 +51,7 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cyqler.cyqler",
-      "versionCode": 90,
+      "versionCode": 91,
       "intentFilters": [
         {
           "action": "VIEW",
