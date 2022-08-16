@@ -8,6 +8,7 @@ import {
 import i18n from "../../../i18n";
 import { loginWithGoogle } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
+import GoogleIcon from "../../../icons/google"
 
 export default function LoginWithGoogle({ handleTokens }) {
     const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
@@ -41,6 +42,7 @@ export default function LoginWithGoogle({ handleTokens }) {
             onPress={() => { promptAsync() }}
         >
             <View style={styles.button}>
+                <GoogleIcon style={styles.icon} />
                 <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
             </View>
         </TouchableNativeFeedback>
@@ -48,6 +50,13 @@ export default function LoginWithGoogle({ handleTokens }) {
 }
 
 const styles = StyleSheet.create({
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
+    },
+
     button: {
         flexDirection: 'row',
         width: '80%',
@@ -58,12 +67,12 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+        justifyContent: "center"
     },
 
     buttonTitle: {
         fontSize: 16,
         textAlign: 'center',
-        marginTop: 13,
-        width: '100%'
+        marginTop: 14,
     },
 });

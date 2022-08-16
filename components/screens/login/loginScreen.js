@@ -14,7 +14,6 @@ import amp from "../../../utils/analyticsAmplitude"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
-import { osName } from 'expo-device'
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 
@@ -167,12 +166,7 @@ export default class LoginScreen extends React.Component {
             {
                 id: '3', component: <AppleAuthentication.AppleAuthenticationButton
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                    buttonStyle={
-                        Appr.getColorScheme() === "light" ?
-                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE
-                            :
-                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-                    }
+                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
                     cornerRadius={25}
                     style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
@@ -256,12 +250,6 @@ const styles = StyleSheet.create({
         alignItems: "center"
     },
 
-    headerIcon: {
-        marginTop: 40,
-        width: 200,
-        height: 252
-    },
-
     headerText: {
         position: 'absolute',
         width: '100%',
@@ -301,23 +289,10 @@ const styles = StyleSheet.create({
 
     },
 
-    buttonTitle: {
-        color: '#000',
-        fontSize: 16,
-        textAlign: 'center',
-        marginTop: 13,
-        width: '100%'
-    },
-
     listElement: {
         width: '100%',
         justifyContent: 'center',
         alignItems: 'center'
     },
 
-    circle: {
-        position: 'absolute',
-        right: '5%',
-        zIndex: -1,
-    },
 });
