@@ -614,9 +614,9 @@ export default class RideScreen extends React.Component {
 
                         </Text>
                         <TouchableNativeFeedback
-                            onPress={async () => {
+                            onPress={() => {
                                 this.state.ride.start_lat !== null && this.state.ride.start_lon !== null ?
-                                    [await Clipboard.setStringAsync(`${this.state.ride.start_lat},${this.state.ride.start_lon}`),
+                                    [Clipboard.setString(`${this.state.ride.start_lat},${this.state.ride.start_lon}`),
                                     showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
                                     : ''
                             }}
