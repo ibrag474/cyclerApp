@@ -42,7 +42,7 @@ i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 const rideTypes = {
     coffeeRide: 1,
     networking: 2,
-    touring: 3,
+    tourism: 3,
     sporty: 4,
     seeing: 5,
     challenge: 6
