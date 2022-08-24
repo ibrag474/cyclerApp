@@ -42,7 +42,7 @@ const rideDifficulty = [
 ]
 
 const rideTypes = [
-    "", "#coffeeRide", "#networking", "#tourism", "#sporty", "#seeing", "#challenge",
+    "", "#coffeeride", "#networking", "#tourism", "#sporty", "#seeing", "#challenge",
 ]
 
 const renderItem = (item, onPress, onLongPress, uc, tc) => {
