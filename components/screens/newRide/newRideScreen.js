@@ -211,7 +211,6 @@ export default class NewRideScreen extends React.Component {
         this.keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
-        console.log(closestSpeed(prefs.avgSpd))
         this.updatePrefs({
             avg_speed: closestSpeed(prefs.avgSpd),
             bike_type: prefs.bikeType,
