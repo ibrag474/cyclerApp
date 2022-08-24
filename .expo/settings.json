@@ -3,7 +3,7 @@
   "lanType": "ip",
   "dev": true,
   "minify": false,
-  "urlRandomness": "zv-5s7",
+  "urlRandomness": null,
   "https": false,
   "scheme": "exp+cyqler",
   "devClient": false

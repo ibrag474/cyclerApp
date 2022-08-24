@@ -1,9 +1,10 @@
 import React from 'react'
 import {
     StyleSheet, View, FlatList, Text, TouchableNativeFeedback,
-    Image, Clipboard, BackHandler, Linking, Dimensions,
+    Image, BackHandler, Linking, Dimensions,
     Appearance as Appr, Share, Platform, Alert, ScrollView
 } from 'react-native'
+import * as Clipboard from 'expo-clipboard';
 import * as Location from 'expo-location'
 import Header from '../../headers/smallHeader';
 import SendIcon from '../../../icons/send'
@@ -15,6 +16,7 @@ import DistanceIcon from "../../../icons/distance"
 import SpeedIcon from "../../../icons/speed"
 import BikeIcon from "../../../icons/bikeMinimalistic"
 import DurationIcon from "../../../icons/duration"
+import PointIcon from "../../../icons/point"
 import ParticipantsIcon from "../../../icons/participants"
 import ParticipantListItem from '../../rides/rideParticipantList'
 import FlashMessage, { showMessage } from "react-native-flash-message"
@@ -44,7 +46,7 @@ const groupType = {
 }
 
 const rideType = [
-    "#coffeeRide",
+    "#coffeeride",
     "#networking",
     "#tourism",
     "#sporty",
@@ -601,15 +603,30 @@ export default class RideScreen extends React.Component {
                             </Image>
                         </View>
                     </TouchableNativeFeedback>
-                    <Text style={styles.dateText}>
-                        {`${months[new Date(this.state.ride.date).getMonth()]}`
-                            + ` ${new Date(this.state.ride.date).getDate()} `}
-                        {weekDays[new Date(this.state.ride.date).getDay()]}
-                        {` ${getTime(this.tc.getHour(new Date(this.state.ride.date).getHours()),
-                            new Date(this.state.ride.date).getMinutes())}`
-                            + ` ${this.tc.getDayPart()}`}
+                    <View style={styles.belowMapContainer}>
+                        <Text style={styles.dateText}>
+                            {`${months[new Date(this.state.ride.date).getMonth()]}`
+                                + ` ${new Date(this.state.ride.date).getDate()} `}
+                            {weekDays[new Date(this.state.ride.date).getDay()]}
+                            {` ${getTime(this.tc.getHour(new Date(this.state.ride.date).getHours()),
+                                new Date(this.state.ride.date).getMinutes())}`
+                                + ` ${this.tc.getDayPart()}`}
 
-                    </Text>
+                        </Text>
+                        <TouchableNativeFeedback
+                            onPress={async () => {
+                                this.state.ride.start_lat !== null && this.state.ride.start_lon !== null ?
+                                    [await Clipboard.setStringAsync(`${this.state.ride.start_lat},${this.state.ride.start_lon}`),
+                                    showMessage({ message: i18n.t("cpToClipboard"), type: "info" })]
+                                    : ''
+                            }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View>
+                                <PointIcon fill={"#000"} height={25} width={25} />
+                            </View>
+                        </TouchableNativeFeedback>
+                    </View>
                     <View style={[styles.shadowedContainer, { paddingHorizontal: 25 }]}>
                         <View style={{ flexDirection: "row" }}>
                             <View style={styles.paramTextContainer}>
@@ -781,11 +798,17 @@ const styles = StyleSheet.create({
         zIndex: 0
     },
 
+    belowMapContainer: {
+        flexDirection: "row",
+        paddingVertical: 15,
+        alignItems: "center",
+        justifyContent: "center"
+    },
+
     dateText: {
         fontSize: 18,
-        marginVertical: 15,
-        width: "100%",
-        textAlign: "center"
+        textAlign: "center",
+        marginEnd: 10
     },
 
     shadowedContainer: {
