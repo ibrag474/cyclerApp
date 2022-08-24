@@ -201,6 +201,7 @@ export default {
     rideWithParticipantsDeleteInfo: "Rides with participants cannot be deleted.",
     restartRequired: "Restart is required in order to changes take effect.",
     confirmEdit: "You are about to edit:",
+    setAllParams: "Please set all parameters",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

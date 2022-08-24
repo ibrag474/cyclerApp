@@ -33,6 +33,7 @@ import EditIcon from "../../../icons/edit"
 import CommentsIcon from "../../../icons/comments"
 import ParticpantsIcon from "../../../icons/participants"
 import * as Device from 'expo-device';
+import FlashMessage, { showMessage } from "react-native-flash-message"
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -123,7 +124,7 @@ const ColorBtn = ({ color, title, onPress, selected }) => (
 
 const closestSpeed = (speed) => {
     let diff = null, index = null
-    const speeds = [ 15, 18, 21, 24, 27, 30, 33, 35]
+    const speeds = [15, 18, 21, 24, 27, 30, 33, 35]
     speeds.forEach((sp, i) => {
         if (diff == null) {
             diff = Math.abs(speed - sp)
@@ -327,7 +328,9 @@ export default class NewRideScreen extends React.Component {
     }
 
     async handlePostRide() {
-        if (!this.state.isCreateBtnClicked) {
+        if (this.state.rideTypeSelected
+            && this.state.ride.title.length > 0
+            && !this.state.isCreateBtnClicked) {
             amp.track('POST_NEW_RIDE_CLICKED')
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -355,6 +358,8 @@ export default class NewRideScreen extends React.Component {
                         Alert.alert(i18n.t("error"), err.message)
                     }
                 })
+        } else {
+            showMessage({ message: i18n.t("setAllParams"), type: "info" })
         }
     }
 
@@ -431,7 +436,7 @@ export default class NewRideScreen extends React.Component {
 
     handleRideDate(date) {
         if (date) {
-            const modifiedDate 
+            const modifiedDate
                 = this.state.ride.date == null ? this.defDate : this.state.ride.date
             modifiedDate.setMonth(date.getMonth())
             modifiedDate.setDate(date.getDate())
@@ -480,6 +485,7 @@ export default class NewRideScreen extends React.Component {
             rideTypesState = rideTypesState.filter(rt => rt != rideTypes[type])
         }
         this.updatePrefs({ ride_type: rideTypesState })
+        this.setState({ rideTypeSelected: true })
     }
 
     handleBackClick() {
@@ -487,6 +493,19 @@ export default class NewRideScreen extends React.Component {
             this.navigation.goBack()
         } else {
             this.setState({ page: 1 })
+        }
+    }
+
+    nextPage() {
+        if (this.state.importRideClicked
+            && this.state.openMapClicked
+            && this.state.distanceEntered
+            && this.state.durationEntered
+            && this.state.dateClicked
+            && this.state.timeClicked) {
+            this.setState({ page: this.state.page + 1 })
+        } else {
+            showMessage({ message: i18n.t("setAllParams"), type: "info" })
         }
     }
 
@@ -508,7 +527,10 @@ export default class NewRideScreen extends React.Component {
                         <View style={styles.inputsView}>
                             <TouchableNativeFeedback onPress={() => {
                                 if (!this.state.isImportFromBtnHidden)
-                                    this.setState({ isRideSourceModalVisible: true })
+                                    this.setState({
+                                        isRideSourceModalVisible: true,
+                                        importRideClicked: true
+                                    })
                             }}>
                                 <View style={styles.inputContainer}>
                                     <MapIcon fill={"#000"} height={25} width={25} />
@@ -535,7 +557,8 @@ export default class NewRideScreen extends React.Component {
                                     }
                                 </View>
                             </TouchableNativeFeedback>
-                            <TouchableNativeFeedback onPress={() => this.openMap()}>
+                            <TouchableNativeFeedback
+                                onPress={() => { this.openMap(); this.setState({ openMapClicked: true }) }}>
                                 <View style={styles.inputContainer}>
                                     <PointIcon fill={"#000"} height={25} width={25} />
                                     <TextInput style={[styles.text]}
@@ -567,7 +590,10 @@ export default class NewRideScreen extends React.Component {
                                         textAlign={"right"}
                                         onFocus={() => { distanceTextInputRef.clear() }}
                                         onChangeText={(text) => { this.setState({ tmp: text * 1000 }) }}
-                                        onBlur={() => { this.updatePrefs({ distance: this.state.tmp }) }}
+                                        onBlur={() => {
+                                            this.updatePrefs({ distance: this.state.tmp })
+                                            this.setState({ distanceEntered: true })
+                                        }}
                                         defaultValue={`${this.uc.convert("distance", this.state.ride.distance)}`
                                             + ` ${this.uc.getUnitTitle("distance")}`} />
 
@@ -588,7 +614,8 @@ export default class NewRideScreen extends React.Component {
                                             (text) => this.setState({ tmp: text })
                                         }
                                         onBlur={() => {
-                                            this.updatePrefs({ duration: this.state.tmp * 60 });
+                                            this.updatePrefs({ duration: this.state.tmp * 60 })
+                                            this.setState({ durationEntered: true })
                                         }}
                                         defaultValue={`${(this.state.ride.duration / 60).toFixed(1)} h`}
                                     />
@@ -596,7 +623,10 @@ export default class NewRideScreen extends React.Component {
                             </View>
                             <View style={{ flexDirection: "row" }}>
                                 <TouchableNativeFeedback
-                                    onPress={() => this.setState({ isRideDatePickerVisible: true })}>
+                                    onPress={() => this.setState({
+                                        isRideDatePickerVisible: true,
+                                        dateClicked: true
+                                    })}>
                                     <View style={[
                                         styles.inputContainer,
                                         { width: "49%", marginRight: 6 }]}>
@@ -610,7 +640,10 @@ export default class NewRideScreen extends React.Component {
                                     </View>
                                 </TouchableNativeFeedback>
                                 <TouchableNativeFeedback
-                                    onPress={() => this.setState({ isRideTimePickerVisible: true })}>
+                                    onPress={() => this.setState({
+                                        isRideTimePickerVisible: true,
+                                        timeClicked: true
+                                    })}>
                                     <View style={[
                                         styles.inputContainer,
                                         { width: "49%" }]}>
@@ -659,7 +692,7 @@ export default class NewRideScreen extends React.Component {
                                     onPress={() => this.updatePrefs({ avg_speed: 35 })}
                                     selected={this.state.ride.avg_speed == 35} />
                             </View>
-                            <View style={{flexDirection: "row" }}>
+                            <View style={{ flexDirection: "row" }}>
                                 <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     {i18n.t("prefBikeType")}:
@@ -688,7 +721,7 @@ export default class NewRideScreen extends React.Component {
                                     selected={this.state.ride.bike_type == "eMtb"} />
                             </View>
                             <Button
-                                onPress={() => { this.setState({ page: 2 }) }}
+                                onPress={() => { this.nextPage() }}
                                 title={i18n.t("next")}
                                 style={styles.nextBtn}
                             />
@@ -713,6 +746,7 @@ export default class NewRideScreen extends React.Component {
                             value={rideDate}
                             onChange={(date) => { this.handleRideTime(date) }}
                         />
+                        <FlashMessage style={styles.flashMessage} />
                     </KeyboardAvoidingView>
                 </TouchableWithoutFeedback>
             } else if (this.state.page == 2) {
@@ -824,6 +858,7 @@ export default class NewRideScreen extends React.Component {
                             newRideId={this.state.newRideId}
                             date={this.state.ride.date}
                         />
+                        <FlashMessage style={styles.flashMessage} />
                     </KeyboardAvoidingView>
                 </TouchableWithoutFeedback>
             }
@@ -901,5 +936,9 @@ const styles = StyleSheet.create({
         width: "100%",
         flexWrap: "wrap",
         justifyContent: "center"
+    },
+
+    flashMessage: {
+        backgroundColor: "#333333"
     }
 });

@@ -199,6 +199,7 @@ export default {
     rideWithParticipantsDeleteInfo: "Važiavimai su dalyviais negali būti trinami.",
     restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
     confirmEdit: "Jūsų pakeitimai:",
+    setAllParams: "Prašome nustatyti visus parametrus",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
