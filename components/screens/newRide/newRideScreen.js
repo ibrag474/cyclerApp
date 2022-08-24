@@ -496,12 +496,14 @@ export default class NewRideScreen extends React.Component {
     }
 
     nextPage() {
-        if (this.state.importRideClicked
+        console.log(this.state.isImportFromBtnHidden)
+        if ((this.state.importRideClicked
             && this.state.openMapClicked
             && this.state.distanceEntered
             && this.state.durationEntered
             && this.state.dateClicked
-            && this.state.timeClicked) {
+            && this.state.timeClicked)
+            || this.state.isImportFromBtnHidden) {
             this.setState({ page: this.state.page + 1 })
         } else {
             showMessage({ message: i18n.t("setAllParams"), type: "info" })
@@ -755,7 +757,7 @@ export default class NewRideScreen extends React.Component {
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
                         style={styles.container}>
                         <Header onBack={() => this.handleBackClick()}
-                            title={i18n.t("newRideTitle")} />
+                            title={this.state.screenTitle} />
                         <View style={styles.inputsView}>
                             <View style={styles.inputContainer}>
                                 <EditIcon fill={"#000"} height={25} width={25} />
