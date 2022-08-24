@@ -662,7 +662,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride speed {this.uc.getUnitTitle("speed")}:
+                                    {i18n.t("rideSpeed")} {this.uc.getUnitTitle("speed")}:
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
@@ -804,7 +804,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride difficulty:
+                                    {i18n.t("rideDifficulty")}
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
@@ -821,7 +821,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride type:
+                                    {i18n.t("rideType")}
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
