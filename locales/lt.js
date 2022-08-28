@@ -120,6 +120,8 @@ export default {
     loginGOO: "Tęsti su Google",
     loginEmail: "Prisijungti su el. paštu",
     password: "Slaptažodis",
+    reTypePassword: "Retype password",
+    createAcc: "Sukurti paskyrą",
     footerText: ["Tęsdami sutinkate su mūsų",
         ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
     footerTextTerms: "naudojimosi taisyklėmis",
@@ -203,6 +205,9 @@ export default {
     restartRequired: "Prašome paleisti programą iš naujo, kad pakeitimai pradėtų galioti.",
     confirmEdit: "Jūsų pakeitimai:",
     setAllParams: "Prašome nustatyti visus parametrus",
+    pswdDoesNotMatch: "Slaptažodžiai nesutampa.",
+    accCreationSuccess: "Paskyra sukurta sėkmingai. El. pašto patvirtinimo nuoroda išsiųsta Jūsu el. pašto adresu.",
+    emailRegistered: "El. paštas jau registruotas.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",

@@ -2,7 +2,7 @@ import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
     Linking, Platform, Appearance as Appr, Alert,
-    KeyboardAvoidingView
+    KeyboardAvoidingView, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
@@ -18,12 +18,6 @@ import LoginWithFacebook from './loginWithFacebook';
 import LoginWithEmail from './loginWithEmail';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
-
-const colorScheme = Appr.getColorScheme()
-const svgCircleColors = {
-    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
-    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
-}
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -178,6 +172,15 @@ export default class LoginScreen extends React.Component {
             {
                 id: '4', component: <LoginWithEmail handleTokens={(res) => this.handleTokens(res)} />
             },
+            {
+                id: '5', component: <TouchableNativeFeedback
+                    onPress={() => this.navigation.navigate('Register') }
+                >
+                    <View>
+                        <Text>Create account</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            },
             /*
             {
                 id: '4', component: <TouchableNativeFeedback
@@ -296,7 +299,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
-
     },
 
     listElement: {

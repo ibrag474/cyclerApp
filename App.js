@@ -21,6 +21,8 @@ import MyRidesScreen from './components/screens/myRidesScreen';
 import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/login/loginScreen';
+import RegisterScreen from "./components/screens/login/registerScreen";
+
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
@@ -129,6 +131,7 @@ export default class App extends React.Component {
           <Stack.Screen name="NewRideNotificationSettings" component={NewRideNotificationSettingsScreen} />
           <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Register" component={RegisterScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
