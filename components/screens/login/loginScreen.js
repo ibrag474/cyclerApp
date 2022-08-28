@@ -1,7 +1,8 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
-    Linking, Platform, Appearance as Appr, Alert, TouchableNativeFeedback
+    Linking, Platform, Appearance as Appr, Alert,
+    KeyboardAvoidingView
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
@@ -14,6 +15,7 @@ import amp from "../../../utils/analyticsAmplitude"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
+import LoginWithEmail from './loginWithEmail';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 
@@ -172,7 +174,11 @@ export default class LoginScreen extends React.Component {
                     style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
                 />
-            },/*
+            },
+            {
+                id: '4', component: <LoginWithEmail handleTokens={(res) => this.handleTokens(res)} />
+            },
+            /*
             {
                 id: '4', component: <TouchableNativeFeedback
                     onPress={() => { this.navigation.navigate('GuestHome') }}
@@ -185,7 +191,10 @@ export default class LoginScreen extends React.Component {
         ]
         if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (
-            <View style={styles.container}>
+            <KeyboardAvoidingView
+                style={styles.container}
+                behavior={"padding"}
+            >
                 <FlatList
                     ListHeaderComponent={
                         <View style={styles.header}>
@@ -228,7 +237,7 @@ export default class LoginScreen extends React.Component {
                     }}
                     keyExtractor={item => item.id}
                 />
-            </View>
+            </KeyboardAvoidingView>
         );
     }
 }

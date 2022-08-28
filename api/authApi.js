@@ -1,6 +1,23 @@
 import API from '../api/api';
 import * as Device from 'expo-device';
 
+export function loginWithEmail(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/login_email', {
+            email: data.email,
+            password: data.password
+        })
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    })
+    return promise
+}
+
 export function loginWithFacebook(accessToken) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/login_fb', {
@@ -35,7 +52,7 @@ export function loginWithGoogle(idToken) {
                 reject(err.response.data.error);
             })
     });
-    return promise;
+    return promise
 }
 
 export function loginWithApple(token, fullName) {

@@ -1,6 +1,5 @@
 import * as React from 'react';
 import * as Google from 'expo-auth-session/providers/google';
-import { makeRedirectUri } from 'expo-auth-session';
 import {
     StyleSheet, View, Text, TouchableNativeFeedback,
     Appearance as Appr, Alert

@@ -117,6 +117,8 @@ export default {
     login: "Join",
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
+    loginEmail: "Login with email",
+    password: "Password",
     footerText: ["By continuing, you agree with our", 
     ". Learn how we process your data in our"],
     footerTextTerms: "Terms of Use",

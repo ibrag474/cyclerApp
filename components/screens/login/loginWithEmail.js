@@ -1,0 +1,104 @@
+import * as React from 'react';
+import {
+    StyleSheet, View, Text, TouchableNativeFeedback,
+    Appearance as Appr, Alert, TextInput
+} from 'react-native';
+import i18n from "../../../i18n";
+import { loginWithEmail } from '../../../api/authApi';
+import amp from "../../../utils/analyticsAmplitude"
+import MailIcon from "../../../icons/mail"
+
+function useLoginWithEmail() {
+    const [request, setRequest] = React.useState(false);
+    const [response, setResponse] = React.useState(null);
+    async function login(data) {
+        setRequest(true)
+        const response = await loginWithEmail(data)
+            .catch(err => { Alert.alert(i18n.t("error"), err.msg) })
+        setResponse(response)
+        setRequest(false)
+    }
+    return [request, response, login]
+}
+
+export default function LoginWithEmail({ handleTokens }) {
+    const [email, setEmail] = React.useState("")
+    const [password, setPassword] = React.useState("")
+    const [request, response, login] = useLoginWithEmail()
+
+    React.useEffect(() => {
+        amp.track('LOGGED_IN_WITH_EMAIL')
+        handleTokens(response)
+    }, [response])
+
+    return (
+        <View style={styles.loginEmailContainer}>
+            <TextInput
+                style={styles.credentialsInput}
+                placeholder={i18n.t("email")}
+                defaultValue={email}
+                onChangeText={(text) => setEmail(text)}
+            />
+            <TextInput
+                secureTextEntry={true}
+                style={styles.credentialsInput}
+                placeholder={i18n.t("password")}
+                defaultValue={password}
+                onChangeText={(text) => setPassword(text)}
+            />
+            <TouchableNativeFeedback
+                disabled={request}
+                onPress={() => { login({ email: email, password: password }) }}
+            >
+                <View style={styles.button}>
+                    <MailIcon style={styles.icon} />
+                    <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
+                </View>
+            </TouchableNativeFeedback>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    loginEmailContainer: {
+        width: "80%",
+        marginTop: 20
+    },
+
+    credentialsInput: {
+        flexDirection: "row",
+        height: 50,
+        borderWidth: 1,
+        borderColor: "#589F6F",
+        padding: 15,
+        borderRadius: 25,
+        justifyContent: "center",
+        marginTop: 10
+    },
+
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
+    },
+
+    button: {
+        flexDirection: 'row',
+        width: '100%',
+        height: 50,
+        borderRadius: 25,
+        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
+        borderColor: "#589F6F",
+        borderWidth: 1,
+        marginTop: 10,
+        marginBottom: 10,
+        justifyContent: "center"
+    },
+
+    buttonTitle: {
+        fontSize: 16,
+        textAlign: 'center',
+        marginTop: 13,
+    },
+});
