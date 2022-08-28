@@ -74,9 +74,23 @@ export function loginWithApple(token, fullName) {
     return promise;
 }
 
-export function registerWithEmail(date) {
+export function registerWithEmail(data) {
     let promise = new Promise((resolve, reject) => {
-        API.post('auth/register', date)
+        API.post('auth/register', data)
+            .then(res => {
+                resolve(res);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
+
+export function forgotPassword(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/forgot_pswd', data)
             .then(res => {
                 resolve(res);
             })

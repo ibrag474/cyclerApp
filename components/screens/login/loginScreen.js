@@ -180,17 +180,7 @@ export default class LoginScreen extends React.Component {
                         <Text>Create account</Text>
                     </View>
                 </TouchableNativeFeedback>
-            },
-            /*
-            {
-                id: '4', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('GuestHome') }}
-                >
-                    <View style={styles.button}>
-                        <Text style={styles.buttonTitle}>{i18n.t("loginGuest").toUpperCase()}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            }*/
+            }
         ]
         if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (

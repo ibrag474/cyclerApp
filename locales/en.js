@@ -118,6 +118,7 @@ export default {
     loginFB: "Continue with Facebook",
     loginGOO: "Continue with Google",
     loginEmail: "Login with email",
+    forgotPswd: "Forgot password",
     password: "Password",
     reTypePassword: "Retype password",
     createAcc: "Create account",
@@ -213,6 +214,8 @@ export default {
     pswdDoesNotMatch: "Passwords does not match.",
     accCreationSuccess: "Account created successfully. Email confirmation link sent to your email address.",
     emailRegistered: "Email is already registered.",
+    plsEnterEmail: "Please enter your email.",
+    pswdResetLinkSent: "Password reset link sent to your email address.",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

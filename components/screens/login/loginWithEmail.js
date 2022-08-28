@@ -4,7 +4,7 @@ import {
     Appearance as Appr, Alert, TextInput
 } from 'react-native';
 import i18n from "../../../i18n";
-import { loginWithEmail } from '../../../api/authApi';
+import { loginWithEmail, forgotPassword } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
 import MailIcon from "../../../icons/mail"
 
@@ -21,14 +21,43 @@ function useLoginWithEmail() {
     return [request, response, login]
 }
 
+function ForgotPassword(email) {
+    function sendPswdResetRequest() {
+        if (email.email.length == 0) {
+            Alert.alert(i18n.t("info"), i18n.t("plsEnterEmail"))
+        } else {
+            forgotPassword({ email: email.email })
+                .then(res => {
+                    if (res.status == 200) {
+                        Alert.alert(i18n.t("info"), i18n.t("pswdResetLinkSent"))
+                    }
+                })
+                .catch(err => {
+                    Alert.alert(i18n.t("error"), err.exception)
+                })
+        }
+    }
+
+    return <TouchableNativeFeedback
+        disabled={email.email.length == 0}
+        onPress={() => sendPswdResetRequest()}
+    >
+        <View style={[styles.button, { borderWidth: 0 }]}>
+            <Text style={styles.buttonTitle}>{i18n.t("forgotPswd").toUpperCase()}</Text>
+        </View>
+    </TouchableNativeFeedback>
+}
+
 export default function LoginWithEmail({ handleTokens }) {
     const [email, setEmail] = React.useState("")
     const [password, setPassword] = React.useState("")
     const [request, response, login] = useLoginWithEmail()
 
     React.useEffect(() => {
-        amp.track('LOGGED_IN_WITH_EMAIL')
-        handleTokens(response)
+        if (response != null) {
+            amp.track('LOGGED_IN_WITH_EMAIL')
+            handleTokens(response)
+        }
     }, [response])
 
     return (
@@ -55,6 +84,7 @@ export default function LoginWithEmail({ handleTokens }) {
                     <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
                 </View>
             </TouchableNativeFeedback>
+            <ForgotPassword email={email} />
         </View>
     );
 }

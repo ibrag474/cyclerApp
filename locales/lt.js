@@ -119,6 +119,7 @@ export default {
     loginFB: "Tęsti su Facebook",
     loginGOO: "Tęsti su Google",
     loginEmail: "Prisijungti su el. paštu",
+    forgotPswd: "Pamiršau slaptažodį",
     password: "Slaptažodis",
     reTypePassword: "Retype password",
     createAcc: "Sukurti paskyrą",
@@ -208,6 +209,8 @@ export default {
     pswdDoesNotMatch: "Slaptažodžiai nesutampa.",
     accCreationSuccess: "Paskyra sukurta sėkmingai. El. pašto patvirtinimo nuoroda išsiųsta Jūsu el. pašto adresu.",
     emailRegistered: "El. paštas jau registruotas.",
+    plsEnterEmail: "Prašome įvesti savo el. pašto adresą.",
+    pswdResetLinkSent: "Slaptažodžio keitimo nuoroda išsiųsta el. paštu.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
