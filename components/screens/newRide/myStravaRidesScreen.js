@@ -34,6 +34,7 @@ export default class MyStravaRideScreen extends React.Component {
                 + `&redirect_uri=https://auth.expo.io/@ibrag474/cyqler`
                 + `&response_type=${RESPONSE_TYPE}`
                 + `&scope=${SCOPE}`,
+            projectNameForProxy: "@ibrag474/cyqler",
             showInRecents: true
         });
         if (result.type === "success") {
