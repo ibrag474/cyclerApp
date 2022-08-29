@@ -22,6 +22,7 @@ import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/login/loginScreen';
 import RegisterScreen from "./components/screens/login/registerScreen";
+import ResetPasswordScreen from './components/screens/login/resetPassword';
 
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
@@ -41,6 +42,12 @@ const Stack = createStackNavigator();
 
 const config = {
   screens: {
+    ResetPassword: {
+      path: "reset_password/:code",
+      parse: {
+        code: (code) => `${code}`,
+      },
+    },
     Ride: {
       path: "ride/:rideId",
       parse: {
@@ -80,7 +87,7 @@ export default class App extends React.Component {
         shouldSetBadge: true,
       }),
     });
-    
+
     setDefaultPreferences()
     SecureStore.getItemAsync("refreshToken").then(value => {
       if (!value) {
@@ -132,6 +139,7 @@ export default class App extends React.Component {
           <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />
+          <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
@@ -151,23 +159,23 @@ const setDefaultPreferences = async () => {
   const dateLow = new Date(), dateHigh = new Date()
   dateHigh.setDate(dateLow.getDate() + 60)
   //if (ridesFilter == null) {
-    AsyncStorage.setItem('rides_filter', JSON.stringify({
-      onlyMyRides: false,
-      onlyFriendRides: false,
-      bikeType: null,
-      groupType: null,
-      maxStartDist: 100,
-      avgSpdLow: null,
-      avgSpdHigh: null,
-      preferedDistLow: null,
-      preferedDistHigh: null,
-      rideTimeLow: 0,
-      rideTimeHigh: 24,
-      rideDateLow: dateLow,
-      rideDateHigh: dateHigh,
-      wattsKgLow: null,
-      wattsKgHigh: null
-    }))
+  AsyncStorage.setItem('rides_filter', JSON.stringify({
+    onlyMyRides: false,
+    onlyFriendRides: false,
+    bikeType: null,
+    groupType: null,
+    maxStartDist: 100,
+    avgSpdLow: null,
+    avgSpdHigh: null,
+    preferedDistLow: null,
+    preferedDistHigh: null,
+    rideTimeLow: 0,
+    rideTimeHigh: 24,
+    rideDateLow: dateLow,
+    rideDateHigh: dateHigh,
+    wattsKgLow: null,
+    wattsKgHigh: null
+  }))
   /*} else {
     let parsed = JSON.parse(ridesFilter)
     parsed.rideDateLow = dateLow

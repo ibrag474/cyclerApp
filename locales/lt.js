@@ -123,6 +123,7 @@ export default {
     password: "Slaptažodis",
     reTypePassword: "Retype password",
     createAcc: "Sukurti paskyrą",
+    resetPassword: "Pakeisti slaptažodi",
     footerText: ["Tęsdami sutinkate su mūsų",
         ", sužinokite, kaip mes tvarkome jūsų duomenis mūsų"],
     footerTextTerms: "naudojimosi taisyklėmis",

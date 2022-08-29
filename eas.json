@@ -4,6 +4,7 @@
   },
   "build": {
     "development": {
+      "env": { "ANDROID_SDK_ROOT": "/home/ibragim/Android/Sdk" },
       "developmentClient": true,
       "distribution": "internal"
     },

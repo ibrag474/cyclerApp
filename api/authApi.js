@@ -102,6 +102,20 @@ export function forgotPassword(data) {
     return promise;
 }
 
+export function resetPassword(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/reset_pswd', data)
+            .then(res => {
+                resolve(res);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
+
 export function logout(refreshToken) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/logout', null, { headers: { refreshToken: refreshToken } })

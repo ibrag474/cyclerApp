@@ -186,7 +186,7 @@ export default class LoginScreen extends React.Component {
         return (
             <KeyboardAvoidingView
                 style={styles.container}
-                behavior={"padding"}
+                behavior={Platform.OS === "ios" ? "padding" : "height"}
             >
                 <FlatList
                     ListHeaderComponent={

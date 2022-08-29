@@ -39,7 +39,6 @@ function ForgotPassword(email) {
     }
 
     return <TouchableNativeFeedback
-        disabled={email.email.length == 0}
         onPress={() => sendPswdResetRequest()}
     >
         <View style={[styles.button, { borderWidth: 0 }]}>

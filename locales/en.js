@@ -122,6 +122,7 @@ export default {
     password: "Password",
     reTypePassword: "Retype password",
     createAcc: "Create account",
+    resetPassword: "Reset password",
     name: "Name",
     surname: "Surname",
     footerText: ["By continuing, you agree with our", 
