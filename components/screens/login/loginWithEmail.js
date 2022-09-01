@@ -83,7 +83,6 @@ export default function LoginWithEmail({ handleTokens }) {
     React.useEffect(() => {
         const getJustRegistered = async () => {
             const jr = await AsyncStorage.getItem("justRegistered")
-            console.log(jr)
             if (jr === "true") setJustRegistered(true)
             else setJustRegistered(false)
         }
