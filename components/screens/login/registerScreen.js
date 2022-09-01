@@ -7,6 +7,7 @@ import Header from "../../headers/smallHeader"
 import i18n from "../../../i18n"
 import amp from "../../../utils/analyticsAmplitude"
 import { registerWithEmail } from "../../../api/authApi"
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 function checkRetypedPswd(password1, password2) {
     if (password1 === password2) return true
@@ -20,7 +21,6 @@ function useRegisterWithEmail() {
         setRequest(true)
         const response = await registerWithEmail(data)
             .catch(err => {
-                //console.log(err)
                 if (err.code === "emailRegistered") {
                     Alert.alert(i18n.t("error"), i18n.t("emailRegistered"))
                 } else {
@@ -59,9 +59,10 @@ const RegisterScreen = (props) => {
         if (response != null) {
             if (response.status == 200) {
                 amp.track('REGISTERED_WITH_EMAIL')
+                AsyncStorage.setItem("justRegistered", "true")
                 Alert.alert(
                     i18n.t("info"),
-                    i18n.t("accCreationSuccess"),
+                    i18n.t("accCreationSuccess") + ' ' + i18n.t("emailConfirmationSent"),
                     [
                         { text: "OK", onPress: () => props.navigation.replace("Login") }
                     ]

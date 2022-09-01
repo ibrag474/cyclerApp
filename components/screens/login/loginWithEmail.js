@@ -4,9 +4,10 @@ import {
     Appearance as Appr, Alert, TextInput
 } from 'react-native';
 import i18n from "../../../i18n";
-import { loginWithEmail, forgotPassword } from '../../../api/authApi';
+import { loginWithEmail, forgotPassword, resendEmailConfirmation } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
 import MailIcon from "../../../icons/mail"
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 function useLoginWithEmail() {
     const [request, setRequest] = React.useState(false);
@@ -47,14 +48,49 @@ function ForgotPassword(email) {
     </TouchableNativeFeedback>
 }
 
+function ResendConfirmationCode({ email }) {
+    function sendAccConfirmLink() {
+        if (email.length == 0) {
+            Alert.alert(i18n.t("info"), i18n.t("plsEnterEmail"))
+        } else {
+            resendEmailConfirmation({ email: email })
+                .then(res => {
+                    if (res.status == 200) {
+                        Alert.alert(i18n.t("info"), i18n.t("emailConfirmationSent"))
+                    }
+                })
+                .catch(err => {
+                    Alert.alert(i18n.t("error"), err.exception)
+                })
+        }
+    }
+
+    return <TouchableNativeFeedback
+        onPress={() => sendAccConfirmLink()}
+    >
+        <View style={[styles.button, { borderWidth: 0 }]}>
+            <Text style={styles.buttonTitle}>{i18n.t("resendConfirmation").toUpperCase()}</Text>
+        </View>
+    </TouchableNativeFeedback>
+}
+
 export default function LoginWithEmail({ handleTokens }) {
+    const [justRegistered, setJustRegistered] = React.useState("false")
     const [email, setEmail] = React.useState("")
     const [password, setPassword] = React.useState("")
     const [request, response, login] = useLoginWithEmail()
 
     React.useEffect(() => {
+        const getJustRegistered = async () => {
+            const jr = await AsyncStorage.getItem("justRegistered")
+            console.log(jr)
+            if (jr === "true") setJustRegistered(true)
+            else setJustRegistered(false)
+        }
+        getJustRegistered()
         if (response != null) {
             amp.track('LOGGED_IN_WITH_EMAIL')
+            AsyncStorage.setItem("justRegistered", "false")
             handleTokens(response)
         }
     }, [response])
@@ -84,6 +120,10 @@ export default function LoginWithEmail({ handleTokens }) {
                 </View>
             </TouchableNativeFeedback>
             <ForgotPassword email={email} />
+            {
+                justRegistered ?
+                    <ResendConfirmationCode email={email} /> : null
+            }
         </View>
     );
 }

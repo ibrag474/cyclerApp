@@ -116,6 +116,20 @@ export function resetPassword(data) {
     return promise;
 }
 
+export function resendEmailConfirmation(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/resend_email', data)
+            .then(res => {
+                resolve(res);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise;
+}
+
 export function logout(refreshToken) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/logout', null, { headers: { refreshToken: refreshToken } })
