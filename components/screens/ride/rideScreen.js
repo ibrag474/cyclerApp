@@ -569,7 +569,8 @@ export default class RideScreen extends React.Component {
                 <View style={styles.contentContainer}>
                     <TouchableNativeFeedback
                         onPress={() => {
-                            if (this.state.ride.source === "gpx") {
+                            if (this.state.ride.source === "gpx"
+                                || this.state.ride.source === "strava") {
                                 this.navigation.navigate("Map", {
                                     start_lat: this.state.ride.start_lat,
                                     start_lng: this.state.ride.start_lon,
@@ -577,8 +578,6 @@ export default class RideScreen extends React.Component {
                                     readOnly: true,
                                     screen: "Ride",
                                 })
-                            } else if (this.state.ride.source === "strava") {
-                                Linking.openURL(this.state.ride.source_url)
                             } else if (this.state.ride.source === "free") {
                                 this.navigation.navigate("Map", {
                                     start_lat: this.state.ride.start_lat,

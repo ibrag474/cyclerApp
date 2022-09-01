@@ -410,7 +410,12 @@ export default class NewRideScreen extends React.Component {
     async handleImportFrom(selection) {
         switch (selection) {
             case 'strava':
-                this.setState({ isRideSourceModalVisible: false })
+                this.setState({
+                    isRideSourceModalVisible: false,
+                    openMapClicked: true,
+                    distanceEntered: true,
+                    durationEntered: true
+                })
                 this.navigation.navigate('MyStravaRides', {})
                 break;
             case 'gpx':

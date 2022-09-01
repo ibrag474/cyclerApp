@@ -1,7 +1,8 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
-    Linking, Platform, Appearance as Appr, Alert, TouchableNativeFeedback
+    Linking, Platform, Appearance as Appr, Alert,
+    KeyboardAvoidingView, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
@@ -14,17 +15,12 @@ import amp from "../../../utils/analyticsAmplitude"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
 import LoginWithFacebook from './loginWithFacebook';
+import LoginWithEmail from './loginWithEmail';
 import * as Facebook from 'expo-facebook';
 import * as Google from 'expo-google-app-auth';
 import { osName } from 'expo-device'
 import FacebookIcon from "../../../icons/facebook"
 import GoogleIcon from "../../../icons/google"
-
-const colorScheme = Appr.getColorScheme()
-const svgCircleColors = {
-    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
-    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
-}
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -196,20 +192,26 @@ export default class LoginScreen extends React.Component {
                     style={[styles.button, { backgroundColor: 'none' }]}
                     onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
                 />
-            },/*
+            },
             {
-                id: '4', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('GuestHome') }}
+                id: '4', component: <LoginWithEmail handleTokens={(res) => this.handleTokens(res)} />
+            },
+            {
+                id: '5', component: <TouchableNativeFeedback
+                    onPress={() => this.navigation.navigate('Register') }
                 >
-                    <View style={styles.button}>
-                        <Text style={styles.buttonTitle}>{i18n.t("loginGuest").toUpperCase()}</Text>
+                    <View>
+                        <Text>{i18n.t("createAcc")}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            }*/
+            }
         ]
         if (Platform.OS !== "ios") optionsList.splice(2, 1)
         return (
-            <View style={styles.container}>
+            <KeyboardAvoidingView
+                style={styles.container}
+                behavior={Platform.OS === "ios" ? "padding" : "height"}
+            >
                 <FlatList
                     ListHeaderComponent={
                         <View style={styles.header}>
@@ -252,7 +254,7 @@ export default class LoginScreen extends React.Component {
                     }}
                     keyExtractor={item => item.id}
                 />
-            </View>
+            </KeyboardAvoidingView>
         );
     }
 }
@@ -311,13 +313,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
-        justifyContent: "center"
-    },
-
-    buttonTitle: {
-        fontSize: 16,
-        textAlign: 'center',
-        marginTop: 13,
     },
 
     listElement: {
