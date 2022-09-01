@@ -313,6 +313,13 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+        justifyContent: "center"
+    },
+
+    buttonTitle: {
+        fontSize: 16,
+        textAlign: 'center',
+        marginTop: 13,
     },
 
     listElement: {
