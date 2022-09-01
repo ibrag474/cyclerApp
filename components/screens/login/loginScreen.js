@@ -177,7 +177,7 @@ export default class LoginScreen extends React.Component {
                     onPress={() => this.navigation.navigate('Register') }
                 >
                     <View>
-                        <Text>Create account</Text>
+                        <Text>{i18n.t("createAcc")}</Text>
                     </View>
                 </TouchableNativeFeedback>
             }
