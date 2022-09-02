@@ -166,12 +166,12 @@ export default class HomeScreen extends React.Component {
         const myRidesHeightInterpolate
             = this.state.myRidesAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0, this.state.myrides.length * 284],
+                outputRange: [0, this.state.myrides.length * 264],
             })
         const recommendedRidesHeightInterpolate
             = this.state.recommendedRidesAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0, this.state.rides.length * 284],
+                outputRange: [0, this.state.rides.length * 264],
             })
 
         const myRidesAnimatedStyles = {

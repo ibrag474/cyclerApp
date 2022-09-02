@@ -50,7 +50,7 @@ const ResetPasswordScreen = (props) => {
             if (response.status == 200) {
                 Alert.alert(
                     i18n.t("info"),
-                    i18n.t("accCreationSuccess"),
+                    i18n.t("pswdResetSuccess"),
                     [
                         { text: "OK", onPress: () => props.navigation.replace("Login") }
                     ]

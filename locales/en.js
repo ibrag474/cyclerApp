@@ -219,6 +219,7 @@ export default {
     emailRegistered: "Email is already registered.",
     plsEnterEmail: "Please enter your email.",
     pswdResetLinkSent: "Password reset link sent to your email address.",
+    pswdResetSuccess: "Password reset successfully. You can now login.",
 
     noRidesFound: "No rides found in your area. Try changing filter settings or create a new ride",
     cpToClipboard: "Copied to clipboard",

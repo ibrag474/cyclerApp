@@ -368,7 +368,10 @@ export default class NewRideScreen extends React.Component {
                 if (type === "success") {
                     this.setState({
                         routeImportStatus: i18n.t("importStatusLoading"),
-                        isRideSourceModalVisible: false
+                        isRideSourceModalVisible: false,
+                        openMapClicked: true,
+                        distanceEntered: true,
+                        durationEntered: true
                     })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {

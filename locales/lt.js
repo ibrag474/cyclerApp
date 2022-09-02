@@ -214,6 +214,7 @@ export default {
     emailRegistered: "El. paštas jau registruotas.",
     plsEnterEmail: "Prašome įvesti savo el. pašto adresą.",
     pswdResetLinkSent: "Slaptažodžio keitimo nuoroda išsiųsta el. paštu.",
+    pswdResetSuccess: "Slaptažodis pakeistas sėkmingai, dabar galite prisijungti.",
 
     noRidesFound: "Jūsų vietovėje važiavimų nerasta. Pabandykite pakeisti filtrų nustatymus arba sukurkite naują važiavimą",
     cpToClipboard: "Nukopijuota į iškarpinę",
