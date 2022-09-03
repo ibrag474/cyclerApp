@@ -484,26 +484,6 @@ export default class RideScreen extends React.Component {
         }
     }
 
-    handleGetParticipants() {
-        getRideParticipants({ id: this.props.route.params.rideId })
-            .then(async res => {
-                let csv = "Name;Surname;Email;Phone\n"
-                res.forEach(p => {
-                    csv += `${p.name};${p.surname};${p.email};${p.phone}\n`
-                })
-                let fileUri = FileSystem.documentDirectory + "participants.csv";
-                await FileSystem.writeAsStringAsync(fileUri, csv, { encoding: FileSystem.EncodingType.UTF8 });
-                const shareResult = await Sharing.shareAsync(fileUri, {
-                    uti: "public.item",
-                    mimeType: "text/csv"
-                })
-                FileSystem.deleteAsync(fileUri, { idempotent: true })
-            })
-            .catch(err => {
-                Alert.alert(i18n.t("error"), err.message)
-            })
-    }
-
     handleRideDelete() {
         if (this.state.ride.participants.length <= 1) {
             deleteRide(this.state.ride.id)

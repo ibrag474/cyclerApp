@@ -13,11 +13,13 @@ function useLoginWithEmail() {
     const [request, setRequest] = React.useState(false);
     const [response, setResponse] = React.useState(null);
     async function login(data) {
-        setRequest(true)
-        const response = await loginWithEmail(data)
-            .catch(err => { Alert.alert(i18n.t("error"), err.msg) })
-        setResponse(response)
-        setRequest(false)
+        if (data.email.length > 0 && data.password.length > 0) {
+            setRequest(true)
+            const response = await loginWithEmail(data)
+                .catch(err => { Alert.alert(i18n.t("error"), err.msg) })
+            setResponse(response)
+            setRequest(false)
+        }
     }
     return [request, response, login]
 }
@@ -74,7 +76,8 @@ function ResendConfirmationCode({ email }) {
     </TouchableNativeFeedback>
 }
 
-export default function LoginWithEmail({ handleTokens }) {
+export default function LoginWithEmail({ navigation, handleTokens }) {
+    const [toggle, setToggle] = React.useState(false)
     const [justRegistered, setJustRegistered] = React.useState("false")
     const [email, setEmail] = React.useState("")
     const [password, setPassword] = React.useState("")
@@ -94,43 +97,66 @@ export default function LoginWithEmail({ handleTokens }) {
         }
     }, [response])
 
-    return (
-        <View style={styles.loginEmailContainer}>
-            <TextInput
-                style={styles.credentialsInput}
-                placeholder={i18n.t("email")}
-                defaultValue={email}
-                onChangeText={(text) => setEmail(text)}
-            />
-            <TextInput
-                secureTextEntry={true}
-                style={styles.credentialsInput}
-                placeholder={i18n.t("password")}
-                defaultValue={password}
-                onChangeText={(text) => setPassword(text)}
-            />
-            <TouchableNativeFeedback
-                disabled={request}
-                onPress={() => { login({ email: email, password: password }) }}
-            >
-                <View style={styles.button}>
-                    <MailIcon style={styles.icon} />
-                    <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
-                </View>
-            </TouchableNativeFeedback>
-            <ForgotPassword email={email} />
-            {
-                justRegistered ?
-                    <ResendConfirmationCode email={email} /> : null
-            }
-        </View>
-    );
+    if (toggle) {
+        return (
+            <View style={styles.loginEmailContainer}>
+                <TextInput
+                    style={styles.credentialsInput}
+                    placeholder={i18n.t("email")}
+                    defaultValue={email}
+                    onChangeText={(text) => setEmail(text)}
+                />
+                <TextInput
+                    secureTextEntry={true}
+                    style={styles.credentialsInput}
+                    placeholder={i18n.t("password")}
+                    defaultValue={password}
+                    onChangeText={(text) => setPassword(text)}
+                />
+                <TouchableNativeFeedback
+                    disabled={request}
+                    onPress={() => { login({ email: email, password: password }) }}
+                >
+                    <View style={styles.button}>
+                        <MailIcon style={styles.icon} />
+                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+                <ForgotPassword email={email} />
+                {
+                    justRegistered ?
+                        <ResendConfirmationCode email={email} /> : null
+                }
+                <TouchableNativeFeedback
+                    onPress={() => navigation.navigate('Register')}
+                >
+                    <View>
+                        <Text style={{ fontSize: 14, textAlign: "center" }}>
+                            {i18n.t("createAcc")}
+                        </Text>
+                    </View>
+                </TouchableNativeFeedback>
+            </View>
+        )
+    } else {
+        return (
+            <View style={styles.loginEmailContainer}>
+                <TouchableNativeFeedback
+                    onPress={() => { setToggle(true) }}
+                >
+                    <View style={styles.button}>
+                        <MailIcon style={styles.icon} />
+                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
+                    </View>
+                </TouchableNativeFeedback>
+            </View>
+        )
+    }
 }
 
 const styles = StyleSheet.create({
     loginEmailContainer: {
-        width: "80%",
-        marginTop: 20
+        width: "80%"
     },
 
     credentialsInput: {

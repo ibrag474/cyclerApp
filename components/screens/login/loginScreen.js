@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import i18n from "../../../i18n";
 import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, loginWithFacebook, loginWithGoogle, logout, registerPushToken }
+import { loginWithApple, loginWithGoogle, logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import * as Notifications from 'expo-notifications';
@@ -14,10 +14,8 @@ import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
 import amp from "../../../utils/analyticsAmplitude"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
-import LoginWithFacebook from './loginWithFacebook';
 import LoginWithEmail from './loginWithEmail';
-import * as Facebook from 'expo-facebook';
-import * as Google from 'expo-google-app-auth';
+
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
@@ -85,46 +83,6 @@ export default class LoginScreen extends React.Component {
         }
     }
 
-    async loginFb() {
-        this.setState({ btnDisabled: true })
-        try {
-            await Facebook.initializeAsync({
-                appId: "3337751372997808"
-            });
-            const {
-                type,
-                token,
-                expirationDate,
-                permissions,
-                declinedPermissions,
-            } = await Facebook.logInWithReadPermissionsAsync({
-                permissions: ['public_profile', 'email'],
-            });
-            if (type === 'success') {
-                // Get the user's name using Facebook's Graph API
-                //const response = await (await fetch(`https://graph.facebook.com/me?access_token=${token}`)).json();
-                loginWithFacebook(token)
-                    .then(res => {
-                        amp.track('LOGGED_IN_WITH_FACEBOOK')
-                        this.handleTokens(res)
-                    })
-                    .catch(err => {
-                        console.log(err)
-                        Alert.alert(i18n.t("error"), err.message)
-                        this.setState({ btnDisabled: false })
-                    })
-            } else {
-                // type === 'cancel'
-                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
-                this.setState({ btnDisabled: false })
-            }
-        } catch (err) {
-            console.log(err)
-            Alert.alert(i18n.t("error"), `Facebook Login Error: ${err.message}`);
-            this.setState({ btnDisabled: false })
-        }
-    }
-
     async loginGoogle() {
         this.setState({ btnDisabled: true })
         const config = {
@@ -155,13 +113,10 @@ export default class LoginScreen extends React.Component {
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
-            },
-            {
-                id: '3', component: <AppleAuthentication.AppleAuthenticationButton
+                id: '2', component: <AppleAuthentication.AppleAuthenticationButton
                     buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
                     buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
                     cornerRadius={25}
@@ -170,19 +125,12 @@ export default class LoginScreen extends React.Component {
                 />
             },
             {
-                id: '4', component: <LoginWithEmail handleTokens={(res) => this.handleTokens(res)} />
-            },
-            {
-                id: '5', component: <TouchableNativeFeedback
-                    onPress={() => this.navigation.navigate('Register') }
-                >
-                    <View>
-                        <Text>{i18n.t("createAcc")}</Text>
-                    </View>
-                </TouchableNativeFeedback>
+                id: '3', component: <LoginWithEmail
+                    handleTokens={(res) => this.handleTokens(res)} 
+                    navigation={this.navigation} />
             }
         ]
-        if (Platform.OS !== "ios") optionsList.splice(2, 1)
+        if (Platform.OS !== "ios") optionsList.splice(1, 1)
         return (
             <KeyboardAvoidingView
                 style={styles.container}
@@ -237,7 +185,6 @@ export default class LoginScreen extends React.Component {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         height: '100%',
         width: '100%'
     },

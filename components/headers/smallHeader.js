@@ -37,7 +37,7 @@ const Header = ({ navigation, title, onBack, options }) => {
             </TextTicker>
         </View>
         {
-            options != null ?
+            options != null || options.length != 0 ?
                 <Button
                     onPress={() => setOptionsVisible(!isOptionsVisible)}
                     title={"..."}

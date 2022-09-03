@@ -6,6 +6,11 @@ import {
 import Header from '../../headers/smallHeader.js';
 import i18n from "../../../i18n";
 import { getRideParticipants } from '../../../api/ridesApi.js';
+import jwtDecode from "jwt-decode"
+import * as SecureStore from 'expo-secure-store'
+import Button from '../../buttons/button'
+import * as FileSystem from 'expo-file-system'
+import * as Sharing from "expo-sharing"
 
 const renderItem = (item, index, navigation) => {
     return <View style={[styles.shadowedContainer, styles.authorView]}>
@@ -33,15 +38,38 @@ export default class ParticipantsScreen extends React.Component {
         super(props)
         this.navigation = this.props.navigation
         this.state = {
-            ride_participants: []
+            ride_participants: [],
+            permissions: []
         }
     }
 
-    componentDidMount() {
+    async componentDidMount() {
         getRideParticipants({ id: this.props.route.params.rideId })
             .then(async res => {
-                console.log(res)
                 this.setState({ ride_participants: res })
+            })
+            .catch(err => {
+                Alert.alert(i18n.t("error"), err.message)
+            })
+        const accessToken = await SecureStore.getItemAsync("accessToken")
+        console.log(jwtDecode(accessToken).permissions)
+        this.setState({ permissions: jwtDecode(accessToken).permissions })
+    }
+
+    handleGetParticipants() {
+        getRideParticipants({ id: this.props.route.params.rideId })
+            .then(async res => {
+                let csv = "Name;Surname;Email;Phone\n"
+                res.forEach(p => {
+                    csv += `${p.name};${p.surname};${p.email};${p.phone}\n`
+                })
+                let fileUri = FileSystem.documentDirectory + "participants.csv";
+                await FileSystem.writeAsStringAsync(fileUri, csv, { encoding: FileSystem.EncodingType.UTF8 });
+                const shareResult = await Sharing.shareAsync(fileUri, {
+                    uti: "public.item",
+                    mimeType: "text/csv"
+                })
+                FileSystem.deleteAsync(fileUri, { idempotent: true })
             })
             .catch(err => {
                 Alert.alert(i18n.t("error"), err.message)
@@ -49,21 +77,23 @@ export default class ParticipantsScreen extends React.Component {
     }
 
     render() {
+        let headersOptions = []
+        if (this.state.permissions.includes("download_ride_participants")) {
+            headersOptions.push(
+                <Button
+                    style={[
+                        { borderRadius: 10, elevation: 10, backgroundColor: "#f1f1f1" }
+                    ]}
+                    textStyle={{ color: "#000" }}
+                    onPress={() => this.handleGetParticipants()}
+                    title={i18n.t('getParticipants')} />
+            )
+        }
         return <View style={styles.container}>
+            <Header title={i18n.t("youRideWith")} navigation={this.navigation}
+                options={headersOptions} />
             <FlatList
                 ref={ref => this.flatList = ref}
-                ListHeaderComponent={
-                    <View>
-                        <Header title={i18n.t("youRideWith")} navigation={this.navigation} />
-                        <View style={{
-                            borderTopLeftRadius: 20,
-                            borderTopRightRadius: 20,
-                            backgroundColor: Appr.getColorScheme() === "light" ? "#f1f1f1" : "#1A1A1A",
-                        }}>
-
-                        </View>
-                    </View>
-                }
                 style={styles.flatList}
                 data={this.state.ride_participants}
                 renderItem={({ item, index }) => renderItem(item, index, this.navigation)}
