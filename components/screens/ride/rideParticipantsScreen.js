@@ -91,7 +91,7 @@ export default class ParticipantsScreen extends React.Component {
         }
         return <View style={styles.container}>
             <Header title={i18n.t("youRideWith")} navigation={this.navigation}
-                options={headersOptions} />
+                options={headersOptions == [] ? null : headersOptions} />
             <FlatList
                 ref={ref => this.flatList = ref}
                 style={styles.flatList}
