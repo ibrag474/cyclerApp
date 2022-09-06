@@ -111,9 +111,7 @@ export default class AllowNotificationScreen extends React.Component {
                     onPress={async () => {
                         if (this.state.countDown == 0) {
                             if (Platform.OS === "android") {
-                                const pkg = Constants.manifest.releaseChannel
-                                    ? Constants.manifest.android.package
-                                    : 'host.exp.exponent'
+                                const pkg = Constants.manifest.android.package
                                 startActivityAsync(
                                     ActivityAction.APPLICATION_DETAILS_SETTINGS,
                                     { data: 'package:' + pkg }
