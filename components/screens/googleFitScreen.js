@@ -28,7 +28,7 @@ const renderItem = (item, index, navigation) => {
     </View>
 }
 
-export default class ParticipantsScreen extends React.Component {
+export default class GoogleFitScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
@@ -39,14 +39,34 @@ export default class ParticipantsScreen extends React.Component {
     }
 
     async componentDidMount() {
-        GoogleFit.checkIsAuthorized().then(() => {
-            console.log(GoogleFit.isAuthorized) // Then you can simply refer to `GoogleFit.isAuthorized` boolean.
-        })
+        await GoogleFit.checkIsAuthorized()
+        if (!GoogleFit.isAuthorized) {
+            console.log("unauthorized")
+            const options = {
+                scopes: [
+                  Scopes.FITNESS_ACTIVITY_READ
+                ],
+              }
+              GoogleFit.authorize(options)
+                .then(authResult => {
+                  if (authResult.success) {
+                    console.log("AUTH_SUCCESS")
+                  } else {
+                    console.log(authResult)
+                    console.log("AUTH_DENIED", authResult.message)
+                  }
+                })
+                .catch(() => {
+                    console.log("AUTH_ERROR")
+                })
+        } else {
+            console.log("authorized")
+        }
     }
 
     render() {
         return <View style={styles.container}>
-            <Header title={"Google fit"} navigation={this.navigation} options={[]}/>
+            <Header title={"Google fit"} navigation={this.navigation} options={[]} />
             <View>
                 <Text>Google fit test screen</Text>
             </View>
