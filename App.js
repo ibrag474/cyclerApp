@@ -34,7 +34,8 @@ import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
 import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
-import AllowLocationScreen from "./components/screens/login/allowLocationScreen"
+import AllowLocationScreen from "./components/screens/login/allowLocationScreen";
+import GoogleFitScreen from "./components/screens/googleFitScreen";
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -100,7 +101,7 @@ export default class App extends React.Component {
         amp.track("LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
-          initialRouteName: "Home"
+          initialRouteName: "GoogleFit"  //"Home"
         })
       }
     })
@@ -148,6 +149,7 @@ export default class App extends React.Component {
           <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
           <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
           <Stack.Screen name="AllowLocation" component={AllowLocationScreen} />
+          <Stack.Screen name="GoogleFit" component={GoogleFitScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )
