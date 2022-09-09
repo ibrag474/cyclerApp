@@ -55,6 +55,36 @@ export function loginWithGoogle(idToken) {
     return promise
 }
 
+export function getGoogleFitAuthLink() {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/get_google_fit_auth_link')
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
+export function sendGoogleFitTokenObtainmentCode(code) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('auth/auth_google_fit', {
+            code: code
+        })
+            .then(res => {
+                resolve(res.data.success);
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
 export function loginWithApple(token, fullName) {
     let promise = new Promise((resolve, reject) => {
         API.post('auth/login_apple', {

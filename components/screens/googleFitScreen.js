@@ -5,7 +5,8 @@ import {
 } from 'react-native';
 import Header from '../headers/smallHeader.js';
 import i18n from "../../i18n";
-import GoogleFit, { Scopes } from 'react-native-google-fit'
+import * as AuthSession from 'expo-auth-session';
+import { getGoogleFitAuthLink, sendGoogleFitTokenObtainmentCode } from "../../api/authApi"
 
 const renderItem = (item, index, navigation) => {
     return <View style={[styles.shadowedContainer, styles.authorView]}>
@@ -39,28 +40,17 @@ export default class GoogleFitScreen extends React.Component {
     }
 
     async componentDidMount() {
-        await GoogleFit.checkIsAuthorized()
-        if (!GoogleFit.isAuthorized) {
-            console.log("unauthorized")
-            const options = {
-                scopes: [
-                  Scopes.FITNESS_ACTIVITY_READ
-                ],
-              }
-              GoogleFit.authorize(options)
-                .then(authResult => {
-                  if (authResult.success) {
-                    console.log("AUTH_SUCCESS")
-                  } else {
-                    console.log(authResult)
-                    console.log("AUTH_DENIED", authResult.message)
-                  }
-                })
-                .catch(() => {
-                    console.log("AUTH_ERROR")
-                })
-        } else {
-            console.log("authorized")
+        const response = await getGoogleFitAuthLink()
+        console.log(response)
+        const signInRes = await AuthSession.startAsync({
+            authUrl: response.url,
+            projectNameForProxy: "@ibrag474/cyqler"
+        })
+        console.log(signInRes)
+        if (signInRes.type === "success") {
+            const sendCodeRes = await sendGoogleFitTokenObtainmentCode(signInRes.params.code)
+                .catch(err => console.log(err))
+            console.log(sendCodeRes)
         }
     }
 
