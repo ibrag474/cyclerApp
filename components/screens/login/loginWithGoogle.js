@@ -42,7 +42,7 @@ export default function LoginWithGoogle({ handleTokens }) {
         >
             <View style={styles.button}>
                 <GoogleIcon style={styles.icon} />
-                <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+                <Text style={styles.buttonTitle}>{i18n.t("loginGOO")}</Text>
             </View>
         </TouchableNativeFeedback>
     );
@@ -70,8 +70,9 @@ const styles = StyleSheet.create({
     },
 
     buttonTitle: {
-        fontSize: 16,
+        fontSize: 20,
         textAlign: 'center',
-        marginTop: 13,
+        marginTop: "3.2%",
+        fontWeight: "500"
     },
 });

@@ -5,24 +5,21 @@ import {
     KeyboardAvoidingView, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
-import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, loginWithGoogle, logout, registerPushToken }
+import { logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
-import amp from "../../../utils/analyticsAmplitude"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
-import LoginWithEmail from './loginWithEmail';
-
+import LoginWithApple from './loginWithApple';
+import MailIcon from "../../../icons/mail"
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation;
         this.amp = null
-        this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
         this.state = { btnDisabled: false }
     }
@@ -54,80 +51,23 @@ export default class LoginScreen extends React.Component {
             })
     }
 
-    async loginApple() {
-        this.setState({ btnDisabled: true })
-        try {
-            const credential = await AppleAuthentication.signInAsync({
-                requestedScopes: [
-                    AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-                    AppleAuthentication.AppleAuthenticationScope.EMAIL,
-                ],
-            })
-            loginWithApple(credential.identityToken, credential.fullName)
-                .then(res => {
-                    amp.track('LOGGED_IN_WITH_APPLE')
-                    this.handleTokens(res)
-                })
-                .catch(err => {
-                    console.log(err)
-                    Alert.alert(i18n.t("error"), err.message)
-                    this.setState({ btnDisabled: false })
-                })
-        } catch (e) {
-            this.setState({ btnDisabled: false })
-            if (e.code === 'ERR_CANCELED') {
-                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
-            } else {
-                Alert.alert(i18n.t("error"), e.code)
-            }
-        }
-    }
-
-    async loginGoogle() {
-        this.setState({ btnDisabled: true })
-        const config = {
-            scopes: ['profile', 'email'],
-            androidStandaloneAppClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
-            androidClientId: '85425270951-b1bp2vu63dkej7346i1l1jj0buoi8brm.apps.googleusercontent.com',
-            iosStandaloneAppClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
-            iosClientId: "85425270951-ahb24ld2dm9b5us2fjdf3u0l44qd921a.apps.googleusercontent.com",
-            clientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com'
-        }
-        const { type, idToken } = await Google.logInAsync(config);
-        if (type === 'success') {
-            loginWithGoogle(idToken)
-                .then(res => {
-                    this.handleTokens(res)
-                })
-                .catch(err => {
-                    console.log(err)
-                    alert(err.message)
-                    this.setState({ btnDisabled: false })
-                })
-        } else {
-            alert('Login failed.')
-            this.setState({ btnDisabled: false })
-        }
-    }
-
     render() {
         let optionsList = [
             {
                 id: '1', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
             },
             {
-                id: '2', component: <AppleAuthentication.AppleAuthenticationButton
-                    buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
-                    cornerRadius={25}
-                    style={[styles.button, { backgroundColor: 'none' }]}
-                    onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
-                />
+                id: '2', component: <LoginWithApple handleTokens={(res) => this.handleTokens(res)} />
             },
             {
-                id: '3', component: <LoginWithEmail
-                    handleTokens={(res) => this.handleTokens(res)} 
-                    navigation={this.navigation} />
+                id: '3', component: <TouchableNativeFeedback
+                    onPress={() => { this.navigation.navigate("EmailLogin") }}
+                >
+                    <View style={styles.button}>
+                        <MailIcon style={styles.icon} />
+                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail")}</Text>
+                    </View>
+                </TouchableNativeFeedback>
             }
         ]
         if (Platform.OS !== "ios") optionsList.splice(1, 1)
@@ -212,18 +152,31 @@ const styles = StyleSheet.create({
 
     footerText: {
         width: '100%',
-        opacity: 0.5,
         textAlign: 'center',
         marginVertical: 20,
         paddingStart: 20,
         paddingEnd: 20,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
+        fontSize: 16
     },
 
     linkText: {
         fontWeight: "bold",
         color: "#589F6F",
         textDecorationLine: "underline"
+    },
+
+    listElement: {
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
     },
 
     button: {
@@ -236,12 +189,13 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+        justifyContent: "center"
     },
 
-    listElement: {
-        width: '100%',
-        justifyContent: 'center',
-        alignItems: 'center'
+    buttonTitle: {
+        fontSize: 20,
+        textAlign: 'center',
+        marginTop: "3.2%",
+        fontWeight: "500"
     },
-
 });

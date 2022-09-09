@@ -44,8 +44,10 @@ function ForgotPassword(email) {
     return <TouchableNativeFeedback
         onPress={() => sendPswdResetRequest()}
     >
-        <View style={[styles.button, { borderWidth: 0 }]}>
-            <Text style={styles.buttonTitle}>{i18n.t("forgotPswd").toUpperCase()}</Text>
+        <View style={[styles.button, { backgroundColor: "#fff" }]}>
+            <Text style={[styles.buttonTitle, { fontWeight: "normal" }]}>
+                {i18n.t("forgotPswd")}
+            </Text>
         </View>
     </TouchableNativeFeedback>
 }
@@ -77,7 +79,6 @@ function ResendConfirmationCode({ email }) {
 }
 
 export default function LoginWithEmail({ navigation, handleTokens }) {
-    const [toggle, setToggle] = React.useState(false)
     const [justRegistered, setJustRegistered] = React.useState("false")
     const [email, setEmail] = React.useState("")
     const [password, setPassword] = React.useState("")
@@ -97,61 +98,45 @@ export default function LoginWithEmail({ navigation, handleTokens }) {
         }
     }, [response])
 
-    if (toggle) {
-        return (
-            <View style={styles.loginEmailContainer}>
-                <TextInput
-                    style={styles.credentialsInput}
-                    placeholder={i18n.t("email")}
-                    defaultValue={email}
-                    onChangeText={(text) => setEmail(text)}
-                />
-                <TextInput
-                    secureTextEntry={true}
-                    style={styles.credentialsInput}
-                    placeholder={i18n.t("password")}
-                    defaultValue={password}
-                    onChangeText={(text) => setPassword(text)}
-                />
-                <TouchableNativeFeedback
-                    disabled={request}
-                    onPress={() => { login({ email: email, password: password }) }}
-                >
-                    <View style={styles.button}>
-                        <MailIcon style={styles.icon} />
-                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-                <ForgotPassword email={email} />
-                {
-                    justRegistered ?
-                        <ResendConfirmationCode email={email} /> : null
-                }
-                <TouchableNativeFeedback
-                    onPress={() => navigation.navigate('Register')}
-                >
-                    <View>
-                        <Text style={{ fontSize: 14, textAlign: "center" }}>
-                            {i18n.t("createAcc")}
-                        </Text>
-                    </View>
-                </TouchableNativeFeedback>
-            </View>
-        )
-    } else {
-        return (
-            <View style={styles.loginEmailContainer}>
-                <TouchableNativeFeedback
-                    onPress={() => { setToggle(true) }}
-                >
-                    <View style={styles.button}>
-                        <MailIcon style={styles.icon} />
-                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail").toUpperCase()}</Text>
-                    </View>
-                </TouchableNativeFeedback>
-            </View>
-        )
-    }
+    return (
+        <View style={styles.loginEmailContainer}>
+            <TextInput
+                style={styles.credentialsInput}
+                placeholder={i18n.t("email")}
+                defaultValue={email}
+                onChangeText={(text) => setEmail(text)}
+            />
+            <TextInput
+                secureTextEntry={true}
+                style={styles.credentialsInput}
+                placeholder={i18n.t("password")}
+                defaultValue={password}
+                onChangeText={(text) => setPassword(text)}
+            />
+            <TouchableNativeFeedback
+                disabled={request}
+                onPress={() => { login({ email: email, password: password }) }}
+            >
+                <View style={styles.button}>
+                    <Text style={[styles.buttonTitle, { color: "#fff" }]}>{i18n.t("login")}</Text>
+                </View>
+            </TouchableNativeFeedback>
+            {/*
+                justRegistered ?
+                    <ResendConfirmationCode email={email} /> : null
+            */}
+            <TouchableNativeFeedback
+                onPress={() => navigation.navigate('Register')}
+            >
+                <View>
+                    <Text style={styles.buttonTitle}>
+                        {i18n.t("createAcc")}
+                    </Text>
+                </View>
+            </TouchableNativeFeedback>
+            <ForgotPassword email={email} />
+        </View>
+    )
 }
 
 const styles = StyleSheet.create({
@@ -163,11 +148,20 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         height: 50,
         borderWidth: 1,
-        borderColor: "#589F6F",
+        borderColor: "#000",
         padding: 15,
-        borderRadius: 25,
+        borderRadius: 10,
         justifyContent: "center",
-        marginTop: 10
+        marginTop: 10,
+        backgroundColor: "#fff",
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 1
+        },
+        shadowRadius: 3,
+        shadowOpacity: 0.3,
+        elevation: 5
     },
 
     icon: {
@@ -181,18 +175,17 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         height: 50,
-        borderRadius: 25,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
-        borderColor: "#589F6F",
-        borderWidth: 1,
+        borderRadius: 10,
+        backgroundColor: "#589F6F",
         marginTop: 10,
         marginBottom: 10,
         justifyContent: "center"
     },
 
     buttonTitle: {
-        fontSize: 16,
+        fontSize: 20,
         textAlign: 'center',
-        marginTop: 13,
+        marginTop: 11,
+        fontWeight: "500"
     },
 });

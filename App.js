@@ -23,6 +23,7 @@ import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/login/loginScreen';
 import RegisterScreen from "./components/screens/login/registerScreen";
 import ResetPasswordScreen from './components/screens/login/resetPassword';
+import EmailLoginScreen from "./components/screens/login/emailLoginScreen";
 
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
@@ -148,6 +149,7 @@ export default class App extends React.Component {
           <Stack.Screen name="RideParticpants" component={RideParticpantsScreen} />
           <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
           <Stack.Screen name="AllowLocation" component={AllowLocationScreen} />
+          <Stack.Screen name="EmailLogin" component={EmailLoginScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )

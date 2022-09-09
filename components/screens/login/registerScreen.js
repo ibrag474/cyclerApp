@@ -115,7 +115,7 @@ return (
                 onPress={() => handleRegisterBtnClick()}
             >
                 <View style={styles.button}>
-                    <Text style={styles.buttonTitle}>{i18n.t("createAcc").toUpperCase()}</Text>
+                    <Text style={styles.buttonTitle}>{i18n.t("createAcc")}</Text>
                 </View>
             </TouchableNativeFeedback>
         </View>
@@ -138,29 +138,38 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         height: 50,
         borderWidth: 1,
-        borderColor: "#589F6F",
+        borderColor: "#000",
         padding: 15,
-        borderRadius: 25,
+        borderRadius: 10,
         justifyContent: "center",
-        marginTop: 10
+        marginTop: 10,
+        backgroundColor: "#fff",
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 1
+        },
+        shadowRadius: 3,
+        shadowOpacity: 0.3,
+        elevation: 5
     },
 
     button: {
         flexDirection: 'row',
         width: '100%',
         height: 50,
-        borderRadius: 25,
-        backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
-        borderColor: "#589F6F",
-        borderWidth: 1,
+        borderRadius: 10,
+        backgroundColor: "#589F6F",
         marginTop: 10,
         marginBottom: 10,
         justifyContent: "center"
     },
 
     buttonTitle: {
-        fontSize: 16,
+        fontSize: 20,
         textAlign: 'center',
-        marginTop: 13,
+        marginTop: 11,
+        fontWeight: "500",
+        color: "#fff"
     },
 })
