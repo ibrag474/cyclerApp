@@ -2,7 +2,8 @@ import React from 'react'
 import { StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text }
     from 'react-native'
 import { RideList } from '../rides/rideList'
-import { nearbyRides, getMyRides } from '../../api/ridesApi'
+import { nearbyRides, getOrganizationRides, getMyRides } from '../../api/ridesApi'
+import { getMyOrganizations } from '../../api/userApi'
 import * as Location from 'expo-location'
 import * as Device from 'expo-device'
 import i18n from '../../i18n'
@@ -15,6 +16,7 @@ import NewRideButton from '../buttons/newRideButton'
 import amp from "../../utils/analyticsAmplitude"
 import Button from "../buttons/btnWithIcon"
 import SettingsIcon from "../../icons/settings"
+import SelectionListModal from '../modals/newRide/selectionListModal'
 
 const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
 newRideNotificationFetch.registerBackgroundFetchAsync()
@@ -26,19 +28,29 @@ export default class HomeScreen extends React.Component {
         this.loadNearbyUsers = this.loadNearbyUsers.bind(this)
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
         this.state = {
+            myOrganizations: [],
             rides: [],
             myrides: [],
             coords: {},
+            activeOrganization: null,
             loading: false,
             nearbyUsers: 0,
             myRidesAnimation: new Animated.Value(1),
             recommendedRidesAnimation: new Animated.Value(1),
             isRecommendedRidesVisible: true,
-            isMyRidesVisible: true
+            isMyRidesVisible: true,
+            isMyOrganizationsModalVisible: false
         }
     }
 
     async componentDidMount() {
+        getMyOrganizations()
+            .then(res => {
+                let orgs = res
+                orgs.unshift({ title: "Public", id: null })
+                this.setState({ myOrganizations: orgs })
+            })
+            .catch(err => { console.log(err) })
         if (await this.getUserLocation()) {
             this.loadNearbyUsers()
             this.loadNearbyRides()
@@ -135,24 +147,43 @@ export default class HomeScreen extends React.Component {
         if (Object.keys(this.state.coords).length == 0) {
             await this.getUserLocation()
         }
-        let rideFilters = await AsyncStorage.getItem('rides_filter')
-        nearbyRides({
-            coords: this.state.coords,
-            filter: JSON.parse(rideFilters),
-            range: loadMore ? this.state.rides.length : 0
-        })
-            .then(res => {
-                if (loadMore) {
-                    this.setState({ rides: this.state.rides.concat(res), loading: false })
-                } else {
-                    this.setState({ rides: res, loading: false })
-                }
+        if (this.state.activeOrganization == null) {
+            let rideFilters = await AsyncStorage.getItem('rides_filter')
+            nearbyRides({
+                coords: this.state.coords,
+                filter: JSON.parse(rideFilters),
+                range: loadMore ? this.state.rides.length : 0
             })
-            .catch(err => {
-                this.setState({ loading: false })
-                console.log(err)
+                .then(res => {
+                    if (loadMore) {
+                        this.setState({ rides: this.state.rides.concat(res), loading: false })
+                    } else {
+                        this.setState({ rides: res, loading: false })
+                    }
+                })
+                .catch(err => {
+                    this.setState({ loading: false })
+                    console.log(err)
+                })
+        } else {
+            getOrganizationRides({
+                coords: this.state.coords,
+                range: loadMore ? this.state.rides.length : 0,
+                organizationId: this.state.activeOrganization
             })
-        getMyRides(this.state.coords, false, 0)
+                .then(res => {
+                    if (loadMore) {
+                        this.setState({ rides: this.state.rides.concat(res), loading: false })
+                    } else {
+                        this.setState({ rides: res, loading: false })
+                    }
+                })
+                .catch(err => {
+                    this.setState({ loading: false })
+                    console.log(err)
+                })
+        }
+        getMyRides(this.state.coords, false, 0, this.state.activeOrganization)
             .then(res => {
                 this.setState({ myrides: res })
             })
@@ -194,6 +225,14 @@ export default class HomeScreen extends React.Component {
                             this.navigation.navigate('Settings', {})
                         }}
                         style={styles.settingsBtn} />
+                    <Button
+                        icon={<SettingsIcon
+                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                            style={{ width: 37, height: 37, position: "absolute", top: 8, left: 60 }} />}
+                        onPress={() => {
+                            this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
+                        }}
+                        style={styles.settingsBtn} />
                     <Text style={styles.nearbyUsersText}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
@@ -202,6 +241,21 @@ export default class HomeScreen extends React.Component {
                         this.navigation.navigate('NewRide', {})
                     }}
                         style={{ position: "absolute", top: 5, right: 10 }} />
+                    <SelectionListModal
+                        visible={this.state.isMyOrganizationsModalVisible}
+                        title={"Organizations"}
+                        options={
+                            this.state.myOrganizations.map(o => {
+                                return { value: o.id, label: o.title }
+                            })
+                        }
+                        onSubmit={
+                            value => {
+                                this.setState({ activeOrganization: value })
+                                this.setState({ isMyOrganizationsModalVisible: false })
+                            }
+                        }
+                    />
                 </View>
                 <ScrollView
                     refreshControl={
@@ -293,7 +347,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
         top: 10,
-        left: 50,
+        left: 90,
         right: 50,
         fontSize: 18,
         textAlign: "center"

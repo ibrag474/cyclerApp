@@ -14,6 +14,20 @@ export function getPreferences() {
     return promise
 }
 
+export function getMyOrganizations() {
+    let promise = new Promise((resolve, reject) => {
+        API.get('user/organizations')
+            .then(res => {
+                resolve(res.data.organizations)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
 export function getUserCountInArea(lat, lon) {
     let promise = new Promise((resolve, reject) => {
         API.get('user/nearby', {

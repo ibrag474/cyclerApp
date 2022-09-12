@@ -5,6 +5,6 @@
   "minify": false,
   "urlRandomness": null,
   "https": false,
-  "scheme": "exp+cyqler",
-  "devClient": false
+  "devClient": true,
+  "scheme": "exp+cyqler"
 }
