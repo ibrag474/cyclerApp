@@ -228,19 +228,24 @@ export default class HomeScreen extends React.Component {
                     <Button
                         icon={<SettingsIcon
                             fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                            style={{ width: 37, height: 37, position: "absolute", top: 8, left: 60 }} />}
+                            style={{ width: 37, height: 37 }} />}
                         onPress={() => {
                             this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
                         }}
-                        style={styles.settingsBtn} />
+                        style={[styles.settingsBtn, {position: "absolute", top: 8, left: 60}]} />
                     <Text style={styles.nearbyUsersText}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
-                    <NewRideButton onPress={() => {
-                        amp.track('NAV_NEW_RIDE_CLICKED')
-                        this.navigation.navigate('NewRide', {})
-                    }}
-                        style={{ position: "absolute", top: 5, right: 10 }} />
+                    {
+                        this.state.activeOrganization == null ?
+                            <NewRideButton onPress={() => {
+                                amp.track('NAV_NEW_RIDE_CLICKED')
+                                this.navigation.navigate('NewRide', {})
+                            }}
+                                style={{ position: "absolute", top: 5, right: 10 }} />
+                            :
+                            null
+                    }
                     <SelectionListModal
                         visible={this.state.isMyOrganizationsModalVisible}
                         title={"Organizations"}
