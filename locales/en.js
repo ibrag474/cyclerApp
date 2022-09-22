@@ -167,6 +167,8 @@ export default {
     sat: "Sat",
     sun: "Sun",
 
+    startRide: "Start ride",
+    finishRide: "Finish ride",
     createRideBtn: "Create Ride",
     editRideBtn: "Save ride",
     submit: "Submit",

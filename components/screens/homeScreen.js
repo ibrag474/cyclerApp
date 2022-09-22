@@ -1,8 +1,11 @@
 import React from 'react'
-import { StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text }
-    from 'react-native'
+import {
+    StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text,
+    TouchableNativeFeedback
+} from 'react-native'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getOrganizationRides, getMyRides } from '../../api/ridesApi'
+import { startStopActivity } from '../../api/organizationsApi'
 import { getMyOrganizations } from '../../api/userApi'
 import * as Location from 'expo-location'
 import * as Device from 'expo-device'
@@ -49,12 +52,21 @@ export default class HomeScreen extends React.Component {
                 let orgs = res
                 orgs.unshift({ title: "Public", id: null })
                 this.setState({ myOrganizations: orgs })
+                this.getActivityRecordingStatus()
             })
             .catch(err => { console.log(err) })
         if (await this.getUserLocation()) {
             this.loadNearbyUsers()
             this.loadNearbyRides()
         }
+    }
+
+    getActivityRecordingStatus() {
+        AsyncStorage.getItem("activityRecordingStatus")
+            .then(code => {
+                this.setState({ activityRecordingStatus: code })
+            })
+            .catch(err => { })
     }
 
     toggleMyRides() {
@@ -193,6 +205,27 @@ export default class HomeScreen extends React.Component {
             })
     }
 
+    handleStartRideBtn() {
+        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+            .then(({ coords }) => {
+                startStopActivity(coords.latitude, coords.longitude)
+                    .then(res => {
+                        AsyncStorage.setItem(
+                            "activityRecordingStatus",
+                            res.code
+                        )
+                        this.setState({ activityRecordingStatus: res.code })
+                    })
+                    .catch(err => {
+
+                    })
+            })
+            .catch(err => {
+                console.log(err)
+                Alert.alert(i18n.t("error"), i18n.t("getLocationErr"))
+            })
+    }
+
     render() {
         const myRidesHeightInterpolate
             = this.state.myRidesAnimation.interpolate({
@@ -232,7 +265,7 @@ export default class HomeScreen extends React.Component {
                         onPress={() => {
                             this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
                         }}
-                        style={[styles.settingsBtn, {position: "absolute", top: 8, left: 60}]} />
+                        style={[styles.settingsBtn, { position: "absolute", top: 8, left: 60 }]} />
                     <Text style={styles.nearbyUsersText}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
@@ -315,7 +348,29 @@ export default class HomeScreen extends React.Component {
                         />
                     </Animated.View>
                 </ScrollView>
-            </View >
+                {
+                    this.state.activeOrganization != null ?
+                        <TouchableNativeFeedback
+                            onPress={() => { this.handleStartRideBtn() }}
+                            background={TouchableNativeFeedback.Ripple('#707070', true)}
+                        >
+                            <View style={[
+                                styles.startRideBtn,
+                                this.state.activityRecordingStatus === "started" ?
+                                    { backgroundColor: "#c13c3c" }
+                                    : { backgroundColor: "#589D6F" }
+
+                            ]}>
+                                <Text style={styles.startRideBtnTitle}>
+                                    {
+                                        this.state.activityRecordingStatus === "started" ?
+                                            i18n.t("finishRide") : i18n.t("startRide") 
+                                    }
+                                </Text>
+                            </View>
+                        </TouchableNativeFeedback> : null
+                }
+            </View>
         );
     }
 }
@@ -356,5 +411,19 @@ const styles = StyleSheet.create({
         right: 50,
         fontSize: 18,
         textAlign: "center"
+    },
+
+    startRideBtn: {
+        paddingTop: 10,
+        width: "100%",
+        backgroundColor: "#589D6F"
+    },
+
+    startRideBtnTitle: {
+        height: 40,
+        color: "#fff",
+        textAlign: "center",
+        fontSize: 20,
+        textTransform: 'uppercase'
     }
 })

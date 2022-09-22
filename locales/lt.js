@@ -166,6 +166,8 @@ export default {
     sat: "Šeš",
     sun: "Sek",
 
+    startRide: "Pradėti važiavimą",
+    finishRide: "Pabaigti važiavimą",
     createRideBtn: "Sukurti",
     editRideBtn: "Redaguoti",
     submit: "Pateikti",

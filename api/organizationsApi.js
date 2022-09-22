@@ -1,0 +1,18 @@
+import API from '../api/api'
+
+export function startStopActivity(lat, lon) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('organizations/startstop_activity', {
+            lat: lat,
+            lon: lon
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject()
+            })
+    });
+    return promise
+}
