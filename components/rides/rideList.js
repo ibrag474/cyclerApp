@@ -4,7 +4,6 @@ import {
     Appearance as Appr, Alert, ScrollView
 } from 'react-native'
 import TextTicker from 'react-native-text-ticker'
-import JoinRideBtn from '../buttons/newRideButton'
 import Header from '../headers/headerWIcon'
 import ParticipantsIcon from "../../icons/participants"
 import CalendarIcon from '../../icons/calendar'
@@ -15,7 +14,6 @@ import i18n from '../../i18n'
 import ManageRideModal from '../modals/manageRideModal'
 import { joinRide, leaveRide, deleteRide } from '../../api/ridesApi'
 import ToggleSwitch from '../switch'
-import Bicycler from "../../icons/bicycler"
 import UnitConverter from '../../utils/UnitConverter'
 import TimeConverter from '../../utils/TimeConverter'
 import amp from '../../utils/analyticsAmplitude'
@@ -44,8 +42,7 @@ const rideDifficulty = [
 ]
 
 const rideTypes = [
-    "", "#coffeeride", "#networking", "#training", "#seeing", "#travel",
-    "#leisure", "#sport"
+    "", "#coffeeride", "#networking", "#tourism", "#sporty", "#seeing", "#challenge",
 ]
 
 const renderItem = (item, onPress, onLongPress, uc, tc) => {
@@ -92,7 +89,7 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
                     <Text style={[styles.text, { color: rideDifficulty[item.difficulty]?.color }]}>
                         {rideDifficulty[item.difficulty]?.title}
                     </Text>
-                    <View style={{ width: 80 }}>
+                    <View style={{ width: 100 }}>
                         <TextTicker
                             style={{ fontSize: 16, color: "#fff" }}
                             duration={7000}
@@ -108,8 +105,8 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
             </View>
             <View style={styles.rideTitleView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", opacity: 0.5,
+                    backgroundColor: "#2d2d2d", position: "absolute",
+                    width: "100%", height: "100%", opacity: 0.85,
                     borderTopStartRadius: 10, borderTopEndRadius: 10
                 }}></View>
                 <Text style={styles.rideTitleText}>
@@ -122,50 +119,53 @@ const renderItem = (item, onPress, onLongPress, uc, tc) => {
                     </Text>
                 </View>
             </View>
+            <View style={styles.rideAuthorView}>
+                <View style={{
+                    backgroundColor: item.highlight ? "#2d5239" : "#2d2d2d", position: "absolute",
+                    width: "110%", height: "100%", opacity: item.highlight ? 0.95 : 0.85,
+                    borderTopEndRadius: 25
+                }}></View>
+                <Text style={styles.rideAuthorText}>
+                    {
+                        item.author ?
+                            `${item.author.substring(0, 26)}${item.author.length > 26 ? '...' : ''}`
+                            : null
+                    }
+                </Text>
+                {award}
+            </View>
             <View style={styles.viewsView}>
                 <View style={{
-                    backgroundColor: "#2C2C2C", position: "absolute",
-                    width: "100%", height: "100%", opacity: 0.5,
+                    backgroundColor: "#2d2d2d", position: "absolute",
+                    width: "100%", height: "100%", opacity: 0.85,
                     borderTopStartRadius: 25
                 }}></View>
                 <Text style={[styles.rideAuthorText, { paddingLeft: 10, paddingRight: 5 }]}>
                     {`${i18n.t("seenBy")} ${item.views}`}
                 </Text>
             </View>
-        </View >
+        </View>
     </TouchableNativeFeedback >
 }
-
-const ListEmptyComponent = () => (
-    <View style={{ marginVertical: "40%", marginHorizontal: 10, alignItems: "center" }}>
-        <Bicycler style={{ width: 100, height: 152 }} />
-        <Text style={{
-            textAlign: 'center', textAlignVertical: "center", opacity: 0.5,
-            color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
-        }}>{i18n.t("noRidesFound")}</Text>
-    </View>
-)
 
 export class RideList extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
         this.handleJoinRide = this.handleJoinRide.bind(this)
-        this.state = { rides: [], refreshing: false }
+        this.state = { rides: [] }
     }
 
     async componentDidMount() {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
-        this.setState({ rides: this.props.rides, refreshing: false })
+        this.setState({ rides: this.props.rides })
     }
 
     componentDidUpdate() {
         if (this.props.rides != this.state.rides) {
-            this.setState({ rides: this.props.rides, refreshing: false })
-        } else if (this.props.refreshing != this.state.refreshing) {
-            this.setState({ refreshing: this.props.refreshing })
-        }
+            this.setState({ rides: this.props.rides })
+        } 
     }
 
     handleJoinRide(rideId) {
@@ -204,11 +204,6 @@ export class RideList extends React.Component {
                 <FlatList
                     style={styles.flatList}
                     data={this.state.rides}
-                    onRefresh={() => {
-                        this.setState({ refreshing: true })
-                        this.props.onRefresh()
-                    }}
-                    refreshing={this.state.refreshing}
                     renderItem={({ item }) => renderItem(
                         item,
                         () => {
@@ -223,7 +218,6 @@ export class RideList extends React.Component {
                         () => { },
                         this.uc, this.tc
                     )}
-                    ListEmptyComponent={<ListEmptyComponent />}
                     keyExtractor={item => item.id}
                     onEndReached={() => this.props.onEndReached()}
                     onEndReachedThreshold={this.props.onEndReachedThreshold}
@@ -328,16 +322,16 @@ const styles = StyleSheet.create({
 
     item: {
         flexDirection: "column",
-        backgroundColor: '#2C2C2C',
+        backgroundColor: '#3d3d3d',
         borderRadius: 10,
         marginVertical: 5,
         marginHorizontal: 10,
-        height: 274,
+        height: 254,
         elevation: 2
     },
 
     rideRoutePic: {
-        height: '62%',
+        height: 170,
         width: '100%',
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
@@ -346,17 +340,16 @@ const styles = StyleSheet.create({
     details: {
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center",
         width: "100%",
-        height: "38%"
+        height: 84
     },
 
     itemLeft: {
-
+        marginLeft: 23,
+        width: "60%"
     },
 
     itemMiddle: {
-        width: "30%"
     },
 
     itemRight: {
@@ -385,7 +378,7 @@ const styles = StyleSheet.create({
         top: 0,
         alignItems: 'center',
         zIndex: 3,
-        height: 40,
+        height: 35,
         flexDirection: "row"
     },
 
@@ -411,7 +404,15 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         position: 'absolute',
         right: 0,
-        bottom: 104,
+        bottom: 84,
+        zIndex: 3,
+    },
+
+    rideAuthorView: {
+        flexDirection: "row",
+        position: 'absolute',
+        left: 0,
+        bottom: 84,
         zIndex: 3,
     },
 

@@ -34,6 +34,28 @@ export function nearbyRides({ coords, filter, range }) {
     return promise
 }
 
+export function getOrganizationRides({ coords, organizationId, range }) {
+    let promise = new Promise((resolve, reject) => {
+        let params = { 
+            lat: coords.latitude, 
+            lon: coords.longitude,
+            organizationId: organizationId
+        }
+        params.range = range
+        API.get('rides/organization', {
+            params: params
+        })
+            .then(async res => {
+                resolve(res.data.rides)
+            })
+            .catch(err => {
+                console.log(err);
+                reject(err.response.data.error);
+            })
+    });
+    return promise
+}
+
 export function getRide({ coords, id }) {
     let promise = new Promise((resolve, reject) => {
         API.get('rides/ride', {
@@ -93,13 +115,14 @@ export function getMyStravaRide({ coords, id }) {
     return promise
 }
 
-export function getMyRides(coords, pastRides, offset) {
+export function getMyRides(coords, pastRides, offset, organizationId) {
     let promise = new Promise((resolve, reject) => {
         let params = {
             lat: coords.latitude,
             lon: coords.longitude,
             range: offset
         }
+        if (organizationId != null) params.organizationId = organizationId
         if (pastRides) params.pastRides = true
         API.get('rides/my', {
             params: params

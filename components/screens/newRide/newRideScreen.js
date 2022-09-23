@@ -1,12 +1,10 @@
 import React from 'react';
 import {
-    StyleSheet, View, FlatList, Text, TextInput, KeyboardAvoidingView,
+    StyleSheet, View, Text, TextInput, KeyboardAvoidingView,
     TouchableNativeFeedback, TouchableWithoutFeedback, Alert, Keyboard, Appearance as Appr,
     Dimensions
 } from 'react-native';
-import Slider from '../../sliders/slider';
 import Header from '../../headers/smallHeader';
-import TextInputModal from '../../modals/textInputModal';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
 import { getMyStravaRide, postRide, getRide } from '../../../api/ridesApi';
@@ -35,6 +33,7 @@ import EditIcon from "../../../icons/edit"
 import CommentsIcon from "../../../icons/comments"
 import ParticpantsIcon from "../../../icons/participants"
 import * as Device from 'expo-device';
+import FlashMessage, { showMessage } from "react-native-flash-message"
 
 const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
 i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
@@ -43,20 +42,21 @@ i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")]
 const rideTypes = {
     coffeeRide: 1,
     networking: 2,
-    training: 3,
-    seeing: 4,
-    travel: 5,
-    leisure: 6,
-    sport: 7,
+    tourism: 3,
+    sporty: 4,
+    seeing: 5,
+    challenge: 6
 }
 
 const sourceTitle = {
     strava: "Strava",
     gpx: "GPX",
-    free: i18n.t("freeRide")
+    free: i18n.t("noRoute")
 }
 
-let textInputRef = null
+
+let textInputRef = null, distanceTextInputRef = null,
+    durationTextInputRef = null
 
 const SpeedBtn = ({ speed, onPress, selected }) => {
     let color = ""
@@ -122,6 +122,23 @@ const ColorBtn = ({ color, title, onPress, selected }) => (
     />
 )
 
+const closestSpeed = (speed) => {
+    let diff = null, index = null
+    const speeds = [15, 18, 21, 24, 27, 30, 33, 35]
+    speeds.forEach((sp, i) => {
+        if (diff == null) {
+            diff = Math.abs(speed - sp)
+            index = i
+        } else if (Math.abs(speed - sp) < diff) {
+            diff = Math.abs(speed - sp)
+            index = i
+        }
+    })
+    return speeds[index]
+}
+
+
+
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
@@ -135,17 +152,20 @@ export default class NewRideScreen extends React.Component {
         this.autoDurationOrSpeedSet = this.autoDurationOrSpeedSet.bind(this)
         this.navigation = this.props.navigation
         this.defDate = new Date()
+        this.defDate.setHours(this.defDate.getHours() + 1)
+        this.defDate.setMinutes(0)
         this.state = {
+            screenTitle: i18n.t("newRideTitle"),
             stravaRideId: null,
             ride: {
-                bike_type: '',
+                bike_type: 'road',
                 group_type: 'A',
                 ride_type: [],
-                difficulty: 0,
-                avg_speed: '0',
+                difficulty: 2,
+                avg_speed: 0,
                 distance: '0',
                 duration: '0',
-                date: null,
+                date: this.defDate,
                 title: '',
                 comment: '',
                 start_lat: null,
@@ -192,7 +212,7 @@ export default class NewRideScreen extends React.Component {
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
         this.updatePrefs({
-            avg_speed: prefs.avgSpd,
+            avg_speed: closestSpeed(prefs.avgSpd),
             bike_type: prefs.bikeType,
             group_type: prefs.groupType,
         })
@@ -200,7 +220,6 @@ export default class NewRideScreen extends React.Component {
         if (this.props.route.params.copyRideId) {
             this.setState({
                 isImportFromBtnHidden: true,
-                isRideDatePickerVisible: true,
                 routeImportStatus: 'V'
             })
             getRide({ coords: { latitude: 0, longitude: 0 }, id: this.props.route.params.copyRideId })
@@ -270,7 +289,6 @@ export default class NewRideScreen extends React.Component {
                         source_url: res.link
                     })
                     this.autoDurationOrSpeedSet('spd', this.state.ride.avg_speed)
-                    this.setState({ routeImportStatus: 'V', isRideDatePickerVisible: true })
                 })
                 .catch(err => {
                     this.setState({ routeImportStatus: 'X' })
@@ -309,7 +327,9 @@ export default class NewRideScreen extends React.Component {
     }
 
     async handlePostRide() {
-        if (!this.state.isCreateBtnClicked) {
+        if (this.state.rideTypeSelected
+            && this.state.ride.title.length > 0
+            && !this.state.isCreateBtnClicked) {
             amp.track('POST_NEW_RIDE_CLICKED')
             this.setState({ isCreateBtnClicked: true })
             let { coords } = await Location.getLastKnownPositionAsync()
@@ -337,6 +357,8 @@ export default class NewRideScreen extends React.Component {
                         Alert.alert(i18n.t("error"), err.message)
                     }
                 })
+        } else {
+            showMessage({ message: i18n.t("setAllParams"), type: "info" })
         }
     }
 
@@ -346,7 +368,10 @@ export default class NewRideScreen extends React.Component {
                 if (type === "success") {
                     this.setState({
                         routeImportStatus: i18n.t("importStatusLoading"),
-                        isRideSourceModalVisible: false
+                        isRideSourceModalVisible: false,
+                        openMapClicked: true,
+                        distanceEntered: true,
+                        durationEntered: true
                     })
                     FileSystem.readAsStringAsync(uri)
                         .then(file => {
@@ -388,7 +413,12 @@ export default class NewRideScreen extends React.Component {
     async handleImportFrom(selection) {
         switch (selection) {
             case 'strava':
-                this.setState({ isRideSourceModalVisible: false })
+                this.setState({
+                    isRideSourceModalVisible: false,
+                    openMapClicked: true,
+                    distanceEntered: true,
+                    durationEntered: true
+                })
                 this.navigation.navigate('MyStravaRides', {})
                 break;
             case 'gpx':
@@ -413,8 +443,12 @@ export default class NewRideScreen extends React.Component {
 
     handleRideDate(date) {
         if (date) {
+            const modifiedDate
+                = this.state.ride.date == null ? this.defDate : this.state.ride.date
+            modifiedDate.setMonth(date.getMonth())
+            modifiedDate.setDate(date.getDate())
             this.setState({ isRideDatePickerVisible: false })
-            this.updatePrefs({ date: date })
+            this.updatePrefs({ date: modifiedDate })
         } else {
             this.setState({ isRideDatePickerVisible: false })
         }
@@ -458,6 +492,7 @@ export default class NewRideScreen extends React.Component {
             rideTypesState = rideTypesState.filter(rt => rt != rideTypes[type])
         }
         this.updatePrefs({ ride_type: rideTypesState })
+        this.setState({ rideTypeSelected: true })
     }
 
     handleBackClick() {
@@ -465,6 +500,21 @@ export default class NewRideScreen extends React.Component {
             this.navigation.goBack()
         } else {
             this.setState({ page: 1 })
+        }
+    }
+
+    nextPage() {
+        console.log(this.state.isImportFromBtnHidden)
+        if ((this.state.importRideClicked
+            && this.state.openMapClicked
+            && this.state.distanceEntered
+            && this.state.durationEntered
+            && this.state.dateClicked
+            && this.state.timeClicked)
+            || this.state.isImportFromBtnHidden) {
+            this.setState({ page: this.state.page + 1 })
+        } else {
+            showMessage({ message: i18n.t("setAllParams"), type: "info" })
         }
     }
 
@@ -482,11 +532,14 @@ export default class NewRideScreen extends React.Component {
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
                         style={styles.container}>
                         <Header onBack={() => this.handleBackClick()}
-                            title={i18n.t("newRideTitle")} />
+                            title={this.state.screenTitle} />
                         <View style={styles.inputsView}>
                             <TouchableNativeFeedback onPress={() => {
                                 if (!this.state.isImportFromBtnHidden)
-                                    this.setState({ isRideSourceModalVisible: true })
+                                    this.setState({
+                                        isRideSourceModalVisible: true,
+                                        importRideClicked: true
+                                    })
                             }}>
                                 <View style={styles.inputContainer}>
                                     <MapIcon fill={"#000"} height={25} width={25} />
@@ -513,7 +566,8 @@ export default class NewRideScreen extends React.Component {
                                     }
                                 </View>
                             </TouchableNativeFeedback>
-                            <TouchableNativeFeedback onPress={() => this.openMap()}>
+                            <TouchableNativeFeedback
+                                onPress={() => { this.openMap(); this.setState({ openMapClicked: true }) }}>
                                 <View style={styles.inputContainer}>
                                     <PointIcon fill={"#000"} height={25} width={25} />
                                     <TextInput style={[styles.text]}
@@ -540,14 +594,17 @@ export default class NewRideScreen extends React.Component {
                                         {i18n.t("distance")}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
-                                        ref={(ref) => textInputRef = ref}
+                                        ref={(ref) => distanceTextInputRef = ref}
                                         keyboardType={"numeric"}
                                         textAlign={"right"}
+                                        onFocus={() => { distanceTextInputRef.clear() }}
                                         onChangeText={(text) => { this.setState({ tmp: text * 1000 }) }}
-                                        onBlur={() => { this.updatePrefs({ distance: this.state.tmp }); textInputRef.clear() }}
-                                        placeholder={`${this.uc.convert("distance", this.state.ride.distance)}`
-                                            + ` ${this.uc.getUnitTitle("distance")}`}
-                                        placeholderTextColor="#000" />
+                                        onBlur={() => {
+                                            this.updatePrefs({ distance: this.state.tmp })
+                                            this.setState({ distanceEntered: true })
+                                        }}
+                                        defaultValue={`${this.uc.convert("distance", this.state.ride.distance)}`
+                                            + ` ${this.uc.getUnitTitle("distance")}`} />
 
                                 </View>
                                 <View style={[
@@ -558,24 +615,27 @@ export default class NewRideScreen extends React.Component {
                                         {i18n.t("duration")}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
-                                        ref={(ref) => textInputRef = ref}
-                                        placeholder={`${(this.state.ride.duration / 60).toFixed(1)} h`}
-                                        placeholderTextColor="#000"
+                                        ref={(ref) => durationTextInputRef = ref}
+                                        onFocus={() => { durationTextInputRef.clear() }}
                                         keyboardType={"numeric"}
                                         textAlign={"right"}
                                         onChangeText={
                                             (text) => this.setState({ tmp: text })
                                         }
                                         onBlur={() => {
-                                            this.updatePrefs({ duration: this.state.tmp * 60 });
-                                            textInputRef.clear()
+                                            this.updatePrefs({ duration: this.state.tmp * 60 })
+                                            this.setState({ durationEntered: true })
                                         }}
+                                        defaultValue={`${(this.state.ride.duration / 60).toFixed(1)} h`}
                                     />
                                 </View>
                             </View>
                             <View style={{ flexDirection: "row" }}>
                                 <TouchableNativeFeedback
-                                    onPress={() => this.setState({ isRideDatePickerVisible: true })}>
+                                    onPress={() => this.setState({
+                                        isRideDatePickerVisible: true,
+                                        dateClicked: true
+                                    })}>
                                     <View style={[
                                         styles.inputContainer,
                                         { width: "49%", marginRight: 6 }]}>
@@ -584,11 +644,15 @@ export default class NewRideScreen extends React.Component {
                                             ref={(ref) => textInputRef = ref}
                                             placeholder={i18n.t("date")} editable={false}
                                             value={`${months[rideDate.getMonth()]} ${rideDate.getDate()}`}
+                                            pointerEvents="none"
                                         />
                                     </View>
                                 </TouchableNativeFeedback>
                                 <TouchableNativeFeedback
-                                    onPress={() => this.setState({ isRideTimePickerVisible: true })}>
+                                    onPress={() => this.setState({
+                                        isRideTimePickerVisible: true,
+                                        timeClicked: true
+                                    })}>
                                     <View style={[
                                         styles.inputContainer,
                                         { width: "49%" }]}>
@@ -606,7 +670,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride speed {this.uc.getUnitTitle("speed")}:
+                                    {i18n.t("rideSpeed")} {this.uc.getUnitTitle("speed")}:
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
@@ -637,7 +701,7 @@ export default class NewRideScreen extends React.Component {
                                     onPress={() => this.updatePrefs({ avg_speed: 35 })}
                                     selected={this.state.ride.avg_speed == 35} />
                             </View>
-                            <View style={{flexDirection: "row" }}>
+                            <View style={{ flexDirection: "row" }}>
                                 <BikeIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
                                     {i18n.t("prefBikeType")}:
@@ -666,7 +730,7 @@ export default class NewRideScreen extends React.Component {
                                     selected={this.state.ride.bike_type == "eMtb"} />
                             </View>
                             <Button
-                                onPress={() => { this.setState({ page: 2 }) }}
+                                onPress={() => { this.nextPage() }}
                                 title={i18n.t("next")}
                                 style={styles.nextBtn}
                             />
@@ -691,6 +755,7 @@ export default class NewRideScreen extends React.Component {
                             value={rideDate}
                             onChange={(date) => { this.handleRideTime(date) }}
                         />
+                        <FlashMessage style={styles.flashMessage} />
                     </KeyboardAvoidingView>
                 </TouchableWithoutFeedback>
             } else if (this.state.page == 2) {
@@ -700,7 +765,7 @@ export default class NewRideScreen extends React.Component {
                         behavior={Platform.OS === "ios" ? "padding" : "height"}
                         style={styles.container}>
                         <Header onBack={() => this.handleBackClick()}
-                            title={i18n.t("newRideTitle")} />
+                            title={this.state.screenTitle} />
                         <View style={styles.inputsView}>
                             <View style={styles.inputContainer}>
                                 <EditIcon fill={"#000"} height={25} width={25} />
@@ -747,7 +812,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride difficulty:
+                                    {i18n.t("rideDifficulty")}
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
@@ -764,7 +829,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <SpeedIcon fill={"#000"} height={20} width={20} style={{ marginTop: 8 }} />
                                 <Text style={[styles.headText, { marginLeft: 5 }]}>
-                                    Ride type:
+                                    {i18n.t("rideType")}
                                 </Text>
                             </View>
                             <View style={styles.optionBtnContainer}>
@@ -774,21 +839,18 @@ export default class NewRideScreen extends React.Component {
                                 <ColorBtn color={"#000"} title="#networking"
                                     onPress={() => { this.handleRideTypeSelect("networking") }}
                                     selected={this.state.ride.ride_type.includes(rideTypes.networking)} />
-                                <ColorBtn color={"#000"} title="#training"
-                                    onPress={() => { this.handleRideTypeSelect("training") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.training)} />
+                                <ColorBtn color={"#000"} title="#tourism"
+                                    onPress={() => { this.handleRideTypeSelect("tourism") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.tourism)} />
+                                <ColorBtn color={"#000"} title="#sporty"
+                                    onPress={() => { this.handleRideTypeSelect("sporty") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.sporty)} />
                                 <ColorBtn color={"#000"} title="#seeing"
                                     onPress={() => { this.handleRideTypeSelect("seeing") }}
                                     selected={this.state.ride.ride_type.includes(rideTypes.seeing)} />
-                                <ColorBtn color={"#000"} title="#travel"
-                                    onPress={() => { this.handleRideTypeSelect("travel") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.travel)} />
-                                <ColorBtn color={"#000"} title="#leisure"
-                                    onPress={() => { this.handleRideTypeSelect("leisure") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.leisure)} />
-                                <ColorBtn color={"#000"} title="#sport"
-                                    onPress={() => { this.handleRideTypeSelect("sport") }}
-                                    selected={this.state.ride.ride_type.includes(rideTypes.sport)} />
+                                <ColorBtn color={"#000"} title="#challenge"
+                                    onPress={() => { this.handleRideTypeSelect("challenge") }}
+                                    selected={this.state.ride.ride_type.includes(rideTypes.challenge)} />
                             </View>
                             <Button
                                 onPress={() => { this.handlePostRide() }}
@@ -805,6 +867,7 @@ export default class NewRideScreen extends React.Component {
                             newRideId={this.state.newRideId}
                             date={this.state.ride.date}
                         />
+                        <FlashMessage style={styles.flashMessage} />
                     </KeyboardAvoidingView>
                 </TouchableWithoutFeedback>
             }
@@ -882,5 +945,9 @@ const styles = StyleSheet.create({
         width: "100%",
         flexWrap: "wrap",
         justifyContent: "center"
+    },
+
+    flashMessage: {
+        backgroundColor: "#333333"
     }
 });

@@ -15,7 +15,7 @@ export default class EditRideScreen extends NewRideScreen {
         this.setState({
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,
-            submitBtnTitle: i18n.t("editRideBtn")
+            screenTitle: i18n.t("editRideBtn")
         })
         let { coords } = await Location.getLastKnownPositionAsync()
             .catch(err => {
@@ -40,7 +40,7 @@ export default class EditRideScreen extends NewRideScreen {
         const promise = await new Promise((resolve) => {
             let msg = `${i18n.t("confirmEdit")}\n`
             this.state.changes.forEach(change => {
-                if (change === "avg_speed") change = "avgSpeed"
+                if (change === "avg_speed") change = "rideSpeed"
                 else if (change === "start_lat") change = "startPoint"
                 else if (change === "start_lon") change = "startPoint"
                 else if (change === "title") change = "rideName"
@@ -48,6 +48,7 @@ export default class EditRideScreen extends NewRideScreen {
                 else if (change === "ride_type") change = "rideType"
                 else if (change === "bike_type") change = "prefBikeType"
                 else if (change === "comment") change = "comments"
+                else if (change === "difficulty") change = "rideDifficulty"
                 msg += `- ${i18n.t(change)}\n `
             })
             Alert.alert(

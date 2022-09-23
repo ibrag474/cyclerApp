@@ -1,6 +1,5 @@
 import * as React from 'react';
 import * as Google from 'expo-auth-session/providers/google';
-import { makeRedirectUri } from 'expo-auth-session';
 import {
     StyleSheet, View, Text, TouchableNativeFeedback,
     Appearance as Appr, Alert
@@ -8,6 +7,7 @@ import {
 import i18n from "../../../i18n";
 import { loginWithGoogle } from '../../../api/authApi';
 import amp from "../../../utils/analyticsAmplitude"
+import GoogleIcon from "../../../icons/google"
 
 export default function LoginWithGoogle({ handleTokens }) {
     const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
@@ -41,13 +41,21 @@ export default function LoginWithGoogle({ handleTokens }) {
             onPress={() => { promptAsync() }}
         >
             <View style={styles.button}>
-                <Text style={styles.buttonTitle}>{i18n.t("loginGOO").toUpperCase()}</Text>
+                <GoogleIcon style={styles.icon} />
+                <Text style={styles.buttonTitle}>{i18n.t("loginGOO")}</Text>
             </View>
         </TouchableNativeFeedback>
     );
 }
 
 const styles = StyleSheet.create({
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
+    },
+
     button: {
         flexDirection: 'row',
         width: '80%',
@@ -58,12 +66,13 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
+        justifyContent: "center"
     },
 
     buttonTitle: {
-        fontSize: 16,
+        fontSize: 20,
         textAlign: 'center',
-        marginTop: 13,
-        width: '100%'
+        marginTop: "3.2%",
+        fontWeight: "500"
     },
 });

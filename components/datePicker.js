@@ -25,7 +25,12 @@ export default class DatePicker extends React.Component {
     render() {
         return this.props.visible ?
             <View style={styles.container}>
-                <Text style={styles.headerText}>{i18n.t("selRideDateTime")}</Text>
+                <Text style={styles.headerText}>{
+                    this.props.mode == "date" ?
+                        i18n.t("selRideDate")
+                        :
+                        i18n.t("selRideTime")
+                }</Text>
                 <DateTimePicker
                     testID="dateTimePicker"
                     value={this.state.date == null ? this.props.value : this.state.date}

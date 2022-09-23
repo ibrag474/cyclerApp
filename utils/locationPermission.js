@@ -1,16 +1,18 @@
 import * as Location from 'expo-location';
 import i18n from '../i18n'
-import { Alert } from 'react-native'
-import { BackHandler } from 'react-native';
+import { Alert, Linking, Platform, BackHandler } from 'react-native'
 
 const locationPermission = async () => {
     const result = await new Promise(async (resolve, reject) => {
         const requestPermission = async () => {
             let { status } = await Location.requestForegroundPermissionsAsync()
+            console.log(status)
             if (status !== 'granted') {
+                let alertText = i18n.t("rejectedLocationPermission")
+                if (Platform.OS === "ios") alertText += ` ${i18n.t("askToGrantLocationInIosSettings")}`
                 Alert.alert(
                     i18n.t("rejectedPermission"),
-                    i18n.t("rejectedLocationPermission"),
+                    alertText,
                     [
                         {
                             text: i18n.t("exitBtn"),
@@ -18,8 +20,14 @@ const locationPermission = async () => {
                             style: 'cancel'
                         },
                         {
-                            text: i18n.t("grant"),
-                            onPress: () => requestPermission()
+                            text: Platform.OS === "android" ? i18n.t("grant") : i18n.t("openSettingsBtn"),
+                            onPress: () => {
+                                if (Platform.OS === "ios") {
+                                    Linking.openURL("app-settings:")
+                                } else if (Platform.OS === "android") {
+                                    requestPermission()
+                                }
+                            }
                         }
                     ]
                 );
@@ -38,3 +46,15 @@ const locationPermission = async () => {
 }
 
 export default locationPermission
+
+export const checkLocationPermission = async () => {
+    const result = await new Promise(async (resolve, reject) => {
+        let permission = await Location.getForegroundPermissionsAsync()
+        if (permission.status == 'granted') {
+            resolve(true)
+        } else {
+            resolve(false)
+        }
+    })
+    return result
+}

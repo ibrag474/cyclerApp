@@ -4,112 +4,112 @@ import {
     Appearance as Appr
 } from 'react-native';
 import Header from '../../headers/headerWIcon';
-import SettingsIcon from '../../../icons/settings';
+import MyAccountIcon from '../../../icons/myAccount';
 import i18n from "../../../i18n";
+import { getMyStatistics, getUserPublicProfile } from '../../../api/userApi';
 import * as SecureStore from 'expo-secure-store';
-import * as WebBrowser from 'expo-web-browser';
-import ConfirmationModal from '../../modals/confirmationModal';
-import { getUserDataDownloadToken, deleteAccount } from '../../../api/userApi';
-import { logout } from '../../../api/authApi';
-import { BASE_URL } from '@env'
+import jwtDecode from "jwt-decode";
 
+const months = [i18n.t("jan"), i18n.t("feb"), i18n.t("mar"), i18n.t("apr"),
+i18n.t("may"), i18n.t("jun"), i18n.t("jul"), i18n.t("aug"),
+i18n.t("sep"), i18n.t("oct"), i18n.t("nov"), i18n.t("dec")];
 
 export default class MyAccount extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
         this.state = {
-            isConfirmAccDeleteModalVisible: false
+            profile: {},
+            statistics: {},
+            isLoaded: false,
         }
     }
 
-    async signOut() {
-        const refresh_token = await SecureStore.getItemAsync('refreshToken')
-        logout(refresh_token)
-            .then(async res => {
-                await SecureStore.deleteItemAsync("refreshToken")
-                await SecureStore.deleteItemAsync("accessToken")
-                this.navigation.replace("GetStarted")
-            })
-            .catch(async err => {
-                if (err.expired && err.tokenType === "REFRESH") {
-                    await SecureStore.deleteItemAsync("refreshToken")
-                    await SecureStore.deleteItemAsync("accessToken")
-                    this.navigation.replace("GetStarted")
-                }
-            })
-    }
-
-    async deleteAccount() {
-        deleteAccount()
-            .then(async res => {
-                await SecureStore.deleteItemAsync("refreshToken")
-                await SecureStore.deleteItemAsync("accessToken")
-                this.navigation.replace("GetStarted")
-            })
-            .catch(err => {
-                Alert.alert(i18n.t("error"), err.message)
-            })
-    }
-
-    handleDownloadUserData() {
-        getUserDataDownloadToken()
+    async componentDidMount() {
+        const accessToken = await SecureStore.getItemAsync("accessToken")
+        await getUserPublicProfile(jwtDecode(accessToken).userid)
             .then(res => {
-                WebBrowser.openBrowserAsync(
-                    `${BASE_URL}gdpr/userData?token=${res.token}`
-                )
+                const reg_date = new Date(res.reg_date)
+                res.reg_date =
+                    `${months[reg_date.getMonth()]} ${reg_date.getDate()},`
+                    + ` ${reg_date.getFullYear()}`
+                this.setState({ user: res, loaded: true })
+                this.setState({ profile: res })
             })
             .catch(err => {
-                Alert.alert(i18n.t("error"), i18n.t("error"))
+
             })
+        await getMyStatistics()
+            .then(res => {
+                this.setState({ statistics: res })
+            })
+            .catch(err => {
+
+            })
+        this.setState({ isLoaded: true })
     }
 
     render() {
-        let optionsList = [
+        let optionsList = this.state.isLoaded ? [
             {
-                id: '1', component: <TouchableNativeFeedback
-                    onPress={() => {
-                        this.handleDownloadUserData()
-                    }}
+                id: '1', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("cyqlerPoints")}</Text>
+                    <Text style={styles.optionValue}>{this.state.statistics.cyqler_points}</Text>
+                </View>
+            },
+            {
+                id: '2', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("totalDistance")}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.statistics.total_distance / 1000).toFixed(1)} km`}</Text>
+                </View>
+            },
+            {
+                id: '3', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("hoursOnBike")}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.statistics.total_duration / 60).toFixed(1)} h`}</Text>
+                </View>
+            },
+            {
+                id: '4', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("organizedRides")}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.profile.created_rides}`}</Text>
+                </View>
+            },
+            {
+                id: '5', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("ridesParticipated")}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.profile.participated}`}</Text>
+                </View>
+            },
+            {
+                id: '6', component: <View
+                    style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                    <Text style={styles.optionTitle}>{i18n.t("joinDate")}</Text>
+                    <Text style={styles.optionValue}>{`${this.state.profile.reg_date}`}</Text>
+                </View>
+            },
+            {
+                id: '7', component: <TouchableNativeFeedback
+                    onPress={() => { this.navigation.navigate('Settings', {}) }}
                     background={TouchableNativeFeedback.Ripple('#707070', true)}
                 >
                     <View
                         style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("getAllUserData")}</Text>
+                        <Text style={styles.optionTitle}>{i18n.t("settingsTitle")}</Text>
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            },
-
-            {
-                id: '2', component: <TouchableNativeFeedback
-                    onPress={() => { this.setState({ isConfirmAccDeleteModalVisible: true }) }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("deleteAccount")}</Text>
-                        <Text style={styles.optionValue}></Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-            {
-                id: '3', component: <TouchableNativeFeedback
-                    onPress={() => { this.signOut() }}
-                    background={TouchableNativeFeedback.Ripple('#707070', true)}
-                >
-                    <View
-                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                        <Text style={styles.optionTitle}>{i18n.t("signout")}</Text>
-                        <Text style={styles.optionValue}></Text>
-                    </View>
-                </TouchableNativeFeedback>
-            },
-        ]
+            }
+        ] : [] 
         return <View style={styles.container}>
             <FlatList
                 ListHeaderComponent={<Header title={i18n.t("account")} navigation={this.props.navigation}
-                    icon={<SettingsIcon style={styles.headerIcon} fill={"#fff"} />} />}
+                    icon={<MyAccountIcon style={styles.headerIcon} fill={"#fff"} />} />}
                 style={styles.flatList}
                 data={optionsList}
                 renderItem={({ item, index }) => {
@@ -124,20 +124,6 @@ export default class MyAccount extends React.Component {
                         </View>
                 }}
                 keyExtractor={item => item.id}
-            />
-            <ConfirmationModal
-                visible={this.state.isConfirmAccDeleteModalVisible}
-                title={i18n.t("deleteAccount")}
-                onSubmit={() => {
-                    this.setState({ isConfirmAccDeleteModalVisible: false })
-                    this.deleteAccount()
-                }}
-                closeBtn={true}
-                submitBtnTitle={i18n.t("yes")}
-                closeBtnTitle={i18n.t("no")}
-                onClose={() => {
-                    this.setState({ isConfirmAccDeleteModalVisible: false })
-                }}
             />
         </View>
     }

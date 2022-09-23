@@ -1,41 +1,33 @@
 import React from 'react';
 import {
     StyleSheet, View, Text, FlatList, Image,
-    Linking, Platform, Appearance as Appr, Alert
+    Linking, Platform, Appearance as Appr, Alert,
+    KeyboardAvoidingView, TouchableNativeFeedback
 } from 'react-native';
 import i18n from "../../../i18n";
-import * as AppleAuthentication from 'expo-apple-authentication';
-import { loginWithApple, loginWithFacebook, logout, registerPushToken }
+import { logout, registerPushToken }
     from '../../../api/authApi';
 import * as SecureStore from 'expo-secure-store';
-import Svg, { Circle } from 'react-native-svg';
-import Bicycler from '../../../icons/bicycler'
 import * as Notifications from 'expo-notifications';
 import getTermsOfUseUrl from '../../../utils/termsOfUseUrl';
-import amp from "../../../utils/analyticsAmplitude"
-import OpenAppSettingsModal from '../../modals/openAppSettingsModal'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginWithGoogle from './loginWithGoogle';
-import LoginWithFacebook from './loginWithFacebook';
-
-const colorScheme = Appr.getColorScheme()
-const svgCircleColors = {
-    fill: colorScheme === "light" ? "#94C1AC" : "#577366",
-    stroke: colorScheme === "light" ? "#6C9F87" : "#537a68"
-}
+import LoginWithApple from './loginWithApple';
+import MailIcon from "../../../icons/mail"
 
 export default class LoginScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation;
         this.amp = null
-        this.loginApple = this.loginApple.bind(this);
         this.handleTokens = this.handleTokens.bind(this);
-        this.state = { btnDisabled: false, isOpenAppSettingsModalVisible: false }
+        this.state = { btnDisabled: false }
     }
 
     async registerPushToken() {
-        let token = await Notifications.getExpoPushTokenAsync()
+        let token = await Notifications.getExpoPushTokenAsync({
+            experienceId: "@ibrag474/cyqler"
+        }).catch(e => console.error(e))
         registerPushToken(token)
             .catch((err) => console.error(err))
     }
@@ -48,7 +40,7 @@ export default class LoginScreen extends React.Component {
                 const openAppSettingsModalShown =
                     await AsyncStorage.getItem("openAppSettingsModalShown")
                 if (openAppSettingsModalShown == null) {
-                    this.setState({ isOpenAppSettingsModalVisible: true })
+                    this.navigation.replace('AllowNotification')
                 } else {
                     this.navigation.replace('Home')
                 }
@@ -59,76 +51,37 @@ export default class LoginScreen extends React.Component {
             })
     }
 
-    async loginApple() {
-        this.setState({ btnDisabled: true })
-        try {
-            const credential = await AppleAuthentication.signInAsync({
-                requestedScopes: [
-                    AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-                    AppleAuthentication.AppleAuthenticationScope.EMAIL,
-                ],
-            })
-            loginWithApple(credential.identityToken, credential.fullName)
-                .then(res => {
-                    amp.track('LOGGED_IN_WITH_APPLE')
-                    this.handleTokens(res)
-                })
-                .catch(err => {
-                    console.log(err)
-                    Alert.alert(i18n.t("error"), err.message)
-                    this.setState({ btnDisabled: false })
-                })
-        } catch (e) {
-            this.setState({ btnDisabled: false })
-            if (e.code === 'ERR_CANCELED') {
-                Alert.alert(i18n.t("info"), i18n.t("loginCanceled"))
-            } else {
-                Alert.alert(i18n.t("error"), e.code)
-            }
-        }
-    }
-
     render() {
         let optionsList = [
             {
-                id: '1', component: <LoginWithFacebook handleTokens={(res) => { this.handleTokens(res) }} />
+                id: '1', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
             },
             {
-                id: '2', component: <LoginWithGoogle handleTokens={(res) => this.handleTokens(res)} />
+                id: '2', component: <LoginWithApple handleTokens={(res) => this.handleTokens(res)} />
             },
             {
-                id: '3', component: <AppleAuthentication.AppleAuthenticationButton
-                    buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                    buttonStyle={
-                        Appr.getColorScheme() === "light" ?
-                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE
-                            :
-                            AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-                    }
-                    cornerRadius={25}
-                    style={[styles.button, { backgroundColor: 'none' }]}
-                    onPress={() => { if (!this.state.btnDisabled) this.loginApple() }}
-                />
-            },/*
-            {
-                id: '4', component: <TouchableNativeFeedback
-                    onPress={() => { this.navigation.navigate('GuestHome') }}
+                id: '3', component: <TouchableNativeFeedback
+                    onPress={() => { this.navigation.navigate("EmailLogin") }}
                 >
                     <View style={styles.button}>
-                        <Text style={styles.buttonTitle}>{i18n.t("loginGuest").toUpperCase()}</Text>
+                        <MailIcon style={styles.icon} />
+                        <Text style={styles.buttonTitle}>{i18n.t("loginEmail")}</Text>
                     </View>
                 </TouchableNativeFeedback>
-            }*/
+            }
         ]
-        if (Platform.OS !== "ios") optionsList.splice(2, 1)
+        if (Platform.OS !== "ios") optionsList.splice(1, 1)
         return (
-            <View style={styles.container}>
+            <KeyboardAvoidingView
+                style={styles.container}
+                behavior={Platform.OS === "ios" ? "padding" : "height"}
+            >
                 <FlatList
                     ListHeaderComponent={
                         <View style={styles.header}>
                             <Image
-                                source={require('../../../icons/image1.png')}
-                                style={{ height: "80%" }}
+                                source={require('../../../images/registration5.png')}
+                                style={{ height: "84%" }}
                             />
                             <Text style={styles.headerText}>{i18n.t("getStarted")}</Text>
 
@@ -165,22 +118,13 @@ export default class LoginScreen extends React.Component {
                     }}
                     keyExtractor={item => item.id}
                 />
-                <OpenAppSettingsModal
-                    visible={this.state.isOpenAppSettingsModalVisible}
-                    onClose={async () => {
-                        this.setState({ isOpenAppSettingsModalVisible: false })
-                        await AsyncStorage.setItem("openAppSettingsModalShown", JSON.stringify(true))
-                        this.navigation.replace('Home')
-                    }}
-                />
-            </View>
+            </KeyboardAvoidingView>
         );
     }
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         height: '100%',
         width: '100%'
     },
@@ -191,15 +135,9 @@ const styles = StyleSheet.create({
 
     header: {
         width: '100%',
-        height: 425,
+        height: 520,
         backgroundColor: Appr.getColorScheme() === "light" ? "#ffffff" : "#808080",
         alignItems: "center"
-    },
-
-    headerIcon: {
-        marginTop: 40,
-        width: 200,
-        height: 252
     },
 
     headerText: {
@@ -214,18 +152,31 @@ const styles = StyleSheet.create({
 
     footerText: {
         width: '100%',
-        opacity: 0.5,
         textAlign: 'center',
-        marginTop: 10,
+        marginVertical: 20,
         paddingStart: 20,
         paddingEnd: 20,
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
+        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
+        fontSize: 16
     },
 
     linkText: {
         fontWeight: "bold",
         color: "#589F6F",
         textDecorationLine: "underline"
+    },
+
+    listElement: {
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+
+    icon: {
+        width: 25,
+        height: 25,
+        marginVertical: 11,
+        marginEnd: 4
     },
 
     button: {
@@ -238,26 +189,13 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginTop: 10,
         marginBottom: 10,
-
+        justifyContent: "center"
     },
 
     buttonTitle: {
-        color: '#fff',
-        fontSize: 16,
+        fontSize: 20,
         textAlign: 'center',
-        marginTop: 13,
-        width: '100%'
-    },
-
-    listElement: {
-        width: '100%',
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-
-    circle: {
-        position: 'absolute',
-        right: '5%',
-        zIndex: -1,
+        marginTop: "3.2%",
+        fontWeight: "500"
     },
 });

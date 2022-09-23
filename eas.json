@@ -4,16 +4,20 @@
   },
   "build": {
     "development": {
+      "env": { "ANDROID_SDK_ROOT": "/home/ibragim/Android/Sdk" },
       "developmentClient": true,
       "distribution": "internal"
     },
     "preview": {
+      "env": { "ANDROID_SDK_ROOT": "/home/ibragim/Android/Sdk" },
       "distribution": "internal",
       "android": {
         "buildType": "apk"
       }
     },
-    "production": {}
+    "production": {
+      "env": { "ANDROID_SDK_ROOT": "/home/ibragim/Android/Sdk" }
+    }
   },
   "submit": {
     "production": {}

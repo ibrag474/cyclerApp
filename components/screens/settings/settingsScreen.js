@@ -11,6 +11,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SelectionListModal from '../../../components/modals/newRide/selectionListModal';
 import UnitConverter from '../../../utils/UnitConverter';
 import ToggleSwitch from '../../switch';
+import ConfirmationModal from '../../modals/confirmationModal';
+import { getUserDataDownloadToken, deleteAccount } from '../../../api/userApi';
+import { logout } from '../../../api/authApi';
+import * as SecureStore from 'expo-secure-store';
+import * as WebBrowser from 'expo-web-browser';
+import { BASE_URL } from '@env'
 
 export default class Settings extends React.Component {
     constructor(props) {
@@ -46,7 +52,8 @@ export default class Settings extends React.Component {
             isModalVisible: false,
             isRideGroupTypeModalVisible: false,
             isRideBikeTypeModalVisible: false,
-            isChooseMeasureSystemVisible: false
+            isChooseMeasureSystemVisible: false,
+            isConfirmAccDeleteModalVisible: false
         };
     }
 
@@ -72,6 +79,47 @@ export default class Settings extends React.Component {
 
     handleShowEmergencyPhoneToggle() {
         this.setState({ showEmergencyPhone: !this.state.showEmergencyPhone });
+    }
+
+    async signOut() {
+        const refresh_token = await SecureStore.getItemAsync('refreshToken')
+        logout(refresh_token)
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(async err => {
+                if (err.expired && err.tokenType === "REFRESH") {
+                    await SecureStore.deleteItemAsync("refreshToken")
+                    await SecureStore.deleteItemAsync("accessToken")
+                    this.navigation.replace("GetStarted")
+                }
+            })
+    }
+
+    async deleteAccount() {
+        deleteAccount()
+            .then(async res => {
+                await SecureStore.deleteItemAsync("refreshToken")
+                await SecureStore.deleteItemAsync("accessToken")
+                this.navigation.replace("GetStarted")
+            })
+            .catch(err => {
+                Alert.alert(i18n.t("error"), err.message)
+            })
+    }
+
+    handleDownloadUserData() {
+        getUserDataDownloadToken()
+            .then(res => {
+                WebBrowser.openBrowserAsync(
+                    `${BASE_URL}gdpr/userData?token=${res.token}`
+                )
+            })
+            .catch(err => {
+                Alert.alert(i18n.t("error"), i18n.t("error"))
+            })
     }
 
     render() {
@@ -197,18 +245,6 @@ export default class Settings extends React.Component {
                 },
                 {
                     id: '8', component: <TouchableNativeFeedback
-                        onPress={() => { this.navigation.navigate('MyAccount', {}) }}
-                        background={TouchableNativeFeedback.Ripple('#707070', true)}
-                    >
-                        <View
-                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
-                            <Text style={styles.optionTitle}>{i18n.t("account")}</Text>
-                            <Text style={styles.optionValue}>{'>'}</Text>
-                        </View>
-                    </TouchableNativeFeedback>
-                },
-                {
-                    id: '9', component: <TouchableNativeFeedback
                         onPress={() => { this.navigation.navigate('LegalInfo', {}) }}
                         background={TouchableNativeFeedback.Ripple('#707070', true)}
                     >
@@ -219,6 +255,45 @@ export default class Settings extends React.Component {
                         </View>
                     </TouchableNativeFeedback>
                 },
+                {
+                    id: '9', component: <TouchableNativeFeedback
+                        onPress={() => {
+                            this.handleDownloadUserData()
+                        }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("getAllUserData")}</Text>
+                            <Text style={styles.optionValue}>{'>'}</Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '10', component: <TouchableNativeFeedback
+                        onPress={() => { this.setState({ isConfirmAccDeleteModalVisible: true }) }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("deleteAccount")}</Text>
+                            <Text style={styles.optionValue}></Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+                {
+                    id: '11', component: <TouchableNativeFeedback
+                        onPress={() => { this.signOut() }}
+                        background={TouchableNativeFeedback.Ripple('#707070', true)}
+                    >
+                        <View
+                            style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                            <Text style={styles.optionTitle}>{i18n.t("signout")}</Text>
+                            <Text style={styles.optionValue}></Text>
+                        </View>
+                    </TouchableNativeFeedback>
+                },
+
                 /*{
                     id: '8', component: <TouchableNativeFeedback
                         onPress={() => { }}
@@ -408,6 +483,20 @@ export default class Settings extends React.Component {
                         Alert.alert(i18n.t("info"), i18n.t("restartRequired"))
                     }, 1000);
                 }} />
+            <ConfirmationModal
+                visible={this.state.isConfirmAccDeleteModalVisible}
+                title={i18n.t("deleteAccount")}
+                onSubmit={() => {
+                    this.setState({ isConfirmAccDeleteModalVisible: false })
+                    this.deleteAccount()
+                }}
+                closeBtn={true}
+                submitBtnTitle={i18n.t("yes")}
+                closeBtnTitle={i18n.t("no")}
+                onClose={() => {
+                    this.setState({ isConfirmAccDeleteModalVisible: false })
+                }}
+            />
         </View>
     }
 }

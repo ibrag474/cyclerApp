@@ -6,6 +6,11 @@ import BackBtn from '../../buttons/backButton';
 import Button from '../../buttons/button';
 import MapHtml from './map'
 import i18n from '../../../i18n';
+import * as Sharing from "expo-sharing"
+import * as FileSystem from 'expo-file-system'
+import Constants from "expo-constants"
+import * as SecureStore from 'expo-secure-store'
+import { BASE_URL } from '@env'
 
 const mapColorScheme = Appr.getColorScheme() === "light" ? "mapbox/streets-v11" : "mapbox/dark-v10"
 
@@ -82,6 +87,37 @@ export default class MapScreen extends React.Component {
     }
   }
 
+  async handleGetGpx() {
+    let token = await SecureStore.getItemAsync('accessToken')
+    const fileTitle = this.props.route.params.title.length > 0 ?
+      this.props.route.params.title.replace(/[^a-zA-Z0-9]/g, '_')
+      : "untitled_ride"
+    const fileUri = `${FileSystem.documentDirectory}${fileTitle}.gpx`
+    const downloadResumable = FileSystem.createDownloadResumable(
+      BASE_URL + "rides/gpx?id="
+      + this.props.route.params.id,
+      fileUri,
+      {
+        headers: {
+          token: token,
+          clientVersion: Constants.manifest.version
+        }
+      },
+      () => { }
+    )
+
+    const downloadedFile = await downloadResumable.downloadAsync()
+    if (downloadedFile.status == 200) {
+      const shareResult = await Sharing.shareAsync(downloadedFile.uri, {
+        uti: "public.item",
+        mimeType: "application/gpx+xml"
+      })
+      FileSystem.deleteAsync(downloadedFile.uri, { idempotent: true })
+    } else {
+      Alert.alert(i18n.t("error"), i18n.t("downloadErr"))
+    }
+  }
+
   render() {
     return (
       <View style={{ height: "100%" }}>
@@ -96,7 +132,13 @@ export default class MapScreen extends React.Component {
                     { startPoint: this.state.startPoint }
                   )
                 }}
-                title={i18n.t("done")} /> : null
+                title={i18n.t("done")} />
+              :
+              <Button
+                onPress={() => {
+                  this.handleGetGpx()
+                }}
+                title={i18n.t("getGpx")} />
           }
         </View>
         <View style={styles.container}>
