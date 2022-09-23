@@ -72,8 +72,8 @@ function ResendConfirmationCode({ email }) {
     return <TouchableNativeFeedback
         onPress={() => sendAccConfirmLink()}
     >
-        <View style={[styles.button, { borderWidth: 0 }]}>
-            <Text style={styles.buttonTitle}>{i18n.t("resendConfirmation").toUpperCase()}</Text>
+        <View style={{ borderWidth: 0 }}>
+            <Text style={styles.buttonTitle}>{i18n.t("resendConfirmation")}</Text>
         </View>
     </TouchableNativeFeedback>
 }
@@ -121,10 +121,6 @@ export default function LoginWithEmail({ navigation, handleTokens }) {
                     <Text style={[styles.buttonTitle, { color: "#fff" }]}>{i18n.t("login")}</Text>
                 </View>
             </TouchableNativeFeedback>
-            {/*
-                justRegistered ?
-                    <ResendConfirmationCode email={email} /> : null
-            */}
             <TouchableNativeFeedback
                 onPress={() => navigation.navigate('Register')}
             >
@@ -135,6 +131,10 @@ export default function LoginWithEmail({ navigation, handleTokens }) {
                 </View>
             </TouchableNativeFeedback>
             <ForgotPassword email={email} />
+            {
+                justRegistered ?
+                    <ResendConfirmationCode email={email} /> : null
+            }
         </View>
     )
 }

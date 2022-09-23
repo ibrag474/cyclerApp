@@ -123,7 +123,7 @@ export default {
     loginGOO: "Tęsti su Google",
     loginEmail: "Tęsti su el. paštu",
     forgotPswd: "Aš nežinau slaptažodžio",
-    resendConfirmation: "Siųsti el. pašto patvirtinimo laišką iš naujo",
+    resendConfirmation: "Siųsti registracijos el. laišką dar kartą",
     password: "Slaptažodis",
     reTypePassword: "Pakartokite slaptažodį",
     createAcc: "Sukurti paskyrą",

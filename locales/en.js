@@ -122,7 +122,7 @@ export default {
     loginGOO: "Continue with Google",
     loginEmail: "Continue with email",
     forgotPswd: "I don't know password",
-    resendConfirmation: "Resend account confirmation link",
+    resendConfirmation: "Resend registration email",
     password: "Password",
     reTypePassword: "Repeat password",
     createAcc: "Create account",
