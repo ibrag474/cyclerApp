@@ -1,7 +1,7 @@
 import React from 'react'
 import {
     StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text,
-    TouchableNativeFeedback
+    TouchableNativeFeedback, Image
 } from 'react-native'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getOrganizationRides, getMyRides } from '../../api/ridesApi'
@@ -276,13 +276,17 @@ export default class HomeScreen extends React.Component {
                     {
                         this.state.myOrganizations.length > 0 ?
                             <Button
-                                icon={<BikeIcon
-                                    fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                                    style={{ width: 37, height: 37 }} />}
+                                icon={this.state.activeOrganization != 0 ? <Image
+                                    style={{ width: 37, height: 37, borderRadius: 20 }}
+                                    source={{ uri: this.state.myOrganizations.find(mo => mo.id == this.state.activeOrganization).logoUrl }}
+                                /> :
+                                    <BikeIcon
+                                        fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                                        style={{ width: 37, height: 37 }} />}
                                 onPress={() => {
                                     this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
                                 }}
-                                style={[styles.settingsBtn, { position: "absolute", top: 5, left: 60 }]} />
+                                style={[styles.settingsBtn, { position: "absolute", top: 6, left: 60 }]} />
                             : null
                     }
 
