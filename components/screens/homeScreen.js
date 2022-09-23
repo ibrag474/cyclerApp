@@ -19,6 +19,8 @@ import NewRideButton from '../buttons/newRideButton'
 import amp from "../../utils/analyticsAmplitude"
 import Button from "../buttons/btnWithIcon"
 import SettingsIcon from "../../icons/settings"
+import MyAccountIcon from "../../icons/myAccount"
+import BikeIcon from "../../icons/bikeMinimalistic"
 import SelectionListModal from '../modals/newRide/selectionListModal'
 
 const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
@@ -48,11 +50,19 @@ export default class HomeScreen extends React.Component {
 
     async componentDidMount() {
         getMyOrganizations()
-            .then(res => {
-                let orgs = res
-                orgs.unshift({ title: "Public", id: null })
-                this.setState({ myOrganizations: orgs })
-                this.getActivityRecordingStatus()
+            .then(async res => {
+                if (res.length > 0) {
+                    const activeOrganization
+                        = await AsyncStorage.getItem("activeOrganization")
+                    let orgs = res
+                    orgs.unshift({ title: "Public", id: "0" })
+                    if (orgs.findIndex(o => o.id == activeOrganization) != -1) {
+                        this.setState({ myOrganizations: orgs, activeOrganization: activeOrganization })
+                    } else {
+                        this.setState({ myOrganizations: orgs })
+                    }
+                    this.getActivityRecordingStatus()
+                }
             })
             .catch(err => { console.log(err) })
         if (await this.getUserLocation()) {
@@ -159,7 +169,7 @@ export default class HomeScreen extends React.Component {
         if (Object.keys(this.state.coords).length == 0) {
             await this.getUserLocation()
         }
-        if (this.state.activeOrganization == null) {
+        if (this.state.activeOrganization == "0") {
             let rideFilters = await AsyncStorage.getItem('rides_filter')
             nearbyRides({
                 coords: this.state.coords,
@@ -226,6 +236,11 @@ export default class HomeScreen extends React.Component {
             })
     }
 
+    handleOrganizationSelection(value) {
+        this.setState({ activeOrganization: value, isMyOrganizationsModalVisible: false })
+        AsyncStorage.setItem("activeOrganization", value)
+    }
+
     render() {
         const myRidesHeightInterpolate
             = this.state.myRidesAnimation.interpolate({
@@ -250,27 +265,32 @@ export default class HomeScreen extends React.Component {
             <View style={styles.container}>
                 <View style={styles.header}>
                     <Button
-                        icon={<SettingsIcon
+                        icon={<MyAccountIcon
                             fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
                             style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
                         onPress={() => {
                             amp.track('NAV_SETTINGS_CLICKED')
-                            this.navigation.navigate('Settings', {})
+                            this.navigation.navigate('MyAccount', {})
                         }}
                         style={styles.settingsBtn} />
-                    <Button
-                        icon={<SettingsIcon
-                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                            style={{ width: 37, height: 37 }} />}
-                        onPress={() => {
-                            this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
-                        }}
-                        style={[styles.settingsBtn, { position: "absolute", top: 8, left: 60 }]} />
-                    <Text style={styles.nearbyUsersText}>
+                    {
+                        this.state.myOrganizations.length > 0 ?
+                            <Button
+                                icon={<BikeIcon
+                                    fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                                    style={{ width: 37, height: 37 }} />}
+                                onPress={() => {
+                                    this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
+                                }}
+                                style={[styles.settingsBtn, { position: "absolute", top: 5, left: 60 }]} />
+                            : null
+                    }
+
+                    <Text style={[styles.nearbyUsersText, this.state.myOrganizations.length == 0 ? { left: 52 } : {}]}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
                     {
-                        this.state.activeOrganization == null ?
+                        this.state.activeOrganization == "0" ?
                             <NewRideButton onPress={() => {
                                 amp.track('NAV_NEW_RIDE_CLICKED')
                                 this.navigation.navigate('NewRide', {})
@@ -288,11 +308,11 @@ export default class HomeScreen extends React.Component {
                             })
                         }
                         onSubmit={
-                            value => {
-                                this.setState({ activeOrganization: value })
-                                this.setState({ isMyOrganizationsModalVisible: false })
+                            (value) => {
+                                this.handleOrganizationSelection(value)
                             }
                         }
+                        onClose={() => this.setState({ isMyOrganizationsModalVisible: false })}
                     />
                 </View>
                 <ScrollView
@@ -349,7 +369,7 @@ export default class HomeScreen extends React.Component {
                     </Animated.View>
                 </ScrollView>
                 {
-                    this.state.activeOrganization != null ?
+                    this.state.activeOrganization != "0" ?
                         <TouchableNativeFeedback
                             onPress={() => { this.handleStartRideBtn() }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}
@@ -364,7 +384,7 @@ export default class HomeScreen extends React.Component {
                                 <Text style={styles.startRideBtnTitle}>
                                     {
                                         this.state.activityRecordingStatus === "started" ?
-                                            i18n.t("finishRide") : i18n.t("startRide") 
+                                            i18n.t("finishRide") : i18n.t("startRide")
                                     }
                                 </Text>
                             </View>

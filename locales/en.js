@@ -65,6 +65,9 @@ export default {
     seenBy: "Seen by",
     nearbyUsersNumber: "%{nearbyUsers} users in your area",
     writeMsg: "Type your message",
+    cyqlerPoints: "Cyqler points",
+    totalDistance: "Total distance",
+    hoursOnBike: "Hours on a bike",
 
     showMyDistToFriends: "Show my distance to my friends",
     notifications: "Notifications",

@@ -28,6 +28,20 @@ export function getMyOrganizations() {
     return promise
 }
 
+export function getMyStatistics() {
+    let promise = new Promise((resolve, reject) => {
+        API.get('user/statistics')
+            .then(res => {
+                resolve(res.data.statistics)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
+
 export function getUserCountInArea(lat, lon) {
     let promise = new Promise((resolve, reject) => {
         API.get('user/nearby', {

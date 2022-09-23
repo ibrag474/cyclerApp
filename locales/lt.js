@@ -66,6 +66,9 @@ export default {
     seenBy: "Matė",
     nearbyUsersNumber: "Naudotojų Jūsų regione – %{nearbyUsers}",
     writeMsg: "Rašykite žinutę",
+    cyqlerPoints: "Cyqler taškai",
+    totalDistance: "Visas atstumas",
+    hoursOnBike: "Valandos ant dviračio",
 
     showMyDistToFriends: "Rodyti mano distancija draugams",
     notifications: "Įspėjimai",
