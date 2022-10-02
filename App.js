@@ -22,7 +22,7 @@ import SettingsScreen from './components/screens/settings/settingsScreen';
 import HomeScreen from './components/screens/homeScreen';
 import LoginScreen from './components/screens/login/loginScreen';
 import RegisterScreen from "./components/screens/login/registerScreen";
-import ResetPasswordScreen from './components/screens/login/resetPassword';
+import ResetPasswordScreen from './components/screens/login/resetPasswordScreen';
 import EmailLoginScreen from "./components/screens/login/emailLoginScreen";
 
 import GetStartedScreen from './components/screens/login/getStartedScreen';
@@ -35,7 +35,8 @@ import AccountScreen from './components/screens/account/accountScreen';
 import LegalInfoScreen from './components/screens/settings/legalInfoScreen';
 import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScreen";
 import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
-import AllowLocationScreen from "./components/screens/login/allowLocationScreen"
+import AllowLocationScreen from "./components/screens/login/allowLocationScreen";
+import JoinOrganizationScreen from "./components/screens/account/joinOrganizationScreen";
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -47,6 +48,12 @@ const config = {
       path: "reset_password/:code",
       parse: {
         code: (code) => `${code}`,
+      },
+    },
+    JoinOrganization: {
+      path: "join_organization/:token",
+      parse: {
+        token: (token) => `${token}`,
       },
     },
     Ride: {
@@ -141,6 +148,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />
           <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+          <Stack.Screen name="JoinOrganization" component={JoinOrganizationScreen} />
           <Stack.Screen name="ImageViewer" component={ImageViewerScreen} />
           <Stack.Screen name="Map" component={MapScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />

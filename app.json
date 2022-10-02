@@ -117,6 +117,11 @@
           "iCloudContainerEnvironment": "Production"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "25010002-49af-49ca-b7fa-f6a23729d598"
+      }
+    }
   }
 }

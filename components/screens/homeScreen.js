@@ -1,7 +1,7 @@
 import React from 'react'
 import {
     StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text,
-    TouchableNativeFeedback, Image
+    TouchableNativeFeedback, Image, Alert
 } from 'react-native'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getOrganizationRides, getMyRides } from '../../api/ridesApi'
@@ -37,7 +37,7 @@ export default class HomeScreen extends React.Component {
             rides: [],
             myrides: [],
             coords: {},
-            activeOrganization: null,
+            activeOrganization: "0",
             loading: false,
             nearbyUsers: 0,
             myRidesAnimation: new Animated.Value(1),
@@ -59,12 +59,14 @@ export default class HomeScreen extends React.Component {
                     if (orgs.findIndex(o => o.id == activeOrganization) != -1) {
                         this.setState({ myOrganizations: orgs, activeOrganization: activeOrganization })
                     } else {
-                        this.setState({ myOrganizations: orgs })
+                        this.setState({ myOrganizations: orgs})
                     }
                     this.getActivityRecordingStatus()
+                } else {
+                    this.setState({ activeOrganization: "0" })
                 }
             })
-            .catch(err => { console.log(err) })
+            .catch(err => { console.log(err); console.log("err") })
         if (await this.getUserLocation()) {
             this.loadNearbyUsers()
             this.loadNearbyRides()
@@ -211,7 +213,6 @@ export default class HomeScreen extends React.Component {
             })
             .catch(err => {
                 console.log(err)
-                Alert.alert(i18n.t("error"), err.message)
             })
     }
 
@@ -239,6 +240,7 @@ export default class HomeScreen extends React.Component {
     handleOrganizationSelection(value) {
         this.setState({ activeOrganization: value, isMyOrganizationsModalVisible: false })
         AsyncStorage.setItem("activeOrganization", value)
+        this.loadNearbyRides(false)
     }
 
     render() {

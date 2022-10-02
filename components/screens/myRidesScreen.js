@@ -66,7 +66,6 @@ export default class MyRides extends React.Component {
             })
             .catch(err => {
                 console.log(err)
-                Alert.alert(i18n.t("error"), err.message)
             })
     }
 

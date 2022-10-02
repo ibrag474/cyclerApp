@@ -1,5 +1,21 @@
 import API from '../api/api'
 
+export function joinOrganization(token) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('organizations/join', {
+            token: token
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err)
+            })
+    });
+    return promise
+}
+
 export function startStopActivity(lat, lon) {
     let promise = new Promise((resolve, reject) => {
         API.post('organizations/startstop_activity', {
@@ -11,7 +27,7 @@ export function startStopActivity(lat, lon) {
             })
             .catch(err => {
                 console.log(err)
-                reject()
+                reject(err)
             })
     });
     return promise
