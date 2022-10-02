@@ -260,7 +260,6 @@ export default class NewRideScreen extends React.Component {
         }
         if (this.props.route.params.stravaRideId != undefined
             && this.props.route.params.stravaRideId != this.state.stravaRideId) {
-            console.log(this.props.route.params.stravaRideId)
             this.setState({
                 stravaRideId: this.props.route.params.stravaRideId,
                 isTrackPointsAdded: true,
@@ -509,7 +508,6 @@ export default class NewRideScreen extends React.Component {
             && this.state.openMapClicked
             && this.state.distanceEntered
             && this.state.durationEntered
-            && this.state.dateClicked
             && this.state.timeClicked)
             || this.state.isImportFromBtnHidden) {
             this.setState({ page: this.state.page + 1 })
@@ -633,8 +631,7 @@ export default class NewRideScreen extends React.Component {
                             <View style={{ flexDirection: "row" }}>
                                 <TouchableNativeFeedback
                                     onPress={() => this.setState({
-                                        isRideDatePickerVisible: true,
-                                        dateClicked: true
+                                        isRideDatePickerVisible: true
                                     })}>
                                     <View style={[
                                         styles.inputContainer,

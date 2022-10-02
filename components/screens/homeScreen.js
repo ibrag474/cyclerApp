@@ -238,9 +238,11 @@ export default class HomeScreen extends React.Component {
     }
 
     handleOrganizationSelection(value) {
-        this.setState({ activeOrganization: value, isMyOrganizationsModalVisible: false })
+        this.setState(
+            { activeOrganization: value, isMyOrganizationsModalVisible: false },
+            () => this.loadNearbyRides(false)
+        )
         AsyncStorage.setItem("activeOrganization", value)
-        this.loadNearbyRides(false)
     }
 
     render() {
