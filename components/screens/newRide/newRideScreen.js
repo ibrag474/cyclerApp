@@ -8,6 +8,7 @@ import Header from '../../headers/smallHeader';
 import DatePicker from '../../datePicker';
 import i18n from "../../../i18n";
 import { getMyStravaRide, postRide, getRide } from '../../../api/ridesApi';
+import { postChallenge } from '../../../api/organizationsApi';
 import * as Location from 'expo-location';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
@@ -216,7 +217,9 @@ export default class NewRideScreen extends React.Component {
             bike_type: prefs.bikeType,
             group_type: prefs.groupType,
         })
-
+        if (this.props.route.params.activeOrganization != "0") {
+            this.updatePrefs({ organization_id: this.props.route.params.activeOrganization })
+        }
         if (this.props.route.params.copyRideId) {
             this.setState({
                 isImportFromBtnHidden: true,
@@ -338,24 +341,45 @@ export default class NewRideScreen extends React.Component {
             let state = this.state.ride
             state.lat = coords.latitude
             state.lon = coords.longitude
-            postRide(state)
-                .then(res => {
-                    this.setState({
-                        newRideId: res.newRideId,
-                        isRideShareModalVisible: true
+            if (this.props.route.params.activeOrganization != "0") {
+                postChallenge(state)
+                    .then(res => {
+                        this.setState({
+                            newRideId: res.newRideId,
+                            isRideShareModalVisible: true
+                        })
                     })
-                })
-                .catch(err => {
-                    this.setState({ isCreateBtnClicked: false })
-                    if (err.code === "startTooFar") {
-                        Alert.alert(i18n.t("error"), i18n.t("startTooFarErr"))
-                    } else if (err.code === "mapUploadErr") {
-                        Alert.alert(i18n.t("error"), i18n.t("mapUploadErr"))
-                    } else {
-                        console.log(err)
-                        Alert.alert(i18n.t("error"), err.message)
-                    }
-                })
+                    .catch(err => {
+                        this.setState({ isCreateBtnClicked: false })
+                        if (err.code === "mapUploadErr") {
+                            Alert.alert(i18n.t("error"), i18n.t("mapUploadErr"))
+                        } if (err.code === "notAdmin") {
+                            Alert.alert(i18n.t("error"), err.message)
+                        } else {
+                            console.log(err)
+                            Alert.alert(i18n.t("error"), err.message)
+                        }
+                    })
+            } else {
+                postRide(state)
+                    .then(res => {
+                        this.setState({
+                            newRideId: res.newRideId,
+                            isRideShareModalVisible: true
+                        })
+                    })
+                    .catch(err => {
+                        this.setState({ isCreateBtnClicked: false })
+                        if (err.code === "startTooFar") {
+                            Alert.alert(i18n.t("error"), i18n.t("startTooFarErr"))
+                        } else if (err.code === "mapUploadErr") {
+                            Alert.alert(i18n.t("error"), i18n.t("mapUploadErr"))
+                        } else {
+                            console.log(err)
+                            Alert.alert(i18n.t("error"), err.message)
+                        }
+                    })
+            }
         } else {
             showMessage({ message: i18n.t("setAllParams"), type: "info" })
         }

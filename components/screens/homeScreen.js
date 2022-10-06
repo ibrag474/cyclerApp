@@ -59,7 +59,7 @@ export default class HomeScreen extends React.Component {
                     if (orgs.findIndex(o => o.id == activeOrganization) != -1) {
                         this.setState({ myOrganizations: orgs, activeOrganization: activeOrganization })
                     } else {
-                        this.setState({ myOrganizations: orgs})
+                        this.setState({ myOrganizations: orgs })
                     }
                     this.getActivityRecordingStatus()
                 } else {
@@ -284,9 +284,11 @@ export default class HomeScreen extends React.Component {
                                     style={{ width: 37, height: 37, borderRadius: 20 }}
                                     source={{ uri: this.state.myOrganizations.find(mo => mo.id == this.state.activeOrganization).logoUrl }}
                                 /> :
-                                    <BikeIcon
-                                        fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
-                                        style={{ width: 37, height: 37 }} />}
+                                    <Image
+                                        style={{ width: 37, height: 37, borderRadius: 20 }}
+                                        source={require("../../assets/icon.png")}
+                                    />
+                                }
                                 onPress={() => {
                                     this.setState({ isMyOrganizationsModalVisible: !this.state.isMyOrganizationsModalVisible })
                                 }}
@@ -297,16 +299,12 @@ export default class HomeScreen extends React.Component {
                     <Text style={[styles.nearbyUsersText, this.state.myOrganizations.length == 0 ? { left: 52 } : {}]}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
-                    {
-                        this.state.activeOrganization == "0" ?
-                            <NewRideButton onPress={() => {
-                                amp.track('NAV_NEW_RIDE_CLICKED')
-                                this.navigation.navigate('NewRide', {})
-                            }}
-                                style={{ position: "absolute", top: 5, right: 10 }} />
-                            :
-                            null
-                    }
+                    <NewRideButton onPress={
+                        () => {
+                            amp.track('NAV_NEW_RIDE_CLICKED')
+                            this.navigation.navigate('NewRide', { activeOrganization: this.state.activeOrganization })
+                        }}
+                        style={{ position: "absolute", top: 5, right: 10 }} />
                     <SelectionListModal
                         visible={this.state.isMyOrganizationsModalVisible}
                         title={"Organizations"}

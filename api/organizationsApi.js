@@ -32,3 +32,20 @@ export function startStopActivity(lat, lon) {
     });
     return promise
 }
+
+export function postChallenge(data) {
+    let promise = new Promise((resolve, reject) => {
+        let params = {}
+        Object.assign(params, data)
+        if (params.date === null) delete params.date
+        API.post('organizations/challenge', params)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err.response.data.error)
+            })
+    });
+    return promise
+}
