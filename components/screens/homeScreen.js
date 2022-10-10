@@ -441,8 +441,9 @@ const styles = StyleSheet.create({
 
     startRideBtn: {
         paddingTop: 10,
+        paddingBottom: Device.manufacturer == "Apple" && Device.deviceYearClass >= 2017 ? 20 : 0,
         width: "100%",
-        backgroundColor: "#589D6F"
+        backgroundColor: "#589D6F",
     },
 
     startRideBtnTitle: {
