@@ -9,25 +9,45 @@ import { Gesture, Directions, GestureDetector } from 'react-native-gesture-handl
 
 const images = [
     "",
-    require("../../../images/registration1.png"),
     require("../../../images/registration2.png"),
     require("../../../images/registration3.png"),
     require("../../../images/registration4.png"),
 ]
 
-const titles = [
-    i18n.t("regPage1Header"),
-    i18n.t("regPage2Header"),
-    i18n.t("regPage3Header"),
-    i18n.t("regPage4Header")
+const businessTitles = [
+    i18n.t("regBussinessPage1Header"),
+    i18n.t("regBussinessPage2Header"),
+    i18n.t("regBussinessPage3Header")
 ]
 
-const texts = [
-    i18n.t("regPage1Text"),
-    i18n.t("regPage2Text"),
-    i18n.t("regPage3Text"),
-    i18n.t("regPage4Text")
+const businessTexts = [
+    i18n.t("regBussinessPage1Text"),
+    i18n.t("regBussinessPage2Text"),
+    i18n.t("regBussinessPage3Text")
 ]
+
+const individualTitles = [
+    i18n.t("regIndividualPage1Header"),
+    i18n.t("regIndividualPage2Header"),
+    i18n.t("regIndividualPage3Header")
+]
+
+const individualTexts = [
+    i18n.t("regIndividualPage1Text"),
+    i18n.t("regIndividualPage2Text"),
+    i18n.t("regIndividualPage3Text")
+]
+
+const userType = {
+    business: {
+        titles: businessTitles,
+        texts: businessTexts
+    },
+    individual: {
+        titles: individualTitles,
+        texts: individualTexts
+    }
+}
 
 export default class GetStartedScreen extends React.Component {
     constructor(props) {
@@ -45,7 +65,7 @@ export default class GetStartedScreen extends React.Component {
                 if (this.state.page > 1)
                     this.setState({ page: this.state.page - 1 })
             })
-        this.state = { page: 1 }
+        this.state = { page: 1, userType: this.props.route.params.userType }
     }
 
     componentDidMount() {
@@ -86,12 +106,14 @@ export default class GetStartedScreen extends React.Component {
                             />
                         </View>
                         <Text style={styles.headerTitle}>
-                            {titles[this.state.page - 1]}
+                            {userType[this.state.userType].titles[this.state.page - 1]}
                         </Text>
-                        <Text style={styles.headerText}>{texts[this.state.page - 1]}</Text>
+                        <Text style={styles.headerText}>
+                            {userType[this.state.userType].texts[this.state.page - 1]}
+                        </Text>
                         <Svg height="30px" width="80%" viewBox="0 0 450 80">
                             <Rect
-                                x="0"
+                                x="65"
                                 y="2"
                                 width="100"
                                 height="25"
@@ -100,7 +122,7 @@ export default class GetStartedScreen extends React.Component {
                                 fill={this.state.page == 1 ? "#589F6F" : "#FFF"}
                             />
                             <Rect
-                                x="120"
+                                x="175"
                                 y="2"
                                 width="100"
                                 height="25"
@@ -109,7 +131,7 @@ export default class GetStartedScreen extends React.Component {
                                 fill={this.state.page == 2 ? "#589F6F" : "#FFF"}
                             />
                             <Rect
-                                x="240"
+                                x="285"
                                 y="2"
                                 width="100"
                                 height="25"
@@ -117,19 +139,10 @@ export default class GetStartedScreen extends React.Component {
                                 strokeWidth="5"
                                 fill={this.state.page == 3 ? "#589F6F" : "#FFF"}
                             />
-                            <Rect
-                                x="360"
-                                y="2"
-                                width="100"
-                                height="25"
-                                stroke="#589F6F"
-                                strokeWidth="5"
-                                fill={this.state.page == 4 ? "#589F6F" : "#FFF"}
-                            />
                         </Svg>
                         <TouchableNativeFeedback
                             onPress={() => {
-                                if (this.state.page < 4) {
+                                if (this.state.page < 3) {
                                     this.setState({ page: this.state.page + 1 })
                                 } else {
                                     this.navigation.replace('Login')
@@ -139,7 +152,7 @@ export default class GetStartedScreen extends React.Component {
                             <View style={styles.button}>
                                 <Text style={styles.buttonTitle}>
                                     {
-                                        this.state.page < 4 ?
+                                        this.state.page < 3 ?
                                             i18n.t("next").toUpperCase()
                                             : i18n.t("getStarted").toUpperCase()
                                     }

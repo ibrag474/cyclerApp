@@ -24,7 +24,7 @@ import LoginScreen from './components/screens/login/loginScreen';
 import RegisterScreen from "./components/screens/login/registerScreen";
 import ResetPasswordScreen from './components/screens/login/resetPasswordScreen';
 import EmailLoginScreen from "./components/screens/login/emailLoginScreen";
-
+import ChooseUserTypeScreen from './components/screens/login/chooseUserTypeScreen';
 import GetStartedScreen from './components/screens/login/getStartedScreen';
 import ImageViewerScreen from './components/screens/imageViewerScreen';
 import NotificationSettingsScreen from './components/screens/settings/notificationsScreen';
@@ -84,7 +84,7 @@ export default class App extends React.Component {
   };
 
   async componentDidMount() {
-    if (osName == "Android") {
+    if (osName != "ios") {
       StatusBar.setStatusBarTranslucent(true)
       StatusBar.setStatusBarBackgroundColor("transparent")
     }
@@ -103,7 +103,7 @@ export default class App extends React.Component {
         amp.track("NOT_LOGGED_IN_USER_ENTERED")
         this.setState({
           appIsReady: true,
-          initialRouteName: "GetStarted"
+          initialRouteName: "ChooseUserType"
         })
       } else {
         amp.track("LOGGED_IN_USER_ENTERED")
@@ -145,6 +145,7 @@ export default class App extends React.Component {
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
           <Stack.Screen name="NewRideNotificationSettings" component={NewRideNotificationSettingsScreen} />
+          <Stack.Screen name="ChooseUserType" component={ChooseUserTypeScreen} />
           <Stack.Screen name="GetStarted" component={GetStartedScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />

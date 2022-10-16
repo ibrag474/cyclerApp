@@ -69,7 +69,7 @@ export default class MyAccount extends React.Component {
                 id: '3', component: <View
                     style={{ flexDirection: 'row', width: '100%', height: 50 }}>
                     <Text style={styles.optionTitle}>{i18n.t("hoursOnBike")}</Text>
-                    <Text style={styles.optionValue}>{`${(this.state.statistics.total_duration / 60).toFixed(1)} h`}</Text>
+                    <Text style={styles.optionValue}>{`${(this.state.statistics.total_duration / 60).toFixed(0)} h`}</Text>
                 </View>
             },
             {
@@ -175,8 +175,7 @@ const styles = StyleSheet.create({
         top: 13,
         right: 20,
         fontSize: 16,
-        fontWeight: '200',
-        opacity: 0.5,
+        fontWeight: "500",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 

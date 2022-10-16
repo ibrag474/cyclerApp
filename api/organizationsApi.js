@@ -1,5 +1,23 @@
 import API from '../api/api'
 
+export function getUserNumber(organizationId) {
+    let promise = new Promise((resolve, reject) => {
+        API.get('organizations/participant_number', {
+            params: {
+                organization_id: organizationId
+            }
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err)
+            })
+    });
+    return promise
+}
+
 export function joinOrganization(token) {
     let promise = new Promise((resolve, reject) => {
         API.post('organizations/join', {

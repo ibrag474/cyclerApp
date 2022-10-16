@@ -47,7 +47,7 @@ export function getUserCountInArea(lat, lon) {
         API.get('user/nearby', {
             params: {
                 lat: lat,
-                lon: lon
+                lon: lon,
             }
         })
             .then(res => {

@@ -20,6 +20,7 @@ const getNearbyUserNumber = async ({ latitude, longitude }) => {
         }
 
         let data = await AsyncStorage.getItem("usersInArea")
+        data = JSON.parse(data)
         if (data != null) {
             if ((Math.floor(Date.now() / 1000) - data.timestamp) < 86400) {
                 resolve(data.usersInArea)

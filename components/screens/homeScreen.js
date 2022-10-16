@@ -20,7 +20,7 @@ import amp from "../../utils/analyticsAmplitude"
 import Button from "../buttons/btnWithIcon"
 import SettingsIcon from "../../icons/settings"
 import MyAccountIcon from "../../icons/myAccount"
-import BikeIcon from "../../icons/bikeMinimalistic"
+import UserCounter from '../userCounter'
 import QuestionIcon from "../../icons/question"
 import SelectionListModal from '../modals/newRide/selectionListModal'
 
@@ -31,7 +31,6 @@ export default class HomeScreen extends React.Component {
     constructor(props) {
         super(props)
         this.navigation = this.props.navigation
-        this.loadNearbyUsers = this.loadNearbyUsers.bind(this)
         this.loadNearbyRides = this.loadNearbyRides.bind(this)
         this.state = {
             myOrganizations: [],
@@ -69,7 +68,6 @@ export default class HomeScreen extends React.Component {
             })
             .catch(err => { console.log(err); console.log("err") })
         if (await this.getUserLocation()) {
-            this.loadNearbyUsers()
             this.loadNearbyRides()
         }
     }
@@ -159,12 +157,6 @@ export default class HomeScreen extends React.Component {
             }
         })
         return result
-    }
-
-    async loadNearbyUsers() {
-        const nearbyUserNumber = await getNearbyUserNumber(this.state.coords)
-            .catch(e => { })
-        this.setState({ nearbyUsers: nearbyUserNumber })
     }
 
     async loadNearbyRides(loadMore) {
@@ -281,7 +273,7 @@ export default class HomeScreen extends React.Component {
                     {
                         this.state.myOrganizations.length > 0 ?
                             <Button
-                                icon={this.state.activeOrganization != 0 ? <Image
+                                icon={this.state.activeOrganization != "0" ? <Image
                                     style={{ width: 37, height: 37, borderRadius: 20 }}
                                     source={{ uri: this.state.myOrganizations.find(mo => mo.id == this.state.activeOrganization).logoUrl }}
                                 /> :
@@ -296,10 +288,12 @@ export default class HomeScreen extends React.Component {
                                 style={[styles.settingsBtn, { position: "absolute", top: 6, left: 60 }]} />
                             : null
                     }
-
-                    <Text style={[styles.nearbyUsersText, this.state.myOrganizations.length == 0 ? { left: 50 } : {}]}>
-                        {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
-                    </Text>
+                    {
+                        this.state.coords.hasOwnProperty("latitude") ? <UserCounter 
+                        activeOrganization={this.state.activeOrganization} 
+                        coords={this.state.coords} /> : null
+                    }
+                    
                     <Button
                         icon={<QuestionIcon
                             fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
@@ -439,16 +433,6 @@ const styles = StyleSheet.create({
         width: 37,
         height: 37,
         backgroundColor: "none"
-    },
-
-    nearbyUsersText: {
-        position: "absolute",
-        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
-        top: 10,
-        left: 50,
-        right: 50,
-        fontSize: 18,
-        textAlign: "center"
     },
 
     startRideBtn: {

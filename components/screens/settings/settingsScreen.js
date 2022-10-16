@@ -87,13 +87,13 @@ export default class Settings extends React.Component {
             .then(async res => {
                 await SecureStore.deleteItemAsync("refreshToken")
                 await SecureStore.deleteItemAsync("accessToken")
-                this.navigation.replace("GetStarted")
+                this.navigation.replace("Login")
             })
             .catch(async err => {
                 if (err.expired && err.tokenType === "REFRESH") {
                     await SecureStore.deleteItemAsync("refreshToken")
                     await SecureStore.deleteItemAsync("accessToken")
-                    this.navigation.replace("GetStarted")
+                    this.navigation.replace("Login")
                 }
             })
     }
@@ -103,7 +103,7 @@ export default class Settings extends React.Component {
             .then(async res => {
                 await SecureStore.deleteItemAsync("refreshToken")
                 await SecureStore.deleteItemAsync("accessToken")
-                this.navigation.replace("GetStarted")
+                this.navigation.replace("Login")
             })
             .catch(err => {
                 Alert.alert(i18n.t("error"), err.message)
@@ -370,8 +370,7 @@ const styles = StyleSheet.create({
         top: 13,
         right: 20,
         fontSize: 16,
-        fontWeight: '200',
-        opacity: 0.5,
+        fontWeight: "500",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff"
     },
 
