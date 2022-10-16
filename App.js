@@ -37,6 +37,7 @@ import RideParticpantsScreen from "./components/screens/ride/rideParticipantsScr
 import AllowNotificationScreen from "./components/screens/login/allowNotificationScreen";
 import AllowLocationScreen from "./components/screens/login/allowLocationScreen";
 import JoinOrganizationScreen from "./components/screens/account/joinOrganizationScreen";
+import WebViewScreen from "./components/screens/WebViewScreen";
 
 import amp from "./utils/analyticsAmplitude"
 
@@ -158,6 +159,7 @@ export default class App extends React.Component {
           <Stack.Screen name="AllowNotification" component={AllowNotificationScreen} />
           <Stack.Screen name="AllowLocation" component={AllowLocationScreen} />
           <Stack.Screen name="EmailLogin" component={EmailLoginScreen} />
+          <Stack.Screen name="WebView" component={WebViewScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     )

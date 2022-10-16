@@ -104,6 +104,22 @@ export default class MyAccount extends React.Component {
                         <Text style={styles.optionValue}>{'>'}</Text>
                     </View>
                 </TouchableNativeFeedback>
+            },
+            {
+                id: '8', component: <TouchableNativeFeedback
+                    onPress={() => { 
+                        this.navigation.navigate('WebView', { 
+                            uri: "https://cyqler.com/for-employee/#get_points" 
+                        }) 
+                    }}
+                    background={TouchableNativeFeedback.Ripple('#707070', true)}
+                >
+                    <View
+                        style={{ flexDirection: 'row', width: '100%', height: 50 }}>
+                        <Text style={styles.optionTitle}>{"Know more about Cyqler Points"}</Text>
+                        <Text style={styles.optionValue}>{'>'}</Text>
+                    </View>
+                </TouchableNativeFeedback>
             }
         ] : [] 
         return <View style={styles.container}>

@@ -21,6 +21,7 @@ import Button from "../buttons/btnWithIcon"
 import SettingsIcon from "../../icons/settings"
 import MyAccountIcon from "../../icons/myAccount"
 import BikeIcon from "../../icons/bikeMinimalistic"
+import QuestionIcon from "../../icons/question"
 import SelectionListModal from '../modals/newRide/selectionListModal'
 
 const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
@@ -296,9 +297,20 @@ export default class HomeScreen extends React.Component {
                             : null
                     }
 
-                    <Text style={[styles.nearbyUsersText, this.state.myOrganizations.length == 0 ? { left: 52 } : {}]}>
+                    <Text style={[styles.nearbyUsersText, this.state.myOrganizations.length == 0 ? { left: 50 } : {}]}>
                         {i18n.t("nearbyUsersNumber", { nearbyUsers: this.state.nearbyUsers })}
                     </Text>
+                    <Button
+                        icon={<QuestionIcon
+                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                            style={{ width: 37, height: 37 }} />}
+                        onPress={() => {
+                            amp.track('NAV_SETTINGS_CLICKED')
+                            this.navigation.navigate('WebView', {
+                                uri: "https://cyqler.com/for-employee/#demo_movie"
+                            })
+                        }}
+                        style={[styles.settingsBtn, { top: 6, right: 60 }]} />
                     <NewRideButton onPress={
                         () => {
                             amp.track('NAV_NEW_RIDE_CLICKED')
@@ -433,7 +445,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
         top: 10,
-        left: 90,
+        left: 50,
         right: 50,
         fontSize: 18,
         textAlign: "center"
