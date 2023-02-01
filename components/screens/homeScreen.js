@@ -23,6 +23,7 @@ import MyAccountIcon from "../../icons/myAccount"
 import UserCounter from '../userCounter'
 import QuestionIcon from "../../icons/question"
 import SelectionListModal from '../modals/newRide/selectionListModal'
+import { startTrackerService } from '../../utils/TrackerServiceModuleManager'
 
 const newRideNotificationFetch = NewRideNotificationFetch.defineTask()
 newRideNotificationFetch.registerBackgroundFetchAsync()
@@ -62,6 +63,7 @@ export default class HomeScreen extends React.Component {
                         this.setState({ myOrganizations: orgs })
                     }
                     this.getActivityRecordingStatus()
+                    this.startActivityTrackerService()
                 } else {
                     this.setState({ activeOrganization: "0" })
                 }
@@ -70,6 +72,10 @@ export default class HomeScreen extends React.Component {
         if (await this.getUserLocation()) {
             this.loadNearbyRides()
         }
+    }
+
+    startActivityTrackerService() {
+        startTrackerService()
     }
 
     getActivityRecordingStatus() {
