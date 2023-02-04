@@ -1,5 +1,5 @@
 import React from 'react';
-import 'react-native-gesture-handler';
+// import 'react-native-gesture-handler'; delete if app works without that
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as SecureStore from 'expo-secure-store';
@@ -40,6 +40,8 @@ import JoinOrganizationScreen from "./components/screens/account/joinOrganizatio
 import WebViewScreen from "./components/screens/WebViewScreen";
 
 import amp from "./utils/analyticsAmplitude"
+
+import { AppRegistry } from 'react-native';
 
 const Stack = createStackNavigator();
 
@@ -84,6 +86,12 @@ export default class App extends React.Component {
   };
 
   async componentDidMount() {
+
+    //HEADLESS JS TEST
+    AppRegistry.registerHeadlessTask('RecordActivityTask', () =>
+      require("./RecordActivityTask")
+    );
+
     if (osName != "ios") {
       StatusBar.setStatusBarTranslucent(true)
       StatusBar.setStatusBarBackgroundColor("transparent")
