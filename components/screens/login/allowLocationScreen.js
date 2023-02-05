@@ -4,8 +4,8 @@ import {
     Appearance as Appr, Image, Platform
 } from 'react-native'
 import i18n from "../../../i18n"
-import locationPermission from "../../../utils/locationPermission"
-import { checkLocationPermission } from "../../../utils/locationPermission"
+import { foregroundLocationPermission, checkForegroundLocationPermission } 
+    from "../../../utils/locationPermission"
 
 export default class AllowLocationScreen extends React.Component {
     constructor(props) {
@@ -15,7 +15,7 @@ export default class AllowLocationScreen extends React.Component {
     }
 
     async componentDidMount() {
-        if (await checkLocationPermission()) {
+        if (await checkForegroundLocationPermission()) {
             this.navigation.replace("Home")
         } else {
             this.startCountDown()
@@ -66,7 +66,7 @@ export default class AllowLocationScreen extends React.Component {
                 <TouchableNativeFeedback
                     onPress={async () => {
                         if (this.state.countDown == 0) {
-                            if (await locationPermission())
+                            if (await foregroundLocationPermission())
                                 this.navigation.replace("Home")
                         }
                     }}

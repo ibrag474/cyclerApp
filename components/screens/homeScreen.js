@@ -1,7 +1,7 @@
 import React from 'react'
 import {
     StyleSheet, View, Animated, ScrollView, RefreshControl, Appearance as Appr, Text,
-    TouchableNativeFeedback, Image, Alert
+    TouchableNativeFeedback, Image, Alert, Platform
 } from 'react-native'
 import { RideList } from '../rides/rideList'
 import { nearbyRides, getOrganizationRides, getMyRides } from '../../api/ridesApi'
@@ -11,7 +11,7 @@ import * as Location from 'expo-location'
 import * as Device from 'expo-device'
 import i18n from '../../i18n'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import locationPermission from '../../utils/locationPermission'
+import { foregroundLocationPermission, backgroundLocationPermission } from '../../utils/locationPermission'
 import getNearbyUserNumber from '../../utils/usersInAreaCounter'
 import NewRideNotificationFetch from '../../utils/NewRidesNotificationFetch'
 import SectionDropdownBtn from '../buttons/sectionDropdownBtn'
@@ -74,8 +74,10 @@ export default class HomeScreen extends React.Component {
         }
     }
 
-    startActivityTrackerService() {
-        startTrackerService()
+    async startActivityTrackerService() {
+        if (await backgroundLocationPermission()) {
+            startTrackerService()
+        }
     }
 
     getActivityRecordingStatus() {
@@ -139,7 +141,7 @@ export default class HomeScreen extends React.Component {
 
     async getUserLocation() {
         const result = await new Promise(async (resolve, reject) => {
-            if (await locationPermission()) {
+            if (await foregroundLocationPermission()) {
                 await Location.getLastKnownPositionAsync({ accuracy: Location.Accuracy.High })
                     .then(({ coords }) => {
                         this.setState({ coords: coords })
@@ -387,7 +389,7 @@ export default class HomeScreen extends React.Component {
                     </Animated.View>
                 </ScrollView>
                 {
-                    this.state.activeOrganization != "0" ?
+                    this.state.activeOrganization != "0" && Platform.OS != "android" ?
                         <TouchableNativeFeedback
                             onPress={() => { this.handleStartRideBtn() }}
                             background={TouchableNativeFeedback.Ripple('#707070', true)}

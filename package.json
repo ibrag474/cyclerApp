@@ -31,6 +31,7 @@
     "expo-linking": "~3.1.0",
     "expo-localization": "~13.0.0",
     "expo-location": "~14.2.2",
+    "expo-network": "^5.0.0",
     "expo-notifications": "~0.15.4",
     "expo-random": "~12.2.0",
     "expo-secure-store": "~11.2.0",

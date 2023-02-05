@@ -138,6 +138,7 @@ public class ActionTransitionReceiver extends BroadcastReceiver {
         Intent activityRecServiceIntent = new Intent(context, ActivityRecorderService.class);
         Bundle bundle = new Bundle();
 
+        bundle.putString("event", "recordActivity");
         bundle.putString("activityType", toActivityString(event.getActivityType()));
         bundle.putString("transitionType", toTransitionType(event.getTransitionType()));
         bundle.putDouble("transitionLat", location.getLatitude());

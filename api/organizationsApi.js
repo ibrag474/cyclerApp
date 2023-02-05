@@ -51,6 +51,55 @@ export function startStopActivity(lat, lon) {
     return promise
 }
 
+export function startActivity(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('organizations/start_activity', {
+            lat: data.lat,
+            lon: data.lon,
+            date: data.date
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err)
+            })
+    });
+    return promise
+}
+
+export function stopActivity(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('organizations/stop_activity', {
+            lat: data.lat,
+            lon: data.lon,
+            date: data.date
+        })
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                console.log(err)
+                reject(err)
+            })
+    });
+    return promise
+}
+
+export function postActivity(data) {
+    let promise = new Promise((resolve, reject) => {
+        API.post('organizations/post_activity', data)
+            .then(res => {
+                resolve(res.data.success)
+            })
+            .catch(err => {
+                reject(err)
+            })
+    });
+    return promise
+}
+
 export function postChallenge(data) {
     let promise = new Promise((resolve, reject) => {
         let params = {}

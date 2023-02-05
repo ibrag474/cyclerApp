@@ -10,7 +10,11 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkRequest;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.SystemClock;
 import android.util.Log;
@@ -20,6 +24,7 @@ import androidx.annotation.RequiresApi;
 
 import com.cyqler.cyqler.BuildConfig;
 import com.cyqler.cyqler.R;
+import com.cyqler.cyqler.trackerService.activityRecorder.ActivityRecorderService;
 import com.google.android.gms.location.ActivityRecognition;
 import com.google.android.gms.location.ActivityTransition;
 import com.google.android.gms.location.ActivityTransitionRequest;
@@ -28,8 +33,11 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class ActivityTransitionTrackingService extends Service {
 
@@ -85,6 +93,8 @@ public class ActivityTransitionTrackingService extends Service {
                         .setTicker("Ticker text")
                         .build();
 
+        registerNetworkConnectionListener();
+
         startForeground(234565, notification);
         // 2
         return START_NOT_STICKY;
@@ -101,9 +111,9 @@ public class ActivityTransitionTrackingService extends Service {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             restartServicePendingIntent = PendingIntent.getService(
                     getApplicationContext(),
-            1,
-            restartServiceIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                    1,
+                    restartServiceIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         } else {
             restartServicePendingIntent = PendingIntent.getService(
                     getApplicationContext(),
@@ -183,7 +193,7 @@ public class ActivityTransitionTrackingService extends Service {
                 new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void result) {
-                        Log.d(TAG,"Transitions Api was successfully registered.");
+                        Log.d(TAG, "Transitions Api was successfully registered.");
                     }
                 });
 
@@ -195,5 +205,34 @@ public class ActivityTransitionTrackingService extends Service {
 
                     }
                 });
+    }
+
+    private void registerNetworkConnectionListener() {
+        ConnectivityManager connectivityManager
+                = (ConnectivityManager) getApplicationContext()
+                .getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            connectivityManager.registerDefaultNetworkCallback(
+                    new ConnectivityManager.NetworkCallback() {
+                        @Override
+                        public void onAvailable(@NonNull Network network) {
+                            super.onAvailable(network);
+                            Log.d(TAG,"onAvailable()");
+                            uploadRecordedActivities();
+                        }
+                    }
+            );
+        }
+    }
+
+    private void uploadRecordedActivities() {
+        Intent activityRecServiceIntent = new Intent(getApplicationContext(), ActivityRecorderService.class);
+        Bundle bundle = new Bundle();
+
+        bundle.putString("event", "internetAvailable");
+        activityRecServiceIntent.putExtras(bundle);
+
+        getApplicationContext().startService(activityRecServiceIntent);
     }
 }

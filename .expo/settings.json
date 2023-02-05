@@ -5,6 +5,6 @@
   "minify": false,
   "urlRandomness": null,
   "https": false,
-  "scheme": "com.cyqler.cyqler.gauth",
-  "devClient": true
+  "devClient": true,
+  "scheme": "com.cyqler.cyqler.gauth"
 }
