@@ -55,6 +55,8 @@ export default class HomeScreen extends React.Component {
                 if (res.length > 0) {
                     const activeOrganization
                         = await AsyncStorage.getItem("activeOrganization")
+                    console.log(activeOrganization)
+
                     let orgs = res
                     orgs.unshift({ title: "Public", id: "0" })
                     if (orgs.findIndex(o => o.id == activeOrganization) != -1) {

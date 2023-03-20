@@ -73,7 +73,7 @@ public class ActivityTransitionTrackingService extends Service {
         Intent notificationIntent = new Intent(this, ActionTransitionReceiver.class);
         PendingIntent pendingIntent =
                 PendingIntent.getActivity(this, 0, notificationIntent,
-                        0);
+                        PendingIntent.FLAG_IMMUTABLE);
 
         NotificationChannel channel1 = new NotificationChannel(
                 "foreground",
@@ -170,7 +170,7 @@ public class ActivityTransitionTrackingService extends Service {
         // TODO: Initialize PendingIntent that will be triggered when a activity transition occurs.
         Intent intent = new Intent(TRANSITIONS_RECEIVER_ACTION);
         mActivityTransitionsPendingIntent =
-                PendingIntent.getBroadcast(ActivityTransitionTrackingService.this, 0, intent, 0);
+                PendingIntent.getBroadcast(ActivityTransitionTrackingService.this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
         mTransitionsReceiver = new ActionTransitionReceiver();
         registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));

@@ -68,7 +68,7 @@ const recordActivity = async (taskData) => {
     }
 
     //taskData.activityType check added to filter out other types for testing 
-    if (taskData.activityType === "WALKING") {
+    if (taskData.activityType === "ON_BICYCLE") {
         await addToUploadQueue()
         const networkState = await getNetworkStateAsync()
         if (networkState.isConnected) {

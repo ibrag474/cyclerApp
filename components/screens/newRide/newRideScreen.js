@@ -219,6 +219,8 @@ export default class NewRideScreen extends React.Component {
         })
         if (this.props.route.params.activeOrganization != "0") {
             this.updatePrefs({ organization_id: this.props.route.params.activeOrganization })
+        } else if (this.props.route.params.activeOrganization != undefined) {
+            this.setState({ activeOrganization: this.props.route.params.activeOrganization })
         }
         if (this.props.route.params.copyRideId) {
             this.setState({
@@ -341,7 +343,7 @@ export default class NewRideScreen extends React.Component {
             let state = this.state.ride
             state.lat = coords.latitude
             state.lon = coords.longitude
-            if (this.props.route.params.activeOrganization != "0") {
+            if (this.state.activeOrganization != "0") {
                 postChallenge(state)
                     .then(res => {
                         this.setState({
@@ -527,7 +529,6 @@ export default class NewRideScreen extends React.Component {
     }
 
     nextPage() {
-        console.log(this.state.isImportFromBtnHidden)
         if ((this.state.importRideClicked
             && this.state.openMapClicked
             && this.state.distanceEntered
