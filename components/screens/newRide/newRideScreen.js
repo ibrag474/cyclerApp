@@ -143,7 +143,6 @@ const closestSpeed = (speed) => {
 export default class NewRideScreen extends React.Component {
     constructor(props) {
         super(props)
-        this.keyboardDidHideListener = null
         this.handleRideDate = this.handleRideDate.bind(this)
         this.handleRideTime = this.handleRideTime.bind(this)
         this.updatePrefs = this.updatePrefs.bind(this)
@@ -209,7 +208,6 @@ export default class NewRideScreen extends React.Component {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
         this.setState({ ucInit: true })
-        this.keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         let prefs = await AsyncStorage.getItem('settings')
         prefs = JSON.parse(prefs)
         this.updatePrefs({
@@ -299,10 +297,6 @@ export default class NewRideScreen extends React.Component {
                     Alert.alert(err.message)
                 })
         }
-    }
-
-    componentWillUnmount() {
-        this.keyboardDidHideListener.remove()
     }
 
     updatePrefs(items) {
