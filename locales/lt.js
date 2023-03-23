@@ -49,7 +49,7 @@ export default {
     unnamedRide: "Be pavadinimo",
     addRideName: "Pridėti pavadinimą",
     visibility: "Matomumas",
-    participant_limit: "Maksimalus dalyvių kiekis",
+    participant_limit: "Maks. dalyvių kiekis",
     friendRidesOnly: "Tik draugų važiavimai",
     showCompletedRides: "Rodyti pabaigtus važiavimus",
     comments: "Komentarai",

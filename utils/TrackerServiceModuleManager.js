@@ -14,6 +14,7 @@ export async function startTrackerService() {
                 buttonPositive: 'OK',
               },
             );
+            console.log(granted)
             if (granted === PermissionsAndroid.RESULTS.GRANTED) {
                 TrackerServiceModule.startActivityTrackingService()
             } else {
