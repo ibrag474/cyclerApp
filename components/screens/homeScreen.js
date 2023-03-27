@@ -273,7 +273,7 @@ export default class HomeScreen extends React.Component {
                 <View style={styles.header}>
                     <Button
                         icon={<MyAccountIcon
-                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                            fill={"#000"}
                             style={{ width: 37, height: 37, position: "absolute", top: 8, left: 10 }} />}
                         onPress={() => {
                             amp.track('NAV_SETTINGS_CLICKED')
@@ -306,7 +306,7 @@ export default class HomeScreen extends React.Component {
                     
                     <Button
                         icon={<QuestionIcon
-                            fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                            fill={"#000"}
                             style={{ width: 37, height: 37 }} />}
                         onPress={() => {
                             amp.track('NAV_SETTINGS_CLICKED')

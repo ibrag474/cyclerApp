@@ -322,7 +322,6 @@ const styles = StyleSheet.create({
 
     item: {
         flexDirection: "column",
-        backgroundColor: '#3d3d3d',
         borderRadius: 10,
         marginVertical: 5,
         marginHorizontal: 10,
@@ -341,7 +340,10 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         width: "100%",
-        height: 84
+        height: 84,
+        backgroundColor: "#3d3d3d",
+        borderBottomLeftRadius: 10,
+        borderBottomRightRadius: 10
     },
 
     itemLeft: {

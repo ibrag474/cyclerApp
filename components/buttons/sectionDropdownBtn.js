@@ -11,10 +11,9 @@ const sectionDropdownBtn = ({ title, onClick, arrowDirection }) => (
         }}>
             <Text style={{ 
                 fontSize: 20,
-                color: Appr.getColorScheme() === "light" ? "#000" : "#FFF",
             }}>{title}</Text>
             <ArrowDown
-                fill={Appr.getColorScheme() === "light" ? "#000" : "#FFF"}
+                fill={"#000"}
                 style={{
                     marginLeft: 10,
                     height: 25,

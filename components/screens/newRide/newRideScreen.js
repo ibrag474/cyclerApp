@@ -565,7 +565,7 @@ export default class NewRideScreen extends React.Component {
                                             this.state.ride.source != null ?
                                                 sourceTitle[this.state.ride.source]
                                                 :
-                                                i18n.t("selectRoute")
+                                                `${i18n.t("selectRoute")} *`
                                         }
                                         editable={false}
                                         pointerEvents="none"
@@ -584,13 +584,20 @@ export default class NewRideScreen extends React.Component {
                                 </View>
                             </TouchableNativeFeedback>
                             <TouchableNativeFeedback
-                                onPress={() => { this.openMap(); this.setState({ openMapClicked: true }) }}>
+                                onPress={() => {
+                                    if (this.state.ride.source != null) {
+                                        this.openMap()
+                                        this.setState({ openMapClicked: true })
+                                    } else {
+                                        showMessage({ message: i18n.t("selectRoute"), type: "info" })
+                                    }
+                                }}>
                                 <View style={styles.inputContainer}>
                                     <PointIcon fill={"#000"} height={25} width={25} />
                                     <TextInput style={[styles.text]}
                                         editable={false}
                                         pointerEvents="none"
-                                        value={i18n.t("startPlace")}
+                                        value={`${i18n.t("startPlace")} *`}
                                     />
                                     <ArrowIcon
                                         fill={"#000"}
@@ -608,7 +615,7 @@ export default class NewRideScreen extends React.Component {
                                     { width: "49%", marginRight: 6 }]}>
                                     <DistanceIcon fill={"#000"} height={25} width={25} />
                                     <Text style={[styles.text, { width: "47%", marginTop: 4 }]}>
-                                        {i18n.t("distance")}
+                                        {`${i18n.t("distance")} *`}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
                                         ref={(ref) => distanceTextInputRef = ref}
@@ -629,7 +636,7 @@ export default class NewRideScreen extends React.Component {
                                     { width: "49%" }]}>
                                     <DurationIcon fill={"#000"} height={25} width={25} />
                                     <Text style={[styles.text, { width: "47%", marginTop: 4 }]}>
-                                        {i18n.t("duration")}
+                                        {`${i18n.t("duration")} *`}
                                     </Text>
                                     <TextInput style={[styles.value, { width: "100%" }]}
                                         ref={(ref) => durationTextInputRef = ref}
@@ -676,8 +683,8 @@ export default class NewRideScreen extends React.Component {
                                         <TextInput style={[styles.text, { width: "47%" }]}
                                             ref={(ref) => textInputRef = ref}
                                             placeholder={i18n.t("startTime")}
-                                            value={`${this.tc.getHour(rideTime[0])}:${rideTime[1]}`
-                                                + ` ${this.tc.getDayPart()}`}
+                                            value={this.state.timeClicked ? `${this.tc.getHour(rideTime[0])}:${rideTime[1]}`
+                                                + ` ${this.tc.getDayPart()}` : `${i18n.t("startTime")} *`}
                                             editable={false}
                                             pointerEvents="none" />
                                     </View>
