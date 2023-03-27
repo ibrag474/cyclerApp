@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.Network;
-import android.net.NetworkRequest;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -33,11 +32,8 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class ActivityTransitionTrackingService extends Service {
 
@@ -73,7 +69,7 @@ public class ActivityTransitionTrackingService extends Service {
         Intent notificationIntent = new Intent(this, ActionTransitionReceiver.class);
         PendingIntent pendingIntent =
                 PendingIntent.getActivity(this, 0, notificationIntent,
-                        PendingIntent.FLAG_IMMUTABLE);
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         NotificationChannel channel1 = new NotificationChannel(
                 "foreground",
@@ -91,6 +87,7 @@ public class ActivityTransitionTrackingService extends Service {
                         .setSmallIcon(R.drawable.notification_icon)
                         .setContentIntent(pendingIntent)
                         .setTicker("Ticker text")
+                        .setOngoing(true)
                         .build();
 
         registerNetworkConnectionListener();
@@ -108,7 +105,7 @@ public class ActivityTransitionTrackingService extends Service {
         restartServiceIntent.setPackage(getPackageName());
 
         PendingIntent restartServicePendingIntent;
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             restartServicePendingIntent = PendingIntent.getService(
                     getApplicationContext(),
                     1,
@@ -169,8 +166,23 @@ public class ActivityTransitionTrackingService extends Service {
 
         // TODO: Initialize PendingIntent that will be triggered when a activity transition occurs.
         Intent intent = new Intent(TRANSITIONS_RECEIVER_ACTION);
-        mActivityTransitionsPendingIntent =
-                PendingIntent.getBroadcast(ActivityTransitionTrackingService.this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            mActivityTransitionsPendingIntent =
+                    PendingIntent.getBroadcast(
+                            ActivityTransitionTrackingService.this,
+                            0,
+                            intent,
+                            PendingIntent.FLAG_MUTABLE
+                    );
+        } else {
+            mActivityTransitionsPendingIntent =
+                    PendingIntent.getBroadcast(
+                            ActivityTransitionTrackingService.this,
+                            0,
+                            intent,
+                            0
+                    );
+        }
 
         mTransitionsReceiver = new ActionTransitionReceiver();
         registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
@@ -218,7 +230,7 @@ public class ActivityTransitionTrackingService extends Service {
                         @Override
                         public void onAvailable(@NonNull Network network) {
                             super.onAvailable(network);
-                            Log.d(TAG,"onAvailable()");
+                            Log.d(TAG, "onAvailable()");
                             uploadRecordedActivities();
                         }
                     }

@@ -52,6 +52,8 @@ public class ActionTransitionReceiver extends BroadcastReceiver {
                 return "STILL";
             case DetectedActivity.WALKING:
                 return "WALKING";
+                case DetectedActivity.ON_BICYCLE:
+                    return "ON_BICYCLE";
             default:
                 return "UNKNOWN";
         }
