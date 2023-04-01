@@ -11,7 +11,6 @@ export default class EditRideScreen extends NewRideScreen {
         this.uc = await new UnitConverter.init()
         this.tc = await new TimeConverter.init()
         this.setState({ ucInit: true })
-        this.keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", this.handleKeyboardHide)
         this.setState({
             isImportFromBtnHidden: true,
             isRideSourceModalVisible: false,

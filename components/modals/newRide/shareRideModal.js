@@ -46,7 +46,7 @@ export default class ShareRideModal extends React.Component {
                 <Button
                     style={styles.laterBtn}
                     textStyle={{
-                        color: Appr.getColorScheme() === "light" ? "#000" : "#fff",
+                        color: "#000",
                         fontSize: 14,
                     }}
                     title={i18n.t("later")}

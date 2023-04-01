@@ -33,6 +33,8 @@ export default class MyAccount extends React.Component {
                 res.reg_date =
                     `${months[reg_date.getMonth()]} ${reg_date.getDate()},`
                     + ` ${reg_date.getFullYear()}`
+                if (res.created_rides == undefined) res.created_rides = 0
+                if (res.participated == undefined) res.participated = 0
                 this.setState({ user: res, loaded: true })
                 this.setState({ profile: res })
             })
