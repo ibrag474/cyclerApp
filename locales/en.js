@@ -207,6 +207,9 @@ export default {
     rejectedPermission: "Permission rejected",
     rejectedLocationPermission: "The app absolutely needs your location"
         + " to find the nearby rides for you.",
+    backgroundLocationPermissionDisclosure: "We need your permission to get location when the app is in the background"
+        + " so that we can record your cycling routes."
+        +" Your location will only be tracked during bicycle rides.",
     askToGrantLocationInIosSettings: "Please allow location in app settings.",
     shareRideModalTitle: "Share your ride",
     shareRideModalText: "Share your rides with friends on the social networks",

@@ -10,13 +10,12 @@ import amp from "../../../utils/analyticsAmplitude"
 import GoogleIcon from "../../../icons/google"
 
 export default function LoginWithGoogle({ handleTokens }) {
-    const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
+    const [request, response, promptAsync] = Google.useAuthRequest({
         scopes: ['profile', 'email'],
         androidClientId: '85425270951-1be7p0c62jaiq6if50itj2h74jgqr6dq.apps.googleusercontent.com',
         iosClientId: "85425270951-f627jhreom6gqk0e609b1eidvnb0fnc5.apps.googleusercontent.com",
         expoClientId: '85425270951-91qem2q5gqvjm34g2o9cmgvlgm5us0c4.apps.googleusercontent.com',
-    });
-
+    })
     React.useEffect(() => {
         if (response?.type === 'success') {
             const { id_token } = response.params;

@@ -206,6 +206,9 @@ export default {
     rejectedPermission: "Nesuteiktas leidimas",
     rejectedLocationPermission: "Programėlei būtina nustatyti jūsų buvimo vietą, "
         + "kad surasti aplinkui vykstančius važiavimus.",
+    backgroundLocationPermissionDisclosure: "Mums reikės Jūsų leidimo nustatyti buvimo vietą, kai programa yra fone,"
+        + " kad galėtume nustatyti Jūsų pasivažinėjimų dviračių maršrutus." 
+        +" Jūsų buvimo vieta bus sekama tik pasivažinėjimų dviračiu metu.",
     askToGrantLocationInIosSettings: "Leiskite gauti jūsų vietovę nustatymuose.",
     shareRideModalTitle: "Pasidalinkite savo važiavimu",
     shareRideModalText: "Pasidalinkite savo važiavimu su draugais socialiniuose tinkluose",

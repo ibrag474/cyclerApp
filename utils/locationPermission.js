@@ -92,7 +92,27 @@ export const backgroundLocationPermission = async () => {
         }
         let permission = await Location.getBackgroundPermissionsAsync()
         if (permission.status !== 'granted') {
-            await requestPermission()
+            Alert.alert(
+                i18n.t("allowLocation"),
+                i18n.t("backgroundLocationPermissionDisclosure"),
+                [
+                    {
+                        text: i18n.t("no"),
+                        onPress: () => { resolve(false) },
+                        style: 'cancel'
+                    },
+                    {
+                        text: i18n.t("grant"),
+                        onPress: async () => {
+                            if (Platform.OS === "ios") {
+                                Linking.openURL("app-settings:")
+                            } else if (Platform.OS === "android") {
+                                await requestPermission()
+                            }
+                        }
+                    }
+                ]
+            )
         } else {
             resolve(true)
         }
