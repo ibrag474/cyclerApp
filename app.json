@@ -35,7 +35,8 @@
         ],
         "NSLocationWhenInUseUsageDescription": "The app uses the right to access your location to find nearby rides",
         "NSUserTrackingUsageDescription": "The data will be used to improve the user experience",
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "NSMotionUsageDescription": "The app uses motion tracking to record your bicycle rides"
       },
       "entitlements": {
         "com.apple.developer.icloud-services": [

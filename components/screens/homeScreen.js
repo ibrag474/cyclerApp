@@ -65,7 +65,7 @@ export default class HomeScreen extends React.Component {
                         this.setState({ myOrganizations: orgs })
                     }
                     this.getActivityRecordingStatus()
-                    if (Platform.OS == "android") this.startActivityTrackerService()
+                    /*if (Platform.OS == "android")*/ this.startActivityTrackerService()
                 } else {
                     this.setState({ activeOrganization: "0" })
                 }
